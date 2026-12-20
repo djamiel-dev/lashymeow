@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard lashymeow 4</title>
+<meta name="claude:search" content="Stilstaand prototype van de mobiele website voor wimperstylist lashymeow in zwart, wit en grijs met één roze accentkleur. Foto's in kleur: een grote close-up, een stijlkiezer met prijzen, verspringende foto's, uitleg over boeken, huisregels en openingstijden. Zonder animaties.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allison&family=Host+Grotesk:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:light;--k:#ff9dba;--z:#121212;--g:#ebebea;--m:#5b5b5b}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#d8d8d7;color:var(--z);font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:400}ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--z);outline-offset:2px}
+svg{display:block}.ph{width:100%;height:100%}
+.demo{max-width:430px;margin:auto;background:#fff;container-type:inline-size}
+.pad{padding:0 18px}
+.scr{font:400 70px/.8 Allison,cursive}
+h2{font-weight:500;font-size:15cqw;line-height:.88;letter-spacing:-.055em;text-transform:uppercase}
+
+/* eerste scherm */
+.hero{position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px;max-height:800px;background:var(--z);color:#fff;overflow:hidden}
+.hero>.ph{position:absolute;inset:0;height:88%;filter:brightness(.92)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#121212b0,#12121200 22%,#12121200 48%,#121212 87%)}
+.hero>div{position:absolute;z-index:1;left:18px;right:18px}
+.bar{top:16px;display:flex;justify-content:space-between}
+.naam{bottom:20px}
+.naam h1{font-weight:500;font-size:16cqw;line-height:.8;letter-spacing:-.07em;text-transform:uppercase;margin-left:-4px}
+.naam .scr{color:var(--k);margin:0 0 -12px 34%;position:relative;font-size:82px}
+.naam p{display:flex;justify-content:space-between;gap:16px;margin-top:22px;line-height:1.35}
+.naam p span+span{text-align:right}
+
+/* stijlkiezer */
+.kies{padding-top:72px}
+.kop{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+.lnk{text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:3px;text-underline-offset:5px;min-height:44px}
+.foto{height:310px}
+.th{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:4px}
+.th button{height:46px;border-bottom:4px solid transparent}
+.th button[aria-pressed=true]{border-color:var(--k)}
+.kies h3{font-size:32px;font-weight:500;letter-spacing:-.045em;line-height:1.1;margin-top:20px}
+.kies h3+p{color:var(--m);margin-bottom:16px}
+dl div{display:grid;grid-template-columns:1fr 70px 48px;border-top:1px solid var(--z);padding:11px 0}dd{text-align:right}
+.ex{color:var(--m);font-size:15px;padding-top:12px;border-top:1px solid var(--z)}
+
+/* werk */
+.werk{padding:96px 0 40px}
+.werk figure{margin-bottom:44px}
+figcaption{display:flex;justify-content:space-between;border:1px solid var(--z);border-top:0;padding:10px 12px}
+.w1{width:74%}.w2{width:52%;margin-left:48%}.w3{width:82%;margin-left:18px}
+.w1 figcaption{border-left:0}.w2 figcaption{border-right:0}
+.over2{position:relative;padding:0 18px 56px}.over2 .scr{margin:-8px 0 0 30%}
+
+/* donker blok */
+.nacht{background:var(--z);color:#fff;padding:64px 18px 70px}
+.nacht .scr{color:var(--k);margin:-6px 0 34px 38%}
+.nacht li{border-top:1px solid #6a6a6a;padding:16px 0 24px 27%;position:relative;color:#d2d2d2}
+.nacht li b{position:absolute;left:0;top:10px;font-weight:300;font-size:44px;line-height:1;color:#fff}
+.nacht h3{font-size:21px;font-weight:500;letter-spacing:-.02em;color:#fff}
+
+.grijs{background:var(--g);padding:64px 18px}
+.grijs ul{margin:28px 0 14px 27%}.grijs li{border-top:1px solid var(--z);padding:13px 0 20px}.grijs h3{font-size:18px;font-weight:500}
+.waar{padding:64px 18px 72px}.waar h2+p{margin:20px 0 26px 27%}
+.waar li{display:flex;justify-content:space-between;border-top:1px solid var(--z);padding:10px 0}
+.waar .w{display:block;border:1px solid var(--z);text-align:center;padding:15px;margin-top:22px}
+.waar .w+p{margin-top:14px;color:var(--m)}
+.boek{position:sticky;bottom:0;z-index:5;height:64px;background:var(--k);color:var(--z);display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-weight:500;font-size:18px}
+
+.uitleg{background:#fff;border-top:10px solid #d8d8d7;padding:36px 18px 56px;max-width:430px;margin:auto;display:grid;gap:20px}
+.uitleg h3{font-weight:500;font-size:18px}.sw{display:flex;height:56px;border:1px solid var(--z);margin-bottom:8px}.sw i{flex:4}.sw i:last-child{flex:1}
+@media(min-width:900px){body{display:grid;grid-template-columns:430px 380px;justify-content:center;gap:60px}.demo,.uitleg{margin:0}.uitleg{position:sticky;top:40px;align-self:start;margin-top:40px;border:0}}
+</style>
+</head>
+<body>
+<main class="demo" id="demo">
+  <section class="hero">
+    <svg class="ph" data-v="724 655 240 310" role="img" aria-label="Close-up van een oog met wimperextensions"></svg>
+    <div class="bar"><span>Menu</span><span>NL / EN</span></div>
+    <div class="naam"><div class="scr">ogen dicht</div><h1>Lashymeow</h1><p><span>Wimperextensions<br>in Tilburg</span><span>Nieuwe set vanaf €45<br>5,0 op Setmore</span></p></div>
+  </section>
+
+  <section class="kies pad">
+    <div class="kop"><h2>Kies je<br>stijl</h2></div>
+    <div class="foto"><svg class="ph" id="ph" role="img" aria-label="Voorbeeldfoto"></svg></div>
+    <div class="th" id="th"></div>
+    <h3 id="h"></h3><p id="t"></p><dl id="d"></dl>
+    <p class="ex">Twijfel je? Een consult is gratis. Bruine of gekleurde wimpers en wispy accenten kosten €5 extra.</p>
+  </section>
+
+  <section class="werk">
+    <div class="over2"><h2>Mijn werk</h2><div class="scr">van dichtbij</div></div>
+    <figure class="w1"><div style="height:330px"><svg class="ph" data-v="966 322 240 163" role="img" aria-label="Donkere, volle wimpers"></svg></div><figcaption>Custom set</figcaption></figure>
+    <figure class="w2"><div style="height:210px"><svg class="ph" data-v="725 8 236 146" role="img" aria-label="Licht oog met puntige wimpers"></svg></div><figcaption>Wet set</figcaption></figure>
+    <figure class="w3"><div style="height:250px"><svg class="ph" data-v="481 322 240 163" role="img" aria-label="Oog met losse spikes"></svg></div><figcaption>Anime lashes</figcaption></figure>
+    <p class="pad"><span class="lnk">Meer op Instagram, @lashymeow</span></p>
+  </section>
+
+  <section class="nacht"><h2>Boeken</h2><div class="scr">zo werkt het</div>
+    <ol><li><b>1</b><h3>Kies je stijl en tijd</h3>Je boekt online via Setmore.</li><li><b>2</b><h3>Betaal €20 aan</h3>Dat gaat van het totaalbedrag af.</li><li><b>3</b><h3>Je krijgt het adres</h3>Ik stuur het je persoonlijk, binnen 24 uur.</li></ol></section>
+
+  <section class="grijs"><h2>Voor je<br>komt</h2>
+    <ul><li><h3>Zonder oogmake-up</h3>Ook geen mascara of clusterlijm.</li><li><h3>Kom alleen</h3>Je kunt niemand meenemen naar je afspraak.</li><li><h3>Bijvullen binnen 3 weken</h3>Week 2 is iets goedkoper dan week 3.</li></ul>
+    <span class="lnk" style="margin-left:27%">Lees de hele policy</span></section>
+
+  <section class="waar"><h2>Tilburg</h2><p>Bij mij thuis, zo'n 10 minuten lopen vanaf Centraal Station.</p>
+    <ul><li><span>Maandag</span><span>19:30 tot 22:00</span></li><li><span>Dinsdag</span><span>10:00 tot 22:00</span></li><li><span>Woensdag</span><span>19:30 tot 22:00</span></li><li><span>Vrijdag</span><span>19:30 tot 22:00</span></li></ul>
+    <span class="w">Stuur een WhatsApp</span><p>06 33016763</p></section>
+  <div class="boek"><span>Boek nu</span><span id="b"></span></div>
+</main>
+
+<aside class="uitleg">
+  <div><h3>Waar het vandaan komt</h3><p>Van Close-up het grote oog, van Catalogus de stijlkiezer en prijsregels, van Lass de kapitalen met handschrift, de verspringende foto's en de dunne kaders. Niets beweegt.</p></div>
+  <div><h3>Kleur en letter</h3><div class="sw"><i style="background:#121212"></i><i style="background:#ebebea"></i><i style="background:#fff"></i><i style="background:#ff9dba"></i></div><p>Zwart, lichtgrijs, wit en één roze (#ff9dba). Roze zit alleen in de boekbalk, het handschrift op zwart, je gekozen stijl en de streep onder links. Letters: Host Grotesk en Allison.</p></div>
+  <div><h3>Foto's in kleur</h3><p>De site zelf blijft zwart, wit en grijs. De warme huid en de oogkleur komen alleen uit haar foto's, zodat het resultaat eerlijk te zien is.</p></div>
+  <p style="font-size:14px">Prijzen komen uit Setmore. Foto's zijn haar eigen werk uit een schermafdruk van Instagram; welke foto bij welke stijl hoort is nog een gok. Teksten zijn een eerste opzet.</p>
+</aside>
+
+<script>
+{
+const $=i=>document.getElementById(i),img='<image href="werk.webp" width="1450" height="984"/>';
+const fill=(s,v)=>{s.setAttribute('viewBox',v);s.setAttribute('preserveAspectRatio','xMidYMid slice');s.innerHTML=img};
+document.querySelectorAll('svg[data-v]').forEach(s=>fill(s,s.dataset.v));
+const S=[["One by one","Eén extension per eigen wimper",45,"2u15",25,30,"2 8 234 146"],["Mega classics","Twee extensions per wimper",45,"2u30",25,30,"238 322 240 163"],["Anime lashes","Losse spikes met ruimte ertussen",45,"2u30",25,30,"481 322 240 163"],["Wet set","Dichte puntjes, alsof ze nat zijn",50,"2u15",30,35,"725 8 236 146"],["Light volume","De favoriet van lashymeow",50,"2u15",30,35,"1210 8 238 146"],["Volume","Vol en donker over het hele oog",60,"2u30",35,40,"724 322 240 163"],["Custom set","Samen op maat gemaakt",60,"2u15",35,40,"966 322 240 163"],["Butterfly set","Korte en lange stukken om en om",60,"2u15",35,40,"481 645 240 150"]];
+$('th').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="${s[0]}"><svg class="ph" viewBox="${s[6]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${img}</svg></button>`).join('');
+const pick=i=>{const s=S[i];fill($('ph'),s[6]);$('h').textContent=s[0];$('t').textContent=s[1];$('b').textContent=`${s[0]}, €${s[2]}`;
+ $('d').innerHTML=[["Nieuwe set",s[3],s[2]],["Bijvullen, week 2","",s[4]],["Bijvullen, week 3","",s[5]]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd><dd>€${r[2]}</dd></div>`).join('');
+ [...$('th').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$('th').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+pick(4);
+}
+</script>
+</body>
+</html>

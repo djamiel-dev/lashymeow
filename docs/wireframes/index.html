@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home lashymeow, ronde 5</title>
+<meta name="claude:search" content="Klikbaar wireframe van de mobiele homepage van wimperstylist lashymeow in Tilburg. Bovenaan een strook kaarten met de acht wimpersets die je opzij veegt, met op de middelste kaart een knop voor prijs en uitleg. Daaronder hoe boeken werkt, een consult als je twijfelt, kennismaking met twee getekende katten, regels, openingstijden en een vaste boekbalk. Warme kleuren: cacaobruin, zand, crème en roze.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Paytone+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<main class="site" id="site">
+  <header class="top">
+    <button class="burger" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <a class="logo" href="#top">lashymeow</a>
+    <div class="taal"><span aria-current="true">NL</span><button data-act="en" lang="en">EN</button></div>
+  </header>
+
+  <section class="hero" id="top">
+    <h1>Wimperextensions<br>in Tilburg</h1>
+    <p class="sub">10 minuten lopen vanaf Centraal Station.</p>
+    <div class="strook" id="strook" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Acht sets, van natuurlijk naar vol. Pijltjestoetsen om te bladeren."></div>
+    <div class="pijlen"><button data-act="vorige" aria-label="Vorige set">‹</button><span id="tel" aria-live="polite"></span><button data-act="volgende" aria-label="Volgende set">›</button></div>
+  </section>
+
+  <section class="nacht">
+    <h2>Zo boek je</h2>
+    <ol>
+      <li><b>1</b><h3>Kies je set en een tijd</h3>Online, in mijn agenda op Setmore.</li>
+      <li><b>2</b><h3>Betaal €20 aan</h3>Dat gaat van de prijs af. De rest betaal je na afloop, het liefst contant.</li>
+      <li><b>3</b><h3>Je krijgt het adres</h3>Binnen 24 uur stuur ik je het adres in Tilburg.</li>
+    </ol>
+  </section>
+
+  <section class="twijfel">
+    <p class="scr">we komen er samen uit</p>
+    <h2>Weet je het nog niet?</h2>
+    <p>Geen probleem. Boek een consult, dan kijken we samen welke set bij jouw ogen past. Ik zet hem meteen, in dezelfde afspraak. Ook dan betaal je €20 aan.</p>
+    <a class="roze" id="consult" target="_blank" rel="noopener">Boek een consult</a>
+  </section>
+
+  <section class="hoi">
+    <h2>Hoi, ik ben Emily</h2>
+    <p>Ik zet wimpers bij mij thuis in Tilburg. Ik ontvang alleen jou, en ik haast me niet.</p>
+    <div class="kat" id="kat"></div>
+    <div class="reviews"><blockquote id="r1"></blockquote><blockquote id="r2"></blockquote><p class="ster">5,0 op Setmore</p></div>
+  </section>
+
+  <section class="regels">
+    <h2>Voor je komt</h2>
+    <ul>
+      <li><h3>Zonder oogmake-up</h3>Ook geen mascara of clusterlijm.</li>
+      <li><h3>Kom alleen</h3>Ik werk vanuit huis, dus ik ontvang alleen jou.</li>
+      <li><h3>Bijvullen binnen 3 weken</h3>Daarna reken ik een nieuwe set.</li>
+    </ul>
+    <button class="lnk" data-later="Info">Alle regels en aftercare</button>
+  </section>
+
+  <section class="waar">
+    <h2>Waar en wanneer</h2>
+    <p>Tilburg, zo'n 10 minuten lopen vanaf Centraal Station. Het precieze adres krijg je na je boeking.</p>
+    <ul id="uren"></ul>
+    <a class="wa" id="wa" target="_blank" rel="noopener">Stuur een WhatsApp</a>
+    <p class="tel">06 33016763</p>
+  </section>
+
+  <footer class="voet">
+    <p class="logo">lashymeow</p>
+    <p>Wimperextensions in Tilburg</p>
+    <p class="soc" id="soc"></p>
+    <p class="gap">KvK-nummer en privacyverklaring</p>
+  </footer>
+
+  <a class="boek" id="boek" target="_blank" rel="noopener"></a>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sh-h"></dialog>
+<div class="menu" id="menu" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<aside class="uitleg">
+  <h2>Ronde 5: één logische home</h2>
+  <p>Na ronde 4 terug naar een opbouw die iedereen kent: header, kiezen, boeken, kennismaken, regels, waar en wanneer. In de stijl van moodboard 6.</p>
+  <h3>Waar het vandaan komt</h3>
+  <ul>
+    <li><b>Kaartenstrook:</b> jouw voorbeeld. Veeg of gebruik de pijlen; de middelste kaart staat recht, de rest kantelt weg. Op de middelste kaart staat een knop die prijs en uitleg van die set opent.</li>
+    <li><b>Consult:</b> uit de hero gehaald en een eigen korte sectie geworden, na de boekstappen.</li>
+    <li><b>Katten:</b> uit Ogen dicht, nu als blok in de kennismaking in plaats van een heel scherm.</li>
+    <li><b>Menu:</b> de grote woorden van Vanavond, met alleen de pagina's en daaronder één regel contact. Niet meer de extra uitleg van Ogen dicht.</li>
+  </ul>
+  <h3>Zo lees je het</h3>
+  <ul>
+    <li>Alleen de home werkt. Prijzen, Bijvullen en Info volgen na je akkoord.</li>
+    <li>Roze knoppen openen haar echte agenda op Setmore. Boek niets bij het testen.</li>
+    <li><mark>Stippellijn</mark> is tekst die Emily moet controleren. Een vak met stippelrand moet ze nog aanleveren.</li>
+    <li>De teksten zijn een opzet. Prijzen komen uit Setmore, foto's van haar Setmore-pagina.</li>
+  </ul>
+  <h3>Vragen aan Emily</h3>
+  <ul>
+    <li>Originele foto's per set. De foto bij Anime lashes is een gok.</li>
+    <li>Klopt "Ik ontvang alleen jou, en ik haast me niet" als zin van haar?</li>
+    <li>Wil ze de katten zo noemen, en klopt "app me even voor je boekt" bij allergie?</li>
+    <li>KvK-nummer, zodra het er is.</li>
+  </ul>
+  <p class="oud">Eerdere rondes: ronde 4 staat in <code>docs/wireframes/ronde-4/</code>.</p>
+</aside>
+
+<script src="inhoud.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

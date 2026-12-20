@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard lashymeow 5</title>
+<meta name="claude:search" content="Warme, persoonlijke variant van het mobiele websiteontwerp voor wimperstylist lashymeow aan huis in Tilburg: crème, cacaobruin en zacht roze, ronde vormen, een persoonlijk welkomstbriefje, stijlkiezer met prijzen, uitleg over boeken en openingstijden. Zonder animaties.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,100;1,9..144,400,100&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f8f0e7;--zand:#efe1d1;--kaart:#fffaf4;--t:#3d2b25;--m:#7a6259;--r:#b44a60;--rz:#f6d9d9;--lijn:#e2d0bf}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e6d8c8;color:var(--t);font:400 16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:400}ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+svg{display:block}.ph{width:100%;height:100%}
+.demo{max-width:430px;margin:auto;background:var(--bg)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:34px;margin-bottom:18px}
+h2 em,h1 em{font-style:italic;font-weight:400;color:var(--r)}
+.hand{font:500 26px/1 Caveat,cursive;color:var(--r)}
+sec,section{display:block;padding:44px 20px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.logo{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-size:22px;font-weight:500}
+.taal{border:1.5px solid var(--t);border-radius:99px;padding:5px 13px;font-weight:700;font-size:14px}
+
+.hero{padding:4px 20px 36px}
+.hero .ft{height:350px;border-radius:180px 180px 26px 26px;overflow:hidden}
+.hero h1{font-size:44px;margin:26px 0 12px}
+.hero p{color:var(--m);font-size:17px}
+.feit{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.feit span{background:var(--kaart);border:1px solid var(--lijn);border-radius:99px;padding:6px 13px;font-size:14px;font-weight:600}
+
+.brief{background:var(--kaart);border-radius:26px;padding:22px;margin:0 20px;box-shadow:0 10px 30px #8a5a4018;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}
+.pf{width:96px;height:120px;border-radius:60px 60px 14px 14px;background:var(--rz);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--m);padding:10px;line-height:1.25}
+.brief h3{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-size:22px;font-weight:500;margin-bottom:6px}
+.brief p{font-size:15px;color:var(--m)}
+.brief .hand{grid-column:1/-1;text-align:right;margin-top:-4px}
+.todo{background:#fbe7c6;border-radius:4px;padding:0 3px}
+
+.kies .kaart{background:var(--zand);border-radius:28px;padding:14px}
+.foto{height:280px;border-radius:20px;overflow:hidden}
+.th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.th button{height:56px;border-radius:14px;overflow:hidden;border:3px solid transparent}
+.th button[aria-pressed=true]{border-color:var(--r)}
+.kies h3{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-size:28px;font-weight:500;margin:18px 4px 0}
+.kies h3+p{color:var(--m);margin:0 4px 14px}
+dl{display:grid;gap:6px}dl div{display:grid;grid-template-columns:1fr auto auto;gap:14px;background:var(--kaart);border-radius:14px;padding:11px 14px}
+dd{color:var(--m)}dd+dd{color:var(--t);font-weight:700}
+.ex{color:var(--m);font-size:15px;margin:16px 4px 0}
+
+.werk{padding-top:24px}
+.raster{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.raster figure{border-radius:20px;overflow:hidden;background:var(--kaart)}
+.raster figure:first-child{grid-row:span 2}
+.raster figcaption{padding:8px 12px 10px;font-size:14px;font-weight:600}
+.lnk{display:inline-block;margin-top:16px;font-weight:700;border-bottom:2px solid var(--r);padding-bottom:2px}
+
+.stap{background:var(--zand);border-radius:32px 32px 0 0;padding-bottom:50px}
+.stap li{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:12px 0}
+.stap b{width:48px;height:48px;border-radius:50%;background:var(--kaart);border:2px solid var(--r);display:grid;place-items:center;font-family:Fraunces,serif;font-size:22px;font-weight:500}
+.stap h3{font-weight:700;font-size:17px}.stap p{color:var(--m)}
+
+.voor{background:var(--zand);padding-top:0}
+.voor ul{display:grid;gap:10px}
+.voor li{background:var(--kaart);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.voor i{font-style:normal;font-size:22px;line-height:1.2}
+.voor h3{font-weight:700}.voor p{color:var(--m);font-size:15px}
+
+.waar{padding-bottom:110px}
+.waar>p{color:var(--m);margin:-6px 0 18px}
+.uren{background:var(--kaart);border-radius:22px;padding:6px 18px}
+.uren li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--lijn)}.uren li:last-child{border:0}
+.app{display:block;text-align:center;border:2px solid var(--t);border-radius:99px;padding:13px;margin-top:18px;font-weight:700}
+.waar small{display:block;text-align:center;color:var(--m);margin-top:8px;font-size:14px}
+
+.boek{position:sticky;bottom:14px;z-index:5;margin:0 14px;height:58px;border-radius:99px;background:var(--r);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 24px;font-weight:700;font-size:17px;box-shadow:0 8px 24px #8a304540}
+.boek span+span{background:#ffffff2e;border-radius:99px;padding:9px 14px;font-size:14px}
+.eind{height:14px}
+
+.uitleg{background:#fffaf4;border-top:10px solid #e6d8c8;padding:36px 20px 56px;max-width:430px;margin:auto;display:grid;gap:20px}
+.uitleg h3{font-weight:700;font-size:18px}.sw{display:flex;height:56px;border-radius:14px;overflow:hidden;margin-bottom:8px}.sw i{flex:1}
+@media(min-width:900px){body{display:grid;grid-template-columns:430px 380px;justify-content:center;gap:60px}.demo,.uitleg{margin:0}.uitleg{position:sticky;top:40px;align-self:start;margin-top:40px;border:0;border-radius:24px}}
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="top"><span class="logo">lashymeow</span><span class="taal">NL / EN</span></div>
+
+  <div class="hero">
+    <div class="ft"><svg class="ph" data-v="724 690 240 275" role="img" aria-label="Close-up van een oog met wimperextensions"></svg></div>
+    <h1>Wimpers zetten, <em>gewoon bij mij thuis</em></h1>
+    <p>Wimperextensions in mijn woonkamer in Tilburg. Jij ligt lekker, ik neem de tijd.</p>
+    <div class="feit"><span>Vanaf €45</span><span>5,0 op Setmore</span><span>10 min van station</span></div>
+  </div>
+
+  <div class="brief">
+    <div class="pf">Foto van haar, of van de behandelplek</div>
+    <div><h3>Hoi, ik ben <span class="todo">[naam]</span></h3><p>Hier komt een paar zinnen over haar in haar eigen woorden: waarom ze dit doet en hoe een afspraak bij haar voelt.</p></div>
+    <div class="hand">liefs, lashymeow</div>
+  </div>
+
+  <section class="kies">
+    <h2>Welke stijl <em>past bij jou?</em></h2>
+    <div class="kaart">
+      <div class="foto"><svg class="ph" id="ph" role="img" aria-label="Voorbeeldfoto"></svg></div>
+      <div class="th" id="th"></div>
+      <h3 id="h"></h3><p id="t"></p><dl id="d"></dl>
+      <p class="ex">Twijfel je? Kom langs voor een gratis consult. Bruine of gekleurde wimpers en wispy accenten: €5 extra.</p>
+    </div>
+  </section>
+
+  <section class="werk">
+    <h2>Gezet in <em>de woonkamer</em></h2>
+    <div class="raster">
+      <figure><div style="height:300px"><svg class="ph" data-v="966 322 240 163" role="img" aria-label="Donkere, volle wimpers"></svg></div><figcaption>Custom set</figcaption></figure>
+      <figure><div style="height:110px"><svg class="ph" data-v="725 8 236 146" role="img" aria-label="Licht oog met puntige wimpers"></svg></div><figcaption>Wet set</figcaption></figure>
+      <figure><div style="height:110px"><svg class="ph" data-v="481 322 240 163" role="img" aria-label="Oog met losse spikes"></svg></div><figcaption>Anime lashes</figcaption></figure>
+    </div>
+    <span class="lnk">Meer op Instagram, @lashymeow</span>
+  </section>
+
+  <section class="stap"><h2>Zo boek je <em>een plekje</em></h2>
+    <ol><li><b>1</b><div><h3>Kies je stijl en tijd</h3><p>Online, via Setmore.</p></div></li><li><b>2</b><div><h3>Betaal €20 aan</h3><p>Dat gaat van het totaalbedrag af.</p></div></li><li><b>3</b><div><h3>Ik stuur je het adres</h3><p>Persoonlijk, binnen 24 uur.</p></div></li></ol></section>
+
+  <section class="voor"><h2>Fijn om <em>te weten</em></h2>
+    <ul><li><i>👁</i><div><h3>Kom zonder oogmake-up</h3><p>Ook geen mascara of clusterlijm.</p></div></li><li><i>🤍</i><div><h3>Kom alleen</h3><p>Je kunt niemand meenemen naar je afspraak.</p></div></li><li><i>🗓</i><div><h3>Bijvullen binnen 3 weken</h3><p>Week 2 is iets goedkoper dan week 3.</p></div></li></ul>
+    <span class="lnk">Lees de hele policy</span></section>
+
+  <section class="waar"><h2>Waar <em>en wanneer</em></h2><p>Bij mij thuis in Tilburg, zo'n 10 minuten lopen vanaf Centraal Station.</p>
+    <ul class="uren"><li><span>Maandag</span><span>19:30 – 22:00</span></li><li><span>Dinsdag</span><span>10:00 – 22:00</span></li><li><span>Woensdag</span><span>19:30 – 22:00</span></li><li><span>Vrijdag</span><span>19:30 – 22:00</span></li></ul>
+    <span class="app">Stuur me een WhatsApp</span><small>06 33016763</small></section>
+  <div class="boek"><span>Boek je afspraak</span><span id="b"></span></div><div class="eind"></div>
+</main>
+
+<aside class="uitleg">
+  <div><h3>Wat er anders is dan moodboard 4</h3><p>Dezelfde opbouw, maar warm en huiselijk: crème in plaats van wit, cacaobruin in plaats van zwart, ronde vormen, een zachte serif en een persoonlijk briefje bovenaan. Ze spreekt je aan als "ik". Niets beweegt.</p></div>
+  <div><h3>Kleur en letter</h3><div class="sw"><i style="background:#3d2b25"></i><i style="background:#efe1d1"></i><i style="background:#f8f0e7"></i><i style="background:#f6d9d9"></i><i style="background:#b44a60"></i></div><p>Cacao, zand, crème, poederroze en één diepere roze (#b44a60, goed leesbaar met witte tekst) voor de boekknop en accenten. Letters: Fraunces (zacht), Nunito Sans, en Caveat als handschrift.</p></div>
+  <div><h3>Wat het persoonlijk maakt</h3><p>Een foto van haar of van de plek zelf doet hier het meeste. Het geel gemarkeerde stuk vult zij zelf in.</p></div>
+  <p style="font-size:14px">Prijzen komen uit Setmore. Foto's komen uit een schermafdruk van Instagram; welke foto bij welke stijl hoort is nog een gok. Alle teksten zijn een eerste opzet.</p>
+</aside>
+
+<script>
+{
+const $=i=>document.getElementById(i),img='<image href="werk.webp" width="1450" height="984"/>';
+const fill=(s,v)=>{s.setAttribute('viewBox',v);s.setAttribute('preserveAspectRatio','xMidYMid slice');s.innerHTML=img};
+document.querySelectorAll('svg[data-v]').forEach(s=>fill(s,s.dataset.v));
+const S=[["One by one","Eén extension per eigen wimper",45,"2u15",25,30,"2 8 234 146"],["Mega classics","Twee extensions per wimper",45,"2u30",25,30,"238 322 240 163"],["Anime lashes","Losse spikes met ruimte ertussen",45,"2u30",25,30,"481 322 240 163"],["Wet set","Dichte puntjes, alsof ze nat zijn",50,"2u15",30,35,"725 8 236 146"],["Light volume","De favoriet van lashymeow",50,"2u15",30,35,"1210 8 238 146"],["Volume","Vol en donker over het hele oog",60,"2u30",35,40,"724 322 240 163"],["Custom set","Samen op maat gemaakt",60,"2u15",35,40,"966 322 240 163"],["Butterfly set","Korte en lange stukken om en om",60,"2u15",35,40,"481 645 240 150"]];
+$('th').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="${s[0]}"><svg class="ph" viewBox="${s[6]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${img}</svg></button>`).join('');
+const pick=i=>{const s=S[i];fill($('ph'),s[6]);$('h').textContent=s[0];$('t').textContent=s[1];$('b').textContent=`${s[0]} · €${s[2]}`;
+ $('d').innerHTML=[["Nieuwe set",s[3],s[2]],["Bijvullen, week 2","",s[4]],["Bijvullen, week 3","",s[5]]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd><dd>€${r[2]}</dd></div>`).join('');
+ [...$('th').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$('th').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+pick(4);
+}
+</script>
+</body>
+</html>

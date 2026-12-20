@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lashymeow moodboard</title>
+<meta name="claude:search" content="Moodboard met drie sfeerrichtingen voor de website van een wimperstylist: per richting een kleurpalet, letterkeuze, toepassing van een ruitpatroon en schetsmatige telefoonschermen van de startpagina en een prijskaart. Crème, donkerbruin en zacht roze met een tartanpatroon en een boogvormig logo. Een stijlvoorstel of design direction board om uit te kiezen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&family=Figtree:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;600;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FBF3E7;--ink:#4A2C1C;--soft:#7a5a48;--line:#e4d3c1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+
+/* ruit: diagonaal tartan zoals de highlights */
+.ruit{--r1:#EDB6C2;--r2:#9c7f6c;--r3:#f6e9df;--s:44px;background-color:var(--r3);background-image:
+repeating-linear-gradient(45deg,color-mix(in srgb,var(--r1) 75%,transparent) 0 calc(var(--s)*.38),transparent 0 var(--s)),
+repeating-linear-gradient(-45deg,color-mix(in srgb,var(--r1) 75%,transparent) 0 calc(var(--s)*.38),transparent 0 var(--s)),
+repeating-linear-gradient(45deg,transparent 0 calc(var(--s)*.62),color-mix(in srgb,var(--r2) 55%,transparent) 0 calc(var(--s)*.67),transparent 0 calc(var(--s)*.72),color-mix(in srgb,var(--r2) 35%,transparent) 0 calc(var(--s)*.74),transparent 0 var(--s)),
+repeating-linear-gradient(-45deg,transparent 0 calc(var(--s)*.62),color-mix(in srgb,var(--r2) 55%,transparent) 0 calc(var(--s)*.67),transparent 0 calc(var(--s)*.72),color-mix(in srgb,var(--r2) 35%,transparent) 0 calc(var(--s)*.74),transparent 0 var(--s))}
+
+/* intro */
+.top{position:relative;padding:0}
+.top .ruit{height:150px}
+.arch{display:block;width:210px;margin:-86px auto 0;position:relative}
+.intro{text-align:center;padding:8px max(5vw,16px) 40px}
+.intro h1{font:600 clamp(34px,7vw,52px)/1.05 "Cormorant Garamond",serif;margin-top:6px}
+.intro p{max-width:560px;margin:14px auto 0;color:var(--soft)}
+.jump{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.jump a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px 8px 8px;border-radius:999px;background:#fffaf3;border:1px solid var(--line);text-decoration:none;font-weight:500}
+.jump i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:14px}
+
+.learn{background:#fffaf3;border-block:1px solid var(--line)}
+.learn h2{font:600 clamp(28px,5vw,40px)/1.08 "Cormorant Garamond",serif}
+.learn ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.learn li{padding:14px 16px;border-radius:14px;background:var(--bg)}
+.learn b{display:block;margin-bottom:2px}
+.learn small{display:block;margin-top:14px;color:var(--soft);font-size:14px}
+
+/* richting */
+.dir{border-top:1px solid rgba(0,0,0,.06)}
+.head{display:grid;gap:8px;max-width:720px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.tag i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff}
+.head h2{font-size:clamp(34px,6.5vw,52px)}
+.head p{font-size:17px;opacity:.85}
+.grid{display:grid;gap:28px;margin-top:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.panel{display:grid;gap:22px;align-content:start}
+.card{border-radius:18px;padding:18px;background:rgba(255,255,255,.55)}
+.card h3{font:700 15px/1.3 "DM Sans",sans-serif;margin-bottom:12px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.sw div{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:10px;align-items:center;font-size:13px;line-height:1.25}
+.sw span{grid-row:span 2;width:46px;height:46px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw em{font-style:normal;opacity:.75}
+.type{display:grid;gap:10px}
+.type div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:10px}
+.type div:last-child{border:0;padding:0}
+.type small{font-size:13px;opacity:.7;text-align:right}
+.pat{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.pat .ruit{height:96px;border-radius:14px}
+.pat p{font-size:15px}
+.pc{display:grid;gap:6px;font-size:15px}
+.pc p::before{display:inline-block;width:1.3em;font-weight:700}
+.pc .y::before{content:"+"}
+.pc .n::before{content:"–"}
+
+.phones{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
+.phone{width:300px;max-width:100%;height:620px;border-radius:40px;border:9px solid #241611;background:#241611;position:relative;overflow:hidden;box-shadow:0 24px 50px -24px rgba(60,30,15,.45)}
+.screen{position:absolute;inset:0;border-radius:31px;overflow:hidden;background:var(--pbg);color:var(--pink)}
+.cap{width:100%;text-align:center;font-size:14px;opacity:.75;margin-top:10px}
+.pw{display:grid;justify-items:center}
+
+/* telefooninhoud */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;position:relative;z-index:2}
+.lang{display:flex;border-radius:999px;padding:3px;font:700 11px/1 "DM Sans",sans-serif;background:var(--chip)}
+.lang b,.lang span{padding:6px 8px;border-radius:999px}
+.lang b{background:var(--pink);color:var(--pbg)}
+.burger{width:22px;height:14px;display:grid;align-content:space-between}
+.burger i{height:2px;background:currentColor;border-radius:2px}
+.ph{background-image:url(werk.webp);background-repeat:no-repeat;background-color:#d9b8a5}
+.cta{position:absolute;left:12px;right:12px;bottom:12px;height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 var(--sans);z-index:3}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.facts div{border-radius:12px;padding:8px 6px;text-align:center;font:500 10.5px/1.25 var(--sans)}
+.facts b{display:block;font-size:15px;margin-bottom:1px}
+.row{display:flex;align-items:baseline;gap:6px;font:400 13px/1.3 var(--sans);padding:7px 0}
+.row .d{flex:1}
+.row small{opacity:.65;font-size:11.5px}
+.row b{font-weight:700}
+.btn2{display:inline-flex;align-items:center;justify-content:center;height:42px;border-radius:999px;padding:0 16px;font:700 13px/1 var(--sans)}
+.note{font:400 11px/1.4 var(--sans);opacity:.75}
+
+/* ---------- A: klassiek & warm ---------- */
+.A{--pbg:#FBF3E7;--pink:#5A3520;--rose:#EDB6C2;--taupe:#B79E8C;--card:#FFFDF8;--chip:#efe2d4;--sans:"DM Sans",sans-serif;background:#F7EBDD;color:#5A3520}
+.A .tag i,.jump .a{background:#5A3520}
+.A .head h2{font-family:"Cormorant Garamond",serif;font-weight:700}
+.A .ruit{--r1:#EDB6C2;--r2:#8c6a56;--r3:#f4e6db}
+.A .script{font-family:"Pinyon Script",cursive}
+.A .serif{font-family:"Cormorant Garamond",serif}
+.A .band-top{height:86px}
+.A .logo-tab{width:120px;display:block;margin:-49px auto 0;position:relative;z-index:2}
+.A .hero-t{text-align:center;padding:4px 18px 0}
+.A .hero-t .script{font-size:44px;line-height:.9;display:block}
+.A .hero-t .serif{font-size:30px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:block;line-height:1}
+.A .hero-t p{font:400 13px/1.45 var(--sans);margin-top:10px}
+.A .hero-ph{height:150px;margin:14px 16px 0;border-radius:6px}
+.A .facts div{background:var(--card);border:1px solid #ead9c8}
+.A .cta{background:#5A3520;color:#FBF3E7}
+.A .pcard{margin:0 14px;background:var(--card);border-radius:4px;overflow:hidden;box-shadow:0 1px 0 #ead9c8}
+.A .pcard .ruit{height:10px}
+.A .pcard .in{padding:12px 14px 14px}
+.A .pcard h4{margin:0;font:700 26px/1 "Cormorant Garamond",serif}
+.A .pcard .row{border-bottom:1px dotted #cdb7a5}
+.A .pcard .row:last-of-type{border:0}
+.A .btn2{background:#EDB6C2;color:#5A3520;width:100%;margin-top:8px}
+.A .ptitle{text-align:center;padding:0 16px 12px}
+.A .ptitle .script{font-size:40px;line-height:1}
+
+/* ---------- B: zacht & rustig ---------- */
+.B{--pbg:#FFF8F0;--pink:#3E2518;--blush:#F6DADD;--rose:#E7A3B3;--sand:#DCC6B2;--chip:#f3e6dc;--sans:"Figtree",sans-serif;background:#FFF8F0;color:#3E2518}
+.B .tag i,.jump .b{background:#C77F93}
+.B .head h2{font-family:"Fraunces",serif;font-weight:500;font-variation-settings:"opsz" 96}
+.B .ruit{--r1:#F0C3CC;--r2:#a8897a;--r3:#fbefe9;--s:30px}
+.B .serif{font-family:"Fraunces",serif;font-variation-settings:"opsz" 72}
+.B .wordmark{font:500 13px/1 var(--sans);letter-spacing:.02em}
+.B .harch{height:290px;margin:0 22px;border-radius:999px 999px 18px 18px;padding:7px}
+.B .harch .ph{height:100%;border-radius:999px 999px 13px 13px}
+.B .hero-t{padding:16px 22px 0}
+.B .hero-t h4{margin:0;font:500 31px/1.05 "Fraunces",serif;font-variation-settings:"opsz" 72}
+.B .hero-t p{font:400 13px/1.45 var(--sans);margin-top:8px;opacity:.85}
+.B .facts{padding:0 22px;margin-top:12px}
+.B .facts div{background:var(--blush)}
+.B .cta{background:#3E2518;color:#FFF8F0;box-shadow:0 0 0 4px #FFF8F0}
+.B .ctawrap{position:absolute;left:0;right:0;bottom:0;height:80px;border-top:5px solid transparent;z-index:3;background:#FFF8F0}
+.B .ctawrap .ruit{position:absolute;left:0;right:0;top:-5px;height:5px}
+.B .pcard{margin:0 18px;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 10px 30px -18px rgba(62,37,24,.4)}
+.B .pcard .ph{height:150px;border-radius:999px 999px 0 0;margin:12px 12px 0}
+.B .pcard .in{padding:12px 16px 16px}
+.B .pcard h4{margin:0;font:500 24px/1.05 "Fraunces",serif;display:flex;align-items:center;gap:8px}
+.B .pcard h4 em{font:700 10px/1 var(--sans);font-style:normal;background:var(--blush);padding:5px 8px;border-radius:999px}
+.B .pcard .row{border-bottom:1px solid #f1e5dc}
+.B .pcard .row:last-of-type{border:0}
+.B .btn2{background:#3E2518;color:#fff;width:100%;margin-top:8px}
+.B .ptitle{padding:2px 22px 12px}
+.B .ptitle h4{margin:0;font:500 28px/1.05 "Fraunces",serif}
+
+/* ---------- C: speels & eigenwijs ---------- */
+.C{--pbg:#3A1F14;--pink:#FAF0E2;--bub:#F3A9BE;--deep:#C2557A;--chip:#55311f;--sans:"Manrope",sans-serif;background:#3A1F14;color:#FAF0E2}
+.C .tag i,.jump .c{background:#C2557A}
+.C .head h2{font-family:"DM Serif Display",serif;font-weight:400}
+.C .card{background:rgba(250,240,226,.08)}
+.C .type div,.C .type div{border-color:rgba(250,240,226,.15)}
+.C .sw span{box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.C .ruit{--r1:#F3A9BE;--r2:#7d5a49;--r3:#f3e2d6;--s:56px}
+.C .hand{font-family:"Caveat",cursive;font-weight:600}
+.C .dsd{font-family:"DM Serif Display",serif}
+.C .hero-t{padding:6px 18px 0}
+.C .hero-t h4{margin:0;font:400 38px/1 "DM Serif Display",serif}
+.C .hero-t h4 span{display:block;color:var(--bub)}
+.C .hero-t p{font:400 13px/1.45 var(--sans);margin-top:8px;opacity:.9}
+.C .stage{position:absolute;left:0;right:0;top:178px;bottom:0}
+.C .stage .ruit{position:absolute;inset:0 0 0 0}
+.C .polaroid{position:absolute;left:38px;top:22px;width:190px;background:#FAF0E2;padding:9px 9px 30px;transform:rotate(-4deg);box-shadow:0 12px 20px -10px rgba(0,0,0,.45)}
+.C .polaroid .ph{height:126px}
+.C .polaroid .hand{position:absolute;left:0;right:0;bottom:4px;text-align:center;color:#3A1F14;font-size:20px}
+.C .tape{position:absolute;width:62px;height:20px;top:-10px;left:64px;transform:rotate(3deg);opacity:.9}
+.C .sticker{position:absolute;right:18px;bottom:84px;width:82px;height:82px;border-radius:50%;background:var(--bub);color:#3A1F14;display:grid;place-items:center;text-align:center;font:800 12px/1.15 var(--sans);transform:rotate(10deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.5)}
+.C .sticker b{display:block;font:400 22px/1 "DM Serif Display",serif}
+.C .cta{background:var(--bub);color:#3A1F14}
+.C .pstage{position:relative;padding:16px 14px 0;height:calc(100% - 52px)}
+.C .pstage>.ruit{position:absolute;inset:0}
+.C .paper{position:relative;background-color:#FFFBF4;color:#3A1F14;padding:14px 14px 14px 16px;transform:rotate(-1.2deg);box-shadow:0 14px 26px -14px rgba(0,0,0,.5);
+background-image:linear-gradient(rgba(156,127,108,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(156,127,108,.18) 1px,transparent 1px);background-size:14px 14px}
+.C .paper .ph{height:120px;margin-bottom:10px}
+.C .paper h4{margin:0;font:400 28px/1 "DM Serif Display",serif}
+.C .paper .hand{font-size:19px;color:var(--deep);line-height:1}
+.C .paper .row{border-bottom:1px dashed rgba(58,31,20,.25)}
+.C .paper .row:last-of-type{border:0}
+.C .btn2{background:#3A1F14;color:#FAF0E2;width:100%;margin-top:8px}
+.C .tape2{position:absolute;width:70px;height:20px;top:-9px;right:30px;transform:rotate(-6deg)}
+
+/* keuze */
+.choose{text-align:center}
+.choose h2{font:600 clamp(30px,6vw,46px)/1.05 "Cormorant Garamond",serif}
+.choose ol{text-align:left;max-width:560px;margin:20px auto 0;padding-left:22px;display:grid;gap:10px}
+.choose p{max-width:560px;margin:18px auto 0;color:var(--soft);font-size:15px}
+footer .ruit{height:44px}
+@media(prefers-reduced-motion:no-preference){.jump a{transition:transform .15s}.jump a:hover{transform:translateY(-2px)}}
+a:focus-visible{outline:3px solid #C77F93;outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="ruit"></div>
+  <svg class="arch" viewBox="0 0 210 110" aria-label="lashymeow logo">
+    <path d="M0 110 A105 105 0 0 1 210 110 Z" fill="#FBF3E7"/>
+    <path id="arc" d="M36 108 A69 69 0 0 1 174 108" fill="none"/>
+    <text font-family="DM Sans, sans-serif" font-size="17" font-weight="500" letter-spacing="3.2" fill="#5A3520"><textPath href="#arc" startOffset="50%" text-anchor="middle">LASHYMEOW</textPath></text>
+  </svg>
+  <div class="intro">
+    <h1>Drie sfeerrichtingen</h1>
+    <p>Alle drie blijven bij wat je al hebt: crème, donkerbruin, zacht roze, het ruitpatroon en het boog-logo. Ze verschillen in hoe het voelt. Kies er één, of zeg wat je uit een andere wilt lenen.</p>
+    <nav class="jump" aria-label="Richtingen">
+      <a href="#a"><i class="a">A</i>Klassiek &amp; warm</a>
+      <a href="#b"><i class="b">B</i>Zacht &amp; rustig</a>
+      <a href="#c"><i class="c">C</i>Speels &amp; eigenwijs</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band learn">
+  <div class="wrap">
+    <h2>Wat de beste voorbeelden goed doen</h2>
+    <ul>
+      <li><b>Wat, waar, hoeveel in één scherm</b>"Wimperextensions in Tilburg", een prijs en één knop, nog vóór je hoeft te scrollen.</li>
+      <li><b>Eigen werk, geen stockfoto's</b>Jouw close-ups zijn het sterkste wat we hebben. Groot en consistent tonen.</li>
+      <li><b>Eén kaart per stijl</b>Foto, één zin, nieuwe set + bijvullen week 2 en 3, en een boekknop.</li>
+      <li><b>Regels als zorg</b>Korte kopjes met één zin uitleg; alleen de top 3 bij de prijzen.</li>
+      <li><b>Boekknop altijd onder je duim</b>Vast onderaan het scherm, zonder pop-ups of cookiebanner ervoor.</li>
+    </ul>
+    <small>Uit het onderzoek naar 10 sites, waaronder een nagelstudio van één persoon in Polen, facialstudio's uit de VS en lokale lash-stylisten.</small>
+  </div>
+</section>
+
+<!-- A -->
+<section class="band dir A" id="a">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><i>A</i>Richting A</span>
+      <h2>Klassiek &amp; warm</h2>
+      <p>Het dichtst bij je huidige highlights en prijslijst. Elegant en vertrouwd, met het ruitpatroon als vaste band bovenaan en het boog-logo daarin. Script alleen voor grote titels.</p>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <div class="card"><h3>Kleuren</h3><div class="sw" id="swA"></div></div>
+        <div class="card"><h3>Letters</h3>
+          <div class="type">
+            <div><span class="serif" style="font-size:30px;font-weight:600">Stijlen &amp; prijzen</span><small>Cormorant Garamond<br>koppen</small></div>
+            <div><span class="script" style="font-size:38px;line-height:1">Aftercare</span><small>Pinyon Script<br>accent, spaarzaam</small></div>
+            <div><span style="font-size:15px">Bijvullen kan tot 3 weken na je vorige afspraak.</span><small>DM Sans<br>tekst</small></div>
+          </div>
+        </div>
+        <div class="card"><h3>Ruitpatroon</h3><div class="pat"><div class="ruit"></div><p>Als brede band bovenaan elke pagina, met het boog-logo erin uitgespaard (zoals je highlights). Terug als dun randje boven elke prijskaart en in de footer.</p></div></div>
+        <div class="card pc"><h3>Past bij / let op</h3>
+          <p class="y">Klanten herkennen je meteen van Instagram.</p>
+          <p class="y">Rustig, chique, tijdloos.</p>
+          <p class="n">Minst onderscheidend: lijkt op veel beautysites met serif + script.</p>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="pw"><div class="phone"><div class="screen">
+          <div class="ruit band-top"></div>
+          <div class="bar" style="position:absolute;top:0;left:0;right:0"><span class="lang"><b>NL</b><span>EN</span></span><span class="burger"><i></i><i></i><i></i></span></div>
+          <svg class="logo-tab" viewBox="0 0 210 110" aria-hidden="true"><path d="M0 110 A105 105 0 0 1 210 110 Z" fill="#FBF3E7"/><path id="arcA" d="M36 108 A69 69 0 0 1 174 108" fill="none"/><text font-family="DM Sans" font-size="18" font-weight="500" letter-spacing="3" fill="#5A3520"><textPath href="#arcA" startOffset="50%" text-anchor="middle">LASHYMEOW</textPath></text></svg>
+          <div class="hero-t"><span class="script">Lash extensions</span><span class="serif">Tilburg</span><p>Wimperextensions aan huis, op 10 minuten lopen van Centraal Station.</p></div>
+          <div class="ph hero-ph" data-c="3" data-r="0"></div>
+          <div class="facts" style="padding:0 16px"><div><b>€45</b>nieuwe set</div><div><b>€20</b>bijvullen vanaf</div><div><b>5,0 ★</b>Setmore</div></div>
+          <div class="cta">Boek nu</div>
+        </div></div><p class="cap">Home, eerste scherm</p></div>
+        <div class="pw"><div class="phone"><div class="screen">
+          <div class="bar"><span class="lang"><b>NL</b><span>EN</span></span><span class="burger"><i></i><i></i><i></i></span></div>
+          <div class="ptitle"><span class="script">Stijlen &amp; prijzen</span></div>
+          <div class="pcard"><div class="ruit"></div>
+            <div class="ph" style="height:118px" data-c="0" data-r="4"></div>
+            <div class="in"><h4>Light volume ⭐</h4><p class="note" style="margin:4px 0 4px">Zacht en vol, mijn favoriet.</p>
+              <div class="row"><span>Nieuwe set</span><span class="d"></span><small>2u15</small><b>€50</b></div>
+              <div class="row"><span>Bijvullen week 2</span><span class="d"></span><small>1u45</small><b>€30</b></div>
+              <div class="row"><span>Bijvullen week 3</span><span class="d"></span><small>2u</small><b>€35</b></div>
+              <span class="btn2">Boek light volume</span>
+            </div>
+          </div>
+          <p class="note" style="text-align:center;padding:10px 20px 0">€20 aanbetaling bij boeken · bijvullen kan tot 3 weken</p>
+          <div class="cta">Boek nu</div>
+        </div></div><p class="cap">Prijskaart per stijl</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B -->
+<section class="band dir B" id="b">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><i>B</i>Richting B</span>
+      <h2>Zacht &amp; rustig</h2>
+      <p>Modern en luchtig, zoals een premium huidverzorgingsmerk. Grote foto's in de boogvorm van je logo, zachte roze vlakken. Het ruitpatroon is een klein, herkenbaar detail in plaats van een band.</p>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <div class="card"><h3>Kleuren</h3><div class="sw" id="swB"></div></div>
+        <div class="card"><h3>Letters</h3>
+          <div class="type">
+            <div><span class="serif" style="font-size:30px;font-weight:500">Stijlen &amp; prijzen</span><small>Fraunces<br>koppen</small></div>
+            <div><span style="font:500 15px/1.4 Figtree,sans-serif">Bijvullen kan tot 3 weken na je vorige afspraak.</span><small>Figtree<br>tekst</small></div>
+            <div><span style="font:400 15px/1.4 Figtree,sans-serif;opacity:.8">Geen script: het boog-logo is het enige sierlijke element.</span><small>letterpaar</small></div>
+          </div>
+        </div>
+        <div class="card"><h3>Ruitpatroon</h3><div class="pat"><div class="ruit"></div><p>Fijner en lichter. Als smalle strook boven de vaste boekbalk, als rand om het boogkader van de hoofdfoto en als achtergrond van één sectie (bijv. reviews).</p></div></div>
+        <div class="card pc"><h3>Past bij / let op</h3>
+          <p class="y">Voelt het meest "premium"; foto's krijgen alle ruimte.</p>
+          <p class="y">Boogvormige fotokaders zijn een sterk, eigen kenmerk.</p>
+          <p class="n">Script verdwijnt; Instagram-posts moeten mee veranderen.</p>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="pw"><div class="phone"><div class="screen">
+          <div class="bar"><span class="wordmark">lashymeow</span><span style="display:flex;gap:14px;align-items:center"><span class="lang"><b>NL</b><span>EN</span></span><span class="burger"><i></i><i></i><i></i></span></span></div>
+          <div class="harch ruit"><div class="ph" data-c="5" data-r="0"></div></div>
+          <div class="hero-t"><h4>Wimperextensions in Tilburg</h4><p>Aan huis, 10 minuten lopen van Centraal Station.</p></div>
+          <div class="facts"><div><b>€45</b>nieuwe set</div><div><b>€20</b>bijvullen vanaf</div><div><b>5,0 ★</b>Setmore</div></div>
+          <div class="ctawrap"><div class="ruit"></div><div class="cta">Boek nu</div></div>
+        </div></div><p class="cap">Home, eerste scherm</p></div>
+        <div class="pw"><div class="phone"><div class="screen">
+          <div class="bar"><span class="wordmark">lashymeow</span><span style="display:flex;gap:14px;align-items:center"><span class="lang"><b>NL</b><span>EN</span></span><span class="burger"><i></i><i></i><i></i></span></span></div>
+          <div class="ptitle"><h4>Stijlen &amp; prijzen</h4></div>
+          <div class="pcard"><div class="ph" data-c="0" data-r="4"></div>
+            <div class="in"><h4>Light volume <em>favoriet</em></h4><p class="note" style="margin:4px 0 4px">Zacht en vol, voor elke dag.</p>
+              <div class="row"><span>Nieuwe set</span><span class="d"></span><small>2u15</small><b>€50</b></div>
+              <div class="row"><span>Bijvullen week 2</span><span class="d"></span><small>1u45</small><b>€30</b></div>
+              <div class="row"><span>Bijvullen week 3</span><span class="d"></span><small>2u</small><b>€35</b></div>
+              <span class="btn2">Boek light volume</span>
+            </div>
+          </div>
+          <div class="ctawrap"><div class="ruit"></div><div class="cta">Boek nu</div></div>
+        </div></div><p class="cap">Prijskaart per stijl</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="band dir C" id="c">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><i>C</i>Richting C</span>
+      <h2>Speels &amp; eigenwijs</h2>
+      <p>Het meeste karakter. Diep chocoladebruin met roze, het ruitpatroon groot als achtergrond, foto's als polaroids met plakband en een knipoog naar je ruitjespapier-post. Opvallend, maar opgeruimd.</p>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <div class="card"><h3>Kleuren</h3><div class="sw" id="swC"></div></div>
+        <div class="card"><h3>Letters</h3>
+          <div class="type">
+            <div><span class="dsd" style="font-size:30px">Stijlen &amp; prijzen</span><small>DM Serif Display<br>koppen</small></div>
+            <div><span class="hand" style="font-size:30px;color:#F3A9BE">mijn favoriet!</span><small>Caveat<br>handgeschreven accent</small></div>
+            <div><span style="font:400 15px/1.4 Manrope,sans-serif">Bijvullen kan tot 3 weken na je vorige afspraak.</span><small>Manrope<br>tekst</small></div>
+          </div>
+        </div>
+        <div class="card"><h3>Ruitpatroon</h3><div class="pat"><div class="ruit"></div><p>Groot en vrij: hele vlakken in ruit, met crème "notitieblaadjes" en polaroids erop. Strookjes ruit als plakband. Ruitjespapier voor prijskaarten.</p></div></div>
+        <div class="card pc"><h3>Past bij / let op</h3>
+          <p class="y">Valt het meest op; voelt jong en persoonlijk.</p>
+          <p class="y">Sluit aan bij je scrapbook-posts, maar dan als één systeem.</p>
+          <p class="n">Donkere achtergrond vraagt sterke foto's; minder "rustig".</p>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="pw"><div class="phone"><div class="screen">
+          <div class="bar"><span class="dsd" style="font-size:19px">lashymeow</span><span style="display:flex;gap:14px;align-items:center"><span class="lang"><b>NL</b><span>EN</span></span><span class="burger"><i></i><i></i><i></i></span></span></div>
+          <div class="hero-t"><h4>Wimpers<span>in Tilburg</span></h4><p>Aan huis, 10 minuten lopen van Centraal Station. Vanaf €45.</p></div>
+          <div class="stage"><div class="ruit"></div>
+            <div class="polaroid"><div class="ruit tape"></div><div class="ph" data-c="2" data-r="4"></div><span class="hand">anime lashes</span></div>
+            <div class="sticker"><span><b>5,0</b>★ op Setmore</span></div>
+          </div>
+          <div class="cta">Boek nu</div>
+        </div></div><p class="cap">Home, eerste scherm</p></div>
+        <div class="pw"><div class="phone"><div class="screen">
+          <div class="bar"><span class="dsd" style="font-size:19px">lashymeow</span><span style="display:flex;gap:14px;align-items:center"><span class="lang"><b>NL</b><span>EN</span></span><span class="burger"><i></i><i></i><i></i></span></span></div>
+          <div class="pstage"><div class="ruit"></div>
+            <div class="paper"><div class="ruit tape2"></div>
+              <div class="ph" data-c="0" data-r="4"></div>
+              <h4>Light volume</h4><span class="hand">mijn favoriet!</span>
+              <div class="row"><span>Nieuwe set</span><span class="d"></span><small>2u15</small><b>€50</b></div>
+              <div class="row"><span>Bijvullen week 2</span><span class="d"></span><small>1u45</small><b>€30</b></div>
+              <div class="row"><span>Bijvullen week 3</span><span class="d"></span><small>2u</small><b>€35</b></div>
+              <span class="btn2">Boek light volume</span>
+            </div>
+          </div>
+          <div class="cta">Boek nu</div>
+        </div></div><p class="cap">Prijskaart per stijl</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band choose">
+  <div class="wrap">
+    <h2>Hoe kies je?</h2>
+    <ol>
+      <li>Welke richting voelt het meest als <b>jij</b> en je klanten?</li>
+      <li>Wil je iets uit een andere richting lenen? Bijvoorbeeld de boogfoto's van B, of de handgeschreven noten van C.</li>
+      <li>Ruit: liever <b>groot</b> (A, C) of als <b>klein detail</b> (B)?</li>
+      <li>Script-letter houden voor titels als "Aftercare", of loslaten?</li>
+    </ol>
+    <p>Dit zijn schetsen voor de sfeer, geen definitief ontwerp. Prijzen komen uit Setmore; foto's zijn je eigen werk van Instagram. Exacte kleuren, letters en het ruitpatroon maken we af in stap 5.</p>
+  </div>
+</section>
+
+<footer><div class="ruit"></div></footer>
+
+<script>
+{
+  const pal={
+    swA:[["#FBF3E7","crème","achtergrond"],["#5A3520","chocolade","tekst, knop"],["#EDB6C2","poederroze","accent"],["#B79E8C","taupe","ruit, lijnen"],["#FFFDF8","room","kaarten"]],
+    swB:[["#FFF8F0","melk","achtergrond"],["#3E2518","espresso","tekst, knop"],["#F6DADD","blush","vlakken"],["#E7A3B3","roze","accent"],["#DCC6B2","zand","lijnen"]],
+    swC:[["#3A1F14","cacao","achtergrond"],["#FAF0E2","crème","tekst, papier"],["#F3A9BE","snoeproze","knop, accent"],["#C2557A","framboos","klein accent"],["#9C7F6C","taupe","ruit"]]
+  };
+  for(const id in pal){
+    document.getElementById(id).innerHTML=pal[id].map(([h,n,r])=>`<div><span style="background:${h}"></span><b>${n}</b><em>${h}<br>${r}</em></div>`).join('');
+  }
+  // foto's: uitsnede uit de Instagram-screenshot (6 kolommen)
+  const W=1450,H=984,cw=W/6,ch=158,rows=[0,161,322,484,645,806];
+  const fit=el=>{
+    const c=+el.dataset.c,r=+el.dataset.r,ew=el.clientWidth,eh=el.clientHeight;
+    if(!ew||!eh)return;
+    const x0=c*cw+6,y0=rows[r]+2,w=cw-12,h=ch-4,s=Math.max(ew/w,eh/h);
+    el.style.backgroundSize=`${W*s}px ${H*s}px`;
+    el.style.backgroundPosition=`${-(x0*s-(ew-w*s)/2)}px ${-(y0*s-(eh-h*s)/2)}px`;
+  };
+  const phs=[...document.querySelectorAll('.ph[data-c]')];
+  const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+  phs.forEach(p=>{fit(p);ro.observe(p)});
+}
+</script>
+</body>
+</html>

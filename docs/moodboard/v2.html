@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard lashymeow 2</title>
+<meta name="claude:search" content="Moodboard met vier verschillende vormgevingsrichtingen voor de mobiele website van wimperstylist lashymeow: Catalogus, Kersenrood, Close-up en Kleurblok. Elke richting toont twee telefoonschermen, kleuren, letters, inspiratiesites en voor- en nadelen. Een stijlkiezer en een story-achtige swipe zijn echt te bedienen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Host+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Onest:wght@400;600;800&family=Sora:wght@200;300;400;600&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#111;font:16px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+svg{display:block}
+.ph{width:100%;height:100%}
+
+/* opening: dezelfde foto, vier keer anders */
+.top{padding:28px 20px 20px;max-width:1240px;margin:auto}
+.top h1{font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:500;max-width:15ch}
+.top p{margin-top:12px;max-width:58ch}
+.four{display:grid;grid-template-columns:1fr 1fr}
+.four a{position:relative;display:block;height:clamp(210px,62vw,420px);overflow:hidden;text-decoration:none}
+.four b{position:absolute;left:16px;bottom:12px;right:8px;font-weight:400;line-height:1}
+@media(min-width:800px){.four{grid-template-columns:repeat(4,1fr)}.four a{height:400px}}
+.t1{background:#fff;border-block:1px solid #111}.t1 .ph{position:absolute;inset:16px 16px 64px 34%;width:auto;width:calc(66% - 16px);height:calc(100% - 80px)}
+.t1 b{font:500 17px/1.2 "Host Grotesk",sans-serif}
+.t2{background:#f9cfd8;color:#9b0f2e}.t2 b{font:400 40px/1 "Instrument Serif",serif;transform:scaleY(1.7);transform-origin:0 100%}
+.t3{background:#0b0a17;color:#fff}.t3 b{font:200 27px/1 "Sora",sans-serif;letter-spacing:-.05em}
+.t4{background:#c3b5ff;color:#5a0a12}.t4 b{font:400 29px/1 "Bagel Fat One",sans-serif}
+.t4 svg{position:absolute;left:6%;top:8%;width:88%}
+
+/* een inkt: foto gedrukt in de steunkleur */
+.ink{position:relative;background:#f9cfd8;overflow:hidden}
+.ink .ph{filter:url(#duo)}
+.t2 .ink{position:absolute;inset:0 0 34%}
+
+/* richting-secties */
+.dir{padding:clamp(44px,8vw,88px) 20px}
+.in{max-width:1180px;margin:auto}
+.dir h2{font-size:clamp(40px,10vw,76px);line-height:1}
+.lead{font-size:clamp(18px,4.4vw,22px);line-height:1.4;max-width:36ch;margin-top:14px}
+.phones{display:grid;gap:28px;margin:32px 0;justify-content:center;grid-template-columns:minmax(0,360px)}
+.notes{display:grid;gap:28px}
+.notes h3{font-size:17px;margin-bottom:8px}
+.notes p+p{margin-top:8px}
+.sw{display:flex;border:1px solid currentColor;height:64px}
+.sw i{flex:1}
+.hex{font-size:14px;margin-top:8px}
+@media(min-width:840px){.phones{grid-template-columns:360px 360px;gap:48px}.notes{grid-template-columns:repeat(4,1fr)}}
+.ph-cap{font-size:14px;margin-top:10px;text-align:center}
+.scr{position:relative;height:700px;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 22px 50px -22px rgba(0,0,0,.45)}
+
+/* 1 catalogus */
+.d1{background:#ededeb}.d1 h2{font-weight:500;letter-spacing:-.05em}
+.d1 .scr{background:#fff;font-size:13px;line-height:1.35}
+.d1 .bar{display:flex;justify-content:space-between;padding:16px 14px 10px;font-weight:700}
+.d1 .bar span+span{font-weight:400}
+.float{position:relative;flex:1}
+.float figure{position:absolute;margin:0}
+.float figure svg{height:auto;aspect-ratio:var(--r)}
+.float figcaption{padding-top:5px}
+.float .say{position:absolute;left:14px;bottom:20px;width:62%;font-size:22px;line-height:1.12;letter-spacing:-.03em;font-weight:500}
+.buy{display:flex;justify-content:space-between;width:100%;background:#111;color:#fff;padding:17px 14px;font-weight:500;font-size:15px}
+.pick-ph{height:300px;margin:0 14px}
+.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:6px 14px 0}
+.thumbs button{height:44px;opacity:.42}.thumbs button[aria-pressed=true]{opacity:1;box-shadow:0 3px 0 #111}
+.spec{flex:1;padding:16px 14px 0}
+.spec h3{font-size:26px;letter-spacing:-.04em;font-weight:500;line-height:1.1}
+.spec p{min-height:38px;margin:4px 0 10px;font-size:14px}
+.spec dl div{display:grid;grid-template-columns:1fr 64px 44px;border-top:1px solid #111;padding:9px 0;font-size:14px}
+.spec dd{text-align:right}
+
+/* 2 kersenrood */
+.d2{background:#f9cfd8;color:#9b0f2e}
+.d2 h2,.d2 .notes h3{font-family:"Instrument Serif",serif;font-weight:400}
+.d2 h2{font-size:clamp(56px,15vw,110px);transform:scaleY(1.45);transform-origin:0 0;margin-bottom:.5em;line-height:.9}
+.d2 .notes h3{font-size:24px}
+.d2 .lead,.d2 .scr{font-family:"Instrument Serif",serif}.d2 .lead{font-size:clamp(22px,5.4vw,28px);line-height:1.2}
+.d2 .scr{background:#fbdde3;font-size:17px;line-height:1.25}
+.d2 .bar{display:flex;justify-content:space-between;padding:16px 18px 0}
+.d2 .intro{text-align:center;font-size:27px;line-height:1.1;padding:30px 26px 0}
+.d2 .ink{height:172px;margin:28px 18px 0;background:#fbdde3}
+.d2 .go{display:block;text-align:center;padding:20px 0 0;font-size:24px;font-style:italic;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.word{margin-top:auto;padding:0 12px 12px}
+.menu{padding:26px 22px 0;flex:1}
+.menu h3{font-size:54px;line-height:.8;font-weight:400;text-align:center;transform:scaleY(1.5);margin:14px 0 34px}
+.menu li{display:grid;grid-template-columns:1fr auto;padding:8px 0;font-size:24px;line-height:1}
+.menu li small{grid-column:1/-1;font-size:16px;font-style:italic;margin-top:3px}
+.foot{background:#9b0f2e;color:#fbdde3;text-align:center;padding:17px;font-size:23px;font-style:italic}
+
+/* 3 close-up */
+.d3{background:#0b0a17;color:#f4f1ff}.d3 h2{font:200 clamp(44px,12vw,92px)/1 "Sora",sans-serif;letter-spacing:-.07em}
+.d3,.d3 .lead{font-family:"Sora",sans-serif;font-weight:300}.d3 .notes h3{font-weight:400}
+.d3 .notes{font-size:15px}
+.d3 .scr{background:#0b0a17;box-shadow:0 0 0 1px #3a3658;font-size:14px}
+.full{position:absolute;inset:0 0 auto;height:500px}
+.full .ph{filter:contrast(1.08) saturate(.8) brightness(.82)}
+.full::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0a17aa,#0b0a1700 26%,#0b0a1700 52%,#0b0a17 99%)}
+.d3 .bar{position:relative;display:flex;justify-content:space-between;padding:18px 18px 0}
+.low{position:relative;margin-top:auto;padding:0 18px 18px}
+.low .big{font-weight:200;font-size:63px;line-height:.9;letter-spacing:-.085em;margin:0 0 18px -4px}
+.low .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+.pill{display:block;width:100%;text-align:center;border-radius:99px;background:#d6ccff;color:#17122f;padding:15px;font-weight:400;font-size:16px}
+.story{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.story::-webkit-scrollbar{display:none}
+.story section{position:relative;flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column}
+.story h3{font-weight:200;font-size:46px;line-height:.95;letter-spacing:-.07em;margin-bottom:10px}
+.story dl{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 92px}
+.story dd{font-size:27px;font-weight:200;letter-spacing:-.05em}.story dt{font-size:13px}
+.story dl div{display:flex;flex-direction:column-reverse}
+.ticks{position:absolute;top:10px;left:14px;right:14px;display:flex;gap:4px;z-index:2}
+.ticks i{flex:1;height:2px;background:#fff6}.ticks i.on{background:#fff}
+.nav{position:absolute;z-index:2;left:18px;right:18px;bottom:18px;display:grid;grid-template-columns:50px 1fr 50px;gap:8px}
+.nav button{height:50px;border-radius:99px;border:1px solid #fff8;font-size:20px}
+
+/* 4 kleurblok */
+.d4{background:#c3b5ff;color:#5a0a12;font-family:"Onest",sans-serif}
+.d4 h2,.d4 h3{font-family:"Bagel Fat One",sans-serif;font-weight:400}
+.d4 h2{font-size:clamp(54px,15vw,120px);line-height:.88}
+.d4 .notes h3{font-size:21px}
+.d4 .scr{background:#ff4b2b;font-size:15px}
+.d4 .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800}
+.d4 .bar span+span{background:#5a0a12;color:#ffb3cf;border-radius:99px;padding:5px 12px;font-size:14px}
+.hero4{padding:0 16px 16px;color:#5a0a12}
+.hero4 h3{font-size:64px;line-height:.96;letter-spacing:-.02em}
+.eyes{background:#ffb3cf;padding:14px 18px 10px;flex:1;display:flex;align-items:center}
+.eyes svg{width:100%}
+.facts{display:grid;grid-template-columns:1fr 1fr}
+.facts p{padding:14px 16px;font-size:14px;line-height:1.25}
+.facts b{display:block;font:400 33px/1 "Bagel Fat One",sans-serif;margin-bottom:3px}
+.facts p:first-child{background:#ffd84d}.facts p:last-child{background:#2440e6;color:#fff}
+.boek{display:block;width:100%;background:#5a0a12;color:#ffb3cf;font:400 25px/1 "Bagel Fat One",sans-serif;padding:19px 16px;text-align:left}
+.blk{flex:1;display:grid;grid-template-columns:128px 1fr auto;gap:14px;align-items:center;padding:6px 16px}
+.blk h3{font-size:23px;line-height:.95}.blk p{font-size:13px;line-height:1.3;margin-top:4px}
+.blk strong{font:400 29px/1 "Bagel Fat One",sans-serif}
+
+/* afsluiting */
+.end{padding:clamp(44px,8vw,88px) 20px}
+.end h2{font-size:clamp(32px,7vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:500}
+.ask{display:grid;gap:24px;margin-top:28px}
+.ask li{border-top:2px solid #111;padding-top:12px}
+.ask b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px}
+@media(min-width:840px){.ask{grid-template-columns:repeat(4,1fr)}}
+.small{font-size:14px;margin-top:36px;max-width:75ch}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".608 .608 .75 .93 .984 .984"/><feFuncG type="table" tableValues=".059 .059 .36 .72 .867 .867"/><feFuncB type="table" tableValues=".18 .18 .45 .77 .89 .89"/></feComponentTransfer></filter></svg>
+<header class="top">
+  <h1>Eén oog, vier totaal andere sites</h1>
+  <p>Dit is opnieuw begonnen vanuit vormgeving, niet vanuit de huidige Instagram-stijl. Het ruitpatroon, de boog en het crème zijn er dus bewust uit. Tik op een richting.</p>
+</header>
+<nav class="four" aria-label="Richtingen">
+  <a class="t1" href="#catalogus"><svg class="ph" viewBox="481 322 240 163" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="werk.webp" width="1450" height="984"/></svg><b>Catalogus</b></a>
+  <a class="t2" href="#kersenrood"><span class="ink"><svg class="ph" viewBox="481 322 240 163" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="werk.webp" width="1450" height="984"/></svg></span><b>Kersenrood</b></a>
+  <a class="t3" href="#close-up"><span class="full" style="height:100%"><svg class="ph" viewBox="500 340 190 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="werk.webp" width="1450" height="984"/></svg></span><b>Close-up</b></a>
+  <a class="t4" href="#kleurblok"><svg data-lash="anime" data-iris="#ff4b2b"></svg><b>Kleurblok</b></a>
+</nav>
+
+<main>
+<section class="dir d1" id="catalogus"><div class="in">
+  <h2>Catalogus</h2>
+  <p class="lead">Wit, nuchter en precies. Je kiest wimpers zoals je een product kiest: aantikken, vergelijken, boeken.</p>
+  <div class="phones">
+    <div><div class="scr">
+      <div class="bar"><span>lashymeow</span><span>NL / EN</span></div>
+      <div class="float">
+        <figure style="left:14px;top:6px;width:57%;--r:240/322"><svg class="ph" viewBox="724 645 240 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Close-up van een oog met wimperextensions"><image href="werk.webp" width="1450" height="984"/></svg><figcaption>Volume, €60</figcaption></figure>
+        <figure style="right:0;top:118px;width:33%;--r:1"><svg class="ph" viewBox="725 8 236 146" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Groen oog met wimperextensions"><image href="werk.webp" width="1450" height="984"/></svg><figcaption>Wet set, €50</figcaption></figure>
+        <figure style="right:14px;top:322px;width:50%;--r:240/163"><svg class="ph" viewBox="481 322 240 163" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Grijs oog met spikes"><image href="werk.webp" width="1450" height="984"/></svg><figcaption>Anime, €45</figcaption></figure>
+        <p class="say">Wimperextensions in Tilburg. Acht stijlen, vanaf €45.</p>
+      </div>
+      <div class="buy"><span>Boek een afspraak</span><span>5,0 op Setmore</span></div>
+    </div><p class="ph-cap">Home: foto's los in het wit, alsof je door een lookbook gaat</p></div>
+    <div><div class="scr">
+      <div class="bar"><span>Stijlen</span><span id="p-n"></span></div>
+      <div class="pick-ph"><svg class="ph" id="p-ph" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Voorbeeldfoto"><image href="werk.webp" width="1450" height="984"/></svg></div>
+      <div class="thumbs" id="p-th"></div>
+      <div class="spec"><h3 id="p-h"></h3><p id="p-t"></p><dl id="p-d"></dl></div>
+      <div class="buy"><span id="p-b"></span><span id="p-e"></span></div>
+    </div><p class="ph-cap">Stijlen: tik op een oogje, alles verandert mee</p></div>
+  </div>
+  <div class="notes">
+    <div><h3>Gezien bij</h3><p><a href="https://www.hardsun.com/">Hard Sun</a>: keuze, gegevens en prijsbalk onderin, alles op één scherm.</p><p><a href="https://wschupfer.com/">Walter Schupfer</a>: foto's die vrij in het wit hangen.</p></div>
+    <div><h3>Kleur en letter</h3><div class="sw"><i style="background:#fff"></i><i style="background:#111"></i><i style="background:#ededeb"></i></div><p class="hex">Wit, zwart, lichtgrijs. Alle kleur komt uit de ogen zelf.</p><p>Host Grotesk, één letter voor alles.</p></div>
+    <div><h3>Sterk</h3><p>De snelste weg van twijfel naar boeken. Haar foto's krijgen alle aandacht.</p></div>
+    <div><h3>Let op</h3><p>Koel en weinig persoonlijk. Valt of staat met strakke, scherpe foto's per stijl.</p></div>
+  </div>
+</div></section>
+
+<section class="dir d2" id="kersenrood"><div class="in">
+  <h2>Kersenrood</h2>
+  <p class="lead">Alles in één kleur inkt, ook de foto's. Het leest als een uitnodiging of een menukaart, niet als een website.</p>
+  <div class="phones">
+    <div><div class="scr">
+      <div class="bar"><span>Stijlen</span><span>Info</span><span>NL / EN</span></div>
+      <p class="intro">Wimperextensions bij mij thuis in Tilburg, zo'n tien minuten lopen vanaf het station</p>
+      <div class="ink"><svg class="ph" viewBox="1 322 235 163" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Oog met wimperextensions, gedrukt in kersenrood"><image href="werk.webp" width="1450" height="984"/></svg></div>
+      <span class="go">Maak een afspraak</span>
+      <div class="word"><svg viewBox="0 0 336 196" role="img" aria-label="lashymeow"><text transform="scale(1 2.35)" x="0" y="62" textLength="336" lengthAdjust="spacingAndGlyphs" font-family="Instrument Serif,serif" font-size="86" fill="#9b0f2e">lashymeow</text></svg></div>
+    </div><p class="ph-cap">Home: woorden eerst, de naam als beeld</p></div>
+    <div><div class="scr">
+      <div class="menu"><h3>De kaart</h3><ul id="menu"></ul></div>
+      <div class="foot">Maak een afspraak</div>
+    </div><p class="ph-cap">Stijlen: de prijslijst als menukaart</p></div>
+  </div>
+  <div class="notes">
+    <div><h3>Gezien bij</h3><p><a href="https://www.anecdotarural.com/en">Anècdota</a>: olijfolie, één kleur rood, een uitgerekte naam onderaan het scherm.</p><p><a href="https://kitskinkind.com.au/">Kit</a>: rood consequent doorgevoerd tot in de knoppen.</p></div>
+    <div><h3>Kleur en letter</h3><div class="sw"><i style="background:#f9cfd8"></i><i style="background:#fbdde3"></i><i style="background:#9b0f2e"></i></div><p class="hex">Twee tinten roze, één inkt: #9b0f2e.</p><p>Instrument Serif, hoog uitgerekt voor grote woorden.</p></div>
+    <div><h3>Sterk</h3><p>Vrouwelijk zonder zoet te zijn. Heel herkenbaar, en met één kleur makkelijk vol te houden op Instagram.</p></div>
+    <div><h3>Let op</h3><p>Foto's in één kleur geven sfeer, maar het resultaat zelf moet ook ergens in echte kleur te zien zijn.</p></div>
+  </div>
+</div></section>
+
+<section class="dir d3" id="close-up"><div class="in">
+  <h2>close-up</h2>
+  <p class="lead">Donker en filmisch. Eén oog vult het scherm, de tekst zweeft eroverheen. Stijlen bekijk je als stories.</p>
+  <div class="phones">
+    <div><div class="scr">
+      <div class="full"><svg class="ph" viewBox="724 645 240 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Close-up van een oog met wimperextensions"><image href="werk.webp" width="1450" height="984"/></svg></div>
+      <div class="bar"><span>Menu</span><span>NL / EN</span></div>
+      <div class="low"><p class="big">lashy<br>meow</p><div class="row"><span>Wimperextensions<br>in Tilburg</span><span>Nieuwe set<br>vanaf €45</span></div><span class="pill">Boek nu</span></div>
+    </div><p class="ph-cap">Home: één beeld, één naam, één knop</p></div>
+    <div><div class="scr">
+      <div class="ticks" id="ticks"></div>
+      <div class="story" id="story" tabindex="0" aria-label="Stijlen, veeg opzij"></div>
+      <div class="nav"><button id="s-p" aria-label="Vorige stijl">←</button><span class="pill">Boek deze stijl</span><button id="s-n" aria-label="Volgende stijl">→</button></div>
+    </div><p class="ph-cap">Stijlen: veeg opzij of gebruik de pijlen</p></div>
+  </div>
+  <div class="notes">
+    <div><h3>Gezien bij</h3><p><a href="https://zeyraglow.com/">Zeyra Glow</a>: huid van heel dichtbij, de naam groot onderin.</p><p>De story-vorm komt van Instagram zelf, waar haar klanten vandaan komen.</p></div>
+    <div><h3>Kleur en letter</h3><div class="sw"><i style="background:#0b0a17;box-shadow:inset 0 0 0 1px #3a3658"></i><i style="background:#3a3658"></i><i style="background:#d6ccff"></i></div><p class="hex">Nachtpaars met één ijzige lila: #d6ccff.</p><p>Sora, heel dun en heel groot.</p></div>
+    <div><h3>Sterk</h3><p>De meeste impact in de eerste seconde. Voelt meteen luxe en vertrouwd om doorheen te vegen.</p></div>
+    <div><h3>Let op</h3><p>Vraagt originele foto's in hoge kwaliteit; hier zie je een uitvergrote schermafdruk. Lange teksten zoals de policy lezen minder prettig op donker.</p></div>
+  </div>
+</div></section>
+
+<section class="dir d4" id="kleurblok"><div class="in">
+  <h2>Kleur&shy;blok</h2>
+  <p class="lead">Hard, vrolijk en een beetje brutaal. Elke stijl krijgt een eigen kleur en een tekening die laat zien wat het verschil is.</p>
+  <div class="phones">
+    <div><div class="scr">
+      <div class="bar"><span>lashymeow</span><span>NL / EN</span></div>
+      <div class="hero4"><h3>Wimpers in Tilburg</h3></div>
+      <div class="eyes"><svg data-lash="volume" data-iris="#2440e6" data-cat="1"></svg></div>
+      <div class="facts"><p><b>€45</b>een nieuwe set, vanaf</p><p><b>± 10 min</b>lopen vanaf Tilburg Centraal</p></div>
+      <span class="boek">Boek nu</span>
+    </div><p class="ph-cap">Home: de "meow" uit de naam, eindelijk in beeld</p></div>
+    <div><div class="scr" id="blocks"></div><p class="ph-cap">Stijlen: je ziet het verschil voordat je leest</p></div>
+  </div>
+  <div class="notes">
+    <div><h3>Gezien bij</h3><p><a href="https://tiffanydevos.be/">Tiffany Devos</a>: elke sectie een onverwacht kleurenpaar.</p><p><a href="https://www.eathungrytiger.com/">Hungry Tiger</a> en <a href="https://www.clueperfumery.com/">Clue</a>: dikke letters met een eigen karakter.</p></div>
+    <div><h3>Kleur en letter</h3><div class="sw"><i style="background:#ff4b2b"></i><i style="background:#ffb3cf"></i><i style="background:#ffd84d"></i><i style="background:#2440e6"></i><i style="background:#5a0a12"></i></div><p class="hex">Tomaat, roze, boter, kobalt, bordeaux.</p><p>Bagel Fat One voor koppen, Onest voor tekst.</p></div>
+    <div><h3>Sterk</h3><p>Valt meteen op naast de lokale sites uit het onderzoek. De tekeningen beantwoorden de vraag "welke stijl moet ik nemen?".</p></div>
+    <div><h3>Let op</h3><p>Minder chic. De warme huidtinten in haar foto's moeten apart staan, anders vechten ze met de kleuren.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="end"><div class="in">
+  <h2>Waar moet je op letten?</h2>
+  <ol class="ask">
+    <li><b>Welke zou je zelf aantikken?</b>Kies op gevoel, voordat je de uitleg leest.</li>
+    <li><b>Welke wil je echt niet?</b>Dat helpt net zo veel als een favoriet.</li>
+    <li><b>Wat wil je lenen?</b>Een mix kan, bijvoorbeeld Kersenrood met de stijlkiezer uit Catalogus.</li>
+    <li><b>Wat moet er mee van nu?</b>Logo, ruitpatroon of kleuren kunnen terug, als jij ze mist.</li>
+  </ol>
+  <p class="small">Prijzen komen uit Setmore. De foto's zijn haar eigen werk, uit een schermafdruk van Instagram; welke foto bij welke stijl hoort is hier nog een gok. De tekeningen en korte stijlteksten zijn een eerste opzet die zij nog moet nakijken. Niets is definitief ontworpen.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// naam, uitleg, nieuw, duur, wk2, wk3, uitsnede, tekening, kleuren
+const S=[
+ ["One by one","Eén extension per eigen wimper.",45,"2u15",25,30,"2 8 234 146","one"],
+ ["Mega classics","Twee extensions per wimper.",45,"2u30",25,30,"238 322 240 163","mega"],
+ ["Anime lashes","Losse spikes met ruimte ertussen.",45,"2u30",25,30,"481 322 240 163","anime"],
+ ["Wet set","Dichte puntjes, alsof ze nat zijn.",50,"2u15",30,35,"725 8 236 146","wet"],
+ ["Light volume","De favoriet van lashymeow.",50,"2u15",30,35,"1210 8 238 146","light"],
+ ["Volume","Vol en donker over het hele oog.",60,"2u30",35,40,"724 322 240 163","volume"],
+ ["Custom set","Samen op maat gemaakt.",60,"2u15",35,40,"966 322 240 163","custom"],
+ ["Butterfly set","Korte en lange stukken om en om.",60,"2u15",35,40,"481 645 240 150","butterfly"]];
+const img='<image href="werk.webp" width="1450" height="984"/>';
+const photo=(v,l)=>`<svg class="ph" viewBox="${v}" preserveAspectRatio="xMidYMid slice" ${l?`role="img" aria-label="${l}"`:'aria-hidden="true"'}>${img}</svg>`;
+
+// 1: stijlkiezer
+$('p-th').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="${s[0]}">${photo(s[6])}</button>`).join('');
+const pick=i=>{const s=S[i];$('p-ph').setAttribute('viewBox',s[6]);$('p-n').textContent=`${i+1} van ${S.length}`;$('p-h').textContent=s[0];$('p-t').textContent=s[1];
+ $('p-d').innerHTML=[["Nieuwe set",s[3],s[2]],["Bijvullen, week 2","",s[4]],["Bijvullen, week 3","",s[5]]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd><dd>€${r[2]}</dd></div>`).join('');
+ $('p-b').textContent='Boek '+s[0];$('p-e').textContent='€'+s[2];
+ document.querySelectorAll('#p-th button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$('p-th').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+pick(4);
+
+// 2: menukaart
+$('menu').innerHTML=S.map(s=>`<li><span>${s[0]}</span><span>${s[2]}</span><small>bijvullen ${s[4]} of ${s[5]}</small></li>`).join('');
+
+// 3: stories
+const st=[4,2,5,3].map(i=>S[i]),crop=["1210 2 238 317","481 322 240 320","724 322 240 320","725 2 236 317"];
+$('ticks').innerHTML=st.map(()=>'<i></i>').join('');
+$('story').innerHTML=st.map((s,i)=>`<section><div class="full">${photo(crop[i],'Voorbeeldfoto '+s[0])}</div><div class="low" style="padding-bottom:0"><h3>${s[0]}</h3><p>${s[1]}</p><dl><div><dt>Nieuw</dt><dd>€${s[2]}</dd></div><div><dt>Week 2</dt><dd>€${s[4]}</dd></div><div><dt>Week 3</dt><dd>€${s[5]}</dd></div></dl></div></section>`).join('');
+const box=$('story'),at=()=>Math.round(box.scrollLeft/(box.clientWidth||1));
+const tick=()=>[...$('ticks').children].forEach((t,i)=>t.classList.toggle('on',i<=at()));
+const go=d=>box.scrollTo({left:Math.max(0,Math.min(st.length-1,at()+d))*box.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+box.addEventListener('scroll',tick,{passive:true});$('s-p').onclick=()=>go(-1);$('s-n').onclick=()=>go(1);
+box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});tick();
+
+// 4: wimpertekening. Elke stijl heeft zijn eigen ritme van lengte, dikte en waaiers.
+const K={one:[15,2.4,1,()=>30],mega:[17,2.4,2,()=>32],anime:[15,2.2,1,i=>i%3===1?52:22],wet:[11,5,1,i=>i%2?42:33],light:[15,2,3,()=>35],volume:[19,2.6,4,()=>42],custom:[16,2.6,2,(i,t)=>22+30*t],butterfly:[17,2.6,2,i=>[24,34,48,34][i%4]]};
+const lash=(k,iris,c,cat)=>{const[n,w,f,len]=K[k];let o='';
+ for(let i=0;i<n;i++){const t=i/(n-1),x=22+156*t,y=104-4*52*t*(1-t)*.98,a=-Math.PI/2+(t-.5)*1.9,L=len(i,t);
+  for(let j=0;j<f;j++){const b=a+(f>1?(j/(f-1)-.5)*.34:0),q=b-(t<.5?-.28:.28),spike=(k==='anime'&&i%3===1)||k==='wet';
+   const tx=x+Math.cos(b)*L,ty=y+Math.sin(b)*L,mx=x+Math.cos(q)*L*.55,my=y+Math.sin(q)*L*.55;
+   o+=spike?`<path d="M${x-4} ${y}Q${mx} ${my} ${tx} ${ty}Q${mx+3} ${my+2} ${x+4} ${y}Z" fill="${c}"/>`:`<path d="M${x} ${y}Q${mx} ${my} ${tx} ${ty}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}}
+ const iy=102;
+ return o+`<path d="M18 104Q100 1 182 104Q100 168 18 104Z" fill="#fff"/><circle cx="100" cy="${iy-8}" r="31" fill="${iris}"/>`+(cat?`<ellipse cx="100" cy="${iy-8}" rx="7" ry="27" fill="${c}"/>`:`<circle cx="100" cy="${iy-8}" r="14" fill="${c}"/>`)+`<circle cx="111" cy="${iy-20}" r="6" fill="#fff"/><path d="M18 104Q100 1 182 104" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`};
+document.querySelectorAll('[data-lash]').forEach(s=>{s.setAttribute('viewBox','-12 -8 224 150');s.setAttribute('aria-hidden','true');s.innerHTML=lash(s.dataset.lash,s.dataset.iris,'#5a0a12',s.dataset.cat)});
+const C=[["#ffb3cf","#5a0a12","#ff4b2b"],["#2440e6","#fff","#ffd84d"],["#ffd84d","#5a0a12","#2440e6"],["#5a0a12","#ffb3cf","#ff4b2b"],["#ff4b2b","#5a0a12","#c3b5ff"]];
+$('blocks').innerHTML=[0,4,2,5,7].map((n,i)=>{const s=S[n],c=C[i];return`<div class="blk" style="background:${c[0]};color:${c[1]}"><svg viewBox="-12 -8 224 150" aria-hidden="true">${lash(s[7],c[2],c[1]==='#fff'?'#0b1560':c[1]==='#ffb3cf'?'#ffb3cf':c[1])}</svg><div><h3>${s[0]}</h3><p>Bijvullen €${s[4]} of €${s[5]}</p></div><strong>€${s[2]}</strong></div>`}).join('')+'<span class="boek" style="background:#c3b5ff;color:#5a0a12">Boek nu</span>';
+}
+</script>
+</body>
+</html>

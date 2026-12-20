@@ -1,0 +1,28 @@
+# lashymeow website
+
+Website voor **lashymeow**, een wimperstylist (lash extensions) aan huis in Tilburg. Nu vindbaar via
+Instagram (@lashymeow) en boekbaar via Setmore. De website moet haar vindbaar maken en twijfelende
+Instagram-bezoekers overtuigen met info, prijzen, foto's en een makkelijke boekknop.
+
+## Werkwijze
+- We bouwen stap voor stap, verspreid over meerdere chats. **Lees bij de start van elke chat eerst:**
+  1. [docs/concept.md](docs/concept.md): wat we bouwen en waarom
+  2. [docs/decisions.md](docs/decisions.md): wat al besloten is (niet opnieuw bediscussiëren)
+  3. [docs/roadmap.md](docs/roadmap.md): waar we staan en wat de volgende stap is
+- Werk de docs bij zodra er iets besloten of afgerond is. Beslissingen in `decisions.md`, voortgang in `roadmap.md`.
+- Startprompts per stap/chat staan in `docs/prompts/` (genummerd). Schrijf aan het eind van een stap de prompt voor de volgende.
+- Communicatie met de gebruiker in het Nederlands. Code en commit messages in het Engels.
+
+## Harde eisen
+- **Mobile first.** De meeste bezoekers komen via Instagram op de telefoon. Ontwerp en test eerst op ~375px.
+- **Tweetalig NL/EN**, met een taalwissel die altijd zichtbaar en met één tik bereikbaar is.
+- **Boeken via Setmore** (Pro). Zie [docs/setmore.md](docs/setmore.md).
+- **Prijzen moeten makkelijk te onderhouden zijn** door de eigenaar zelf, zonder code, en mogen niet uit de pas lopen met Setmore.
+- **Locatie vindbaar** op de site.
+
+## Bronnen
+- Bedrijfsgegevens, diensten, prijzen, openingstijden: [docs/business-info.md](docs/business-info.md)
+- Policy, aftercare, boekinstructie (moet volledig op de site): [docs/policy.md](docs/policy.md)
+- Huidige stijl en brandingvoorstel: [docs/branding/README.md](docs/branding/README.md)
+- Setmore boekingspagina: https://lashymeow.setmore.com/
+- Instagram: https://www.instagram.com/lashymeow/
