@@ -12,7 +12,7 @@
   const strook = $('strook');
 
   // Hero: a strip of cards. Native horizontal scroll with snapping; the cards tilt by their distance from the middle.
-  strook.innerHTML = SETS.map((s, i) => `<button class="kaart" data-act="kaart" data-i="${i}" aria-label="${s.name}, nieuwe set €${s.set[1]}"><span class="k"><span class="ft" style="background-image:url(foto/${s.id}.jpg)">${foto(s)}</span><span class="notch" aria-hidden="true">${s.name}</span><span class="info" aria-hidden="true">Prijs en uitleg</span></span></button>`).join('');
+  strook.innerHTML = SETS.map((s, i) => `<button class="kaart" data-act="kaart" data-i="${i}" aria-label="${s.name}, nieuwe set €${s.set[1]}"><span class="k"><span class="ft">${foto(s)}</span><span class="notch" aria-hidden="true">${s.name}</span><span class="info" aria-hidden="true">Prijs en uitleg</span></span></button>`).join('');
   const cards = [...strook.children];
   const tilt = () => {
     const mid = strook.scrollLeft + strook.clientWidth / 2;
