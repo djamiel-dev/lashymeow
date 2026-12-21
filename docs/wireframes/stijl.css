@@ -1,4 +1,4 @@
-/* Round 5. Colours and type from moodboard 6. */
+/* Round 5. Colours and type from moodboard 6. Deep pink (--k) only on booking buttons (bar, sheet) and the cats' lashes. */
 :root{color-scheme:light;--k:#b44a60;--p:#f6d9d9;--z:#3d2b25;--g:#efe1d1;--m:#7a6259;--w:#f8f0e7;--pad:18px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -13,7 +13,7 @@ mark{background:none;color:inherit;text-decoration:underline dashed var(--m);tex
 h1,h2,.logo,.menu b,.nacht li b{font-family:"Paytone One",sans-serif;font-weight:400;font-feature-settings:"liga" 0,"locl" 0;font-variant-ligatures:none}
 h2{font-size:clamp(30px,10cqw,44px);line-height:.95;text-transform:uppercase}
 h3{font-size:18px;font-weight:700;line-height:1.3}
-.scr{font:500 30px/.9 Caveat,cursive;color:var(--k)}
+.scr{font:500 30px/.9 Caveat,cursive;color:var(--m)}
 
 .site{max-width:430px;margin:0 auto;background:var(--w);position:relative;container-type:inline-size}
 
@@ -24,7 +24,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .logo{font-size:23px;text-decoration:none;letter-spacing:-.01em}
 .taal{justify-self:end;display:flex;gap:2px;font-weight:700;font-size:15px}
 .taal>*{min-width:40px;min-height:44px;display:grid;place-items:center}
-.taal [aria-current]{text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:3px;text-underline-offset:6px}
+.taal [aria-current]{text-decoration:underline;text-decoration-color:var(--z);text-decoration-thickness:3px;text-underline-offset:6px}
 .taal button{color:var(--m)}
 
 /* hero: card strip */
@@ -35,21 +35,21 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .strook::-webkit-scrollbar{display:none}
 .kaart{flex:0 0 250px;height:350px;margin:0 -30px;scroll-snap-align:center;position:relative}
 /* Soft glass: a rim of light, a sheen over the top, a pink glow at the bottom and a frosted label */
-.k{position:absolute;inset:0;display:block;border-radius:24px;overflow:hidden;background:var(--g);box-shadow:0 18px 28px -14px #b44a6066,0 6px 12px -6px #3d2b2540;transition:box-shadow .2s}
+.k{position:absolute;inset:0;display:block;border-radius:24px;overflow:hidden;background:var(--g);box-shadow:0 18px 28px -14px #3d2b2559,0 6px 12px -6px #3d2b2540;transition:box-shadow .2s}
 .k::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
   background:linear-gradient(160deg,#ffffffbf 0%,#ffffff40 18%,#fff0 36%),radial-gradient(110% 45% at 50% 108%,#f6d9d999,#f6d9d900 70%);
   box-shadow:inset 0 0 0 2px #ffffffc4,inset 0 4px 3px -1px #fff,inset 8px 0 14px -10px #fff,inset 0 -8px 16px -6px #f6d9d9d9}
-.mid .k{box-shadow:0 24px 36px -16px #b44a6099,0 0 0 3px var(--p),0 0 0 5px #fff}
+.mid .k{box-shadow:0 24px 36px -16px #3d2b2580,0 0 0 3px var(--p),0 0 0 5px #fff}
 .mid{animation:jelly .55s ease-out}
 @keyframes jelly{30%{transform:scale(1.04,.96)}55%{transform:scale(.98,1.03)}80%{transform:scale(1.01,.99)}}
 .onder{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 13px;border-radius:16px;background:#f8f0e7b8;-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffffcc,inset 0 2px 0 #fff;color:var(--z);text-align:left}
 .onder{flex-wrap:wrap}.onder b{font-size:16px;line-height:1.15}
-.info{display:none;flex-basis:100%;text-align:center;background:var(--k);color:#fff!important;border-radius:11px;padding:8px;margin-top:4px;font-size:15px;box-shadow:inset 0 2px 0 #ffffff59}
-.mid .info{display:block}.onder span{font-weight:700;color:var(--k)}
+.info{display:none;flex-basis:100%;text-align:center;background:var(--z);color:#fff!important;border-radius:11px;padding:8px;margin-top:4px;font-size:15px;box-shadow:inset 0 2px 0 #ffffff59}
+.mid .info{display:block}.onder span{font-weight:700;color:var(--z)}
 .pijlen{display:flex;justify-content:center;align-items:center;gap:18px;color:var(--m)}
 .pijlen button{width:46px;height:46px;border:1.5px solid var(--z);border-radius:50%;font-size:24px;line-height:1;color:var(--z);padding-bottom:3px}
 #tel{min-width:44px;font-variant-numeric:tabular-nums}
-.lnk,.soc a,.rij a{text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:2.5px;text-underline-offset:4px}
+.lnk,.soc a,.rij a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2.5px;text-underline-offset:4px}
 
 /* sections */
 .nacht{background:var(--z);color:var(--w);padding:56px var(--pad) 60px}
@@ -62,6 +62,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .twijfel .scr{font-size:34px;margin-bottom:6px}
 .twijfel>p:not(.scr){margin:14px auto 0;max-width:32ch}
 .twijfel .roze{max-width:300px;margin:22px auto 0}
+.twijfel .roze{background:var(--z)}
 .hoi{padding:56px var(--pad)}
 .hoi>p{margin:16px 0 24px;font-size:18px;line-height:1.45}
 .kat{background:var(--g);border-radius:10px;padding:20px 18px 18px;overflow:hidden}
@@ -115,7 +116,7 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .roze{display:block;text-align:center;background:var(--k);color:#fff;font-weight:700;border-radius:6px;padding:15px;margin-top:18px;text-decoration:none}
 .sh-nav{display:flex;justify-content:space-between;margin-top:10px}
 .sh-nav button{min-height:44px;font-weight:600;padding:0 4px}.sh-nav button[disabled]{opacity:.35;cursor:default}
-.sh-nav button[data-later]{text-decoration:underline;text-decoration-color:var(--k);text-underline-offset:4px}
+.sh-nav button[data-later]{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px}
 
 /* menu: big words, only pages */
 .menu{position:fixed;inset:0;z-index:50;background:var(--z);color:var(--w);display:flex;flex-direction:column;padding:72px 22px 26px;max-width:430px;margin:0 auto;animation:op .25s ease-out;container-type:inline-size}
@@ -136,7 +137,7 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .uitleg{max-width:430px;margin:0 auto;background:var(--w);border-top:10px solid #e6d8c8;padding:30px var(--pad) 60px;font-size:15px;container-type:inline-size}
 .uitleg h2{font-size:26px;text-transform:none;margin-bottom:10px}
 .uitleg h3{margin:22px 0 6px}
-.uitleg li{position:relative;padding-left:16px;margin-bottom:6px}.uitleg li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--k)}
+.uitleg li{position:relative;padding-left:16px;margin-bottom:6px}.uitleg li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--m)}
 .oud{margin-top:22px;color:var(--m)}
 @media(min-width:900px){
   body{display:grid;grid-template-columns:430px 360px;justify-content:center;align-items:start;gap:56px;padding:30px 0}
