@@ -171,7 +171,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker regelt dit met haar.
 - [ ] Policyteksten *Aanbetaling* en *Locatie* nalezen
 - [ ] Logo als origineel bestand (SVG of transparante PNG) — nodig in stap 5
-- [ ] Foto's: één vaste foto per stijl, originele bestanden — nodig in stap 7b. De wireframes gebruiken nu schermafbeeldingen van haar Setmore-pagina; van Anime lashes is er nog geen zekere foto
+- [ ] Foto's: één vaste foto per stijl, originele bestanden — nodig in stap 7b. **21-12-2026 ontvangen** (9 foto's, in `docs/fotos/emily/`, metadata verwijderd): in het prototype staan nu Mega classics, Wet set (onderste oog van de collage), Anime lashes (foto 5), Custom lash set, Butterfly set en Light volume (foto 9). Nog nodig: One by one en Volume. Open: hoort foto 4 bij Anime lashes? Foto 1 en 8 zijn ook Light volume; 8 is met de extra "Wispy / spikes accenten" (€5), misschien bruikbaar om die extra te laten zien
 - [ ] Krullen en lengtes doorgeven, en omschrijvingen van Volume en Butterfly set controleren — nodig in stap 4
 - [ ] Naam van de set in het bijschrift van elke Instagram-post (scheelt "welke set is dit?")
 - [ ] Straatnaam van de openbare Setmore-pagina halen

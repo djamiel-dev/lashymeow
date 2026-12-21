@@ -19,7 +19,7 @@ const STYLES = [
     set: ['2u15', 45], w2: ['1u45', 25], w3: ['2u', 30],
     d: 'Op elke eigen wimper komt één extension.',
     ids: { set: 'c2b39fe6-7159-4a3c-bf19-3e73713fcc9a', w2: '9ab7ac30-59c5-4f7a-bd58-ca76d820db84', w3: '06586766-af2e-4780-955a-355346f3672d' } },
-  { id: 'wet', name: 'Wet set', y: 65,
+  { id: 'wet', name: 'Wet set', y: 50,
     set: ['2u15', 50], w2: ['1u45', 30], w3: ['2u', 35],
     d: 'Net wat opvallender dan one by one, zonder dat het te vol wordt.',
     ids: { set: '09894b49-1dfe-465f-a395-973a3855d0b7', w2: 'b534fee7-b7d5-4ce6-9a15-29734034a3f3', w3: '607a6a3b-1e88-4bf8-9617-02d07449c79c' } },
