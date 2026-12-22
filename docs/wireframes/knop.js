@@ -1,4 +1,4 @@
-// Thin rose gold rim around the floating booking button. A small WebGL shader draws a crisp
+// Thin rose gold rim and a drifting reflection around the floating booking button. A small WebGL shader draws a crisp
 // polished metal edge, with a few sharp glints that travel slowly around it. Without WebGL the plain rim in stijl.css stays visible.
 {
   const a = document.getElementById('boek'), c = a.querySelector('canvas');
@@ -41,7 +41,12 @@ void main(){
   col = mix(col, vec3(1., .74, .56), .9 * max(f.r - f.b, 0.));
   col = mix(col, vec3(.93, .47, .58), .9 * max(f.b - f.r, 0.));
   float al = smoothstep(.5, -.5, d) * (1. - smoothstep(rim - .4, rim + .4, -d));
-  gl_FragColor = vec4(col * al, al);
+  // Inside the block: one broad, soft slanted reflection drifts by, brightest near the top and bottom faces
+  float u = (p.x + p.y * .9) / size.x + .5, m = fract(time / 16.) * 1.9 - .45;
+  float band = smoothstep(m - .3, m + .06, u) * (1. - smoothstep(m + .06, m + .1, u));   // fades in slowly, ends crisp
+  float v = abs(p.y) / (size.y / 2.);
+  float sheen = band * mix(.09, .26, v * v) * smoothstep(rim, rim + 1., -d);
+  gl_FragColor = vec4(col * al + vec3(1., .86, .86) * sheen, al + sheen * (1. - al));
 }`;
   const start = () => {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
