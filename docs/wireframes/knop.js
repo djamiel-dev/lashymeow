@@ -1,4 +1,4 @@
-// Pink glass booking button ("Lens"): a rounded 3D piece of glass under studio light, drawn by a small WebGL shader.
+// Pink glass booking button ("Lens"): a rounded 3D piece of glass under a lamp, drawn by a small WebGL shader.
 // The light drifts very slowly from left to right and back, and a little faster while the page scrolls.
 // With "reduce motion" it stands still. Without WebGL the plain tint from stijl.css shows.
 // Chromium browsers also bend the page behind the glass; others, such as Safari on iPhone, blur it.
@@ -17,6 +17,8 @@
     return [l + Math.min(Math.max(qx, qy), 0) - r, nx * Math.sign(x), ny * Math.sign(y)];
   };
 
+  // Light is added to the pink instead of painted over it, so the colour stays deep. A lamp at a real distance above a
+  // truly curved surface gives each reflection a hot core, a soft halo and tapered ends, and makes it glide by itself.
   const FRAG = `precision highp float;
 uniform vec2 size; uniform float dpr, r, phase;
 const float BEVEL = ${BEVEL}.;
@@ -27,37 +29,48 @@ float sd(vec2 p, float r, out vec2 n){          // distance to the rounded box (
   n = (l > 0. ? o / l : q.x > q.y ? vec2(1, 0) : vec2(0, 1)) * sign(p);
   return l + min(max(q.x, q.y), 0.) - r;
 }
-vec3 c = vec3(0); float al = 0.;
-void over(vec3 q, float k){ k = clamp(k, 0., 1.); al = k + al * (1. - k); c = mix(c, q, al > 0. ? k / al : 0.); }
+// Mirror strength of a tube lamp: its middle at c, half as long as len, seen from straight above
+float lamp(vec3 N, vec2 p, vec3 c, float len, float sharp){
+  vec3 to = vec3(c.x + clamp(p.x - c.x, -len, len) - p.x, c.yz - vec2(p.y, 0));
+  return pow(max(dot(N, normalize(normalize(to) + vec3(0, 0, 1))), 0.), sharp);
+}
 void main(){
-  vec2 p = vec2(gl_FragCoord.x, size.y * dpr - gl_FragCoord.y) / dpr - size / 2., n;
-  float u = p.x / size.x + .5, v = p.y / size.y * 2., d = sd(p, r, n), e = -d;   // u: 0 left to 1 right, v: -1 top to 1 bottom
-  // Where the light stands: 0 left (the resting look), 1 right. The glow inside sits on the opposite side.
-  float sun = .5 - .5 * cos(phase), far = mix(u, 1. - u, sun);
+  vec2 p = vec2(gl_FragCoord.x, size.y * dpr - gl_FragCoord.y) / dpr - size / 2., n, m;
+  vec2 h = size / 2.; float v = p.y / h.y, d = sd(p, r, n), e = -d;             // v: -1 top to 1 bottom, e: px from the edge
+  float dn = sd(p, BEVEL + 2., m), b = clamp(1. + dn / BEVEL, 0., 1.);           // rounder, so light runs smoothly through the corners
+  float tilt = .96 * b * b * (1.5 - .5 * b);                                   // flat on top, steep at the edge
+  vec2 g = m * tilt + p / h * vec2(.05, .07) * (1. - b);
+  vec3 N = vec3(g, sqrt(max(1. - dot(g, g), 0.)));
 
-  // The pink: deeper at the top, lit from within at the bottom and the sides
-  vec3 t = mix(vec3(150, 38, 66), vec3(168, 54, 82), ss(-1., .1, v));
-  t = mix(t, vec3(214, 84, 110), ss(.25, 1., v) * (.55 + .45 * far));
-  t = mix(t, vec3(255, 158, 152), ss(9., 0., e) * ss(.3, 1., v) * (.35 + .65 * far) * .8);
-  t = mix(t, vec3(196, 66, 94), .7 * ss(16., 0., e) * ss(.4, 1., abs(p.x) / size.x * 2.));
-  over(t, .89);
+  // The lamp crosses above the top edge and dips a little closer halfway
+  float x = -cos(phase) * .32 * size.x, near = sin(phase);
+  vec3 key = vec3(x, -h.y - 58. + 10. * near, 34.);
 
-  // The curved edge: how far the surface tilts, and which light it mirrors
-  float dn = sd(p, BEVEL + 2., n), b = clamp(1. + dn / BEVEL, 0., 1.), R = 2. * sqrt(1. - b * b) * b;
-  float up = -n.y * R, side = -n.x * R * mix(1., -1., sun), top = up * .94 + side * .34;
-  float ends = .55 + .5 * bump(u - mix(.16, .84, sun), .2) + .25 * bump(u - mix(.9, .1, sun), .1);
-  over(vec3(255, 250, 249), .5 * ss(.42, .56, top) * (1. - ss(.9, .985, top)) * ends);
-  over(vec3(255, 226, 222), .55 * ss(.72, .95, -up * .9 - side * .4) * (.4 + .6 * far));
-  over(vec3(255, 244, 243), .75 * ss(1.7, .3, e) * (.45 + .55 * abs(n.y * .8 + n.x * .3)));
-  over(vec3(90, 14, 36), .2 * ss(1.4, 0., abs(e - 2.6)));
+  // The glass itself: deep pink, darker where it is thick and turned away
+  vec3 t = mix(vec3(146, 34, 62), vec3(170, 54, 82), ss(-1., .5, v)) / 255.;
+  t *= 1. - vec3(.16, .34, .28) * ss(.35, 1., b) * ss(.5, -1., v);
+  t *= 1. - vec3(.2, .42, .34) * bump(e - 3., 1.7);
+  float al = .89;
 
-  // Window of light on the top half, with a crisp curved lower side that leans along with the light
-  float low = -.46 + .42 * pow(abs(u - mix(.56, .44, sun)) * 2., 2.2);
-  over(vec3(255, 196, 206), .3 * clamp((e - 3.5) * dpr * .7, 0., 1.) * clamp((low - v) * size.y * dpr * .25, 0., 1.)
-    * (.35 + .65 * ss(low, -1., v)) * (.7 + .4 * bump(u - mix(.12, .88, sun), .4)));
+  // Light that went through and gathers inside, at the side opposite to the lamp
+  float cx = -x * .95, w = ss(.15, 1., v);
+  vec3 s = vec3(.30, .085, .125) * w * (.45 + .9 * bump(p.x - cx, .3 * size.x));
+  s += vec3(.62, .30, .27) * bump(e - 5., 3.4) * ss(.3, 1., m.y) * bump(p.x - cx, .2 * size.x);
+  s += vec3(.24, .06, .10) * ss(15., 0., e) * abs(m.x);
 
-  al *= clamp(.5 - d * dpr, 0., 1.);
-  gl_FragColor = vec4(c / 255. * al, al);
+  // Reflections on the surface: the tube lamp, a second faint one below, and a breath of light around the first
+  float core = lamp(N, p, key, 16., 260.), halo = lamp(N, p, key, 30., 42.), air = lamp(N, p, key, 20., 9.);
+  s += vec3(1., .97, .96) * core * 1.25 + vec3(1., .60, .66) * halo * .36 + vec3(.9, .34, .44) * air * .2;
+  s += vec3(1., .80, .78) * lamp(N, p, vec3(cx, h.y + 58., 30.), 14., 220.) * .42;
+
+  // The rim mirrors at a grazing angle: hair thin, brightest near the lamp and across from it
+  float lit = .26 + .74 * bump(p.x - x, .3 * size.x) * ss(.3, -.6, n.y) + .5 * bump(p.x - cx, .26 * size.x) * ss(.2, .9, n.y);
+  s += vec3(1., .84, .85) * bump(e - .9, .75) * lit;
+
+  s = 1. - exp(-s * 1.25);                                                      // bright spots roll off softly, as in a photo
+  float k = clamp(.5 - d * dpr, 0., 1.), top = max(s.r, max(s.g, s.b));
+  vec3 c = t * al * (1. - s) + s;
+  gl_FragColor = vec4(c, max(al + (1. - al) * top, max(c.r, max(c.g, c.b)))) * k;
 }`;
 
   // Returns draw(phase) and fit(w, h, r), or nothing without WebGL
