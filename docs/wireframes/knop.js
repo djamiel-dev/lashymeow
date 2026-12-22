@@ -46,21 +46,21 @@ void main(){
   float x = -cos(phase) * .32 * size.x, near = sin(phase);
   vec3 key = vec3(x, -h.y - 58. + 10. * near, 34.);
 
-  // The glass itself: deep pink, darker where it is thick and turned away
-  vec3 t = mix(vec3(146, 34, 62), vec3(170, 54, 82), ss(-1., .5, v)) / 255.;
-  t *= 1. - vec3(.16, .34, .28) * ss(.35, 1., b) * ss(.5, -1., v);
-  t *= 1. - vec3(.2, .42, .34) * bump(e - 3., 1.7);
+  // The glass itself: warm old rose, to match the skin tones and powder pink on the page; darker where it is thick and turned away
+  vec3 t = mix(vec3(142, 47, 61), vec3(165, 68, 80), ss(-1., .5, v)) / 255.;
+  t *= 1. - vec3(.18, .32, .31) * ss(.35, 1., b) * ss(.5, -1., v);
+  t *= 1. - vec3(.22, .4, .38) * bump(e - 3., 1.7);
   float al = .89;
 
   // Light that went through and gathers inside, at the side opposite to the lamp
   float cx = -x * .95, w = ss(.15, 1., v);
-  vec3 s = vec3(.30, .085, .125) * w * (.45 + .9 * bump(p.x - cx, .3 * size.x));
-  s += vec3(.62, .30, .27) * bump(e - 5., 3.4) * ss(.3, 1., m.y) * bump(p.x - cx, .2 * size.x);
-  s += vec3(.24, .06, .10) * ss(15., 0., e) * abs(m.x);
+  vec3 s = vec3(.25, .11, .12) * w * (.45 + .9 * bump(p.x - cx, .3 * size.x));
+  s += vec3(.56, .34, .29) * bump(e - 5., 3.4) * ss(.3, 1., m.y) * bump(p.x - cx, .2 * size.x);
+  s += vec3(.19, .08, .09) * ss(15., 0., e) * abs(m.x);
 
   // Reflections on the surface: the tube lamp, a second faint one below, and a breath of light around the first
   float core = lamp(N, p, key, 16., 260.), halo = lamp(N, p, key, 30., 42.), air = lamp(N, p, key, 20., 9.);
-  s += vec3(1., .97, .96) * core * 1.25 + vec3(1., .60, .66) * halo * .36 + vec3(.9, .34, .44) * air * .2;
+  s += vec3(1., .97, .96) * core * 1.25 + vec3(1., .69, .67) * halo * .36 + vec3(.82, .41, .41) * air * .2;
   s += vec3(1., .80, .78) * lamp(N, p, vec3(cx, h.y + 58., 30.), 14., 220.) * .42;
 
   // The rim mirrors at a grazing angle: hair thin, brightest near the lamp and across from it
