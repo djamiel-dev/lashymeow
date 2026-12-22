@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home lashymeow, ronde 5</title>
-<meta name="claude:search" content="Klikbaar wireframe van de mobiele homepage van wimperstylist lashymeow in Tilburg. Bovenaan een strook kaarten met de acht wimpersets die je opzij veegt, met op de middelste kaart een knop voor prijs en uitleg. Daaronder hoe boeken werkt, een consult als je twijfelt, kennismaking met twee getekende katten, regels, openingstijden en een vaste boekbalk. Warme kleuren: cacaobruin, zand, crème en roze.">
+<meta name="claude:search" content="Klikbaar wireframe van de mobiele homepage van wimperstylist lashymeow in Tilburg. Bovenaan een strook kaarten met de acht wimpersets die je opzij veegt, met op de middelste kaart een knop voor prijs en uitleg. Daaronder hoe boeken werkt, een consult als je twijfelt, kennismaking met twee getekende katten, regels, openingstijden en een zwevende roze boekknop met een rand van bewegend glas. Warme kleuren: cacaobruin, zand, crème en roze.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Paytone+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
@@ -19,14 +19,16 @@
   </header>
 
   <section class="hero" id="top">
-    <h1>Wimperextensions<br>in Tilburg</h1>
-    <p class="sub">10 minuten lopen vanaf Centraal Station.</p>
+    <h1>Mooi in elke<br>oogopslag</h1>
+    <p class="sub">10 minuten lopen vanaf Tilburg Centraal.</p>
     <div class="strook" id="strook" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Acht sets, van natuurlijk naar vol. Pijltjestoetsen om te bladeren."></div>
     <div class="pijlen"><button data-act="vorige" aria-label="Vorige set">‹</button><span id="tel" aria-live="polite"></span><button data-act="volgende" aria-label="Volgende set">›</button></div>
   </section>
 
   <section class="nacht">
-    <h2>Zo boek je</h2>
+    <svg class="knipoog" viewBox="0 0 120 56" aria-hidden="true"><path d="M8 30Q30 10 52 30Q30 48 8 30Z"/><circle cx="30" cy="30" r="6.5" class="pupil"/><path d="M16 22l-4-6M24 18l-2-7M33 17l1-7M42 20l3-6"/><path d="M68 28q22 16 44 0"/><path d="M72 33l-4 5M81 37l-2 6M90 38v6M99 37l2 6M108 33l4 5"/></svg>
+    <p class="scr">zo gepiept</p>
+    <h2>Boeken in<br>een knipoog</h2>
     <ol>
       <li><b>1</b><h3>Kies je set en een tijd</h3>Online, in mijn agenda op Setmore.</li>
       <li><b>2</b><h3>Betaal €20 aan</h3>Dat gaat van de prijs af. De rest betaal je na afloop, het liefst contant.</li>
@@ -73,7 +75,7 @@
     <p class="gap">KvK-nummer en privacyverklaring</p>
   </footer>
 
-  <a class="boek" id="boek" target="_blank" rel="noopener"></a>
+  <a class="boek" id="boek" target="_blank" rel="noopener"><canvas aria-hidden="true"></canvas><span class="boek-in" id="boek-in"></span></a>
 </main>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sh-h"></dialog>
@@ -90,16 +92,18 @@
     <li><b>Katten:</b> uit Ogen dicht, nu als blok in de kennismaking in plaats van een heel scherm.</li>
     <li><b>Menu:</b> de grote woorden van Vanavond, met alleen de pagina's en daaronder één regel contact. Niet meer de extra uitleg van Ogen dicht.</li>
   </ul>
+  <h3>Nieuw: de boekknop</h3>
+  <p>De knop zweeft nu los boven de pagina. Door de glazen rand stroomt licht, en dat gaat sneller als je de knop aanraakt. Staat 'minder beweging' aan op je telefoon, dan staat het licht stil.</p>
   <h3>Zo lees je het</h3>
   <ul>
     <li>Alleen de home werkt. Prijzen, Bijvullen en Info volgen na je akkoord.</li>
     <li>Roze knoppen openen haar echte agenda op Setmore. Boek niets bij het testen.</li>
     <li><mark>Stippellijn</mark> is tekst die Emily moet controleren. Een vak met stippelrand moet ze nog aanleveren.</li>
-    <li>De teksten zijn een opzet. Prijzen komen uit Setmore, foto's van haar Setmore-pagina.</li>
+    <li>De teksten zijn een opzet. Prijzen komen uit Setmore. Foto's zijn van Emily zelf; bij One by one en Volume staat nog de foto van haar Setmore-pagina.</li>
   </ul>
   <h3>Vragen aan Emily</h3>
   <ul>
-    <li>Originele foto's per set. De foto bij Anime lashes is een gok.</li>
+    <li>Een eigen foto voor One by one en Volume. En hoort foto 4 (bruin oog met pieken) bij Anime lashes? Foto 8 (Light volume met wispy-accenten) kan bij de extra Wispy / spikes accenten.</li>
     <li>Klopt "Ik ontvang alleen jou, en ik haast me niet" als zin van haar?</li>
     <li>Wil ze de katten zo noemen, en klopt "app me even voor je boekt" bij allergie?</li>
     <li>KvK-nummer, zodra het er is.</li>
@@ -109,5 +113,6 @@
 
 <script src="inhoud.js"></script>
 <script src="home.js"></script>
+<script src="knop.js"></script>
 </body>
 </html>

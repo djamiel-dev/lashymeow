@@ -1,4 +1,4 @@
-/* Round 5. Colours and type from moodboard 6. */
+/* Round 5. Colours and type from moodboard 6. Deep pink (--k) only on booking buttons (bar, sheet) and the cats' lashes. */
 :root{color-scheme:light;--k:#b44a60;--p:#f6d9d9;--z:#3d2b25;--g:#efe1d1;--m:#7a6259;--w:#f8f0e7;--pad:18px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -13,7 +13,7 @@ mark{background:none;color:inherit;text-decoration:underline dashed var(--m);tex
 h1,h2,.logo,.menu b,.nacht li b{font-family:"Paytone One",sans-serif;font-weight:400;font-feature-settings:"liga" 0,"locl" 0;font-variant-ligatures:none}
 h2{font-size:clamp(30px,10cqw,44px);line-height:.95;text-transform:uppercase}
 h3{font-size:18px;font-weight:700;line-height:1.3}
-.scr{font:500 30px/.9 Caveat,cursive;color:var(--k)}
+.scr{font:500 30px/.9 Caveat,cursive;color:var(--m)}
 
 .site{max-width:430px;margin:0 auto;background:var(--w);position:relative;container-type:inline-size}
 
@@ -24,44 +24,55 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .logo{font-size:23px;text-decoration:none;letter-spacing:-.01em}
 .taal{justify-self:end;display:flex;gap:2px;font-weight:700;font-size:15px}
 .taal>*{min-width:40px;min-height:44px;display:grid;place-items:center}
-.taal [aria-current]{text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:3px;text-underline-offset:6px}
+.taal [aria-current]{text-decoration:underline;text-decoration-color:var(--z);text-decoration-thickness:3px;text-underline-offset:6px}
 .taal button{color:var(--m)}
 
 /* hero: card strip */
-.hero{padding:26px 0 30px;text-align:center}
+.hero{padding:44px 0 52px;text-align:center}
 .hero h1{font-size:clamp(26px,8.4cqw,38px);line-height:.98;text-transform:uppercase;padding:0 var(--pad)}
-.sub{color:var(--m);max-width:40ch;margin:10px auto 0;padding:0 var(--pad)}
-.strook{cursor:grab;user-select:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:22px calc(50% - 125px) 30px;outline-offset:-6px}
+.sub{color:var(--m);max-width:40ch;margin:14px auto 0;padding:0 var(--pad)}
+.strook{cursor:grab;user-select:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:38px calc(50% - 145px) 40px;outline-offset:-6px}
 .strook::-webkit-scrollbar{display:none}
-.kaart{flex:0 0 250px;height:350px;margin:0 -30px;scroll-snap-align:center;position:relative}
-/* Soft glass: a rim of light, a sheen over the top, a pink glow at the bottom and a frosted label */
-.k{position:absolute;inset:0;display:block;border-radius:24px;overflow:hidden;background:var(--g);box-shadow:0 18px 28px -14px #b44a6066,0 6px 12px -6px #3d2b2540;transition:box-shadow .2s}
+.kaart{flex:0 0 290px;height:262px;margin:0 -30px;scroll-snap-align:center;position:relative}
+/* Soft glass: the photo sits in a frosted pane with a rim of light and a sheen; no coloured line */
+.k{position:absolute;inset:0;display:block;padding:9px;border-radius:26px;background:#ffffff26;-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);box-shadow:inset 0 0 0 1px #ffffffd9,inset 0 2px 1px #fff,inset 0 -10px 18px -10px #ffffffb3,0 18px 28px -14px #3d2b2559,0 6px 12px -6px #3d2b2540;transition:box-shadow .2s}
+/* Photo window is about as tall as the photos (the flattest, Custom lash set, is 272 × 244), so a photo fills it with hardly any cropping */
+.ft{position:absolute;inset:9px;border-radius:18px;overflow:hidden;background:var(--g);box-shadow:0 0 0 1px #3d2b2514}
+.ft>img{object-position:50% 0!important}
 .k::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(160deg,#ffffffbf 0%,#ffffff40 18%,#fff0 36%),radial-gradient(110% 45% at 50% 108%,#f6d9d999,#f6d9d900 70%);
-  box-shadow:inset 0 0 0 2px #ffffffc4,inset 0 4px 3px -1px #fff,inset 8px 0 14px -10px #fff,inset 0 -8px 16px -6px #f6d9d9d9}
-.mid .k{box-shadow:0 24px 36px -16px #b44a6099,0 0 0 3px var(--p),0 0 0 5px #fff}
+  background:linear-gradient(160deg,#ffffff8c 0%,#ffffff26 16%,#fff0 32%)}
+.mid .k{background:#ffffff40;box-shadow:inset 0 0 0 1px #fff,inset 0 2px 1px #fff,inset 0 -10px 18px -10px #ffffffcc,0 24px 36px -16px #3d2b2580,0 8px 16px -8px #3d2b2540}
 .mid{animation:jelly .55s ease-out}
 @keyframes jelly{30%{transform:scale(1.04,.96)}55%{transform:scale(.98,1.03)}80%{transform:scale(1.01,.99)}}
-.onder{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 13px;border-radius:16px;background:#f8f0e7b8;-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffffcc,inset 0 2px 0 #fff;color:var(--z);text-align:left}
-.onder{flex-wrap:wrap}.onder b{font-size:16px;line-height:1.15}
-.info{display:none;flex-basis:100%;text-align:center;background:var(--k);color:#fff!important;border-radius:11px;padding:8px;margin-top:4px;font-size:15px;box-shadow:inset 0 2px 0 #ffffff59}
-.mid .info{display:block}.onder span{font-weight:700;color:var(--k)}
+/* Notch: the glass rim dips down into the photo at the top and carries the set name; concave corners lead it back into the rim */
+.k{--glas:#faf4ed}
+.notch{position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 64px);overflow:visible;padding:3px 16px 9px;border-radius:0 0 16px 16px;background:var(--glas);color:var(--z);font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap;box-shadow:0 1px 0 #ffffffb3}
+.notch::before,.notch::after{content:"";position:absolute;top:0;width:16px;height:16px}
+.notch::before{right:calc(100% - 1px);background:radial-gradient(circle at 0 100%,#0000 15.5px,var(--glas) 16px)}
+.notch::after{left:calc(100% - 1px);background:radial-gradient(circle at 100% 100%,#0000 15.5px,var(--glas) 16px)}
+/* Bottom: only the button, on the middle card */
+.info{position:absolute;z-index:2;left:16px;right:16px;bottom:15px;display:none;text-align:center;background:var(--z);color:#fff;border-radius:12px;padding:7px;font-weight:700;font-size:15px;box-shadow:inset 0 2px 0 #ffffff40,0 8px 16px -8px #3d2b25b3}
+.mid .info{display:block}
 .pijlen{display:flex;justify-content:center;align-items:center;gap:18px;color:var(--m)}
 .pijlen button{width:46px;height:46px;border:1.5px solid var(--z);border-radius:50%;font-size:24px;line-height:1;color:var(--z);padding-bottom:3px}
 #tel{min-width:44px;font-variant-numeric:tabular-nums}
-.lnk,.soc a,.rij a{text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:2.5px;text-underline-offset:4px}
+.lnk,.soc a,.rij a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2.5px;text-underline-offset:4px}
 
 /* sections */
-.nacht{background:var(--z);color:var(--w);padding:56px var(--pad) 60px}
+.nacht{position:relative;background:var(--z);color:var(--w);padding:56px var(--pad) 60px}
+/* A wink, top right: one eye open, one closed with lashes, drawn like the cats */
+.knipoog{position:absolute;top:24px;right:var(--pad);width:92px;transform:rotate(12deg);fill:none;stroke:var(--p);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.knipoog .pupil{fill:var(--p);stroke:none}
+.nacht .scr{color:var(--p);margin-bottom:6px}
 .nacht ol{margin-top:26px}
 .nacht li{position:relative;border-top:1px solid #6e5a51;padding:14px 0 20px 64px;color:#e6d6c9}
 .nacht li b{position:absolute;left:0;top:8px;font:400 40px/1 "Paytone One",sans-serif;color:var(--p)}
 .nacht h3{color:var(--w)}
 
-.twijfel{padding:52px var(--pad) 56px;background:var(--p);text-align:center}
+.twijfel{padding:52px var(--pad) 56px;background:var(--g);text-align:center}
 .twijfel .scr{font-size:34px;margin-bottom:6px}
 .twijfel>p:not(.scr){margin:14px auto 0;max-width:32ch}
 .twijfel .roze{max-width:300px;margin:22px auto 0}
+.twijfel .roze{background:var(--z)}
 .hoi{padding:56px var(--pad)}
 .hoi>p{margin:16px 0 24px;font-size:18px;line-height:1.45}
 .kat{background:var(--g);border-radius:10px;padding:20px 18px 18px;overflow:hidden}
@@ -88,14 +99,24 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .wa{display:block;text-align:center;border:1.5px solid var(--z);border-radius:6px;padding:14px;margin-top:22px;font-weight:700;text-decoration:none}
 .tel{margin-top:10px;text-align:center;color:var(--m)}
 
-.voet{background:var(--z);color:var(--w);padding:36px var(--pad) 28px;display:grid;gap:8px}
+.voet{background:var(--z);color:var(--w);padding:36px var(--pad) 110px;display:grid;gap:8px}
 .voet .logo{font-size:26px}
 .soc{display:flex;gap:18px;margin:6px 0 8px}
 .voet .gap{color:#cdbcb0;border-color:#8a7268}
 
-/* booking bar */
-.boek{position:sticky;bottom:0;z-index:20;height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 var(--pad);background:var(--k);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
-.boek span+span{font-weight:600;text-align:right}
+/* booking button: floats above the page, with a rim of moving glass (drawn by knop.js) */
+.boek{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:block;height:66px;margin:-82px 16px 16px;padding:6px;border-radius:99px;color:#fff;font-weight:700;font-size:17px;text-decoration:none;
+  background:linear-gradient(115deg,#8f3149,#fff4f0 16%,#c96b7e 30%,#8f3149 48%,#fff4f0 60%,#c96b7e 76%,#fff4f0 90%,#8f3149);
+  box-shadow:0 20px 30px -12px #b44a608c,0 8px 16px -6px #3d2b2566;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.boek.gl{background:none;-webkit-backdrop-filter:blur(6px) saturate(1.4);backdrop-filter:blur(6px) saturate(1.4)}
+.boek canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.boek-in{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 8px 0 21px;border-radius:inherit;white-space:nowrap;
+  background:linear-gradient(#ffffff2e,#fff0 46%),radial-gradient(90% 70% at 50% 115%,#f6d9d94d,#f6d9d900),var(--k);
+  box-shadow:inset 0 1.5px 1px #ffffff8c,inset 0 -6px 12px -6px #f6d9d980,0 0 0 1px #7d2a3f59}
+.boek-in span+span{background:var(--p);color:var(--z);font-size:15px;border-radius:99px;padding:9px 14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.boek:active{transform:scale(.97);box-shadow:0 10px 18px -8px #b44a608c,0 4px 8px -4px #3d2b2566}
+@container(max-width:350px){.boek-in{padding-left:16px;gap:6px;font-size:16px}.boek-in span+span{padding:9px 11px;font-size:14px}}
+@media(hover:hover){.boek:hover:not(:active){transform:translateY(-2px)}}
 
 /* sheet with details of one set */
 .sheet{width:100%;max-width:430px;max-height:90dvh;margin:auto auto 0;padding:0;border:0;border-radius:16px 16px 0 0;background:var(--w);color:var(--z);overflow:auto;overscroll-behavior:contain}
@@ -115,7 +136,7 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .roze{display:block;text-align:center;background:var(--k);color:#fff;font-weight:700;border-radius:6px;padding:15px;margin-top:18px;text-decoration:none}
 .sh-nav{display:flex;justify-content:space-between;margin-top:10px}
 .sh-nav button{min-height:44px;font-weight:600;padding:0 4px}.sh-nav button[disabled]{opacity:.35;cursor:default}
-.sh-nav button[data-later]{text-decoration:underline;text-decoration-color:var(--k);text-underline-offset:4px}
+.sh-nav button[data-later]{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px}
 
 /* menu: big words, only pages */
 .menu{position:fixed;inset:0;z-index:50;background:var(--z);color:var(--w);display:flex;flex-direction:column;padding:72px 22px 26px;max-width:430px;margin:0 auto;animation:op .25s ease-out;container-type:inline-size}
@@ -129,14 +150,14 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .rij{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:20px;border-top:1px solid #6e5a51}
 .rij span{flex-basis:100%;color:#cdbcb0}
 
-.toast{position:fixed;left:50%;bottom:80px;z-index:60;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 36px);background:var(--z);color:var(--w);border-radius:8px;padding:12px 16px;font-size:15px;opacity:0;pointer-events:none;transition:.2s}
+.toast{position:fixed;left:50%;bottom:98px;z-index:60;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 36px);background:var(--z);color:var(--w);border-radius:8px;padding:12px 16px;font-size:15px;opacity:0;pointer-events:none;transition:.2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* review notes, not part of the site */
 .uitleg{max-width:430px;margin:0 auto;background:var(--w);border-top:10px solid #e6d8c8;padding:30px var(--pad) 60px;font-size:15px;container-type:inline-size}
 .uitleg h2{font-size:26px;text-transform:none;margin-bottom:10px}
 .uitleg h3{margin:22px 0 6px}
-.uitleg li{position:relative;padding-left:16px;margin-bottom:6px}.uitleg li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--k)}
+.uitleg li{position:relative;padding-left:16px;margin-bottom:6px}.uitleg li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--m)}
 .oud{margin-top:22px;color:var(--m)}
 @media(min-width:900px){
   body{display:grid;grid-template-columns:430px 360px;justify-content:center;align-items:start;gap:56px;padding:30px 0}

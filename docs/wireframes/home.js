@@ -12,7 +12,7 @@
   const strook = $('strook');
 
   // Hero: a strip of cards. Native horizontal scroll with snapping; the cards tilt by their distance from the middle.
-  strook.innerHTML = SETS.map((s, i) => `<button class="kaart" data-act="kaart" data-i="${i}" aria-label="${s.name}, nieuwe set €${s.set[1]}"><span class="k">${foto(s)}<span class="onder"><b>${s.name}</b><span>€${s.set[1]}</span><span class="info" aria-hidden="true">Prijs en uitleg</span></span></span></button>`).join('');
+  strook.innerHTML = SETS.map((s, i) => `<button class="kaart" data-act="kaart" data-i="${i}" aria-label="${s.name}, nieuwe set €${s.set[1]}"><span class="k"><span class="ft">${foto(s)}</span><span class="notch" aria-hidden="true">${s.name}</span><span class="info" aria-hidden="true">Prijs en uitleg</span></span></button>`).join('');
   const cards = [...strook.children];
   const tilt = () => {
     const mid = strook.scrollLeft + strook.clientWidth / 2;
@@ -46,7 +46,7 @@
   const bar = () => {
     const s = picked && by(picked);
     $('boek').href = s ? slot(s.ids.set) : BOOK;
-    $('boek').innerHTML = s ? `<span>Vrije tijden</span><span>${s.name}, €${s.set[1]}</span>` : `<span>Bekijk vrije tijden</span><span>vanaf €45</span>`;
+    $('boek-in').innerHTML = s ? `<span>Vrije tijden</span><span>${s.name}, €${s.set[1]}</span>` : `<span>Bekijk vrije tijden</span><span>vanaf €45</span>`;
   };
 
   // Details of one set, in a sheet from the bottom
