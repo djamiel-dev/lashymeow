@@ -91,7 +91,7 @@ richting kiezen voor sfeer en layout.
   5. Vanavond (voorpret): poster, kalender van 21 dagen, toegangskaartje. Voorkeur van Claude, met de ogenmuur uit 3 als manier om te kiezen
 - [x] Feedback op ronde 4: te creatief en te ingewikkeld; terug naar een logische opbouw. Katten en het menu met grote woorden gaan mee
 - [x] Ronde 5, één logische home in de stijl van moodboard 6, met een kaartenstrook van de acht sets als hero en per set prijs en uitleg: **https://claude.ai/artifact/Csh9dpJgaeddbT8RvG5y9R** (bron: `docs/wireframes/`)
-- [x] Boekknop in ronde 5: zwevend stuk dieproze glas dat de achtergrond vervormt (`docs/wireframes/knop.js`: getekend op canvas, plus SVG-filter voor de vervorming). Nog testen op een echte iPhone en Android
+- [x] Boekknop in ronde 5: zwevend stuk dieproze glas dat de achtergrond vervormt (`docs/wireframes/knop.js`: getekend met WebGL, met langzaam verschuivend licht, plus SVG-filter voor de vervorming). Nog testen op een echte iPhone en Android
 - [x] Gekozen uit vijf glazen boekknoppen (bron: `docs/wireframes/knop-varianten.*`, https://claude.ai/artifact/7AFQaKLKPBsD3GZZJidy3D): **5 Melk**, daarna donkerder gemaakt met witte tekst, staat in ronde 5
 - [x] Drie versies met meer glasdiepte (bron: `docs/wireframes/knop-diepte.*`, https://claude.ai/artifact/RPGjAUKXuWGvzQKrcZVTCL): **3 Lens** gekozen, zonder schaduw eronder, staat in ronde 5
 - [ ] Feedback op ronde 5 ⬅️ (gebruiker, samen met Emily), daarna startprompt [`prompts/04c-gekozen-concept.md`](prompts/04c-gekozen-concept.md)

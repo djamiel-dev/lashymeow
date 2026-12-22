@@ -104,8 +104,8 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .soc{display:flex;gap:18px;margin:6px 0 8px}
 .voet .gap{color:#cdbcb0;border-color:#8a7268}
 
-/* booking button: a still, rounded piece of deep pink glass that floats above the page, with white text and no shadow.
-   knop.js draws the glass on the canvas; until then the plain tint shows. */
+/* booking button: a rounded piece of deep pink glass that floats above the page, with white text and no shadow.
+   knop.js draws the glass on the canvas, with light that drifts very slowly; until then the plain tint shows. */
 .boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:68px;margin:-80px 10px 12px;border-radius:14px;color:#fff;text-decoration:none;
   background:#a43650e3;-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);transition:transform .2s;-webkit-tap-highlight-color:transparent}
 .boek.glas{background:none}
