@@ -1,32 +1,34 @@
-// Liquid glass rim around the floating booking button. A small WebGL shader draws bands of light that flow
-// around the edge and bend like they do in thick glass. Without WebGL the CSS gradient in stijl.css stays visible.
+// Thin glass rim around the floating booking button. A small WebGL shader lets one soft glow travel slowly
+// around the edge. Without WebGL the plain rim in stijl.css stays visible.
 {
   const a = document.getElementById('boek'), c = a.querySelector('canvas');
   const gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const FRAG = `precision highp float;
 uniform vec2 size; uniform float dpr, rim, time;
-float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-// One period of the reflection: a wide soft band, then a thin sharp one
-float light(float x){ x = fract(x);
-  return .8 * smoothstep(.08, .3, x) * (1. - smoothstep(.36, .46, x)) + smoothstep(.6, .64, x) * (1. - smoothstep(.68, .74, x)); }
+const float PI = 3.14159265;
+// Distance along the edge, clockwise from the top left, as a part of one lap (0 to 1)
+float lap(vec2 p, float r, float l){
+  float s;
+  if (p.x > l) s = 2. * l + r * atan(p.x - l, p.y);
+  else if (p.x < -l) s = 4. * l + PI * r + r * atan(-l - p.x, -p.y);
+  else s = p.y > 0. ? p.x + l : 3. * l + PI * r - p.x;
+  return s / (4. * l + 2. * PI * r);
+}
+float glow(float s, float at, float w){ float d = abs(fract(s - at + .5) - .5) / w; return exp(-d * d); }
 void main(){
   vec2 p = gl_FragCoord.xy / dpr - size / 2.;
-  float r = size.y / 2.;
-  float d = length(vec2(max(abs(p.x) - size.x / 2. + r, 0.), p.y)) - r;   // distance to the pill, negative inside
-  float shape = smoothstep(.5, -.5, d);
-  float n = clamp(-d / rim, 0., 1.);                                      // 0 at the outer edge, 1 at the pink
-  float bend = (n - .5) * (n - .5);
-  float x = (p.x + p.y * 1.3) / 120. + bend * .9 + .55 * noise(p / 46. + vec2(time * .22, -time * .16)) - time * .16;
-  // Red and blue refract a little differently: the coloured fringe of glass
-  vec3 l = vec3(light(x + .016), light(x), light(x - .012));
-  vec3 deep = mix(vec3(.50, .15, .24), vec3(.80, .42, .50), n);
-  vec3 col = mix(deep, vec3(1., .965, .95), l);
-  float edge = smoothstep(.22, 0., n);
-  col = mix(col, vec3(1., .93, .92), edge * .55);
-  float al = shape * mix(.8, 1., max(l.g, edge));
+  float r = size.y / 2., l = size.x / 2. - r;
+  float d = length(vec2(max(abs(p.x) - l, 0.), p.y)) - r;   // distance to the pill, negative inside
+  float n = clamp(-d / rim, 0., 1.);                        // 0 at the outer edge, 1 at the pink
+  float s = lap(p, r, l), at = time / 8.;                   // one lap in 8 seconds
+  // One glow with a faint echo on the other side; the inside of the glass runs slightly behind
+  float g = min(1., glow(s, at - n * .012, .1) + .3 * glow(s, at + .5, .08));
+  vec3 col = mix(vec3(.85, .56, .62), vec3(1., .96, .94), g);
+  float al = smoothstep(.5, -.5, d) * mix(.7, 1., g);
+  // Past the rim only the glow shines a few pixels into the pink, so it also shows on a cream background
+  float inside = smoothstep(rim - .5, rim + .5, -d);
+  al = mix(al, .5 * g * exp((d + rim) / 3.5), inside);
   gl_FragColor = vec4(col * al, al);
 }`;
   const start = () => {
@@ -68,8 +70,8 @@ void main(){
     calm.addEventListener('change', run);
     c.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); a.classList.remove('gl'); });
     // The light speeds up under a finger or mouse
-    a.addEventListener('pointerenter', () => { goal = 2.4; });
-    a.addEventListener('pointerdown', () => { goal = 5; });
+    a.addEventListener('pointerenter', () => { goal = 1.6; });
+    a.addEventListener('pointerdown', () => { goal = 2.5; });
     for (const e of ['pointerup', 'pointerleave', 'pointercancel']) a.addEventListener(e, () => { goal = 1; });
     a.classList.add('gl'); fit(); run();
   };
