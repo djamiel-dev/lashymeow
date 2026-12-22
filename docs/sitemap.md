@@ -32,7 +32,7 @@ De prijzen in titels en omschrijvingen moeten uit hetzelfde databestand komen al
 ## Volgorde van de home (ronde 5, voorstel)
 1. Header: menu, logo, NL/EN
 2. Kaartenstrook met de acht sets (foto, naam, prijs nieuwe set); knop "Prijs en uitleg" opent per set de prijzen en de boekknop; daaronder consult
-3. Zo boek je, in drie stappen (titel: "zo gepiept" + "Van klik tot knipper")
+3. Zo boek je, in drie stappen (titel: "zo gepiept" + "Boeken in een knipoog")
 4. Hoi, ik ben Emily, met de katten en de reviews van Ashley en Lisa
 5. Voor je komt: drie regels, link naar Info
 6. Waar en wanneer, WhatsApp, footer
