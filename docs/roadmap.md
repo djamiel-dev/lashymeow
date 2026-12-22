@@ -92,6 +92,7 @@ richting kiezen voor sfeer en layout.
 - [x] Feedback op ronde 4: te creatief en te ingewikkeld; terug naar een logische opbouw. Katten en het menu met grote woorden gaan mee
 - [x] Ronde 5, één logische home in de stijl van moodboard 6, met een kaartenstrook van de acht sets als hero en per set prijs en uitleg: **https://claude.ai/artifact/Csh9dpJgaeddbT8RvG5y9R** (bron: `docs/wireframes/`)
 - [x] Boekknop in ronde 5: zwevend blok doorschijnend roze glas dat de achtergrond vervormt (`docs/wireframes/knop.js`, SVG-filter, met matglas als terugval voor Safari/iPhone). Nog testen op een echte iPhone en Android
+- [ ] Kiezen uit vijf glazen boekknoppen (Helder, Kers, Lijst, Gel, Melk; bron: `docs/wireframes/knop-varianten.*`). Daarna de gekozen variant in ronde 5 zetten ⬅️
 - [ ] Feedback op ronde 5 ⬅️ (gebruiker, samen met Emily), daarna startprompt [`prompts/04c-gekozen-concept.md`](prompts/04c-gekozen-concept.md)
 - [ ] Laatste vragen aan Emily: onder "Uitleg" in ronde 3 (krullen en lengtes, stijlen die ze niet doet, plek die vrijkomt) en onder "Vragen aan Emily" in ronde 5
 - [ ] Home afmaken en Prijzen, Bijvullen en Info uitwerken, definitieve teksten in `docs/content/`, startprompts 5 en 6

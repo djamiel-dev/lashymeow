@@ -1,0 +1,47 @@
+/* Five looks for the booking button. Shared: a still glass body, a lit edge on two corners, text on top. */
+.kiezer{position:sticky;top:56px;z-index:29;background:var(--w);border-bottom:1px solid #3d2b2522;padding:8px 10px 9px;text-align:center}
+#kies{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#kies button{min-height:46px;border:1.5px solid #3d2b2540;border-radius:6px;font-size:14px;line-height:1.15;font-weight:600}
+#kies b{display:block;font-size:13px;font-weight:400;color:var(--m)}
+#kies [aria-pressed=true]{background:var(--z);border-color:var(--z);color:#fff}#kies [aria-pressed=true] b{color:var(--p)}
+#wat{font-size:14px;color:var(--m);margin-top:6px}
+
+.boek{background:var(--tint);border-radius:var(--r,10px);height:var(--h,64px);margin-top:calc(-12px - var(--h,64px));-webkit-backdrop-filter:blur(var(--mat,6px)) saturate(1.4);backdrop-filter:blur(var(--mat,6px)) saturate(1.4);box-shadow:var(--schaduw)}
+.boek:active{box-shadow:var(--schaduw)}
+.boek::before{inset:0;border-radius:inherit;filter:none;background:var(--licht,none);box-shadow:var(--diep,none)}
+.boek::after{inset:0;padding:var(--lijn,1.5px);background:var(--rand);box-shadow:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.boek-in{text-shadow:none}
+
+/* 1 Helder: clear, a hint of pink, dark text */
+.boek[data-v="1"]{--tint:#ffc9d19e;--mat:4px;color:#3a1720;
+  --licht:radial-gradient(70% 60% at 50% 50%,#ffe9ea85,#ffe9ea00);
+  --diep:inset 0 0 10px 1px #ffffff73,inset 0 -6px 10px -6px #d0647a80,inset 0 7px 8px -6px #fff;
+  --rand:linear-gradient(172deg,#fff,#ffffff66 35%,#e39aa899 55%,#ffffff80 75%,#fff);
+  --schaduw:0 16px 26px -10px #8f3a4d66,0 3px 8px #3d2b2526}
+/* 2 Kers: even, deep and glossy */
+.boek[data-v="2"]{--tint:#ab2b4dcc;
+  --licht:linear-gradient(#ffffff57,#ffffff17 46%,#fff0 47%),linear-gradient(0deg,#ff9db04d,#ff9db000 38%);
+  --diep:inset 0 0 0 1px #7c12304d,inset 0 -3px 5px -2px #ffb9c5a6;
+  --rand:linear-gradient(172deg,#ffffffe6,#ffffff40 35%,#ffc2cc4d 65%,#ffffffb3);
+  --schaduw:0 16px 24px -10px #ab2b4d8c,0 4px 8px -2px #3d2b2559}
+/* 3 Lijst: a solid pink plate set in a frame of clear glass */
+.boek[data-v="3"]{--tint:#ffeeee2e;--h:74px;--r:12px;--mat:3px;
+  --diep:inset 0 0 6px #ffffff80;
+  --rand:linear-gradient(120deg,#fff,#ffffff73 30%,#ffffff59 60%,#fff);
+  --schaduw:0 16px 24px -12px #3d2b2573,0 3px 8px #3d2b2533}
+.boek[data-v="3"]::before{inset:0}
+.boek[data-v="3"] .boek-in{position:absolute;inset:8px;height:auto;padding:0 18px;border-radius:6px;background:linear-gradient(#c4566d,var(--k) 40%,#a94058);box-shadow:inset 0 1px 0 #ffffff80,inset 0 -1px 0 #7c24394d,0 1px 5px #5e152b66}
+/* 4 Gel: a soft dome, light gathers at the bottom */
+.boek[data-v="4"]{--tint:linear-gradient(#97214ad6,#b43a5cc7 50%,#e8839bb3);--r:18px;
+  --licht:radial-gradient(56% 34% at 50% 100%,#ffe0e0b3,#ffe0e000),radial-gradient(48% 20% at 50% 9%,#ffffffa6,#fff0);
+  --diep:inset 0 0 14px 2px #7d14384d,inset 0 -2px 3px #ffe3e3a6;
+  --rand:linear-gradient(#ffffff99,#ffffff26 40%,#ffe9e9d9);
+  --schaduw:0 18px 26px -8px #d85b7a80,0 4px 9px -3px #3d2b254d}
+/* 5 Melk: powder pink frosted glass, deep pink text */
+.boek[data-v="5"]{--tint:#fdd9dcdb;--mat:12px;color:#8f2540;
+  --licht:linear-gradient(#ffffff80,#fff0 45%);
+  --diep:inset 0 -8px 12px -8px #d9708680,inset 0 2px 3px #fff;
+  --rand:linear-gradient(#fff,#ffffffb3 50%,#f0aab6);
+  --schaduw:0 14px 24px -10px #b44a6073,0 2px 6px #3d2b2526}
+.boek[data-v="1"] .boek-in span+span{color:#3a1720}.boek[data-v="2"] .boek-in,.boek[data-v="4"] .boek-in{text-shadow:0 1px 2px #6d102e80}
