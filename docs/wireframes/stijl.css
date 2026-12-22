@@ -61,7 +61,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 /* sections */
 .nacht{position:relative;background:var(--z);color:var(--w);padding:56px var(--pad) 60px}
 /* A wink, top right: one eye open, one closed with lashes, drawn like the cats */
-.knipoog{position:absolute;top:50px;right:var(--pad);width:92px;fill:none;stroke:var(--p);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.knipoog .pupil{fill:var(--p);stroke:none}
+.knipoog{position:absolute;top:24px;right:var(--pad);width:92px;transform:rotate(-12deg);fill:none;stroke:var(--p);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.knipoog .pupil{fill:var(--p);stroke:none}
 .nacht .scr{color:var(--p);margin-bottom:6px}
 .nacht ol{margin-top:26px}
 .nacht li{position:relative;border-top:1px solid #6e5a51;padding:14px 0 20px 64px;color:#e6d6c9}
