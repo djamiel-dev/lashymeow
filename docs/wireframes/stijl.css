@@ -104,18 +104,17 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .soc{display:flex;gap:18px;margin:6px 0 8px}
 .voet .gap{color:#cdbcb0;border-color:#8a7268}
 
-/* booking button: floats above the page, with a thin rose gold rim (drawn by knop.js).
-   The action is the loudest thing on it; the price stays plain text. */
-.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:64px;margin:-76px 10px 12px;padding:2px;border-radius:10px;color:#fff;text-decoration:none;background:linear-gradient(100deg,#fff4eb,#99334d 22%,#f6cccc 40%,#fff4eb 58%,#99334d 78%,#f6cccc);
-  box-shadow:0 20px 28px -12px #b44a6099,0 8px 14px -6px #3d2b2559,0 1px 2px #3d2b2540;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
-.boek.gl{background:none;-webkit-backdrop-filter:blur(7px) saturate(1.5);backdrop-filter:blur(7px) saturate(1.5)}
-.boek canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
-/* The block of pink glass: dense in the middle, a lit bevel on top, light pooling at the bottom, clear sides */
-.boek-in{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px;border-radius:8px;white-space:nowrap;font-weight:700;font-size:19px;
-  background:linear-gradient(#ffd6d666,#ffd6d61f 17%,#ffd6d600 34%),radial-gradient(62% 40% at 50% 104%,#ffc9c9a6,#ffc9c900),linear-gradient(90deg,#f6b9c24d,#f6b9c200 9%,#f6b9c200 91%,#f6b9c24d),#b03f59e6;
-  box-shadow:inset 0 6px 7px -5px #fff0ee99,inset 0 -8px 9px -6px #ffc4c8a6,inset 0 0 12px #8f24404d}
-.boek-in span{position:relative;z-index:2;text-shadow:0 1px 1px #6d1c3373,0 3px 5px #6d1c3359}
-.boek-in span+span{font-weight:400;font-size:15px;color:#fff5f3;overflow:hidden;text-overflow:ellipsis}
+/* booking button: a still, see-through block of pink glass that floats above the page. Clear along the edges, denser in the
+   middle so the text stays readable. knop.js makes the page behind it bend at the edges where the browser can. */
+.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:64px;margin:-76px 10px 12px;border-radius:10px;color:#fff;text-decoration:none;
+  background:#b03f5a94;-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);
+  box-shadow:0 18px 26px -12px #b44a6080,0 6px 12px -6px #3d2b2559;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.boek::before{content:"";position:absolute;inset:9px 10px;border-radius:8px;filter:blur(8px);background:#a02f4a99}
+.boek::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(#ffd3da4d,#ffd3da00 26%),linear-gradient(0deg,#ffc9d133,#ffc9d100 28%);
+  box-shadow:inset 0 0 0 1px #ffffff59,inset 0 1.5px 1px #ffffffd9,inset 1.5px 0 1px -.5px #ffffff80,inset 0 -1.5px 1px #ffe4e4a6,inset 0 0 9px #ffffff33}
+.boek-in{position:relative;z-index:1;height:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 22px;white-space:nowrap;font-weight:700;font-size:19px;text-shadow:0 1px 2px #6d1c3380}
+.boek-in span+span{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis}
 .boek:active{transform:scale(.97);box-shadow:0 8px 16px -8px #3d2b2580}
 @container(max-width:350px){.boek-in{padding:0 18px;gap:8px;font-size:17px}.boek-in span+span{font-size:14px}}
 @media(hover:hover){.boek:hover:not(:active){transform:translateY(-2px)}}
