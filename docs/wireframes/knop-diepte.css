@@ -11,3 +11,5 @@
 .boek.diep::before,.boek.diep::after{display:none}
 .boek.diep #glas{display:block;position:absolute;left:-34px;top:-34px;width:calc(100% + 68px);height:calc(100% + 68px);pointer-events:none}
 .boek.diep .boek-in{padding-bottom:var(--op);text-shadow:0 1px 2px #5e142e99}
+/* The drawn shadow is wider than the page: cut it off at the sides, so the page cannot scroll sideways */
+.site{overflow-x:clip}
