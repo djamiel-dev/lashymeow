@@ -1,5 +1,5 @@
-// Thin glass rim around the floating booking button. A small WebGL shader lets one soft glow travel slowly
-// around the edge. Without WebGL the plain rim in stijl.css stays visible.
+// Thin liquid metal rim around the floating booking button. A small WebGL shader draws a crisp
+// polished metal edge, with a few sharp glints that travel slowly around it. Without WebGL the plain rim in stijl.css stays visible.
 {
   const a = document.getElementById('boek'), c = a.querySelector('canvas');
   const gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
@@ -20,20 +20,24 @@ float lap(vec2 p, float r, vec2 b){
   else s = p.y > 0. ? p.x + b.x : 3. * b.x + 2. * b.y + 2. * c - p.x;
   return s / (4. * (b.x + b.y + c));
 }
-float glow(float s, float at, float w){ float d = abs(fract(s - at + .5) - .5) / w; return exp(-d * d); }
+// Polished metal along the edge: long calm gradients, broken by a few narrow dark folds
+float fold(float x, float w){ x = abs(fract(x) - .5); return smoothstep(w * .35, w, x); }
 void main(){
   vec2 p = gl_FragCoord.xy / dpr - size / 2.;
   vec2 b = size / 2. - r, q = abs(p) - b;
   float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; // distance to the edge, negative inside
   float n = clamp(-d / rim, 0., 1.);                        // 0 at the outer edge, 1 at the pink
-  float s = lap(p, r, b), at = time / 8.;                   // one lap in 8 seconds
-  // One glow with a faint echo on the other side; the inside of the glass runs slightly behind
-  float g = min(1., glow(s, at - n * .012, .1) + .3 * glow(s, at + .5, .08));
-  vec3 col = mix(vec3(.85, .56, .62), vec3(1., .96, .94), g);
-  float al = smoothstep(.5, -.5, d) * mix(.7, 1., g);
-  // Past the rim only the glow shines a few pixels into the pink, so it also shows on a cream background
-  float inside = smoothstep(rim - .5, rim + .5, -d);
-  al = mix(al, .5 * g * exp((d + rim) / 3.5), inside);
+  float s = lap(p, r, b), at = time / 14.;                  // one lap in 14 seconds
+  float x = s + .022 * sin(2. * PI * (s * 2. + time / 9.)) - at - n * .012;   // uneven pace, slightly slanted folds
+  float tone = .5 + .5 * sin(2. * PI * (x * 3. + .15));
+  vec3 metal = mix(vec3(.50, .27, .36), vec3(1., .985, .98), smoothstep(.0, .62, tone));
+  // Red and blue break at a slightly different spot: a sharp orange and blue glint on both sides of a fold
+  vec3 k = vec3(x - .0042, x, x + .0042);
+  vec3 f = vec3(fold(k.r, .016), fold(k.g, .016), fold(k.b, .016))
+         * vec3(fold(k.r + .37, .011), fold(k.g + .37, .011), fold(k.b + .37, .011));
+  f = mix(vec3(dot(f, vec3(.33))), f, .6);                  // soften the rainbow towards amber and steel blue
+  vec3 col = mix(vec3(.24, .08, .13), metal, f);
+  float al = smoothstep(.5, -.5, d) * (1. - smoothstep(rim - .4, rim + .4, -d));
   gl_FragColor = vec4(col * al, al);
 }`;
   const start = () => {
