@@ -104,14 +104,14 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .soc{display:flex;gap:18px;margin:6px 0 8px}
 .voet .gap{color:#cdbcb0;border-color:#8a7268}
 
-/* booking button: a still block of milky powder pink glass that floats above the page, with deep pink text.
+/* booking button: a still block of milky deep pink glass that floats above the page, with white text.
    knop.js makes the page behind it bend at the edges where the browser can. */
-.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:64px;margin:-76px 10px 12px;border-radius:10px;color:#8f2540;text-decoration:none;
-  background:#fdd9dcdb;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
-  box-shadow:0 14px 24px -10px #b44a6073,0 2px 6px #3d2b2526;transition:transform .2s;-webkit-tap-highlight-color:transparent}
-.boek::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#ffffff80,#fff0 45%);box-shadow:inset 0 -8px 12px -8px #d9708680,inset 0 2px 3px #fff}
+.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:64px;margin:-76px 10px 12px;border-radius:10px;color:#fff;text-decoration:none;
+  background:#a43650db;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  box-shadow:0 14px 24px -10px #b44a6099,0 2px 6px #3d2b2540;transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.boek::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#ffd9dd59,#ffd9dd00 36%);box-shadow:inset 0 -8px 12px -8px #ffb3bf99,inset 0 2px 3px #ffe3e6b3}
 /* Lit edge: a gradient that only shows in the 1.5px padding */
-.boek::after{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;background:linear-gradient(#fff,#ffffffb3 50%,#f0aab6);
+.boek::after{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;background:linear-gradient(#ffeef0e6,#ffd5db66 50%,#ffc4cdb3);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .boek-in{position:relative;z-index:1;height:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 22px;white-space:nowrap;font-weight:700;font-size:19px}
 .boek-in span+span{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis}
