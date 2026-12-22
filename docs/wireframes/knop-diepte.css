@@ -1,0 +1,13 @@
+/* Three attempts at real glass depth. "Nu" keeps the button from stijl.css untouched. */
+.kiezer{position:sticky;top:56px;z-index:29;background:var(--w);border-bottom:1px solid #3d2b2522;padding:8px 10px 9px;text-align:center}
+#kies{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#kies button{min-height:46px;border:1.5px solid #3d2b2540;border-radius:6px;font-size:14px;line-height:1.15;font-weight:600}
+#kies b{display:block;font-size:13px;font-weight:400;color:var(--m)}
+#kies [aria-pressed=true]{background:var(--z);border-color:var(--z);color:#fff}#kies [aria-pressed=true] b{color:var(--p)}
+#wat{font-size:14px;color:var(--m);margin-top:6px}
+#glas{display:none}
+/* The canvas draws everything: body, light and shadow */
+.boek.diep{height:68px;margin-top:-80px;border-radius:var(--r);background:none;box-shadow:none;-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4)}
+.boek.diep::before,.boek.diep::after{display:none}
+.boek.diep #glas{display:block;position:absolute;left:-34px;top:-34px;width:calc(100% + 68px);height:calc(100% + 68px);pointer-events:none}
+.boek.diep .boek-in{padding-bottom:var(--op);text-shadow:0 1px 2px #5e142e99}

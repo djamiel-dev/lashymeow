@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boekknop, drie keer glas</title>
+<meta name="claude:search" content="Drie pogingen om de zwevende roze boekknop van lashymeow op echt dik glas te laten lijken, live op de homepage. Met een balk onder de header wissel je tussen de huidige knop, Kern, Blok en Lens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Paytone+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="knop-diepte.css">
+</head>
+<body>
+<main class="site" id="site">
+  <header class="top">
+    <button class="burger" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <a class="logo" href="#top">lashymeow</a>
+    <div class="taal"><span aria-current="true">NL</span><button data-act="en" lang="en">EN</button></div>
+  </header>
+
+  <div class="kiezer"><div id="kies" role="group" aria-label="Variant van de boekknop"></div><p id="wat" aria-live="polite"></p></div>
+
+  <section class="hero" id="top">
+    <h1>Mooi in elke<br>oogopslag</h1>
+    <p class="sub">10 minuten lopen vanaf Tilburg Centraal.</p>
+    <div class="strook" id="strook" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Acht sets, van natuurlijk naar vol. Pijltjestoetsen om te bladeren."></div>
+    <div class="pijlen"><button data-act="vorige" aria-label="Vorige set">‹</button><span id="tel" aria-live="polite"></span><button data-act="volgende" aria-label="Volgende set">›</button></div>
+  </section>
+
+  <section class="nacht">
+    <svg class="knipoog" viewBox="0 0 120 56" aria-hidden="true"><path d="M8 30Q30 10 52 30Q30 48 8 30Z"/><circle cx="30" cy="30" r="6.5" class="pupil"/><path d="M16 22l-4-6M24 18l-2-7M33 17l1-7M42 20l3-6"/><path d="M68 28q22 16 44 0"/><path d="M72 33l-4 5M81 37l-2 6M90 38v6M99 37l2 6M108 33l4 5"/></svg>
+    <p class="scr">zo gepiept</p>
+    <h2>Boeken in<br>een knipoog</h2>
+    <ol>
+      <li><b>1</b><h3>Kies je set en een tijd</h3>Online, in mijn agenda op Setmore.</li>
+      <li><b>2</b><h3>Betaal €20 aan</h3>Dat gaat van de prijs af. De rest betaal je na afloop, het liefst contant.</li>
+      <li><b>3</b><h3>Je krijgt het adres</h3>Binnen 24 uur stuur ik je het adres in Tilburg.</li>
+    </ol>
+  </section>
+
+  <section class="twijfel">
+    <p class="scr">we komen er samen uit</p>
+    <h2>Weet je het nog niet?</h2>
+    <p>Geen probleem. Boek een consult, dan kijken we samen welke set bij jouw ogen past. Ik zet hem meteen, in dezelfde afspraak. Ook dan betaal je €20 aan.</p>
+    <a class="roze" id="consult" target="_blank" rel="noopener">Boek een consult</a>
+  </section>
+
+  <section class="hoi">
+    <h2>Hoi, ik ben Emily</h2>
+    <p>Ik zet wimpers bij mij thuis in Tilburg. Ik ontvang alleen jou, en ik haast me niet.</p>
+    <div class="kat" id="kat"></div>
+    <div class="reviews"><blockquote id="r1"></blockquote><blockquote id="r2"></blockquote><p class="ster">5,0 op Setmore</p></div>
+  </section>
+
+  <section class="regels">
+    <h2>Voor je komt</h2>
+    <ul>
+      <li><h3>Zonder oogmake-up</h3>Ook geen mascara of clusterlijm.</li>
+      <li><h3>Kom alleen</h3>Ik werk vanuit huis, dus ik ontvang alleen jou.</li>
+      <li><h3>Bijvullen binnen 3 weken</h3>Daarna reken ik een nieuwe set.</li>
+    </ul>
+    <button class="lnk" data-later="Info">Alle regels en aftercare</button>
+  </section>
+
+  <section class="waar">
+    <h2>Waar en wanneer</h2>
+    <p>Tilburg, zo'n 10 minuten lopen vanaf Centraal Station. Het precieze adres krijg je na je boeking.</p>
+    <ul id="uren"></ul>
+    <a class="wa" id="wa" target="_blank" rel="noopener">Stuur een WhatsApp</a>
+    <p class="tel">06 33016763</p>
+  </section>
+
+  <footer class="voet">
+    <p class="logo">lashymeow</p>
+    <p>Wimperextensions in Tilburg</p>
+    <p class="soc" id="soc"></p>
+    <p class="gap">KvK-nummer en privacyverklaring</p>
+  </footer>
+
+  <a class="boek" id="boek" target="_blank" rel="noopener"><canvas id="glas" aria-hidden="true"></canvas><span class="boek-in" id="boek-in"></span></a>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sh-h"></dialog>
+<div class="menu" id="menu" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<aside class="uitleg">
+  <h2>Drie keer dik glas</h2>
+  <p>Zelfde tint en witte tekst als nu, maar met echte diepte: spiegelingen in de rand, licht dat zich binnenin verzamelt en roze licht dat op de pagina valt. Niets beweegt uit zichzelf. In Chrome buigt de pagina achter het glas ook mee.</p>
+</aside>
+
+<script src="inhoud.js"></script>
+<script src="home.js"></script>
+<script src="knop-diepte.js"></script>
+</body>
+</html>
