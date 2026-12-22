@@ -91,7 +91,8 @@ richting kiezen voor sfeer en layout.
   5. Vanavond (voorpret): poster, kalender van 21 dagen, toegangskaartje. Voorkeur van Claude, met de ogenmuur uit 3 als manier om te kiezen
 - [x] Feedback op ronde 4: te creatief en te ingewikkeld; terug naar een logische opbouw. Katten en het menu met grote woorden gaan mee
 - [x] Ronde 5, één logische home in de stijl van moodboard 6, met een kaartenstrook van de acht sets als hero en per set prijs en uitleg: **https://claude.ai/artifact/Csh9dpJgaeddbT8RvG5y9R** (bron: `docs/wireframes/`)
-- [ ] Feedback op ronde 5 ⬅️ (gebruiker, samen met Emily), daarna startprompt [`prompts/04c-gekozen-concept.md`](prompts/04c-gekozen-concept.md)
+- [x] Eerste feedback op ronde 5 verwerkt (chat 21/22-12-2026, zelfde artifact): meer ruimte in de hero; donkerroze alleen op de boekknoppen, consultblok in zand; kaartjes met een rand van doorzichtig glas, 290 × 262, de naam in een glazen notch en onderaan alleen "Prijs en uitleg" (geen prijs); Emily's eigen foto's voor zes sets (originelen in `docs/fotos/emily/`); kop "Mooi in elke oogopslag" / "Beauty in Every Blink" met "10 minuten lopen vanaf Tilburg Centraal."; boekstappen heten "Boeken in een knipoog" met een getekende knipoog rechtsboven. Details in `decisions.md`
+- [ ] Rest van de feedback op ronde 5 ⬅️ (gebruiker, samen met Emily), daarna startprompt [`prompts/04c-gekozen-concept.md`](prompts/04c-gekozen-concept.md)
 - [ ] Laatste vragen aan Emily: onder "Uitleg" in ronde 3 (krullen en lengtes, stijlen die ze niet doet, plek die vrijkomt) en onder "Vragen aan Emily" in ronde 5
 - [ ] Home afmaken en Prijzen, Bijvullen en Info uitwerken, definitieve teksten in `docs/content/`, startprompts 5 en 6
 
