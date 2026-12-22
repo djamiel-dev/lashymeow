@@ -1,9 +1,9 @@
-// Pink glass booking button: the page behind it bends along the edges, like it does through a thick block of glass.
+// Milky pink glass booking button: the page behind it bends along the edges, like it does through a thick block of glass.
 // The bend is an SVG displacement map used as a backdrop filter. Only Chromium browsers can do that (Chrome, Edge,
 // Android and its in-app browsers); others, such as Safari on iPhone, keep the plain frosted glass from stijl.css.
 if (/Chrom(e|ium)\//.test(navigator.userAgent)) {
   const a = document.getElementById('boek');
-  const BEZEL = 22, BEND = 28;                 // width of the curved edge and the strongest shift, in px
+  const BEZEL = 12, BEND = 16;                 // width of the curved edge and the strongest shift, in px
   const NS = 'http://www.w3.org/2000/svg';
   const box = document.createElementNS(NS, 'svg');
   box.setAttribute('aria-hidden', 'true');
@@ -21,13 +21,13 @@ if (/Chrom(e|ium)\//.test(navigator.userAgent)) {
       const R = Math.max(r, 14), qx = Math.abs(px) - w / 2 + R, qy = Math.abs(py) - h / 2 + R;
       const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy);
       const depth = R - len - Math.min(Math.max(qx, qy), 0);
-      const t = Math.min(1, Math.max(0, 1 - depth / BEZEL)), k = t ** 2.4;   // round edge, flat top
+      const t = Math.min(1, Math.max(0, 1 - depth / BEZEL)), k = t ** 2;   // round edge, flat top
       let nx = 0, ny = 0;
       if (len > 0) { nx = ox / len; ny = oy / len; } else if (qx > qy) nx = 1; else ny = 1;
       const i = (y * w + x) * 4;
       im.data[i] = 127.5 - Math.sign(px) * nx * k * 127; im.data[i + 1] = 127.5 - Math.sign(py) * ny * k * 127;
       im.data[i + 2] = 128; im.data[i + 3] = 255;
-      const m = Math.min(1, Math.max(0, (depth - 7) / 9)); fr.data[i + 3] = 255 * m * m * (3 - 2 * m);
+      const m = Math.min(1, Math.max(0, (depth - 3) / 7)); fr.data[i + 3] = 255 * m * m * (3 - 2 * m);
     }
     const url = d => { g.putImageData(d, 0, 0); return c.toDataURL(); };
     return [url(im), url(fr)];
@@ -43,11 +43,11 @@ if (/Chrom(e|ium)\//.test(navigator.userAgent)) {
     const id = 'glas' + ++n;                   // a new id makes the browser pick up the new map
     box.innerHTML = `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
       ${img(shift, 'm')}${img(frost, 'f')}
-      <feGaussianBlur in="SourceGraphic" stdDeviation=".6" result="b"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation=".4" result="b"/>
       <feDisplacementMap in="b" in2="m" scale="${BEND * 2}" xChannelSelector="R" yChannelSelector="G" result="bent"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="8" edgeMode="duplicate"/><feComposite in2="f" operator="in" result="soft"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" edgeMode="duplicate"/><feComposite in2="f" operator="in" result="soft"/>
       <feMerge><feMergeNode in="bent"/><feMergeNode in="soft"/></feMerge></filter>`;
-    a.style.backdropFilter = `url(#${id}) saturate(1.3)`;
+    a.style.backdropFilter = `url(#${id}) saturate(1.25)`;
   };
   new ResizeObserver(fit).observe(a);
   fit();

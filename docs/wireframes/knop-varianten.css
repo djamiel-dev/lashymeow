@@ -11,7 +11,7 @@
 .boek::before{inset:0;border-radius:inherit;filter:none;background:var(--licht,none);box-shadow:var(--diep,none)}
 .boek::after{inset:0;padding:var(--lijn,1.5px);background:var(--rand);box-shadow:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.boek-in{text-shadow:none}
+.boek{color:#fff}
 
 /* 1 Helder: clear, a hint of pink, dark text */
 .boek[data-v="1"]{--tint:#ffc9d19e;--mat:4px;color:#3a1720;
