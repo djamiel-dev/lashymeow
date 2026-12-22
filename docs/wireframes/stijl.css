@@ -106,11 +106,11 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 
 /* booking button: floats above the page, with a thin glass rim and one travelling glow (drawn by knop.js).
    The action is the loudest thing on it; the price stays plain text. */
-.boek{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:block;height:62px;margin:-78px 16px 16px;padding:2px;border-radius:99px;color:#fff;text-decoration:none;background:#d98f9e;
+.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:62px;margin:-74px 10px 12px;padding:2px;border-radius:8px;color:#fff;text-decoration:none;background:#d98f9e;
   box-shadow:0 16px 26px -12px #3d2b2580,0 6px 12px -6px #3d2b2559;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 .boek.gl{background:none}
 .boek canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
-.boek-in{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 24px;border-radius:inherit;white-space:nowrap;background:var(--k);font-weight:700;font-size:19px}
+.boek-in{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px;border-radius:6px;white-space:nowrap;background:var(--k);font-weight:700;font-size:19px}
 .boek-in span+span{font-weight:400;font-size:15px;color:#fff0ee;overflow:hidden;text-overflow:ellipsis}
 .boek:active{transform:scale(.97);box-shadow:0 8px 16px -8px #3d2b2580}
 @container(max-width:350px){.boek-in{padding:0 18px;gap:8px;font-size:17px}.boek-in span+span{font-size:14px}}

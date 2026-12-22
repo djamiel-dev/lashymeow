@@ -5,23 +5,28 @@
   const gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const FRAG = `precision highp float;
-uniform vec2 size; uniform float dpr, rim, time;
+uniform vec2 size; uniform float dpr, rim, r, time;
 const float PI = 3.14159265;
 // Distance along the edge, clockwise from the top left, as a part of one lap (0 to 1)
-float lap(vec2 p, float r, float l){
-  float s;
-  if (p.x > l) s = 2. * l + r * atan(p.x - l, p.y);
-  else if (p.x < -l) s = 4. * l + PI * r + r * atan(-l - p.x, -p.y);
-  else s = p.y > 0. ? p.x + l : 3. * l + PI * r - p.x;
-  return s / (4. * l + 2. * PI * r);
+float lap(vec2 p, float r, vec2 b){
+  vec2 q = abs(p) - b; float c = PI * r / 2., s;           // b: half the straight sides, c: length of one corner
+  if (q.x > 0. && q.y > 0.) {
+    if (p.x > 0. && p.y > 0.) s = 2. * b.x + r * atan(q.x, q.y);
+    else if (p.x > 0.) s = 2. * b.x + 2. * b.y + c + r * atan(q.y, q.x);
+    else if (p.y < 0.) s = 4. * b.x + 2. * b.y + 2. * c + r * atan(q.x, q.y);
+    else s = 4. * b.x + 4. * b.y + 3. * c + r * atan(q.y, q.x);
+  }
+  else if (q.x > q.y) s = p.x > 0. ? 2. * b.x + c + b.y - p.y : 4. * b.x + 2. * b.y + 3. * c + p.y + b.y;
+  else s = p.y > 0. ? p.x + b.x : 3. * b.x + 2. * b.y + 2. * c - p.x;
+  return s / (4. * (b.x + b.y + c));
 }
 float glow(float s, float at, float w){ float d = abs(fract(s - at + .5) - .5) / w; return exp(-d * d); }
 void main(){
   vec2 p = gl_FragCoord.xy / dpr - size / 2.;
-  float r = size.y / 2., l = size.x / 2. - r;
-  float d = length(vec2(max(abs(p.x) - l, 0.), p.y)) - r;   // distance to the pill, negative inside
+  vec2 b = size / 2. - r, q = abs(p) - b;
+  float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; // distance to the edge, negative inside
   float n = clamp(-d / rim, 0., 1.);                        // 0 at the outer edge, 1 at the pink
-  float s = lap(p, r, l), at = time / 8.;                   // one lap in 8 seconds
+  float s = lap(p, r, b), at = time / 8.;                   // one lap in 8 seconds
   // One glow with a faint echo on the other side; the inside of the glass runs slightly behind
   float g = min(1., glow(s, at - n * .012, .1) + .3 * glow(s, at + .5, .08));
   vec3 col = mix(vec3(.85, .56, .62), vec3(1., .96, .94), g);
@@ -44,7 +49,7 @@ void main(){
     const p = gl.getAttribLocation(pr, 'p');
     gl.enableVertexAttribArray(p);
     gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-    const u = n => gl.getUniformLocation(pr, n), U = { size: u('size'), dpr: u('dpr'), rim: u('rim'), time: u('time') };
+    const u = n => gl.getUniformLocation(pr, n), U = { size: u('size'), dpr: u('dpr'), rim: u('rim'), r: u('r'), time: u('time') };
 
     let time = 4, last = 0, speed = 1, goal = 1, raf = 0;
     const draw = () => { gl.uniform1f(U.time, time); gl.drawArrays(gl.TRIANGLES, 0, 3); };
@@ -53,7 +58,8 @@ void main(){
       c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
       gl.viewport(0, 0, c.width, c.height);
       gl.uniform2f(U.size, w, h); gl.uniform1f(U.dpr, dpr);
-      gl.uniform1f(U.rim, parseFloat(getComputedStyle(a).paddingTop));
+      const css = getComputedStyle(a);
+      gl.uniform1f(U.rim, parseFloat(css.paddingTop)); gl.uniform1f(U.r, parseFloat(css.borderTopLeftRadius));
       draw();
     };
     // About 30 frames a second is enough for this pace and saves battery
