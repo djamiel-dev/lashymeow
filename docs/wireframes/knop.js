@@ -1,4 +1,4 @@
-// Thin liquid metal rim around the floating booking button. A small WebGL shader draws a crisp
+// Thin rose gold rim around the floating booking button. A small WebGL shader draws a crisp
 // polished metal edge, with a few sharp glints that travel slowly around it. Without WebGL the plain rim in stijl.css stays visible.
 {
   const a = document.getElementById('boek'), c = a.querySelector('canvas');
@@ -30,13 +30,16 @@ void main(){
   float s = lap(p, r, b), at = time / 14.;                  // one lap in 14 seconds
   float x = s + .022 * sin(2. * PI * (s * 2. + time / 9.)) - at - n * .012;   // uneven pace, slightly slanted folds
   float tone = .5 + .5 * sin(2. * PI * (x * 3. + .15));
-  vec3 metal = mix(vec3(.50, .27, .36), vec3(1., .985, .98), smoothstep(.0, .62, tone));
-  // Red and blue break at a slightly different spot: a sharp orange and blue glint on both sides of a fold
+  // Rose gold from the site's own colours: deep pink, powder pink, cream
+  vec3 metal = mix(vec3(.60, .20, .30), vec3(.965, .80, .80), smoothstep(0., .45, tone));
+  metal = mix(metal, vec3(1., .955, .92), smoothstep(.45, .9, tone));
+  // The two sides of a fold catch the light differently: apricot on one side, bright pink on the other
   vec3 k = vec3(x - .0042, x, x + .0042);
   vec3 f = vec3(fold(k.r, .016), fold(k.g, .016), fold(k.b, .016))
          * vec3(fold(k.r + .37, .011), fold(k.g + .37, .011), fold(k.b + .37, .011));
-  f = mix(vec3(dot(f, vec3(.33))), f, .6);                  // soften the rainbow towards amber and steel blue
-  vec3 col = mix(vec3(.24, .08, .13), metal, f);
+  vec3 col = mix(vec3(.42, .11, .19), metal, f.g);
+  col = mix(col, vec3(1., .74, .56), .9 * max(f.r - f.b, 0.));
+  col = mix(col, vec3(.93, .47, .58), .9 * max(f.b - f.r, 0.));
   float al = smoothstep(.5, -.5, d) * (1. - smoothstep(rim - .4, rim + .4, -d));
   gl_FragColor = vec4(col * al, al);
 }`;
