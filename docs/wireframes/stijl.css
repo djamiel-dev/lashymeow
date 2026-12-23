@@ -35,27 +35,28 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .strook::-webkit-scrollbar{display:none}
 .kaart{flex:0 0 290px;height:262px;margin:0 -30px;scroll-snap-align:center;position:relative}
 /* Soft glass: the photo sits in a frosted pane with a rim of light and a sheen; no coloured line */
-.k{position:absolute;inset:0;display:block;padding:9px;border-radius:26px;background:#ffffff26;-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);box-shadow:inset 0 0 0 1px #ffffffd9,inset 0 2px 1px #fff,inset 0 -10px 18px -10px #ffffffb3,0 18px 28px -14px #3d2b2559,0 6px 12px -6px #3d2b2540;transition:box-shadow .2s}
+.k{position:absolute;inset:0;display:block;padding:9px;border-radius:26px;background:var(--w);box-shadow:0 18px 28px -14px #3d2b2559,0 6px 12px -6px #3d2b2540;transition:box-shadow .2s}
+/* The glass itself: a blurred copy of the card's own photo under a cream haze. No backdrop-filter: browsers skip it on these cards, and the next card would show through sharply */
+.gl{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.gl img{filter:blur(14px) saturate(1.5);scale:1.15}
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#faf4edc7;box-shadow:inset 0 0 0 1px #fff,inset 0 2px 1px #fff,inset 0 -10px 18px -10px #ffffffcc}
 /* Photo window is about as tall as the photos (the flattest, Custom lash set, is 272 × 244), so a photo fills it with hardly any cropping */
 .ft{position:absolute;inset:9px;border-radius:18px;overflow:hidden;background:var(--g);box-shadow:0 0 0 1px #3d2b2514}
+/* Middle card: home.js cuts both notches out of the photo, so rim and notches are one piece of glass */
+.mid .ft{clip-path:var(--vorm)}
 .ft>img{object-position:50% 0!important}
 .k::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
   background:linear-gradient(160deg,#ffffff8c 0%,#ffffff26 16%,#fff0 32%)}
-.mid .k{background:#ffffff40;box-shadow:inset 0 0 0 1px #fff,inset 0 2px 1px #fff,inset 0 -10px 18px -10px #ffffffcc,0 24px 36px -16px #3d2b2580,0 8px 16px -8px #3d2b2540}
+.mid .k{box-shadow:0 24px 36px -16px #3d2b2580,0 8px 16px -8px #3d2b2540}
 .mid{animation:jelly .55s ease-out}
 @keyframes jelly{30%{transform:scale(1.04,.96)}55%{transform:scale(.98,1.03)}80%{transform:scale(1.01,.99)}}
-/* Notch: the glass rim dips down into the photo at the top and carries the set name; concave corners lead it back into the rim */
-.k{--glas:#faf4ed}
-.notch{position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 64px);overflow:visible;padding:3px 16px 9px;border-radius:0 0 16px 16px;background:var(--glas);color:var(--z);font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap;box-shadow:0 1px 0 #ffffffb3}
-.notch::before,.notch::after{content:"";position:absolute;top:0;width:16px;height:16px}
-.notch::before{right:calc(100% - 1px);background:radial-gradient(circle at 0 100%,#0000 15.5px,var(--glas) 16px)}
-.notch::after{left:calc(100% - 1px);background:radial-gradient(circle at 100% 100%,#0000 15.5px,var(--glas) 16px)}
-/* Second notch, bottom right on the middle card: the rim comes up into the corner of the photo and carries the link to price and details */
-.info{position:absolute;z-index:2;right:8px;bottom:8px;display:none;align-items:center;gap:7px;padding:9px 11px 5px 15px;border-radius:16px 0 18px 0;background:var(--glas);color:var(--k);font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap}
-.mid .info{display:flex}
-.info::before,.info::after{content:"";position:absolute;width:16px;height:16px;background:radial-gradient(circle at 0 0,#0000 15.5px,var(--glas) 16px)}
-.info::before{right:calc(100% - 1px);bottom:0}
-.info::after{right:0;bottom:calc(100% - 1px)}
+/* Notches, on the middle card only (the names on the side cards would be cut off): just the text; the glass of the card shows through the cut-outs in the photo */
+.notch,.info{visibility:hidden;position:absolute;z-index:2;font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap}
+/* top left: the name, mirrored by the link at the bottom right */
+.notch{top:8px;left:8px;padding:5px 15px 9px 11px;color:var(--z)}
+/* bottom right, on the middle card: link to price and details, a shade deeper than --k to stay readable on the tinted glass */
+.info{right:8px;bottom:8px;display:flex;align-items:center;gap:7px;padding:9px 11px 5px 15px;color:#96364b}
+.mid .notch,.mid .info{visibility:visible}
 .info svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s}
 .kaart:hover .info svg,.kaart:active .info svg{translate:3px 0}
 .pijlen{display:flex;justify-content:center;align-items:center;gap:18px;color:var(--m)}
