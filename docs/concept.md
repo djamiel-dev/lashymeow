@@ -1,6 +1,6 @@
 # Concept
 
-Status (12-12-2026): **conceptfase inhoudelijk afgerond.** Vaste keuzes staan in [decisions.md](decisions.md);
+Status (23-12-2026): **ontwerp van de home klaar, volgende stap is bouwen** (stap 6 in de roadmap). Vaste keuzes staan in [decisions.md](decisions.md);
 dit document beschrijft het geheel. Wat hier als *voorstel* staat is nog niet besloten.
 
 ## Doel
@@ -67,7 +67,7 @@ Voorstel: optie 2 als start. Foto's bij het bouwen mee opslaan zodat de site sne
 
 ## Branding (richting besloten 20-12-2026)
 Warm en persoonlijk: cacaobruin, zand, crème en één roze voor de boekknop, foto's in kleur, Paytone One voor koppen, geen scroll-animaties: [moodboard 6](https://claude.ai/artifact/Ar5JEyQPGkANJYJ8kHmYM2). Logo-beeldmerk volgt later.
-Exacte kleuren, letters en logo volgen in stap 5. Hieronder het eerdere voorstel, **vervallen** voor de site:
+Kleuren, letters en afstanden staan vast in de home (`wireframes/stijl.css`). Het logo volgt in stap 5. Hieronder het eerdere voorstel, **vervallen** voor de site:
 
 Analyse en voorstel: [branding/README.md](branding/README.md). Huidige stijl is een startpunt, doel is meer
 consistentie (ook voor Instagram en Setmore). Kort: crème + donkerbruin + zacht roze, ruitpatroon als signatuur,

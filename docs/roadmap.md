@@ -6,20 +6,24 @@ Elke stap is een eigen chat met een startprompt in `docs/prompts/` (genummerd). 
 ## Overzicht
 
 ```
-3 Onderzoek & inspiratie
+3 Onderzoek & inspiratie ✅
         ↓
-4 Inhoud & wireframes  (sitemap, concept-teksten NL, klikbaar lo-fi prototype)
+4 Inhoud & wireframes ✅      (alleen de home in de nieuwe stijl)
         ↓
-5 Visueel ontwerp & brand kit   ∥   6 Techniek & opzet  (parallel, onafhankelijk)
-        ↓                              ↓
-7 Bouwen (meerdere chats: 7a, 7b, 7c)
+6 Techniek & home bouwen ⬅️   (keuzes, project, home op een testadres)
+        ↓
+7 Bouwen                     (7a Prijzen, Info en Bijvullen; 7b Engels; 7c koppelingen en SEO)
         ↓
 8 Testen & live
         ↓
 9 Overdracht & onderhoud
 
+Los ernaast: 5 brand kit (logo, Canva, Setmore-stijl)
 Doorlopend: eigenaar-spoor (foto's, logo, Setmore Pro, Google Bedrijfsprofiel, KvK, domein)
 ```
+
+**Volgorde aangepast op 23-12-2026:** het visuele ontwerp is op de home al gedaan en het prototype is al HTML en CSS. Daarom
+nu eerst de techniek, en de andere pagina's meteen in de echte site bouwen in plaats van eerst als prototype.
 
 ## Fase 0: Opzet ✅
 - [x] Projectmap, contextbestanden (CLAUDE.md, docs/), git
@@ -74,14 +78,14 @@ richting kiezen voor sfeer en layout.
 - **Tools:** browser (Claude in Chrome, mobiel formaat) voor het onderzoek; artifact voor het moodboard
   (link op de telefoon te openen).
 
-## Stap 4: Inhoud & wireframes ⏳ (chat 4, gestart 20-12-2026)
+## Stap 4: Inhoud & wireframes ✅ (20 t/m 23-12-2026, alleen de home; de rest is verplaatst naar stap 7)
 - [x] Ronde 1: Kiezer, Vraag maar, Lookbook (bron: `docs/wireframes/ronde-1/`). Vervangen: uitgegaan van manieren om info te tonen, niet van de bezoeker
 - [x] Customer journey Instagram → site → Setmore, met drempels → [`customer-journey.md`](customer-journey.md)
 - [x] Ronde 2, twee versies: Jouw set en Eerste keer (bron: `docs/wireframes/ronde-2/`)
 - [x] Antwoorden van Emily verwerkt → `business-info.md`, `policy.md`, `decisions.md`
 - [x] Ronde 3, één versie: **https://claude.ai/artifact/MUux8JSM7NDGCcAVe7NaQE** (bron: `docs/wireframes/ronde-3/`)
 - [x] Voorstel URL's, SEO-titels en sectievolgorde → [`sitemap.md`](sitemap.md)
-- [ ] Akkoord op twee voorstellen: knoptekst "Bekijk vrije tijden" in plaats van "Boek nu", en een aparte pagina Bijvullen
+- [x] Knoptekst "Bekijk vrije tijden" staat in de home. Akkoord op een aparte pagina Bijvullen is nog open → stap 7a
 - [x] Feedback op ronde 3: inhoud klopt, maar te veel op één pagina, visueel te zwak, te weinig gevoel, menu onduidelijk
 - [x] Ronde 4, vijf concepten voor de home (alleen home en menu): **https://claude.ai/artifact/UwcNzJ1ntmiesYozu33KXD** (bron: `docs/wireframes/ronde-4/`, prompt: [`prompts/04b-vijf-concepten.md`](prompts/04b-vijf-concepten.md))
   1. Al klaar (gemak): vergrendelscherm, meldingen, een dag die je verschuift
@@ -95,9 +99,9 @@ richting kiezen voor sfeer en layout.
 - [x] Gekozen uit vijf glazen boekknoppen (bron: `docs/wireframes/knop-varianten.*`, https://claude.ai/artifact/7AFQaKLKPBsD3GZZJidy3D): **5 Melk**, daarna donkerder gemaakt met witte tekst, staat in ronde 5
 - [x] Drie versies met meer glasdiepte (bron: `docs/wireframes/knop-diepte.*`, https://claude.ai/artifact/RPGjAUKXuWGvzQKrcZVTCL): **3 Lens** gekozen, zonder schaduw eronder, staat in ronde 5
 - [x] Consultblok: verspreide foto's met de vraag op een roze kaart; staat in ronde 5 (eerdere richtingen: `docs/wireframes/consult.*`)
-- [ ] Feedback op ronde 5 ⬅️ (gebruiker, samen met Emily), daarna startprompt [`prompts/04c-gekozen-concept.md`](prompts/04c-gekozen-concept.md)
-- [ ] Laatste vragen aan Emily: onder "Uitleg" in ronde 3 (krullen en lengtes, stijlen die ze niet doet, plek die vrijkomt) en onder "Vragen aan Emily" in ronde 5
-- [ ] Home afmaken en Prijzen, Bijvullen en Info uitwerken, definitieve teksten in `docs/content/`, startprompts 5 en 6
+- [x] Feedback van de gebruiker op ronde 5 verwerkt (21 t/m 23-12-2026): hero, boekstappen, consult, introductie van Emily, katten. De teksten van de home zijn voor de gebruiker in lijn
+- [ ] Emily leest de home na (niet blokkerend): vragen onder "Vragen aan Emily" in ronde 5, plus de vragen uit ronde 3 (krullen en lengtes, stijlen die ze niet doet, plek die vrijkomt)
+- Vervallen: `prompts/04c-gekozen-concept.md` (Prijzen, Bijvullen en Info als prototype). Die pagina's worden in stap 7a meteen gebouwd
 
 **Doel:** per pagina vastleggen wat er staat, in welke volgorde, met echte (concept)tekst. Content-first:
 wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
@@ -117,7 +121,8 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - **Afronden:** wireframes en NL-teksten akkoord (kleine tekstcorrecties mogen later); startprompts 5 en 6.
 - **Tools:** artifact (HTML-prototype), markdown in de repo voor teksten.
 
-## Stap 5: Visueel ontwerp & brand kit ⬜ (parallel aan 6)
+## Stap 5: Visueel ontwerp & brand kit ⬜ (los, houdt de site niet op)
+> De stijl van de site ligt vast in de home (`docs/wireframes/stijl.css`). Over: logo-beeldmerk, brand kit voor Canva en de Setmore-stijl. Losse mockups zijn niet meer nodig.
 **Doel:** één consistente huisstijl voor site, Instagram en Setmore.
 - **Input:** gekozen sfeerrichting, wireframes, branding-README, logo (origineel van eigenaar).
 - **Werk:**
@@ -135,26 +140,22 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - **Afronden:** stijl akkoord, tokens vastgelegd in `decisions.md`.
 - **Tools:** artifact (HTML stijlgids + mockups, dezelfde CSS-variabelen als de echte site); Canva-instructie in markdown.
 
-## Stap 6: Techniek & opzet ⬜ (parallel aan 5)
-**Doel:** techniekkeuzes vastleggen en een leeg project op een testadres live hebben.
-- **Input:** concept (techniekvoorstel), setmore.md, decisions.
-- **Werk:** de technische open beslissingen nemen (zie tabel), Behold/Instagram-feed proefdraaien,
-  Setmore-links per dienst uitzoeken (als Pro actief is), Astro-skelet met i18n en databestand voor prijzen,
-  GitHub-repo + hosting met automatische deploy naar testadres.
-- **Oplevering:** `docs/tech.md` (keuzes + waarom), werkend skelet in de repo op een testadres.
-- **Van de eigenaar:** Instagram-koppeling autoriseren (Behold), eventueel Setmore Pro-toegang.
-  **Van de gebruiker:** GitHub- en hostingaccount.
-- **Afronden:** keuzes in `decisions.md`, testadres in deze roadmap, startprompt 7a.
-- **Tools:** Claude Code (terminal), browser voor checks.
+## Stap 6: Techniek & home bouwen ⬅️
+**Doel:** de home draait als echte site op een testadres. Startprompt: [`prompts/06-techniek-en-home.md`](prompts/06-techniek-en-home.md).
+- **Werk:** framework en hosting kiezen, kiezen hoe Emily prijzen aanpast, project met `/nl/` en `/en/`, databestand voor prijzen,
+  gedeelde basis (header, menu, taalwissel, boekknop, footer), home overzetten uit `docs/wireframes/`.
+- **Oplevering:** testadres, `docs/tech.md`, startprompt 7a.
+- **Van de gebruiker:** akkoord op de keuzes, hostingaccount koppelen aan GitHub, home bekijken op een echte iPhone en Android
+  (vooral de glazen boekknop, ook in de browser van Instagram).
 
 ## Stap 7: Bouwen ⬜ (meerdere chats)
-- **7a Basis:** layout, header met taalwissel, vaste boekknop, footer, design tokens als CSS, taaldetectie.
-- **7b Pagina's:** Home, Stijlen & prijzen (uit databestand), Info & policy; EN-vertaling van de teksten.
-- **7c Koppelingen & SEO:** Instagram-feed (bij build, foto's lokaal), kaart, structured data
-  (BeautySalon), sitemap.xml, meta/OG-afbeeldingen, eventueel Setmore API voor prijzen.
+- **7a Pagina's:** Prijzen, Info en Bijvullen in de stijl van de home. Inhoud uit `docs/wireframes/ronde-3/` en `policy.md`.
+  Eerst kiezen: komt er een aparte pagina Bijvullen?
+- **7b Engels:** alle teksten vertalen, nadat Emily de Nederlandse heeft nagelezen.
+- **7c Koppelingen & SEO:** Instagram-feed (bij build, foto's lokaal), kaart, structured data (BeautySalon), sitemap.xml,
+  meta/OG-afbeeldingen, privacyverklaring, eventueel Setmore API voor prijzen.
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
-- **Van de eigenaar:** foto per stijl (originelen), EN-teksten globaal checken.
-- **Tools:** Claude Code; browser (in-app/Chrome) op 375px voor visuele checks.
+- **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
 
 ## Stap 8: Testen & live ⬜
 - Testen op echte telefoons (iPhone + Android), **vooral in de Instagram in-app browser** (taaldetectie,
@@ -175,10 +176,10 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker regelt dit met haar.
 - [ ] Policyteksten *Aanbetaling* en *Locatie* nalezen
 - [ ] Logo als origineel bestand (SVG of transparante PNG) — nodig in stap 5
-- [ ] Foto's: één vaste foto per stijl, originele bestanden — nodig in stap 7b. De wireframes gebruiken nu schermafbeeldingen van haar Setmore-pagina; van Anime lashes is er nog geen zekere foto
+- [ ] Foto's: 9 ontvangen op 21-12-2026 (originelen in `docs/fotos/emily/`, metadata verwijderd). In de home: Mega classics, Wet set, Anime lashes (foto 5), Custom lash set, Butterfly set en Light volume (foto 9). **Nog nodig: One by one en Volume** (nu nog de Setmore-foto). Open: hoort foto 4 bij Anime lashes? Foto 8 is Light volume met wispy accenten, bruikbaar bij die extra
 - [ ] Krullen en lengtes doorgeven, en omschrijvingen van Volume en Butterfly set controleren — nodig in stap 4
 - [ ] Naam van de set in het bijschrift van elke Instagram-post (scheelt "welke set is dit?")
-- [ ] Straatnaam van de openbare Setmore-pagina halen
+- [ ] **Eerst doen:** straatnaam van de openbare Setmore-pagina halen (het is haar huisadres)
 - [ ] Setmore Pro activeren + Stripe koppelen — nodig in stap 6 (links per dienst, API) en 8
 - [ ] KvK-inschrijving: is die er? (KvK-nummer hoort op de site, zie open beslissingen)
 - [ ] Google Bedrijfsprofiel **bestaat al** (zie `business-info.md`): checken of zij er beheerder van is, categorie specifieker maken, reviews laten vragen (Setmore Pro kan dat). Website-knop later naar de nieuwe site
@@ -187,17 +188,17 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 ## Open beslissingen en wanneer we ze nemen
 | Beslissing | Stap | Opmerking |
 |---|---|---|
-| Toon en teksten | 4 | Nog niets goedgekeurd; toon persoonlijk en knus |
-| Sectievolgorde home, URL's/slugs NL en EN | 4 | |
+| Teksten van de home | 7b | Gebruiker akkoord op hoofdlijnen (23-12-2026); Emily leest ze nog na |
+| URL's/slugs NL en EN, aparte pagina Bijvullen | 6/7a | Voorstel in `sitemap.md` |
 | Bron reviews (Setmore-screenshots, handmatig, later Google) | 4 | |
-| Juridische footer: KvK-nummer, privacyverklaring | 4 | KvK-nummer is wettelijk verplicht op een zakelijke site als ze ingeschreven is |
+| Juridische footer: KvK-nummer, privacyverklaring | 7c | KvK-nummer is wettelijk verplicht op een zakelijke site als ze ingeschreven is |
 | Exacte kleuren, fonts, logo-gebruik | 5 | Richting besloten: moodboard 6, Paytone One |
 | Logo-beeldmerk (idee: kat met wimpers op de letters) | 5 | Bewust uitgesteld, nu alleen de naam |
 | Framework: Astro of alternatief | 6 | Voorstel Astro |
-| Instagram-feed: Behold vs officiële API | 6 | Voorstel Behold; gratis limieten checken |
+| Instagram-feed: Behold vs officiële API | 7c | Voorstel Behold; gratis limieten checken |
 | **Prijzen zonder code bijhouden** zolang/als de Setmore API niet werkt | 6 | Databestand in de repo is niet "zonder code". Opties: Setmore API, simpele CMS-laag (bijv. Pages CMS/Decap), of jij past het aan op haar verzoek |
-| Kaart: zonder cookies (OpenStreetMap/statische kaart) of Google Maps embed | 6 | Google Maps-embed zet cookies → cookiebanner nodig |
-| Analytics: geen, of cookieloos (Cloudflare Web Analytics/Plausible) | 6 | |
+| Kaart: zonder cookies (OpenStreetMap/statische kaart) of Google Maps embed | 7c | Google Maps-embed zet cookies → cookiebanner nodig |
+| Analytics: geen, of cookieloos (Cloudflare Web Analytics/Plausible) | 7c | |
 | Boeken per dienst: deeplink-formaat Setmore | 6/8 | Gevonden en getest zonder Pro, zie `setmore.md`. Nog kiezen: wat als een link ooit niet meer werkt |
 | Hosting: Netlify of Cloudflare Pages (DNS van lashymeow.com daarheen) of Hostinger zelf | 6 | Geplande rebuilds nodig (feed, prijzen). Domein is besloten. Hostinger-pakket opzeggen als het niet meer nodig is |
 | Oude URL's van de WordPress-site (`/policy/`, `/faq/`, `/booking/`) doorsturen naar de nieuwe pagina's | 8 | Google toont nu nog oude info (o.a. €15-aanbetaling); doorsturen en Search Console laten herindexeren |

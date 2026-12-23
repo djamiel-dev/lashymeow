@@ -1,3 +1,5 @@
+> **Vervallen op 23-12-2026.** Vervangen door [`06-techniek-en-home.md`](06-techniek-en-home.md): we bouwen nu meteen de echte site.
+
 We gaan verder met de website voor lashymeow: **stap 4, de home afmaken en de andere pagina's uitwerken**.
 
 **Feedback op ronde 5 van mij en Emily:** [vul in, ook haar antwoorden op de vragen onder "Vragen aan Emily"]

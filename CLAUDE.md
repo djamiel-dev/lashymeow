@@ -21,6 +21,7 @@ Instagram-bezoekers overtuigen met info, prijzen, foto's en een makkelijke boekk
 - **Locatie vindbaar** op de site.
 
 ## Bronnen
+- Goedgekeurd ontwerp van de home (basis voor de echte site): [docs/wireframes/](docs/wireframes/), originele foto's in `docs/fotos/emily/`
 - Bedrijfsgegevens, diensten, prijzen, openingstijden: [docs/business-info.md](docs/business-info.md)
 - Policy, aftercare, boekinstructie (moet volledig op de site): [docs/policy.md](docs/policy.md)
 - Huidige stijl en brandingvoorstel: [docs/branding/README.md](docs/branding/README.md)
