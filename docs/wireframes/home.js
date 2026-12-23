@@ -112,7 +112,19 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   // Fill the rest of the page
-  $('consult').href = slot(CONSULT);
+
+  // Consult block: draw one of three cards. The question mark is drawn first and leads to the consult.
+  const trek = [...['light', 'one'].map(id => STYLES.find(s => s.id === id)), null];
+  $('trek').innerHTML = trek.map(s => `<button>${s ? `<img src="foto/${s.id}.jpg" alt="" style="object-position:50% ${s.y}%">` : '<i aria-hidden="true">?</i>'}<span>${s ? s.name : 'Geen idee'}</span></button>`).join('');
+  const pak = n => {
+    const s = trek[n];
+    [...$('trek').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    $('trek-t').textContent = s ? `${s.d.replace(/\[\[|\]\]/g, '')} €${s.set[1]}.` : 'Boek een consult. We kiezen samen, en ik zet je set meteen.';
+    $('consult').textContent = s ? `Boek ${s.name.toLowerCase()}` : 'Boek een consult';
+    $('consult').href = slot(s ? s.ids.set : CONSULT);
+  };
+  $('trek').onclick = e => { const b = e.target.closest('button'); if (b) pak([...$('trek').children].indexOf(b)); };
+  pak(2);
   $('r1').innerHTML = REVIEWS.ashley; $('r2').innerHTML = REVIEWS.lisa;
   $('uren').innerHTML = HOURS.map(([d, t]) => `<li${t === 'gesloten' ? ' class="nee"' : ''}><span>${d}</span><span>${t.replace('–', ' tot ')}</span></li>`).join('');
   $('wa').href = WA; $('soc').innerHTML = social();

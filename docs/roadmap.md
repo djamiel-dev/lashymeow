@@ -94,7 +94,7 @@ richting kiezen voor sfeer en layout.
 - [x] Boekknop in ronde 5: zwevend stuk dieproze glas dat de achtergrond vervormt (`docs/wireframes/knop.js`: getekend met WebGL, met langzaam verschuivend licht, plus SVG-filter voor de vervorming). Nog testen op een echte iPhone en Android
 - [x] Gekozen uit vijf glazen boekknoppen (bron: `docs/wireframes/knop-varianten.*`, https://claude.ai/artifact/7AFQaKLKPBsD3GZZJidy3D): **5 Melk**, daarna donkerder gemaakt met witte tekst, staat in ronde 5
 - [x] Drie versies met meer glasdiepte (bron: `docs/wireframes/knop-diepte.*`, https://claude.ai/artifact/RPGjAUKXuWGvzQKrcZVTCL): **3 Lens** gekozen, zonder schaduw eronder, staat in ronde 5
-- [x] Consultblok: **Vraagteken** gekozen uit drie richtingen (bron: `docs/wireframes/consult.*`, https://claude.ai/artifact/7Vzp2fURBRiPqshpT8zKWQ), staat in ronde 5
+- [x] Consultblok: drie kaarten waar je er een van trekt, met "?" voor het consult; staat in ronde 5 (eerdere richtingen: `docs/wireframes/consult.*`)
 - [ ] Feedback op ronde 5 ⬅️ (gebruiker, samen met Emily), daarna startprompt [`prompts/04c-gekozen-concept.md`](prompts/04c-gekozen-concept.md)
 - [ ] Laatste vragen aan Emily: onder "Uitleg" in ronde 3 (krullen en lengtes, stijlen die ze niet doet, plek die vrijkomt) en onder "Vragen aan Emily" in ronde 5
 - [ ] Home afmaken en Prijzen, Bijvullen en Info uitwerken, definitieve teksten in `docs/content/`, startprompts 5 en 6

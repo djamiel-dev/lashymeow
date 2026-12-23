@@ -68,13 +68,20 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .nacht li b{position:absolute;left:0;top:8px;font:400 40px/1 "Paytone One",sans-serif;color:var(--p)}
 .nacht h3{color:var(--w)}
 
-/* the question mark is part of the heading; its dot is a photo */
-.twijfel{position:relative;overflow:hidden;padding:52px var(--pad) 56px;background:var(--p)}
-.twijfel svg{position:absolute;top:46px;right:4px;width:45%;max-width:230px}
-.twijfel path{fill:none;stroke:var(--z);stroke-width:50;stroke-linecap:round}
-.twijfel h2{position:relative;font-size:clamp(40px,14.4cqw,64px)}
-.twijfel p{margin-top:74px;font-size:18px;line-height:1.45;text-wrap:balance}
+/* consult: a hand of three cards, the drawn one comes up straight */
+.twijfel{padding:52px var(--pad) 56px;background:var(--g);overflow-x:clip}
+.trek{display:flex;justify-content:center;max-width:400px;margin:40px auto 30px}
+.trek button{flex:0 0 37%;padding:7px 7px 0;border-radius:10px;background:var(--w);box-shadow:0 6px 16px #3d2b2533,0 0 0 1px #3d2b251a;transform-origin:50% 100%;transition:transform .25s,box-shadow .25s}
+.trek button+button{margin-left:-7%}
+.trek button:nth-child(1){transform:rotate(-7deg)}.trek button:nth-child(3){transform:rotate(7deg)}
+.trek [aria-pressed=true]{position:relative;z-index:1;box-shadow:0 14px 26px #3d2b2547,0 0 0 2.5px var(--z)}
+.trek button:nth-child(1)[aria-pressed=true]{transform:translateY(-14px) rotate(-3deg)}.trek button:nth-child(2)[aria-pressed=true]{transform:translateY(-14px)}.trek button:nth-child(3)[aria-pressed=true]{transform:translateY(-14px) rotate(3deg)}
+.trek img,.trek i{display:grid;place-content:center;width:100%;height:auto;aspect-ratio:1/1.2;border-radius:5px}
+.trek i{background:var(--p);font:400 92px/1 "Paytone One",sans-serif}
+.trek span{display:block;padding:7px 0 9px;font-weight:700;font-size:clamp(11.5px,3.6cqw,14px);white-space:nowrap;line-height:1.2}
+.twijfel p{min-height:2.9em;font-size:18px;line-height:1.45;text-wrap:balance}
 .twijfel .roze{background:var(--z)}
+@media(prefers-reduced-motion:reduce){.trek button{transition:none}}
 .hoi{padding:56px var(--pad)}
 .hoi>p{margin:16px 0 24px;font-size:18px;line-height:1.45}
 .kat{background:var(--g);border-radius:10px;padding:20px 18px 18px;overflow:hidden}
