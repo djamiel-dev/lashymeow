@@ -14,16 +14,13 @@
   // Hero: a strip of cards. Native horizontal scroll with snapping; the cards tilt by their distance from the middle.
   strook.innerHTML = SETS.map((s, i) => `<button class="kaart" data-act="kaart" data-i="${i}" aria-label="${s.name}, nieuwe set €${s.set[1]}"><span class="k"><span class="gl">${foto(s)}</span><span class="ft">${foto(s)}</span><span class="notch" aria-hidden="true">${s.name}</span><span class="info" aria-hidden="true">Prijs en uitleg<svg viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span></button>`).join('');
   const cards = [...strook.children];
-  // Cut the notches out of each photo, sized to their text: the name at the top, and on the middle card the link at the bottom right
+  // Cut the notches out of each photo, sized to their text: the name at the top left and the link at the bottom right. Shown on the middle card only
   const cut = () => cards.forEach(c => {
     const f = c.querySelector('.ft'), n = c.querySelector('.notch'), i = c.querySelector('.info');
     const W = f.offsetWidth, H = f.offsetHeight, R = 18, q = 16;
-    const nw = n.offsetWidth, nh = n.offsetHeight - 1, l = (W - nw) / 2, e = l + nw, x = W + 1 - i.offsetWidth, y = H + 1 - i.offsetHeight;
+    const nw = n.offsetWidth - 1, nh = n.offsetHeight - 1, x = W + 1 - i.offsetWidth, y = H + 1 - i.offsetHeight;
     const a = (r, dx, dy, s = 1) => `a${r} ${r} 0 0 ${s} ${dx} ${dy}`;
-    const top = `M0 ${R}${a(R, R, -R)}H${l - q}${a(q, q, q)}V${nh - q}${a(q, q, q, 0)}H${e - q}${a(q, q, -q, 0)}V${q}${a(q, q, -q)}H${W - R}${a(R, R, R)}`;
-    const end = `H${R}${a(R, -R, -R)}Z`;
-    f.style.setProperty('--vorm', `path("${top}V${H - R}${a(R, -R, R)}${end}")`);
-    f.style.setProperty('--vorm-mid', `path("${top}V${y - q}${a(q, -q, q)}H${x + q}${a(q, -q, q, 0)}V${H - q}${a(q, -q, q)}${end}")`);
+    f.style.setProperty('--vorm', `path("M0 ${nh + q}${a(q, q, -q)}H${nw - q}${a(q, q, -q, 0)}V${q}${a(q, q, -q)}H${W - R}${a(R, R, R)}V${y - q}${a(q, -q, q)}H${x + q}${a(q, -q, q, 0)}V${H - q}${a(q, -q, q)}H${R}${a(R, -R, -R)}Z")`);
   });
   cut(); document.fonts?.ready.then(cut);
   const tilt = () => {
