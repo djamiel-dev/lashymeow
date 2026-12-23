@@ -158,7 +158,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 ## Stap 8: Testen & live ⬜
 - Testen op echte telefoons (iPhone + Android), **vooral in de Instagram in-app browser** (taaldetectie,
   Setmore-link, Stripe-betaling), Lighthouse/toegankelijkheid, alle boeklinks.
-- Setmore Pro afronden: Stripe, deposit, booking form met policy-akkoord, huisstijl, branding uit, NL-taal.
+- Setmore Pro afronden: Stripe, deposit (met uitleg vóór het betalen: €20, gaat van de prijs af, krijg je niet terug; de homepage noemt dit niet), booking form met policy-akkoord, huisstijl, branding uit, NL-taal.
 - Oude WordPress-site uit, domein lashymeow.com koppelen, Google Bedrijfsprofiel (servicegebied, adres verborgen) + Reserve with Google,
   Search Console, link in Instagram-bio, prijslijst-story vervangen.
 - **Afronden:** site live op eigen domein; checklist in `docs/launch.md` afgevinkt.
