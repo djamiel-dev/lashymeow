@@ -43,6 +43,8 @@ story bijwerken of vervangen door een link naar de prijzenpagina van de site. Te
 Policy staat apart in [policy.md](policy.md).
 
 ## Diensten en prijzen
+> Stand 12-12-2026. De site gebruikt `src/data/services.json`; dat bestand is actueler zodra Emily prijzen aanpast.
+
 Nieuwe set / Bijvullen week 1, 2, 3 (duur, prijs)
 
 | Stijl | Nieuwe set | Bijv. wk 1 | Bijv. wk 2 | Bijv. wk 3 |

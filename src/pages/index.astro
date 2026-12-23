@@ -1,0 +1,34 @@
+---
+// "/": sends visitors on to their language. An earlier choice wins; otherwise English for a phone in English, Dutch for all others.
+import '../styles/tokens.css';
+import { url } from '../lib/routes';
+import { LIVE } from '../lib/site';
+const to = { nl: url('nl', 'home'), en: url('en', 'home') };
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>lashymeow</title>
+    {!LIVE && <meta name="robots" content="noindex, nofollow">}
+    {LIVE && <link rel="canonical" href={new URL('/', Astro.site).href}>}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script is:inline define:vars={{ to }}>
+      let lang;
+      try { lang = localStorage.getItem('lang'); } catch {}
+      if (!to[lang]) lang = /^en\b/i.test(navigator.language || '') ? 'en' : 'nl';
+      location.replace(to[lang] + location.search + location.hash);
+    </script>
+    <style>
+      body { margin: 0; min-height: 100svh; display: grid; place-content: center; gap: 12px; text-align: center; background: var(--cream); color: var(--cocoa); font: 18px/1.5 system-ui, sans-serif; }
+      a { color: inherit; display: block; padding: 10px; }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <a href={to.nl} lang="nl">lashymeow in het Nederlands</a>
+      <a href={to.en} lang="en">lashymeow in English</a>
+    </noscript>
+  </body>
+</html>

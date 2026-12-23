@@ -1,0 +1,24 @@
+---
+// Unknown address. One page for both languages, because the host cannot know which one the visitor wanted.
+import { url } from '../lib/routes';
+import '../styles/tokens.css';
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagina niet gevonden | lashymeow</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <style>
+      body { margin: 0; min-height: 100svh; display: grid; place-content: center; gap: 28px; padding: 18px; text-align: center; background: var(--cream); color: var(--cocoa); font: 18px/1.5 system-ui, sans-serif; }
+      p { margin: 0; }
+      a { color: inherit; display: inline-block; padding: 8px; font-weight: 700; text-underline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <p>Deze pagina bestaat niet.<br><a href={url('nl', 'home')}>Naar de home</a></p>
+    <p lang="en">This page does not exist.<br><a href={url('en', 'home')}>Go to the home page</a></p>
+  </body>
+</html>

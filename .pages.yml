@@ -1,0 +1,71 @@
+# Pages CMS (app.pagescms.org): the form in which Emily changes prices and durations without code.
+# Saving commits src/data/services.json to the branch, after which the host builds the site again.
+# Names, ids and Setmore links are fixed here: a mistake there would break the booking buttons.
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      update: "Update prices and durations (via Pages CMS)"
+
+components:
+  treatment:
+    type: object
+    fields:
+      - name: price
+        label: Prijs in euro
+        type: number
+        required: true
+        options: { min: 1, max: 250 }
+      - name: minutes
+        label: Duur in minuten
+        description: "2 uur = 120, 2 uur en een kwartier = 135, 2,5 uur = 150"
+        type: number
+        required: true
+        options: { min: 5, max: 360 }
+
+content:
+  - name: prices
+    label: Prijzen en tijden
+    type: file
+    path: src/data/services.json
+    operations: false
+    fields:
+      - name: sets
+        label: Sets
+        description: "**Pas een prijs of tijd altijd ook aan in Setmore.** Klanten boeken en betalen daar. Na het opslaan staat de wijziging na een paar minuten op de site."
+        type: object
+        list:
+          min: 8
+          max: 8
+          collapsible: { collapsed: true, summary: "{name}: €{new.price}" }
+        fields:
+          - { name: id, type: string, hidden: true }
+          - { name: name, label: Set, type: string, readonly: true }
+          - { name: new, label: Nieuwe set, component: treatment, required: true }
+          - { name: week1, label: "Bijvullen, binnen 1 week (laat leeg als je dit niet aanbiedt)", component: treatment }
+          - { name: week2, label: "Bijvullen, week 2", component: treatment, required: true }
+          - { name: week3, label: "Bijvullen, week 3", component: treatment, required: true }
+          # Setmore ids of these four, kept apart so that "binnen 1 week" can really be emptied
+          - name: setmore
+            type: object
+            hidden: true
+            fields:
+              - { name: new, type: string }
+              - { name: week1, type: string }
+              - { name: week2, type: string }
+              - { name: week3, type: string }
+      - name: extras
+        label: Extra's
+        description: "Prijs 0 betekent gratis. Deze staan nog niet op de site; ze komen op de pagina Prijzen."
+        type: object
+        list:
+          min: 7
+          max: 7
+          collapsible: { collapsed: true, summary: "{name}: €{price}" }
+        fields:
+          - { name: id, type: string, hidden: true }
+          - { name: name, label: Extra, type: string, readonly: true }
+          - { name: price, label: Prijs in euro, type: number, required: true, options: { min: 0, max: 250 } }
+          - { name: minutes, label: Duur in minuten, type: number, required: true, options: { min: 5, max: 360 } }
+          - { name: setmore, type: string, hidden: true }

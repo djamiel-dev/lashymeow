@@ -1,0 +1,23 @@
+---
+// Consult: her sets as loose photos on a table, under a card of pink glass with the question.
+import type { Home } from '../../i18n';
+import { bookingUrl, extra } from '../../lib/services';
+import { rich } from '../../lib/text';
+import SetPhoto from '../SetPhoto.astro';
+
+interface Props { t: Home }
+const t = Astro.props.t.consult;
+// [id, left %, top %, width %, turn]; later ones lie on top
+const TABLE: [string, number, number, number, number][] = [
+  ['volume', 40, -5, 19, 4], ['custom', 8, -2, 27, -8], ['light', 63, -5, 30, 7], ['mega', 2, 39, 20, 6],
+  ['anime', 78, 40, 19, -7], ['one', 13, 64, 28, -5], ['butterfly', 63, 67, 23, 8], ['wet', 43, 78, 17, -3],
+];
+---
+<section class="twijfel">
+  <div class="tafel">
+    {TABLE.map(([id, x, y, w, turn]) => <SetPhoto id={id} box={[Math.round(w * 4.3), Math.round(w * 4.3 * 1.08)]} style={`left:${x}%;top:${y}%;width:${w}%;rotate:${turn}deg`} />)}
+    <h2 set:html={rich(t.title)} />
+  </div>
+  <p>{t.text}</p>
+  <a class="roze" href={bookingUrl(extra('consult').setmore)} target="_blank" rel="noopener">{t.book}</a>
+</section>

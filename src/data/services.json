@@ -1,0 +1,222 @@
+{
+  "sets": [
+    {
+      "id": "one",
+      "name": "One by one",
+      "new": {
+        "price": 45,
+        "minutes": 135
+      },
+      "week2": {
+        "price": 25,
+        "minutes": 105
+      },
+      "week3": {
+        "price": 30,
+        "minutes": 120
+      },
+      "setmore": {
+        "new": "c2b39fe6-7159-4a3c-bf19-3e73713fcc9a",
+        "week2": "9ab7ac30-59c5-4f7a-bd58-ca76d820db84",
+        "week3": "06586766-af2e-4780-955a-355346f3672d"
+      }
+    },
+    {
+      "id": "mega",
+      "name": "Mega classics",
+      "new": {
+        "price": 45,
+        "minutes": 150
+      },
+      "week2": {
+        "price": 25,
+        "minutes": 120
+      },
+      "week3": {
+        "price": 30,
+        "minutes": 120
+      },
+      "setmore": {
+        "new": "4edaa84b-3540-4fc0-a489-002854d03993",
+        "week2": "f6096357-cdb4-488d-b12c-cc21ac1784ac",
+        "week3": "51aefdef-3e7e-4312-9d35-51bb354d6a38"
+      }
+    },
+    {
+      "id": "wet",
+      "name": "Wet set",
+      "new": {
+        "price": 50,
+        "minutes": 135
+      },
+      "week2": {
+        "price": 30,
+        "minutes": 105
+      },
+      "week3": {
+        "price": 35,
+        "minutes": 120
+      },
+      "setmore": {
+        "new": "09894b49-1dfe-465f-a395-973a3855d0b7",
+        "week2": "b534fee7-b7d5-4ce6-9a15-29734034a3f3",
+        "week3": "607a6a3b-1e88-4bf8-9617-02d07449c79c"
+      }
+    },
+    {
+      "id": "anime",
+      "name": "Anime lashes",
+      "new": {
+        "price": 45,
+        "minutes": 150
+      },
+      "week1": {
+        "price": 20,
+        "minutes": 100
+      },
+      "week2": {
+        "price": 25,
+        "minutes": 120
+      },
+      "week3": {
+        "price": 30,
+        "minutes": 150
+      },
+      "setmore": {
+        "new": "1b4dfd2b-f118-4d7b-977b-ee874e3b2ee5",
+        "week1": "0c3fdc46-b465-48db-b798-4ac142627140",
+        "week2": "ce22b08a-e479-48f2-8baa-9e842a5adeab",
+        "week3": "3b4a0db2-c021-4383-97b6-6bdf27e63047"
+      }
+    },
+    {
+      "id": "custom",
+      "name": "Custom lash set",
+      "new": {
+        "price": 60,
+        "minutes": 135
+      },
+      "week2": {
+        "price": 35,
+        "minutes": 120
+      },
+      "week3": {
+        "price": 40,
+        "minutes": 120
+      },
+      "setmore": {
+        "new": "9b354b96-fa4e-4196-8764-97a1da7cdb65",
+        "week2": "5f4fd440-6dec-4ec1-baf7-e00bb2e786bc",
+        "week3": "85d79cd8-533a-47c4-b999-612f16fecf2b"
+      }
+    },
+    {
+      "id": "butterfly",
+      "name": "Butterfly set",
+      "new": {
+        "price": 60,
+        "minutes": 135
+      },
+      "week2": {
+        "price": 35,
+        "minutes": 105
+      },
+      "week3": {
+        "price": 40,
+        "minutes": 120
+      },
+      "setmore": {
+        "new": "bfb938cd-86aa-48fc-bba2-90ba24d1e730",
+        "week2": "1ae6c66a-e487-4911-b48c-d18b9e9887be",
+        "week3": "e7672aa0-41ca-4a76-8234-1576d4d7f55a"
+      }
+    },
+    {
+      "id": "light",
+      "name": "Light volume",
+      "new": {
+        "price": 50,
+        "minutes": 135
+      },
+      "week2": {
+        "price": 30,
+        "minutes": 105
+      },
+      "week3": {
+        "price": 35,
+        "minutes": 120
+      },
+      "setmore": {
+        "new": "8305524b-8afd-4972-9480-6c511622d9f4",
+        "week2": "ff3208e5-c8cb-491f-bf83-dc174e6969c1",
+        "week3": "5cf6c89e-b4b0-4526-b1c1-0d89cd112e26"
+      }
+    },
+    {
+      "id": "volume",
+      "name": "Volume",
+      "new": {
+        "price": 60,
+        "minutes": 150
+      },
+      "week2": {
+        "price": 35,
+        "minutes": 120
+      },
+      "week3": {
+        "price": 40,
+        "minutes": 150
+      },
+      "setmore": {
+        "new": "a36ac2ec-c4ca-4095-a7b8-b33b1cce4caf",
+        "week2": "7c1a72f4-743a-459d-bdf5-6d3c65309252",
+        "week3": "acb194f6-e943-4777-aef3-5d2a43bea67a"
+      }
+    }
+  ],
+  "extras": [
+    {
+      "id": "consult",
+      "name": "Consult",
+      "price": 0,
+      "minutes": 150,
+      "setmore": "96e30266-0de5-4f14-9a92-d8687bd48ca4"
+    },
+    {
+      "id": "wispy",
+      "name": "Wispy / spikes accenten",
+      "price": 5,
+      "minutes": 5
+    },
+    {
+      "id": "remove-new",
+      "name": "Verwijderen + nieuwe set",
+      "price": 5,
+      "minutes": 15
+    },
+    {
+      "id": "remove",
+      "name": "Alleen verwijderen",
+      "price": 15,
+      "minutes": 30
+    },
+    {
+      "id": "patch-test",
+      "name": "Patch test",
+      "price": 15,
+      "minutes": 20
+    },
+    {
+      "id": "brown",
+      "name": "Bruine wimpers",
+      "price": 5,
+      "minutes": 5
+    },
+    {
+      "id": "colour",
+      "name": "Gekleurde wimpers",
+      "price": 5,
+      "minutes": 5
+    }
+  ]
+}

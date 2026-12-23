@@ -10,9 +10,9 @@ Elke stap is een eigen chat met een startprompt in `docs/prompts/` (genummerd). 
         ↓
 4 Inhoud & wireframes ✅      (alleen de home in de nieuwe stijl)
         ↓
-6 Techniek & home bouwen ⬅️   (keuzes, project, home op een testadres)
+6 Techniek & home bouwen ⏳   (home is gebouwd; testadres nog koppelen)
         ↓
-7 Bouwen                     (7a Prijzen, Info en Bijvullen; 7b Engels; 7c koppelingen en SEO)
+7 Bouwen ⬅️                  (7a Prijzen, Info en Bijvullen; 7b Engels; 7c koppelingen en SEO)
         ↓
 8 Testen & live
         ↓
@@ -140,16 +140,20 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - **Afronden:** stijl akkoord, tokens vastgelegd in `decisions.md`.
 - **Tools:** artifact (HTML stijlgids + mockups, dezelfde CSS-variabelen als de echte site); Canva-instructie in markdown.
 
-## Stap 6: Techniek & home bouwen ⬅️
-**Doel:** de home draait als echte site op een testadres. Startprompt: [`prompts/06-techniek-en-home.md`](prompts/06-techniek-en-home.md).
-- **Werk:** framework en hosting kiezen, kiezen hoe Emily prijzen aanpast, project met `/nl/` en `/en/`, databestand voor prijzen,
-  gedeelde basis (header, menu, taalwissel, boekknop, footer), home overzetten uit `docs/wireframes/`.
-- **Oplevering:** testadres, `docs/tech.md`, startprompt 7a.
-- **Van de gebruiker:** akkoord op de keuzes, hostingaccount koppelen aan GitHub, home bekijken op een echte iPhone en Android
-  (vooral de glazen boekknop, ook in de browser van Instagram).
+## Stap 6: Techniek & home bouwen ⏳ (23-12-2026)
+**Doel:** de home draait als echte site op een testadres. Startprompt: [`prompts/06-techniek-en-home.md`](prompts/06-techniek-en-home.md). Uitleg: [`tech.md`](tech.md).
+- [x] Keuzes: Astro, Cloudflare als testadres (later Hostinger), Pages CMS voor de prijzen → `decisions.md`
+- [x] Project met `/nl/` en `/en/`, één databestand voor prijzen, teksten per taal, gedeelde basis
+- [x] Home overgezet en met screenshots vergeleken met het prototype
+- [x] Prijsformulier voor Emily (`.pages.yml`), gecontroleerd met de code van Pages CMS
+- [x] Startprompt 7a → [`prompts/07-paginas.md`](prompts/07-paginas.md)
+- [ ] **Gebruiker:** repo op GitHub op privé zetten (Settings > General > Danger Zone): er staan privégegevens van Emily in, ook in de geschiedenis
+- [ ] **Gebruiker:** Cloudflare koppelen, stappen in `tech.md`. **Testadres:** *nog invullen*
+- [ ] **Gebruiker:** Pages CMS koppelen en Emily uitnodigen, stappen in `tech.md`
+- [ ] **Gebruiker:** home bekijken op een echte iPhone en Android, vooral de glazen boekknop, ook in de browser van Instagram
 
-## Stap 7: Bouwen ⬜ (meerdere chats)
-- **7a Pagina's:** Prijzen, Info en Bijvullen in de stijl van de home. Inhoud uit `docs/wireframes/ronde-3/` en `policy.md`.
+## Stap 7: Bouwen ⬅️ (meerdere chats)
+- **7a Pagina's** (startprompt: [`prompts/07-paginas.md`](prompts/07-paginas.md)): Prijzen, Info en Bijvullen in de stijl van de home. Inhoud uit `docs/wireframes/ronde-3/` en `policy.md`.
   Eerst kiezen: komt er een aparte pagina Bijvullen?
 - **7b Engels:** alle teksten vertalen, nadat Emily de Nederlandse heeft nagelezen.
 - **7c Koppelingen & SEO:** Instagram-feed (bij build, foto's lokaal), kaart, structured data (BeautySalon), sitemap.xml,
@@ -189,18 +193,17 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 | Beslissing | Stap | Opmerking |
 |---|---|---|
 | Teksten van de home | 7b | Gebruiker akkoord op hoofdlijnen (23-12-2026); Emily leest ze nog na |
-| URL's/slugs NL en EN, aparte pagina Bijvullen | 6/7a | Voorstel in `sitemap.md` |
+| Aparte pagina Bijvullen, en de adressen van Prijzen, Bijvullen en Info | 7a | Voorstel in `sitemap.md`, zo klaargezet in `src/lib/routes.ts` |
 | Bron reviews (Setmore-screenshots, handmatig, later Google) | 4 | |
 | Juridische footer: KvK-nummer, privacyverklaring | 7c | KvK-nummer is wettelijk verplicht op een zakelijke site als ze ingeschreven is |
 | Exacte kleuren, fonts, logo-gebruik | 5 | Richting besloten: moodboard 6, Paytone One |
 | Logo-beeldmerk (idee: kat met wimpers op de letters) | 5 | Bewust uitgesteld, nu alleen de naam |
-| Framework: Astro of alternatief | 6 | Voorstel Astro |
 | Instagram-feed: Behold vs officiële API | 7c | Voorstel Behold; gratis limieten checken |
-| **Prijzen zonder code bijhouden** zolang/als de Setmore API niet werkt | 6 | Databestand in de repo is niet "zonder code". Opties: Setmore API, simpele CMS-laag (bijv. Pages CMS/Decap), of jij past het aan op haar verzoek |
 | Kaart: zonder cookies (OpenStreetMap/statische kaart) of Google Maps embed | 7c | Google Maps-embed zet cookies → cookiebanner nodig |
 | Analytics: geen, of cookieloos (Cloudflare Web Analytics/Plausible) | 7c | |
 | Boeken per dienst: deeplink-formaat Setmore | 6/8 | Gevonden en getest zonder Pro, zie `setmore.md`. Nog kiezen: wat als een link ooit niet meer werkt |
-| Hosting: Netlify of Cloudflare Pages (DNS van lashymeow.com daarheen) of Hostinger zelf | 6 | Geplande rebuilds nodig (feed, prijzen). Domein is besloten. Hostinger-pakket opzeggen als het niet meer nodig is |
+| Overzetten naar Hostinger: welk pakket heeft Emily, en toegang tot het account | 8 | Hosting is besloten; werkwijze staat in `tech.md`. Geplande rebuilds (feed, prijzen) kunnen via GitHub Actions |
+| Hoe ziet de site eruit op een computer? Nu een kolom van 430px in het midden | 7/8 | Ontworpen voor de telefoon; niet apart ontworpen voor brede schermen |
 | Oude URL's van de WordPress-site (`/policy/`, `/faq/`, `/booking/`) doorsturen naar de nieuwe pagina's | 8 | Google toont nu nog oude info (o.a. €15-aanbetaling); doorsturen en Search Console laten herindexeren |
 
 ## Werkwijze tussen chats

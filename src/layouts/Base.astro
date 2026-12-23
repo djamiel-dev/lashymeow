@@ -1,0 +1,59 @@
+---
+// Shared frame of every page: head, header with menu and language switch, footer and booking button.
+import { Font } from 'astro:assets';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/frame.css';
+import BookButton from '../components/BookButton.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Menu from '../components/Menu.astro';
+import { LANGS, url, type Lang, type Page } from '../lib/routes';
+import { LIVE } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  title: string;
+  description?: string;
+  /** The page has real content in every language, so search engines may link the versions together */
+  translated?: boolean;
+  /** Placeholder: never in search engines, not even on the live site */
+  placeholder?: boolean;
+}
+const { lang, page, title, description, translated = false, placeholder = false } = Astro.props;
+const abs = (path: string) => new URL(path, Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    {description && <meta name="description" content={description}>}
+    {(!LIVE || placeholder) && <meta name="robots" content="noindex, nofollow">}
+    {LIVE && !placeholder && <link rel="canonical" href={abs(url(lang, page))}>}
+    {LIVE && translated && LANGS.map(l => <link rel="alternate" hreflang={l} href={abs(url(l, page))}>)}
+    {LIVE && translated && <link rel="alternate" hreflang="x-default" href={abs('/')}>}
+    <meta name="theme-color" content="#f8f0e7">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <Font cssVariable="--font-head" preload />
+    <Font cssVariable="--font-text" preload />
+    <Font cssVariable="--font-script" />
+  </head>
+  <body>
+    <div class="site" id="top">
+      <Header lang={lang} page={page} />
+      <main><slot /></main>
+      <Footer lang={lang} />
+      <BookButton lang={lang} />
+    </div>
+    <slot name="overlay" />
+    <Menu lang={lang} page={page} />
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+      import '../scripts/frame.js';
+      import '../scripts/glass.js';
+    </script>
+  </body>
+</html>

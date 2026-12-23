@@ -1,0 +1,61 @@
+---
+// The home page. Text comes from src/i18n/<lang>/home.json, facts from src/data.
+import '../../styles/home.css';
+import business from '../../data/business.json';
+import { common, type Home } from '../../i18n';
+import type { Lang } from '../../lib/routes';
+import { fill, rich } from '../../lib/text';
+import PageLink from '../PageLink.astro';
+import Cats from './Cats.astro';
+import Consult from './Consult.astro';
+import Strip from './Strip.astro';
+
+interface Props { lang: Lang; t: Home }
+const { lang, t } = Astro.props;
+const { days, hours } = common[lang];
+---
+<Strip t={t} />
+
+<section class="nacht">
+  <svg class="knipoog" viewBox="0 0 120 56" aria-hidden="true"><path d="M8 30Q30 10 52 30Q30 48 8 30Z"/><circle cx="30" cy="30" r="6.5" class="pupil"/><path d="M16 22l-4-6M24 18l-2-7M33 17l1-7M42 20l3-6"/><path d="M68 28q22 16 44 0"/><path d="M72 33l-4 5M81 37l-2 6M90 38v6M99 37l2 6M108 33l4 5"/></svg>
+  <p class="scr">{t.steps.script}</p>
+  <h2 set:html={rich(t.steps.title)} />
+  <ol>{t.steps.list.map((s, i) => <li><b>{i + 1}</b><h3>{s.title}</h3>{s.text}</li>)}</ol>
+</section>
+
+<Consult t={t} />
+
+<section class="hoi">
+  <h2>{t.emily.title}</h2>
+  <p class="motto">{t.emily.motto}</p>
+  <p>{t.emily.text}</p>
+  <p class="scr">{t.emily.script}</p>
+  <ul class="merk">{t.emily.list.map(x => <li>{x}</li>)}</ul>
+  <Cats t={t} />
+  <div class="reviews">
+    {t.reviews.list.map(r => <blockquote><span lang={r.lang === lang ? undefined : r.lang}>{r.quote}</span><cite>{r.by}</cite></blockquote>)}
+    <p class="ster">{t.reviews.score}</p>
+  </div>
+</section>
+
+<section class="regels">
+  <h2>{t.rules.title}</h2>
+  <ul>{t.rules.list.map(r => <li><h3>{r.title}</h3>{r.text}</li>)}</ul>
+  <PageLink lang={lang} to="info" class="lnk">{t.rules.all}</PageLink>
+</section>
+
+<section class="waar">
+  <h2>{t.where.title}</h2>
+  <p>{t.where.text}</p>
+  <ul>
+    {business.hours.map(h => (
+      <li class:list={{ nee: !h.open }}><span>{days[h.day as keyof typeof days]}</span><span>{h.open ? fill(hours.open, { open: h.open, close: h.close! }) : hours.closed}</span></li>
+    ))}
+  </ul>
+  <a class="wa" href={business.whatsapp} target="_blank" rel="noopener">{t.where.whatsapp}</a>
+  <p class="tel">{business.phone}</p>
+</section>
+
+<script>
+  import '../../scripts/home.js';
+</script>

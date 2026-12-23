@@ -1,0 +1,26 @@
+---
+import Home from '../../components/home/Home.astro';
+import SetSheet from '../../components/home/SetSheet.astro';
+import Soon from '../../components/Soon.astro';
+import { home } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { langPaths } from '../../lib/routes';
+import { fromNew } from '../../lib/services';
+import { fill } from '../../lib/text';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = home[lang];
+const translated = Object.values(home).every(Boolean);
+---
+{t ? (
+  <Base lang={lang} page="home" translated={translated}
+    title={fill(t.meta.title, { price: fromNew })} description={fill(t.meta.description, { price: fromNew })}>
+    <Home lang={lang} t={t} />
+    <SetSheet slot="overlay" lang={lang} t={t} />
+  </Base>
+) : (
+  <Base lang={lang} page="home" title="lashymeow" placeholder>
+    <Soon page="home" />
+  </Base>
+)}

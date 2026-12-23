@@ -1,0 +1,13 @@
+---
+// Stand-in for a page that is not translated yet.
+import t from '../i18n/en/soon.json';
+import { url, type Page } from '../lib/routes';
+import { rich } from '../lib/text';
+
+interface Props { page: Page }
+---
+<section class="straks">
+  <h1 set:html={rich(t.title)} />
+  <p>{t.text}</p>
+  <a class="knop" href={url('nl', Astro.props.page)} hreflang="nl" data-lang="nl">{t.dutch}</a>
+</section>

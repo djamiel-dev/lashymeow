@@ -1,0 +1,13 @@
+---
+// The floating glass booking button. Goes to the general booking page; on the home, opening a set makes it point at that set.
+import { common } from '../i18n';
+import type { Lang } from '../lib/routes';
+import { bookingUrl } from '../lib/services';
+
+interface Props { lang: Lang }
+const t = common[Astro.props.lang].book;
+---
+<a class="boek" id="boek" href={bookingUrl()} target="_blank" rel="noopener">
+  <canvas id="glas" aria-hidden="true"></canvas>
+  <span class="boek-in"><span class="alle">{t.all}</span><span class="van" hidden>{t.picked}</span><span class="set" hidden></span></span>
+</a>

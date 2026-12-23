@@ -1,0 +1,22 @@
+/* Colours, letters and spacing: the one place to change them.
+   The three font variables (--font-head, --font-text, --font-script) are made by astro.config.mjs. */
+:root{
+  color-scheme:light;
+
+  --cocoa:#3d2b25;      /* text, dark sections, normal buttons */
+  --cream:#f8f0e7;      /* background */
+  --sand:#efe1d1;       /* second background */
+  --page:#e6d8c8;       /* next to the site on wide screens */
+  --taupe:#7a6259;      /* quiet text */
+  --powder:#f6d9d9;     /* powder pink: accents on cocoa */
+  --rose:#bf6878;       /* only the handwritten line in Emily's introduction */
+  --pink:#b44a60;       /* only buttons that go to Setmore, and the cats' lashes */
+  --cocoa-line:#6e5a51; /* lines on cocoa */
+  --cocoa-soft:#cdbcb0; /* quiet text on cocoa */
+
+  --pad:18px;                          /* left and right of the page */
+  --lucht:clamp(84px,12.5svh,112px);   /* above and below every section */
+  --blok:56px;                         /* between blocks within a section */
+  --kop:34px;                          /* between a heading and what follows */
+  --hoek:6px;                          /* corners of buttons and boxes */
+}

@@ -1,0 +1,19 @@
+{
+  "phone": "06 33016763",
+  "whatsapp": "https://wa.me/31633016763",
+  "instagram": "https://www.instagram.com/lashymeow/",
+  "tiktok": "https://www.tiktok.com/@lashym3ow",
+  "setmore": {
+    "page": "https://lashymeow.setmore.com/",
+    "staff": "b77843e3-bcdb-4662-857b-d654c7c3c63d"
+  },
+  "hours": [
+    { "day": "mon", "open": "19:30", "close": "22:00" },
+    { "day": "tue", "open": "10:00", "close": "22:00" },
+    { "day": "wed", "open": "19:30", "close": "22:00" },
+    { "day": "thu" },
+    { "day": "fri", "open": "19:30", "close": "22:00" },
+    { "day": "sat" },
+    { "day": "sun" }
+  ]
+}

@@ -1,0 +1,30 @@
+---
+// Full-screen menu: big words, only the pages, one line of contact.
+import business from '../data/business.json';
+import { common } from '../i18n';
+import { PAGES, url, type Lang, type Page } from '../lib/routes';
+import { fromNew, fromRefill } from '../lib/services';
+import { fill } from '../lib/text';
+import Social from './Social.astro';
+
+interface Props { lang: Lang; page: Page }
+const { lang, page } = Astro.props;
+const t = common[lang];
+const hints: Partial<Record<Page, string>> = {
+  prices: fill(t.hints.prices, { price: fromNew }),
+  refill: fill(t.hints.refill, { price: fromRefill }),
+  info: t.hints.info,
+};
+---
+<div class="menu" id="menu" hidden>
+  <button class="dicht licht" data-act="sluit" aria-label={t.menu.close}><i></i><i></i></button>
+  <nav aria-label={t.menu.label}>
+    {(Object.keys(PAGES) as Page[]).map(p => {
+      const name = t.pages[p], hint = hints[p];
+      if (p === page) return <a href="#top" data-act="sluit" aria-current="page"><b>{name}</b></a>;
+      if (PAGES[p].ready) return <a href={url(lang, p)}><b>{name}</b>{hint && <span class="scr">{hint}</span>}</a>;
+      return <button data-later={fill(t.later, { page: name })}><b>{name}</b>{hint && <span class="scr">{hint}</span>}</button>;
+    })}
+  </nav>
+  <p class="rij"><Social /><span>{business.phone}</span></p>
+</div>

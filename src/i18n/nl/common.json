@@ -1,0 +1,33 @@
+{
+  "menu": {
+    "open": "Menu",
+    "close": "Menu sluiten",
+    "label": "Pagina's"
+  },
+  "pages": { "home": "Home", "prices": "Prijzen", "refill": "Bijvullen", "info": "Info" },
+  "hints": { "prices": "vanaf €{price}", "refill": "vanaf €{price}", "info": "regels en aftercare" },
+  "later": "{page} volgt in de volgende stap.",
+  "book": { "all": "Bekijk vrije tijden", "picked": "Vrije tijden" },
+  "footer": {
+    "line": "Wimperextensions in Tilburg",
+    "missing": "{{KvK-nummer en privacyverklaring}}"
+  },
+  "duration": {
+    "0": "{h} uur",
+    "15": "{h} uur en een kwartier",
+    "30": "{h},5 uur",
+    "45": "{h} uur en drie kwartier",
+    "other": "{h} uur en {m} minuten",
+    "short": "{m} minuten"
+  },
+  "days": {
+    "mon": "Maandag",
+    "tue": "Dinsdag",
+    "wed": "Woensdag",
+    "thu": "Donderdag",
+    "fri": "Vrijdag",
+    "sat": "Zaterdag",
+    "sun": "Zondag"
+  },
+  "hours": { "open": "{open} tot {close}", "closed": "gesloten" }
+}

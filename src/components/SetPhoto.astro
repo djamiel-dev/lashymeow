@@ -1,0 +1,25 @@
+---
+// Photo of a set, cropped to the box it sits in (object-fit: cover).
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+
+interface Props {
+  id: string;
+  /** Size of the box in px on the widest layout (430px) */
+  box: [width: number, height: number];
+  /** The box grows with the screen (true), or always has this size */
+  fluid?: boolean;
+  alt?: string;
+  style?: string;
+  loading?: 'eager' | 'lazy';
+  priority?: 'high' | 'low' | 'auto';
+}
+const { id, box: [w, h], fluid = false, alt = '', style = '', loading = 'lazy', priority = 'auto' } = Astro.props;
+const { src, eye } = photo(id);
+// A photo wider than its box is drawn wider than the box, so it needs more pixels
+const drawn = Math.ceil(Math.max(w, (h * src.width) / src.height));
+const widths = [...new Set([1, 2, 3].map(x => Math.min(drawn * x, src.width)))];
+const sizes = fluid && drawn === w ? `(min-width: 430px) ${w}px, ${Math.ceil((w / 430) * 100)}vw` : `${drawn}px`;
+---
+<Image src={src} alt={alt} widths={widths} sizes={sizes} width={widths[0]} quality={70} loading={loading} decoding="auto" fetchpriority={priority}
+  draggable="false" style={`object-position:50% ${eye}%;${style}`} />

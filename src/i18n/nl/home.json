@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "title": "Wimperextensions in Tilburg vanaf €{price} | lashymeow",
+    "description": "Wimperextensions bij mij thuis in Tilburg, 10 minuten lopen vanaf Centraal Station. Acht stijlen, vanaf €{price}. Boek online."
+  },
+  "hero": {
+    "title": "Mooie ogen.\nNog mooiere wimpers.",
+    "sub": "10 minuten lopen vanaf Tilburg Centraal.",
+    "strip": "Acht sets, van natuurlijk naar vol. Pijltjestoetsen om te bladeren.",
+    "carousel": "carrousel",
+    "card": "{name}, nieuwe set €{price}, prijs en uitleg",
+    "previous": "Vorige set",
+    "next": "Volgende set",
+    "more": "Prijs en uitleg"
+  },
+  "sheet": {
+    "close": "Sluiten",
+    "count": "{n} van {total}, van natuurlijk naar vol",
+    "note": "Bijvullen kan tot 3 weken na je vorige afspraak. Je betaalt €20 aan bij het boeken.",
+    "book": "Bekijk vrije tijden voor {name}",
+    "previous": "‹ Vorige set",
+    "all": "Alle prijzen",
+    "next": "Volgende ›"
+  },
+  "steps": {
+    "script": "zo gepiept",
+    "title": "Boeken in\neen knipoog",
+    "list": [
+      { "title": "Kies je set en een tijd", "text": "Online, in mijn agenda op Setmore." },
+      { "title": "Je krijgt het adres", "text": "Binnen 24 uur stuur ik je het adres in Tilburg." },
+      { "title": "Ogen dicht, ik doe de rest", "text": "Jij ligt lekker, ik zet je wimpers." }
+    ]
+  },
+  "consult": {
+    "title": "Weet je\nhet nog\nniet?",
+    "text": "Dan kiezen we samen wat bij jouw ogen past. Je gaat meteen met je nieuwe set naar huis.",
+    "book": "Boek een consult"
+  },
+  "emily": {
+    "title": "Hoi, ik ben Emily",
+    "motto": "Ik doe het liever goed dan snel.",
+    "text": "Ik zet nu twee jaar wimpers, bij mij thuis in Tilburg. Een set is voor mij pas goed als hij mooi is, veilig is gezet en fijn zit.",
+    "script": "wat jij daarvan merkt",
+    "list": [
+      "Het doet geen pijn",
+      "Je wimpers plakken niet aan elkaar",
+      "Een set die je wimpers aankunnen"
+    ]
+  },
+  "cats": {
+    "here": "Er lopen hier ook 2 katten rond.",
+    "away": "Ze gaan naar een andere kamer.",
+    "allergy": "Allergisch? [[App me even voor je boekt.]]",
+    "send": "Liever zonder? Tik ze weg",
+    "call": "Toch gezellig? Roep ze terug"
+  },
+  "reviews": {
+    "list": [
+      { "lang": "nl", "quote": "“Fijne sfeer en er wordt echt de tijd genomen.”", "by": "Ashley, op Setmore" },
+      { "lang": "en", "quote": "“Listened to what I wanted, and the end result is great!!”", "by": "Lisa, op Setmore" }
+    ],
+    "score": "5,0 op Setmore"
+  },
+  "rules": {
+    "title": "Voor je komt",
+    "list": [
+      { "title": "Zonder oogmake-up", "text": "Ook geen mascara of clusterlijm." },
+      { "title": "Kom alleen", "text": "Ik werk vanuit huis, dus ik ontvang alleen jou." },
+      { "title": "Bijvullen binnen 3 weken", "text": "Daarna reken ik een nieuwe set." }
+    ],
+    "all": "Alle regels en aftercare"
+  },
+  "where": {
+    "title": "Waar en wanneer",
+    "text": "Tilburg, zo'n 10 minuten lopen vanaf Centraal Station. Het precieze adres krijg je na je boeking.",
+    "whatsapp": "Stuur een WhatsApp"
+  }
+}

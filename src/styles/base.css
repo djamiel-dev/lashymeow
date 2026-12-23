@@ -1,0 +1,35 @@
+/* Reset and type, for every page */
+/* The layers fix the order: page styles win from the frame, the frame wins from the base, however the files load */
+@layer base,frame,page;
+@layer base{
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--cocoa);font:400 16px/1.5 var(--font-text);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0;font-weight:400}ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+/* mark: text the owner still has to check. gap: something she still has to supply */
+mark{background:none;color:inherit;text-decoration:underline dashed var(--taupe);text-underline-offset:4px}
+.gap{display:block;border:1.5px dashed var(--taupe);border-radius:var(--hoek);padding:10px 12px;color:var(--taupe);font-size:14px}
+h1,h2,.logo,.menu b,.nacht li b{font-family:var(--font-head);font-weight:400;font-feature-settings:"liga" 0,"locl" 0;font-variant-ligatures:none}
+h2{font-size:clamp(30px,10cqw,44px);line-height:.95;text-transform:uppercase}
+h3{font-size:18px;font-weight:700;line-height:1.3}
+.scr{font:500 30px/.9 var(--font-script);color:var(--taupe)}
+.klein{font-size:14px;color:var(--taupe)}
+.stil{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lnk,.soc a,.rij a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2.5px;text-underline-offset:4px}
+.lnk{min-height:44px;font-weight:700}
+a.lnk{display:inline-flex;align-items:center}
+
+/* buttons: outline for actions on the page, .roze for buttons that go to Setmore */
+.knop{width:100%;min-height:48px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);font-weight:700}
+a.knop{display:grid;place-items:center;text-decoration:none}
+.roze{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:700;border-radius:var(--hoek);padding:15px;margin-top:18px;text-decoration:none}
+
+.site{max-width:430px;margin:0 auto;background:var(--cream);position:relative;container-type:inline-size}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+}

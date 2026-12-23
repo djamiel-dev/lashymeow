@@ -1,0 +1,32 @@
+---
+// Hero: the strip of cards. The HTML holds each set once; scripts/strip.js makes the strip endless and tilts the cards.
+import stripScript from '../../scripts/strip.js?raw';
+import type { Home } from '../../i18n';
+import { sets } from '../../lib/services';
+import { fill, rich } from '../../lib/text';
+import SetPhoto from '../SetPhoto.astro';
+
+interface Props { t: Home }
+const t = Astro.props.t.hero;
+const FIRST = 'wet';                           // the set in the middle when the page opens
+const start = sets.findIndex(s => s.id === FIRST);
+---
+<section class="hero">
+  <h1 set:html={rich(t.title)} />
+  <p class="sub">{t.sub}</p>
+  <div class="strook" id="strook" data-start={start} tabindex="0" role="region" aria-roledescription={t.carousel} aria-label={t.strip}>
+    {sets.map((s, i) => (
+      <button class="kaart" data-act="kaart" data-name={s.name} aria-label={fill(t.card, { name: s.name, price: s.new.price })}>
+        <span class="k">
+          <span class="gl"><SetPhoto id={s.id} box={[272, 244]} loading="eager" priority="low" /></span>
+          <span class="ft"><SetPhoto id={s.id} box={[272, 244]} loading="eager" priority={i === start ? 'high' : 'low'} /></span>
+          <span class="notch" aria-hidden="true">{s.name}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+  <div class="pijlen"><button data-act="vorige" aria-label={t.previous}>‹</button><button class="meer" data-act="meer">{t.more}</button><button data-act="volgende" aria-label={t.next}>›</button></div>
+  <p class="stil" id="tel" aria-live="polite"></p>
+</section>
+{/* Inline and not bundled on purpose: it runs before the first paint, so the strip never jumps into place */}
+<script is:inline set:html={stripScript}></script>

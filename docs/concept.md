@@ -1,6 +1,6 @@
 # Concept
 
-Status (23-12-2026): **ontwerp van de home klaar, volgende stap is bouwen** (stap 6 in de roadmap). Vaste keuzes staan in [decisions.md](decisions.md);
+Status (23-12-2026): **de home is gebouwd als echte site**, volgende stap zijn de andere pagina's (stap 7 in de roadmap). Vaste keuzes staan in [decisions.md](decisions.md);
 dit document beschrijft het geheel. Wat hier als *voorstel* staat is nog niet besloten.
 
 ## Doel
@@ -40,7 +40,7 @@ Op elke pagina: **vaste "Boek nu"-knop** onderaan het scherm op mobiel en een **
 
 ## Prijzen en aanbod (besloten)
 - **Setmore is leidend** voor diensten, prijzen en duur ([business-info.md](business-info.md)).
-- Start: prijzen in een databestand in de repo (overgenomen uit Setmore).
+- Start: prijzen in `src/data/services.json` (overgenomen uit Setmore); Emily past ze aan via Pages CMS én in Setmore.
 - Later: automatisch ophalen via de **Setmore API** (Pro) bij elke build + periodieke rebuild. API nog niet geverifieerd, zie [setmore.md](setmore.md).
 - Uitleg en foto's per stijl beheren we op de site zelf.
 
@@ -58,16 +58,16 @@ De oude Instagram Basic Display API bestaat sinds eind 2024 niet meer.
 
 Voorstel: optie 2 als start. Foto's bij het bouwen mee opslaan zodat de site snel en stabiel blijft. Filter op #bookwithsetmore.
 
-## Techniek (voorstel, nog niet besloten)
-- **Astro**: statische site, snel op mobiel, ingebouwde i18n (`/nl/`, `/en/`).
-- **Hosting**: Netlify of Cloudflare Pages (gratis), automatische deploys vanuit GitHub, geplande rebuilds (feed/prijzen).
-- **Domein**: lashymeow.com (bij Hostinger, besloten); bouwen eerst op gratis testadres.
-- **Kaart**: embed van de omgeving + "Route"-link naar de kaarten-app.
-- **Vindbaarheid**: Google Bedrijfsprofiel, Reserve with Google, lokale SEO met structured data (BeautySalon).
+## Techniek (besloten 23-12-2026, zie [tech.md](tech.md))
+- **Astro**: statische site met `/nl/` en `/en/`.
+- **Hosting**: testadres op Cloudflare, definitief op Hostinger van Emily, met het domein lashymeow.com.
+- **Prijzen**: Emily past ze aan in Pages CMS; ze staan in één bestand in de repo.
+- **Kaart** *(voorstel)*: omgeving + "Route"-link naar de kaarten-app.
+- **Vindbaarheid** *(voorstel)*: Google Bedrijfsprofiel, Reserve with Google, lokale SEO met structured data (BeautySalon).
 
 ## Branding (richting besloten 20-12-2026)
 Warm en persoonlijk: cacaobruin, zand, crème en één roze voor de boekknop, foto's in kleur, Paytone One voor koppen, geen scroll-animaties: [moodboard 6](https://claude.ai/artifact/Ar5JEyQPGkANJYJ8kHmYM2). Logo-beeldmerk volgt later.
-Kleuren, letters en afstanden staan vast in de home (`wireframes/stijl.css`). Het logo volgt in stap 5. Hieronder het eerdere voorstel, **vervallen** voor de site:
+Kleuren, letters en afstanden staan vast in de site (`src/styles/tokens.css`). Het logo volgt in stap 5. Hieronder het eerdere voorstel, **vervallen** voor de site:
 
 Analyse en voorstel: [branding/README.md](branding/README.md). Huidige stijl is een startpunt, doel is meer
 consistentie (ook voor Instagram en Setmore). Kort: crème + donkerbruin + zacht roze, ruitpatroon als signatuur,

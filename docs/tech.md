@@ -1,0 +1,85 @@
+# Techniek (stap 6, 23-12-2026)
+
+De site is een **statische site**: bij elke wijziging worden kant-en-klare pagina's gebouwd, en de hosting geeft alleen bestanden door.
+Geen database, geen inlog op de site zelf, geen cookies en geen verzoeken naar andere diensten.
+
+## Keuzes
+| Onderdeel | Keuze | Waarom | Kosten |
+|---|---|---|---|
+| Framework | **Astro 7** | Snel op de telefoon, alle tekst in de HTML, draait op elke hosting | €0 |
+| Testadres | **Cloudflare Workers** (alleen bestanden, geen servercode) | 3.000 bouwminuten per maand gratis en werkt met een privé-repo. Vercel gratis is alleen voor niet-commercieel gebruik en blokkeert bij een privé-repo wijzigingen van anderen dan de eigenaar. Netlify gratis is na ongeveer 20 keer live zetten per maand op | €0 |
+| Definitief adres | **Hostinger** (van Emily), lashymeow.com | Daar staat haar domein al. Statische bestanden werken er op elk pakket met hPanel | Wat ze al betaalt |
+| Prijzen aanpassen | **Pages CMS** (app.pagescms.org), gratis versie | Emily logt in met haar e-mail, zonder GitHub-account, en vult een formulier in | €0 |
+
+Prijzen en limieten zijn op 23-12-2026 opgezocht via zoekresultaten, vooral uit de documentatie van de aanbieders zelf. Niet officieel bevestigd: dat Cloudflare gratis
+zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres is dat geen probleem.
+
+## Waar staat wat
+| Map of bestand | Inhoud |
+|---|---|
+| `src/data/services.json` | **Het enige bestand met prijzen, duur en Setmore-id's.** Titels en "vanaf €45" worden hieruit berekend |
+| `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden |
+| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `sets` (uitleg per set) |
+| `src/assets/sets/<id>.jpg` | Eén foto per set. Kleinere versies worden bij het bouwen gemaakt. Originelen: `docs/fotos/emily/` |
+| `src/styles/tokens.css` | Kleuren en afstanden (`--lucht`, `--blok`, `--kop`). Letters staan in `astro.config.mjs` |
+| `src/styles/base.css`, `frame.css`, `home.css` | Basis, gedeelde onderdelen (header, menu, footer, boekknop, uitlegvenster), home |
+| `src/layouts/Base.astro` | Het geraamte van elke pagina |
+| `src/lib/routes.ts` | Pagina's en adressen. `ready: false` = staat in het menu, maar geeft alleen een korte melding |
+| `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten) |
+| `.pages.yml` | Het prijsformulier voor Emily |
+| `wrangler.jsonc`, `public/_headers` | Alleen voor het testadres op Cloudflare |
+
+**Tekens in de teksten:** `\n` is een nieuwe regel, `{price}` wordt ingevuld, `[[tekst]]` krijgt een stippellijn (Emily moet het nog controleren) en
+`{{tekst}}` een vak met stippelrand (Emily moet het nog aanleveren).
+
+**Taal:** `/` stuurt door naar `/en/` als de telefoon op Engels staat, anders naar `/nl/`. Wie zelf NL of EN kiest, komt daar voortaan terecht.
+Een pagina zonder Engelse tekst (`null` in `src/i18n/index.ts`) toont "English is coming".
+
+**Nieuwe pagina:** zet de tekst in `src/i18n/nl/<pagina>.json` en voeg hem toe in `src/i18n/index.ts`. Maak de pagina meteen voor beide talen, op de adressen uit
+`src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/index.astro`. Zet de pagina daarna op `ready: true`: de links in
+menu, home en taalwissel gaan dan vanzelf werken.
+
+## Lokaal draaien
+Nodig: Node 22.23.4 of hoger.
+```bash
+npm install
+```
+```bash
+npm run dev
+```
+De site staat dan op http://localhost:4321/. Controleren voor je iets vastlegt: `npm run check` (fouten in code en teksten) en `npm run build`.
+
+## Testadres op Cloudflare
+Eenmalig, door de gebruiker. De site moet eerst op `main` staan.
+1. Maak een gratis account op https://dash.cloudflare.com/ en ga naar **Workers & Pages**.
+2. **Create application**, en bij **Import a repository** op **Get started**.
+3. Koppel GitHub, geef alleen toegang tot `lashymeow` en kies die repo.
+4. Projectnaam: `lashymeow` (moet precies zo, anders mislukt het bouwen). Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+5. **Save and Deploy**. Het adres wordt `https://lashymeow.<jouw-naam>.workers.dev`.
+
+Daarna wordt elke wijziging op `main` vanzelf geplaatst. Met *builds for non-production branches* aan krijgt elke andere branch een eigen voorbeeldadres.
+
+**Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
+
+## Prijzen aanpassen met Pages CMS
+Eenmalig, door de gebruiker, als de site op `main` staat:
+1. Log in op https://app.pagescms.org/ met GitHub en geef alleen toegang tot `lashymeow`.
+2. Open de repo en kijk of **Prijzen en tijden** links staat.
+3. Ga naar **Collaborators**, kies **Invite collaborator** en vul Emily's e-mailadres in.
+
+Emily past een prijs of tijd aan en kiest **Save**. De site bouwt opnieuw en is na een paar minuten bijgewerkt. **Ze moet dezelfde wijziging ook in Setmore doen**;
+dat staat boven het formulier. Namen en boeklinks kan ze niet wijzigen. Een lege of onmogelijke waarde (boven €250) weigert het formulier, en ook de build: dan blijft
+de vorige versie online.
+
+**Later, met de Setmore API:** die vult dan hetzelfde `services.json` en het formulier vervalt. Stopt Pages CMS ooit, dan staan de prijzen nog gewoon in de repo.
+
+## Live op Hostinger (stap 8, nog niet ingericht)
+GitHub Actions bouwt de site met `SITE_LIVE=true` en zet de inhoud van `dist/` op Hostinger. Zo maakt het niet uit welk pakket Emily heeft. Nog te regelen: toegang tot
+Hostinger, WordPress eraf, een `.htaccess` voor de 404-pagina, caching en doorsturen van oude adressen (`/policy/`, `/faq/`, `/booking/`).
+
+## Gecontroleerd op 23-12-2026
+- Prototype en site naast elkaar op 375, 320 en 430px, plus uitlegvenster, menu en katten: alle secties op dezelfde plek en even hoog. Nergens wijkt meer dan
+  0,5% van de pixels zichtbaar af, en dat verschil zit in de foto's (nu uit de originelen gemaakt).
+- Alle prijzen, tijden en boeklinks gelijk aan het prototype en `business-info.md`.
+- Eerste keer laden op een telefoon met een scherp scherm: ongeveer 740 KB, waarvan 580 KB foto's.
+- **Nog niet:** een echte iPhone en Android, en de browser in Instagram. Alles hierboven is getest in Chromium.

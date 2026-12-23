@@ -1,0 +1,20 @@
+import { defineConfig, fontProviders } from 'astro/config';
+
+// Self-hosted fonts: the files come from the @fontsource packages, so no visitor ever contacts Google.
+const font = (name, cssVariable, weight, src, fallback) => ({
+  provider: fontProviders.local(),
+  name,
+  cssVariable,
+  fallbacks: [fallback],
+  options: { variants: [{ weight, style: 'normal', src: [src] }] },
+});
+
+export default defineConfig({
+  site: 'https://lashymeow.com',
+  trailingSlash: 'always',
+  fonts: [
+    font('Paytone One', '--font-head', 400, '@fontsource/paytone-one/files/paytone-one-latin-400-normal.woff2', 'sans-serif'),
+    font('Nunito Sans', '--font-text', '200 1000', '@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2', 'sans-serif'),
+    font('Caveat', '--font-script', 500, '@fontsource/caveat/files/caveat-latin-500-normal.woff2', 'cursive'),
+  ],
+});

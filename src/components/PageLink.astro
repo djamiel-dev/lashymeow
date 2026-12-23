@@ -1,0 +1,13 @@
+---
+// Link to another page, or a button with a short message while that page is not built yet.
+import { common } from '../i18n';
+import { PAGES, url, type Lang, type Page } from '../lib/routes';
+import { fill } from '../lib/text';
+
+interface Props { lang: Lang; to: Page; class?: string }
+const { lang, to, class: cls } = Astro.props;
+const t = common[lang];
+---
+{PAGES[to].ready
+  ? <a class={cls} href={url(lang, to)}><slot /></a>
+  : <button class={cls} data-later={fill(t.later, { page: t.pages[to] })}><slot /></button>}

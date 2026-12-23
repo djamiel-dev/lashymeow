@@ -1,0 +1,17 @@
+---
+import { common } from '../i18n';
+import { LANGS, url, type Lang, type Page } from '../lib/routes';
+
+interface Props { lang: Lang; page: Page }
+const { lang, page } = Astro.props;
+const t = common[lang];
+---
+<header class="top">
+  <button class="burger" data-act="menu" aria-label={t.menu.open} aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <a class="logo" href={page === 'home' ? '#top' : url(lang, 'home')}>lashymeow</a>
+  <div class="taal">
+    {LANGS.map(l => l === lang
+      ? <span aria-current="true">{l.toUpperCase()}</span>
+      : <a href={url(l, page)} lang={l} hreflang={l} data-lang={l}>{l.toUpperCase()}</a>)}
+  </div>
+</header>
