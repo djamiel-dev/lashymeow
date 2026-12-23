@@ -1,0 +1,31 @@
+/* Comparison page for the consult block: three directions between the real neighbouring sections */
+.kiezer{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;background:var(--w);border-bottom:1px solid #3d2b2526}
+.kiezer button{min-height:46px;border:1.5px solid #3d2b2540;border-radius:6px;font-size:14px;line-height:1.15;font-weight:600}
+.kiezer b{display:block;font-size:13px;font-weight:400;color:var(--m)}
+.kiezer [aria-pressed=true]{background:var(--z);border-color:var(--z);color:#fff}.kiezer [aria-pressed=true] b{color:var(--p)}
+.kort{padding-top:20px;padding-bottom:26px}.kort ol{margin:0}
+.hoi{min-height:60vh}
+
+.c{background:var(--g);padding:52px var(--pad) 56px}.c[hidden]{display:none}
+.c p{font-size:18px;line-height:1.45;text-wrap:balance}
+.c .roze{background:var(--z)}
+
+/* 1: her eight sets, and the ninth tile is the consult */
+.raster{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:22px 0 18px}
+.raster>*{aspect-ratio:1;border-radius:6px;overflow:hidden}
+.raster a{display:grid;place-content:center;background:var(--p);text-decoration:none;font:400 64px/1 "Paytone One",sans-serif}
+
+/* 2: one large photo, the text sits on its darkened lower edge */
+.c2{position:relative;padding:0;background:var(--z);color:var(--w)}
+.c2 img{height:auto;aspect-ratio:1.5;object-position:38% 50%;-webkit-mask:linear-gradient(#000 66%,#0000);mask:linear-gradient(#000 66%,#0000)}
+.c2 div{position:relative;margin-top:-14px;padding:0 var(--pad) 56px}
+.c2 h2{margin-bottom:14px}
+.c2 .roze{background:var(--w);color:var(--z)}
+
+/* 3: a huge question mark with a real eye as its dot */
+.c3{position:relative;overflow:hidden;background:var(--p)}
+.c3 svg{position:absolute;top:46px;right:4px;width:45%;overflow:visible}
+.c3 path{fill:none;stroke:var(--z);stroke-width:50;stroke-linecap:round}
+.c3 clipPath path{stroke:none}
+.c3 h2{position:relative;font-size:clamp(40px,14.4cqw,64px)}
+.c3 p{margin-top:74px}
