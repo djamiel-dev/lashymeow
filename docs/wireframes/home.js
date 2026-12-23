@@ -46,7 +46,7 @@
   const bar = () => {
     const s = picked && by(picked);
     $('boek').href = s ? slot(s.ids.set) : BOOK;
-    $('boek-in').innerHTML = s ? `<span>Vrije tijden</span><span>${s.name}, €${s.set[1]}</span>` : `<span>Bekijk vrije tijden</span><span>vanaf €45</span>`;
+    $('boek-in').innerHTML = s ? `<span>Vrije tijden</span><span>${s.name}, €${s.set[1]}</span>` : `<span>Bekijk vrije tijden</span>`;
   };
 
   // Details of one set, in a sheet from the bottom
