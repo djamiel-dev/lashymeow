@@ -1,5 +1,7 @@
 /* Round 5. Colours and type from moodboard 6. Deep pink (--k) only on booking buttons (bar, sheet) and the cats' lashes. */
-:root{color-scheme:light;--k:#b44a60;--p:#f6d9d9;--z:#3d2b25;--g:#efe1d1;--m:#7a6259;--w:#f8f0e7;--pad:18px}
+:root{color-scheme:light;--k:#b44a60;--p:#f6d9d9;--z:#3d2b25;--g:#efe1d1;--m:#7a6259;--w:#f8f0e7;--pad:18px;
+  /* pink glass, shared by the consult card and the button on the hero cards */
+  --roze-glas:linear-gradient(155deg,#fff0f09c,#f5c3ca80 45%,#f0b0ba94);--roze-waas:blur(5px) saturate(1.5);--roze-rand:inset 0 0 0 1px #ffffff99,inset 0 1.5px 1px #fff,inset 0 -12px 20px -12px #fffa}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#e6d8c8;color:var(--z);font:400 16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -50,8 +52,10 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .notch::before,.notch::after{content:"";position:absolute;top:0;width:16px;height:16px}
 .notch::before{right:calc(100% - 1px);background:radial-gradient(circle at 0 100%,#0000 15.5px,var(--glas) 16px)}
 .notch::after{left:calc(100% - 1px);background:radial-gradient(circle at 100% 100%,#0000 15.5px,var(--glas) 16px)}
-/* Bottom: only the button, on the middle card */
-.info{position:absolute;z-index:2;left:16px;right:16px;bottom:15px;display:none;text-align:center;background:var(--z);color:#fff;border-radius:12px;padding:7px;font-weight:700;font-size:15px;box-shadow:inset 0 2px 0 #ffffff40,0 8px 16px -8px #3d2b25b3}
+/* Bottom: only the button, on the middle card, in the same pink glass as the consult card */
+.info{position:absolute;z-index:2;left:16px;right:16px;bottom:15px;display:none;text-align:center;color:var(--z);border-radius:12px;padding:7px;font-weight:700;font-size:15px;
+  background:var(--roze-glas);-webkit-backdrop-filter:var(--roze-waas);backdrop-filter:var(--roze-waas);
+  box-shadow:var(--roze-rand),0 6px 14px -8px #3d2b2552}
 .mid .info{display:block}
 .pijlen{display:flex;justify-content:center;align-items:center;gap:18px;color:var(--m)}
 .pijlen button{width:46px;height:46px;border:1.5px solid var(--z);border-radius:50%;font-size:24px;line-height:1;color:var(--z);padding-bottom:3px}
@@ -75,8 +79,8 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .tafel h2{position:relative;rotate:-3deg;padding:30px 24px 28px;font-size:clamp(32px,11.4cqw,50px)}
 /* the glass is its own layer, so the letters stay sharp */
 .tafel h2::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;
-  background:linear-gradient(155deg,#fff0f09c,#f5c3ca80 45%,#f0b0ba94);-webkit-backdrop-filter:blur(5px) saturate(1.5);backdrop-filter:blur(5px) saturate(1.5);
-  box-shadow:inset 0 0 0 1px #ffffff99,inset 0 1.5px 1px #fff,inset 0 -12px 20px -12px #fffa,0 16px 32px -6px #3d2b2552}
+  background:var(--roze-glas);-webkit-backdrop-filter:var(--roze-waas);backdrop-filter:var(--roze-waas);
+  box-shadow:var(--roze-rand),0 16px 32px -6px #3d2b2552}
 .twijfel p{text-align:center;font-size:18px;line-height:1.45;text-wrap:balance}
 .twijfel .roze{background:var(--z)}
 .hoi{padding:56px var(--pad)}
