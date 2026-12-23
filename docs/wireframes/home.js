@@ -109,12 +109,12 @@
   const kat = (cls, x, s) => `<g class="${cls}" transform="translate(${x} 0) scale(${s} 1)"><path class="vel" d="M44 70C28 88 20 116 26 150H94C100 116 92 88 76 70Z"/><path class="vel" d="M35 50C32 37 31 24 34 12L50 25C56 23 64 23 70 25L86 12C89 24 88 37 85 50C86 67 74 77 60 77S34 67 35 50Z"/>
     <path d="M92 148C116 150 122 130 110 116M52 150C50 134 52 122 55 112M68 150C70 134 68 122 65 112"/><path class="oogje" d="M42 49q6 6 12 0M66 49q6 6 12 0M43 52l-3 4M48 54v5M53 52l3 4M67 52l-3 4M72 54v5M77 52l3 4"/><path d="M57 59l3 3l3-3M60 62v3q-4 4-8 1M60 65q4 4 8 1"/></g>`;
   const katTekst = () => cats
-    ? ['Er lopen hier twee katten rond.', 'Liever zonder? Tik ze weg']
+    ? ['Er lopen hier ook 2 katten rond.', 'Liever zonder? Tik ze weg']
     : ['Ze gaan naar een andere kamer.', 'Toch gezellig? Roep ze terug'];
   const drawKat = () => {
     const [h, b] = katTekst();
-    $('kat').innerHTML = `<h3 aria-live="polite">${h}</h3><svg class="katten ${cats ? '' : 'weg'}" viewBox="0 0 300 160" aria-hidden="true">${kat('k-a', 34, 1)}${kat('k-b', 268, -1)}<path d="M0 151H300"/></svg>
-      <p class="allergie">Allergisch? <mark>App me even voor je boekt.</mark></p><button class="knop" data-act="kat">${b}</button>`;
+    $('kat').innerHTML = `<h3 aria-live="polite">${h}</h3><p class="allergie">Allergisch? <mark>App me even voor je boekt.</mark></p><svg class="katten ${cats ? '' : 'weg'}" viewBox="0 0 300 160" aria-hidden="true">${kat('k-a', 34, 1)}${kat('k-b', 268, -1)}<path d="M0 151H300"/></svg>
+      <button class="knop" data-act="kat">${b}</button>`;
   };
   const katToggle = () => { cats = !cats; const [h, b] = katTekst(); $('kat').querySelector('.katten').classList.toggle('weg', !cats); $('kat').querySelector('h3').textContent = h; $('kat').querySelector('.knop').textContent = b; };
 
