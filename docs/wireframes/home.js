@@ -113,18 +113,11 @@
 
   // Fill the rest of the page
 
-  // Consult block: draw one of three cards. The question mark is drawn first and leads to the consult.
-  const trek = [...['light', 'one'].map(id => STYLES.find(s => s.id === id)), null];
-  $('trek').innerHTML = trek.map(s => `<button>${s ? `<img src="foto/${s.id}.jpg" alt="" style="object-position:50% ${s.y}%">` : '<i aria-hidden="true">?</i>'}<span>${s ? s.name : 'Geen idee'}</span></button>`).join('');
-  const pak = n => {
-    const s = trek[n];
-    [...$('trek').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
-    $('trek-t').textContent = s ? `${s.d.replace(/\[\[|\]\]/g, '')} €${s.set[1]}.` : 'Boek een consult. We kiezen samen, en ik zet je set meteen.';
-    $('consult').textContent = s ? `Boek ${s.name.toLowerCase()}` : 'Boek een consult';
-    $('consult').href = slot(s ? s.ids.set : CONSULT);
-  };
-  $('trek').onclick = e => { const b = e.target.closest('button'); if (b) pak([...$('trek').children].indexOf(b)); };
-  pak(2);
+  // Consult block: her sets as loose photos on a table, under the pink card with the question.
+  // [id, left %, top %, width %, turn]; later ones lie on top
+  const TAFEL = [['volume', 33, -1, 29, 4], ['custom', -5, 3, 41, -8], ['light', 60, 1, 45, 7], ['mega', -7, 40, 31, 6], ['anime', 78, 43, 27, -7], ['one', 2, 65, 43, -5], ['butterfly', 62, 66, 36, 8], ['wet', 41, 77, 25, -3]];
+  $('tafel').insertAdjacentHTML('afterbegin', TAFEL.map(([id, x, y, w, r]) => `<img src="foto/${id}.jpg" alt="" style="left:${x}%;top:${y}%;width:${w}%;rotate:${r}deg;object-position:50% ${STYLES.find(s => s.id === id).y}%">`).join(''));
+  $('consult').href = slot(CONSULT);
   $('r1').innerHTML = REVIEWS.ashley; $('r2').innerHTML = REVIEWS.lisa;
   $('uren').innerHTML = HOURS.map(([d, t]) => `<li${t === 'gesloten' ? ' class="nee"' : ''}><span>${d}</span><span>${t.replace('–', ' tot ')}</span></li>`).join('');
   $('wa').href = WA; $('soc').innerHTML = social();
