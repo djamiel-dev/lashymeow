@@ -115,7 +115,7 @@
 
   // Consult block: her sets as loose photos on a table, under the pink card with the question.
   // [id, left %, top %, width %, turn]; later ones lie on top
-  const TAFEL = [['volume', 33, -1, 29, 4], ['custom', -5, 3, 41, -8], ['light', 60, 1, 45, 7], ['mega', -7, 40, 31, 6], ['anime', 78, 43, 27, -7], ['one', 2, 65, 43, -5], ['butterfly', 62, 66, 36, 8], ['wet', 41, 77, 25, -3]];
+  const TAFEL = [['volume', 39, 0, 19, 4], ['custom', 5, 5, 27, -8], ['light', 65, 3, 30, 7], ['mega', -5, 43, 20, 6], ['anime', 84, 45, 19, -7], ['one', 9, 71, 28, -5], ['butterfly', 67, 73, 23, 8], ['wet', 44, 80, 17, -3]];
   $('tafel').insertAdjacentHTML('afterbegin', TAFEL.map(([id, x, y, w, r]) => `<img src="foto/${id}.jpg" alt="" style="left:${x}%;top:${y}%;width:${w}%;rotate:${r}deg;object-position:50% ${STYLES.find(s => s.id === id).y}%">`).join(''));
   $('consult').href = slot(CONSULT);
   $('r1').innerHTML = REVIEWS.ashley; $('r2').innerHTML = REVIEWS.lisa;
