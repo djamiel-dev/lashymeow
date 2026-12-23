@@ -68,11 +68,15 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .nacht li b{position:absolute;left:0;top:8px;font:400 40px/1 "Paytone One",sans-serif;color:var(--p)}
 .nacht h3{color:var(--w)}
 
-/* consult: photos scattered over the full width, the question on a pink card on top */
+/* consult: photos scattered over the full width, the question on a card of pink glass on top */
 .twijfel{padding:68px var(--pad) 56px;background:var(--g);overflow:clip}
 .tafel{position:relative;display:grid;place-content:center;margin:0 calc(var(--pad)*-1) calc(22px + 4cqw);aspect-ratio:1/.84}
 .tafel img{position:absolute;height:auto;aspect-ratio:1/1.08;border:4px solid var(--w);border-radius:7px;box-shadow:0 5px 14px #3d2b2538}
-.tafel h2{position:relative;rotate:-3deg;padding:30px 24px 28px;border-radius:10px;background:var(--p);box-shadow:0 16px 34px #3d2b2559;font-size:clamp(32px,11.4cqw,50px)}
+.tafel h2{position:relative;rotate:-3deg;padding:30px 24px 28px;font-size:clamp(32px,11.4cqw,50px)}
+/* the glass is its own layer, so the letters stay sharp */
+.tafel h2::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;
+  background:linear-gradient(155deg,#fff0f09c,#f5c3ca80 45%,#f0b0ba94);-webkit-backdrop-filter:blur(5px) saturate(1.5);backdrop-filter:blur(5px) saturate(1.5);
+  box-shadow:inset 0 0 0 1px #ffffff99,inset 0 1.5px 1px #fff,inset 0 -12px 20px -12px #fffa,0 16px 32px -6px #3d2b2552}
 .twijfel p{text-align:center;font-size:18px;line-height:1.45;text-wrap:balance}
 .twijfel .roze{background:var(--z)}
 .hoi{padding:56px var(--pad)}
