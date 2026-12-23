@@ -89,7 +89,7 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .hoi{padding:var(--lucht) var(--pad)}
 .hoi>p{margin:20px 0 0;font-size:18px;line-height:1.45}
 .hoi>.motto{font-size:25px;font-weight:700;line-height:1.2;text-wrap:balance}
-.hoi>.scr{margin-top:44px;font:500 30px/.9 Caveat,cursive}
+.hoi>.scr{color:#bf6878;margin-top:44px;font:500 30px/.9 Caveat,cursive}
 .merk{margin-top:16px;font-weight:600}
 .merk li{position:relative;padding:9px 0 9px 42px;font-size:18px;line-height:1.3}
 .merk li::before{content:"";position:absolute;left:0;top:11px;width:28px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' fill='none' stroke='%233d2b25' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 5q12 10 24 0M5 9l-3 4M10.500 11l-1.500 5M17.500 11l1.500 5M23 9l3 4'/%3E%3C/svg%3E") center/contain no-repeat}
