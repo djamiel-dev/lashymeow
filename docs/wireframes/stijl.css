@@ -1,5 +1,7 @@
 /* Round 5. Colours and type from moodboard 6. Deep pink (--k) only on booking buttons (bar, sheet) and the cats' lashes. */
-:root{color-scheme:light;--k:#b44a60;--p:#f6d9d9;--z:#3d2b25;--g:#efe1d1;--m:#7a6259;--w:#f8f0e7;--pad:18px}
+:root{color-scheme:light;--k:#b44a60;--p:#f6d9d9;--z:#3d2b25;--g:#efe1d1;--m:#7a6259;--w:#f8f0e7;--pad:18px;
+  /* air: above and below every section, between blocks within one, and between a heading and what follows */
+  --lucht:clamp(84px,12.5svh,112px);--blok:56px;--kop:34px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#e6d8c8;color:var(--z);font:400 16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -28,10 +30,14 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .taal button{color:var(--m)}
 
 /* hero: card strip */
-.hero{padding:44px 0 52px;text-align:center}
+/* Fills the first screen, so the next section only shows after scrolling. The room left over goes between the parts; the bottom keeps clear of the booking button */
+.hero{display:flex;flex-direction:column;min-height:min(calc(100svh - 56px),900px);padding:24px 0 104px;text-align:center}
 .hero h1{font-size:clamp(20px,7.1cqw,38px);line-height:1.04;text-transform:uppercase;padding:0 var(--pad)}
 .sub{color:var(--m);max-width:40ch;margin:14px auto 0;padding:0 var(--pad)}
-.strook{cursor:grab;user-select:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:38px calc(50% - 145px) 40px;outline-offset:-6px}
+.strook{cursor:grab;user-select:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:none;padding:44px calc(50% - 145px) 56px;outline-offset:-6px}
+/* Spare room: a quarter above the title, a quarter above the cards, a quarter above and below the buttons. That puts the cards in the middle of the screen */
+.hero h1,.strook{margin-top:auto}.pijlen{margin-block:auto}
+@media(max-height:700px){.hero{padding-top:20px}.strook{padding-top:30px;padding-bottom:40px}}
 .strook::-webkit-scrollbar{display:none}
 .kaart{flex:0 0 290px;height:262px;margin:0 -30px;scroll-snap-align:center;position:relative}
 /* Soft glass: the photo sits in a frosted pane with a rim of light and a sheen; no coloured line */
@@ -60,18 +66,18 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 .lnk,.soc a,.rij a{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2.5px;text-underline-offset:4px}
 
 /* sections */
-.nacht{position:relative;background:var(--z);color:var(--w);padding:56px var(--pad) 60px}
+.nacht{position:relative;background:var(--z);color:var(--w);padding:var(--lucht) var(--pad)}
 /* A wink, top right: one eye open, one closed with lashes, drawn like the cats */
-.knipoog{position:absolute;top:24px;right:var(--pad);width:92px;transform:rotate(12deg);fill:none;stroke:var(--p);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.knipoog .pupil{fill:var(--p);stroke:none}
+.knipoog{position:absolute;top:calc(var(--lucht) - 32px);right:var(--pad);width:92px;transform:rotate(12deg);fill:none;stroke:var(--p);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.knipoog .pupil{fill:var(--p);stroke:none}
 .nacht .scr{color:var(--p);margin-bottom:6px}
-.nacht ol{margin-top:26px}
-.nacht li{position:relative;border-top:1px solid #6e5a51;padding:14px 0 20px 64px;color:#e6d6c9}
-.nacht li b{position:absolute;left:0;top:8px;font:400 40px/1 "Paytone One",sans-serif;color:var(--p)}
-.nacht h3{color:var(--w)}
+.nacht ol{margin-top:var(--kop)}
+.nacht li{position:relative;border-top:1px solid #6e5a51;padding:20px 0 28px 64px;color:#e6d6c9}
+.nacht li b{position:absolute;left:0;top:14px;font:400 40px/1 "Paytone One",sans-serif;color:var(--p)}
+.nacht h3{color:var(--w);margin-bottom:4px}.nacht li:last-child,.regels li:last-child{padding-bottom:0}
 
 /* consult: photos scattered over the full width, the question on a card of pink glass on top */
-.twijfel{padding:68px var(--pad) 56px;background:var(--g);overflow:clip}
-.tafel{position:relative;display:grid;place-content:center;margin:0 calc(var(--pad)*-1) calc(22px + 4cqw);aspect-ratio:1/.84}
+.twijfel{padding:var(--lucht) var(--pad);background:var(--g);overflow:clip}
+.tafel{position:relative;display:grid;place-content:center;margin:0 calc(var(--pad)*-1) calc(var(--kop) + 4cqw);aspect-ratio:1/.84}
 .tafel img{position:absolute;height:auto;aspect-ratio:1/1.08;border:4px solid var(--w);border-radius:7px;box-shadow:0 5px 14px #3d2b2538}
 .tafel h2{position:relative;rotate:-3deg;padding:30px 24px 28px;font-size:clamp(32px,11.4cqw,50px)}
 /* the glass is its own layer, so the letters stay sharp */
@@ -79,39 +85,45 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
   background:linear-gradient(155deg,#fff0f09c,#f5c3ca80 45%,#f0b0ba94);-webkit-backdrop-filter:blur(5px) saturate(1.5);backdrop-filter:blur(5px) saturate(1.5);
   box-shadow:inset 0 0 0 1px #ffffff99,inset 0 1.5px 1px #fff,inset 0 -12px 20px -12px #fffa,0 16px 32px -6px #3d2b2552}
 .twijfel p{text-align:center;font-size:18px;line-height:1.45;text-wrap:balance}
-.twijfel .roze{background:var(--z)}
-.hoi{padding:56px var(--pad)}
-.hoi>p{margin:16px 0 0;font-size:18px;line-height:1.45}
+.twijfel .roze{background:var(--z);margin-top:var(--kop)}
+.hoi{padding:var(--lucht) var(--pad)}
+.hoi>p{margin:20px 0 0;font-size:18px;line-height:1.45}
 .hoi>.motto{font-size:25px;font-weight:700;line-height:1.2;text-wrap:balance}
-.hoi>.scr{margin-top:28px;font:500 30px/.9 Caveat,cursive}
-.merk{margin-top:12px;font-weight:600}
-.merk li{position:relative;padding:9px 0 9px 42px;font-size:18px;line-height:1.3}
-.merk li::before{content:"";position:absolute;left:0;top:11px;width:28px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' fill='none' stroke='%233d2b25' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 5q12 10 24 0M5 9l-3 4M10.500 11l-1.500 5M17.500 11l1.500 5M23 9l3 4'/%3E%3C/svg%3E") center/contain no-repeat}
-.kat{margin-top:28px;background:var(--g);border-radius:10px;padding:20px 18px 18px;overflow:hidden}
-.katten{width:100%;margin:10px 0 6px;fill:none;stroke:var(--z);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hoi>.scr{margin-top:44px;font:500 30px/.9 Caveat,cursive}
+/* oog */
+.oog{position:relative;margin-top:28px}
+.oog svg{display:block;width:100%;fill:none;stroke:var(--z);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.oog .dun{stroke-width:2.2}.oog .haar{fill:var(--z);stroke:none}.oog .vlek{fill:var(--p);stroke:none}.oog .vel{fill:var(--p);stroke-width:2.2}
+.oog li{position:absolute;text-wrap:balance;font-size:18px;font-weight:700;line-height:1.2}
+.oog li:nth-child(1){left:0;right:0;top:1%;text-align:center}
+.oog li:nth-child(2){left:0;top:82%;width:46%}
+.oog li:nth-child(3){left:56%;top:82%;width:44%}
+/* /oog */
+.kat{margin-top:var(--blok);background:var(--g);border-radius:10px;padding:26px 20px 20px;overflow:hidden}
+.katten{width:100%;margin:20px 0 14px;fill:none;stroke:var(--z);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .katten .vel{fill:var(--g)}.katten .oogje{stroke:var(--k)}
 .k-a path,.k-b path{transition:translate .9s ease-in}
 .weg .k-a path,.weg .k-b path{translate:-200px 0}
-.allergie{font-size:15px;color:var(--m);margin-bottom:12px}
+.allergie{font-size:15px;color:var(--m);margin-bottom:16px}
 .knop{width:100%;min-height:48px;border:1.5px solid var(--z);border-radius:6px;font-weight:700}
-.reviews{margin-top:28px;display:grid;gap:14px}
+.reviews{margin-top:var(--blok);display:grid;gap:28px}
 blockquote{font-size:20px;line-height:1.3;font-weight:600;border-left:4px solid var(--p);padding-left:14px}
 cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--m);margin-top:6px}
 .ster{font-size:15px;color:var(--m)}
 
-.regels{background:var(--g);padding:56px var(--pad)}
-.regels ul{margin:24px 0 16px}
-.regels li{border-top:1px solid var(--z);padding:12px 0 16px}
+.regels{background:var(--g);padding:var(--lucht) var(--pad)}
+.regels ul{margin:var(--kop) 0 28px}
+.regels li{border-top:1px solid var(--z);padding:20px 0 24px}.regels h3{margin-bottom:4px}
 .lnk{min-height:44px;font-weight:700}
 
-.waar{padding:56px var(--pad) 48px}
-.waar>p{margin:16px 0 20px}
-.waar li{display:flex;justify-content:space-between;border-top:1px solid #3d2b2533;padding:9px 0}
+.waar{padding:var(--lucht) var(--pad)}
+.waar>p:not(.tel){margin:20px 0 var(--kop)}
+.waar li{display:flex;justify-content:space-between;border-top:1px solid #3d2b2533;padding:12px 0}
 .waar li.nee{color:var(--m)}
-.wa{display:block;text-align:center;border:1.5px solid var(--z);border-radius:6px;padding:14px;margin-top:22px;font-weight:700;text-decoration:none}
-.tel{margin-top:10px;text-align:center;color:var(--m)}
+.wa{display:block;text-align:center;border:1.5px solid var(--z);border-radius:6px;padding:14px;margin-top:var(--kop);font-weight:700;text-decoration:none}
+.tel{margin-top:14px;text-align:center;color:var(--m)}
 
-.voet{background:var(--z);color:var(--w);padding:36px var(--pad) 110px;display:grid;gap:8px}
+.voet{background:var(--z);color:var(--w);padding:64px var(--pad) 124px;display:grid;gap:12px}
 .voet .logo{font-size:26px}
 .soc{display:flex;gap:18px;margin:6px 0 8px}
 .voet .gap{color:#cdbcb0;border-color:#8a7268}
