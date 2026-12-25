@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "Privacyverklaring | lashymeow",
+    "description": "Welke gegevens lashymeow van je gebruikt, waarvoor, en wat je daarover kunt vragen."
+  },
+  "title": "Privacy",
+  "intro": "Welke gegevens ik van je gebruik, en waarvoor.",
+  "visitors": "Ik tel hoe vaak de site wordt bekeken met Cloudflare Web Analytics. Dat werkt zonder cookies, en ik kan niet zien wie je bent.",
+  "sections": [
+    { "title": "Wie ik ben", "text": [
+      "Ik ben Emily van lashymeow, wimperstylist in Tilburg. Ik ben verantwoordelijk voor de gegevens die je mij geeft. Vragen? Stuur een WhatsApp naar {phone}.",
+      "{{KvK-nummer en e-mailadres}}"
+    ] },
+    { "title": "Als je deze site bekijkt", "visitors": true, "text": [
+      "De site plaatst geen cookies en heeft geen formulieren. Kies je zelf Nederlands of Engels, dan onthoudt je eigen telefoon of computer die keuze. Die gaat niet naar mij.",
+      "Het bedrijf waar de site staat, verwerkt je IP-adres om de site te kunnen tonen en te beveiligen."
+    ] },
+    { "title": "Als je boekt", "text": [
+      "Boeken gaat via Setmore. Daar vul je je gegevens in, zoals je naam, telefoonnummer en e-mailadres. Ik gebruik ze om je afspraak te maken en je het adres te sturen. Dat is nodig voor onze afspraak.",
+      "De aanbetaling gaat via betaaldienst Stripe. Ik zie dat je hebt betaald, maar niet je volledige kaart- of rekeninggegevens.",
+      "Setmore en Stripe hebben hun eigen privacyverklaring en kunnen gegevens buiten Europa verwerken."
+    ] },
+    { "title": "Als je mij een bericht stuurt", "text": [
+      "Dat gaat via WhatsApp, Instagram of TikTok, met de regels van die apps. Ik gebruik je bericht alleen om je te helpen.",
+      "Vertel je me over een allergie of gevoelige ogen, dan gebruik ik dat alleen om je veilig te behandelen, en alleen als jij dat goed vindt."
+    ] },
+    { "title": "Foto's", "text": [
+      "[[Ik plaats alleen een foto van jouw wimpers als jij dat goed vindt. Bedenk je je, dan haal ik hem weg.]]"
+    ] },
+    { "title": "Hoe lang ik iets bewaar", "text": [
+      "{{Hoe lang je afspraken en berichten bewaart}}",
+      "Gegevens over betalingen moet ik van de Belastingdienst 7 jaar bewaren."
+    ] },
+    { "title": "Wat je kunt vragen", "text": [
+      "Je mag altijd vragen welke gegevens ik van je heb. Je kunt ze laten verbeteren of verwijderen, een kopie krijgen, bezwaar maken of je toestemming intrekken. Ik verkoop je gegevens nooit.",
+      "Komen we er samen niet uit, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."
+    ] }
+  ],
+  "date": "Laatst aangepast op 25 december 2026."
+}

@@ -8,6 +8,7 @@ export const PAGES = {
   prices: { nl: 'prijzen', en: 'prices', ready: true },
   refill: { nl: 'bijvullen', en: 'refill', ready: true },
   info: { nl: 'info', en: 'info', ready: true },
+  privacy: { nl: 'privacy', en: 'privacy', ready: true },   // only in the footer, see Menu.astro
 } as const;
 export type Page = keyof typeof PAGES;
 

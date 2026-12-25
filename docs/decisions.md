@@ -64,3 +64,5 @@ Formaat: datum, beslissing, waarom. Alleen echt besloten dingen; voorstellen sta
 | 2026-12-25 | Adressen: `/nl/prijzen/` en `/nl/info/`, in het Engels `/en/prices/` en `/en/info/` | Akkoord gebruiker; kort en makkelijk te delen |
 | 2026-12-25 | **Bijvullen krijgt toch een eigen pagina**: `/nl/bijvullen/`, in het Engels `/en/refill/`. Een tabel met per set en week de prijs en duur, en elke prijs linkt direct naar die dienst op Setmore. Op Prijzen staat alleen een korte verwijzing | Gebruiker kwam terug op de eerdere keuze |
 | 2026-12-25 | De **GitHub-repo blijft openbaar** | Keuze gebruiker. Zet er dus geen nieuwe privégegevens in |
+| 2026-12-25 | **Kaart:** een eigen, stilstaande tekening van de omgeving met alleen het station en "Centrum", zonder speld of straatnamen, gemaakt van OpenStreetMap-gegevens. Link "Route naar het station" gaat naar Google Maps | Geen cookies, geen cookiebanner, past bij de stijl en verraadt haar adres niet |
+| 2026-12-25 | **Bezoekers meten:** cookieloos met Cloudflare Web Analytics. Staat uit tot de gebruiker een code aanmaakt (zie `tech.md`) | Akkoord gebruiker op advies; geen cookiebanner |

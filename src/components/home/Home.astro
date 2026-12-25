@@ -1,6 +1,7 @@
 ---
 // The home page. Text comes from src/i18n/<lang>/home.json, facts from src/data.
 import '../../styles/home.css';
+import map from '../../assets/map.svg';
 import business from '../../data/business.json';
 import { common, type Home } from '../../i18n';
 import type { Lang } from '../../lib/routes';
@@ -47,6 +48,13 @@ const { days, hours } = common[lang];
 <section class="waar">
   <h2>{t.where.title}</h2>
   <p>{t.where.text}</p>
+  <figure class="plattegrond">
+    <img src={map.src} width="394" height="300" alt={t.where.map} loading="lazy">
+    <b style="left:50%;top:50%">{t.where.station}</b>
+    <span style="left:58%;top:78%">{t.where.centre}</span>
+    <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></figcaption>
+  </figure>
+  <a class="lnk" href="https://www.google.com/maps/dir/?api=1&destination=Station+Tilburg" target="_blank" rel="noopener">{t.where.route}</a>
   <ul>
     {business.hours.map(h => (
       <li class:list={{ nee: !h.open }}><span>{days[h.day as keyof typeof days]}</span><span>{h.open ? fill(hours.open, { open: h.open, close: h.close! }) : hours.closed}</span></li>

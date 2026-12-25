@@ -62,7 +62,7 @@ Voorstel: optie 2 als start. Foto's bij het bouwen mee opslaan zodat de site sne
 - **Astro**: statische site met `/nl/` en `/en/`.
 - **Hosting**: testadres op Cloudflare, definitief op Hostinger van Emily, met het domein lashymeow.com.
 - **Prijzen**: Emily past ze aan in Pages CMS; ze staan in één bestand in de repo.
-- **Kaart** *(voorstel)*: omgeving + "Route"-link naar de kaarten-app.
+- **Kaart** (besloten): eigen tekening van de omgeving + link "Route naar het station".
 - **Vindbaarheid** *(voorstel)*: Google Bedrijfsprofiel, Reserve with Google, lokale SEO met structured data (BeautySalon).
 
 ## Branding (richting besloten 20-12-2026)

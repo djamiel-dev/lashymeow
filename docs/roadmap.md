@@ -148,7 +148,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - [x] Prijsformulier voor Emily (`.pages.yml`), gecontroleerd met de code van Pages CMS
 - [x] Startprompt 7a → [`prompts/07-paginas.md`](prompts/07-paginas.md)
 - [x] Repo op GitHub blijft openbaar (keuze gebruiker, 25-12-2026)
-- [ ] **Gebruiker:** Cloudflare koppelen, stappen in `tech.md`. Gekoppeld, builds slagen (25-12-2026). **Testadres:** *nog invullen*
+- [x] **Gebruiker:** Cloudflare koppelen, stappen in `tech.md`. Gekoppeld, builds slagen (25-12-2026). **Testadres:** https://lashymeow.djamielsaou.workers.dev/
 - [ ] **Gebruiker:** Pages CMS koppelen en Emily uitnodigen, stappen in `tech.md`
 - [ ] **Gebruiker:** home bekijken op een echte iPhone en Android, vooral de glazen boekknop, ook in de browser van Instagram
 
@@ -160,8 +160,15 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Gecontroleerd op 375 en 320px in Chromium; alle interne links en Setmore-id's aanwezig, één bijvul-link op Setmore getest
   - [ ] **Gebruiker en Emily:** de drie pagina's nalezen. Nieuw van Claude en nog niet akkoord: de korte teksten bij de extra's en "Goed om te weten"
 - **7b Engels** (wacht op Emily): alle teksten vertalen, nadat Emily de Nederlandse heeft nagelezen.
-- **7c Koppelingen & SEO** ⬅️ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)): Instagram-feed (bij build, foto's lokaal), kaart, structured data (BeautySalon), sitemap.xml,
-  meta/OG-afbeeldingen, privacyverklaring, eventueel Setmore API voor prijzen.
+- **7c Koppelingen & SEO** ⏳ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)), grotendeels gebouwd op 25-12-2026.
+  - [x] Bedrijfsgegevens voor Google (BeautySalon, zonder straat), `sitemap.xml`, `robots.txt`
+  - [x] Deelafbeelding per pagina (`public/og/`)
+  - [x] Kaart van de omgeving op de home
+  - [x] Privacyverklaring op `/nl/privacy/`, gelinkt in de footer. Concept van Claude, niet juridisch nagekeken
+  - [ ] **Emily:** privacyverklaring nalezen en aanvullen: KvK-nummer, e-mailadres, bewaartermijn, klopt de regel over foto's?
+  - [ ] **Gebruiker:** code voor het meten van bezoekers aanmaken, stappen in `tech.md`
+  - [ ] Instagram-feed: dienst kiezen (zie open beslissingen), daarna koppelt Emily haar account
+  - [ ] Setmore API voor prijzen, pas als Pro actief is
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
 
@@ -199,12 +206,10 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 |---|---|---|
 | Teksten van de home | 7b | Gebruiker akkoord op hoofdlijnen (23-12-2026); Emily leest ze nog na |
 | Bron reviews (Setmore-screenshots, handmatig, later Google) | 4 | |
-| Juridische footer: KvK-nummer, privacyverklaring | 7c | KvK-nummer is wettelijk verplicht op een zakelijke site als ze ingeschreven is |
+| Juridische footer: KvK-nummer (privacyverklaring staat er) | 7c | KvK-nummer is wettelijk verplicht op een zakelijke site als ze ingeschreven is |
 | Exacte kleuren, fonts, logo-gebruik | 5 | Richting besloten: moodboard 6, Paytone One |
 | Logo-beeldmerk (idee: kat met wimpers op de letters) | 5 | Bewust uitgesteld, nu alleen de naam |
-| Instagram-feed: Behold vs officiële API | 7c | Voorstel Behold; gratis limieten checken |
-| Kaart: zonder cookies (OpenStreetMap/statische kaart) of Google Maps embed | 7c | Google Maps-embed zet cookies → cookiebanner nodig |
-| Analytics: geen, of cookieloos (Cloudflare Web Analytics/Plausible) | 7c | |
+| Instagram-feed: Behold vs officiële API | 7c | Behold gratis (opgezocht 25-12-2026, https://behold.so/pricing): 1 account, 1 feed, **maar 6 posts**, dagelijks bijgewerkt. Filteren op #bookwithsetmore kan dan alleen binnen die 6. Starter: $10 per maand, 50 posts. Andere pagina's van Behold noemen andere prijzen, dus bij aanmelden controleren. Officiële API: gratis, maar toegang moet elke 60 dagen automatisch vernieuwd worden |
 | Boeken per dienst: deeplink-formaat Setmore | 6/8 | Gevonden en getest zonder Pro, zie `setmore.md`. Nog kiezen: wat als een link ooit niet meer werkt |
 | Overzetten naar Hostinger: welk pakket heeft Emily, en toegang tot het account | 8 | Hosting is besloten; werkwijze staat in `tech.md`. Geplande rebuilds (feed, prijzen) kunnen via GitHub Actions |
 | Hoe ziet de site eruit op een computer? Nu een kolom van 430px in het midden | 7/8 | Ontworpen voor de telefoon; niet apart ontworpen voor brede schermen |

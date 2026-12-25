@@ -19,7 +19,7 @@ const hints: Partial<Record<Page, string>> = {
 <div class="menu" id="menu" hidden>
   <button class="dicht licht" data-act="sluit" aria-label={t.menu.close}><i></i><i></i></button>
   <nav aria-label={t.menu.label}>
-    {(Object.keys(PAGES) as Page[]).map(p => {
+    {(Object.keys(PAGES) as Page[]).filter(p => p !== 'privacy').map(p => {
       const name = t.pages[p], hint = hints[p];
       if (p === page) return <a href="#top" data-act="sluit" aria-current="page"><b>{name}</b></a>;
       if (PAGES[p].ready) return <a href={url(lang, p)}><b>{name}</b>{hint && <span class="scr">{hint}</span>}</a>;

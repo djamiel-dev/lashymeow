@@ -9,7 +9,7 @@
 | Stijlen & prijzen | `/nl/prijzen/` | `/en/prices/` |
 | Info & policy | `/nl/info/` | `/en/info/` |
 | Bijvullen (voor vaste klanten; handig als link in een DM of highlight) | `/nl/bijvullen/` | `/en/refill/` |
-| Privacyverklaring (alleen footer) | `/nl/privacy/` | `/en/privacy/` |
+| Privacyverklaring (alleen in de footer) | `/nl/privacy/` | `/en/privacy/` |
 
 `/` kiest de taal van de telefoon, of de taal die iemand eerder koos. Elke pagina linkt naar dezelfde pagina in de andere taal.
 

@@ -73,6 +73,10 @@
   "where": {
     "title": "Waar en wanneer",
     "text": "Tilburg, zo'n 10 minuten lopen vanaf Centraal Station. Het precieze adres krijg je na je boeking.",
+    "map": "Kaart van Tilburg rond het Centraal Station",
+    "station": "Centraal Station",
+    "centre": "Centrum",
+    "route": "Route naar het station",
     "whatsapp": "Stuur een WhatsApp"
   }
 }

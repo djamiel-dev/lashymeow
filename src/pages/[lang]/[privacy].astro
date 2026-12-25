@@ -1,0 +1,21 @@
+---
+import Privacy from '../../components/privacy/Privacy.astro';
+import Soon from '../../components/Soon.astro';
+import { privacy } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { pagePaths } from '../../lib/routes';
+
+export const getStaticPaths = pagePaths('privacy');
+const { lang } = Astro.props;
+const t = privacy[lang];
+const translated = Object.values(privacy).every(Boolean);
+---
+{t ? (
+  <Base lang={lang} page="privacy" translated={translated} title={t.meta.title} description={t.meta.description}>
+    <Privacy lang={lang} t={t} />
+  </Base>
+) : (
+  <Base lang={lang} page="privacy" title="lashymeow" placeholder>
+    <Soon page="privacy" />
+  </Base>
+)}

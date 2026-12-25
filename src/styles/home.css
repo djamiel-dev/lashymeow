@@ -80,6 +80,14 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 
 .waar{padding:var(--lucht) var(--pad)}
 .waar>p:not(.tel){margin:20px 0 var(--kop)}
+.plattegrond{position:relative;border-radius:10px;overflow:hidden;font-size:14px;line-height:1.2}
+.plattegrond img{height:auto}
+.plattegrond b,.plattegrond span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.plattegrond b{padding:7px 12px;border-radius:20px;background:var(--cocoa);color:var(--cream)}
+.plattegrond span{color:var(--taupe);font-weight:700}
+.plattegrond figcaption{position:absolute;right:0;bottom:0;padding:3px 7px;background:#f8f0e7d9;font-size:11px}
+.plattegrond figcaption a{text-decoration:none}
+.waar>.lnk{margin:8px 0 var(--kop)}
 .waar li{display:flex;justify-content:space-between;border-top:1px solid #3d2b2533;padding:12px 0}
 .waar li.nee{color:var(--taupe)}
 .wa{display:block;text-align:center;border:1.5px solid var(--cocoa);border-radius:var(--hoek);padding:14px;margin-top:var(--kop);font-weight:700;text-decoration:none}

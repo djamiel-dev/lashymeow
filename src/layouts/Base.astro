@@ -9,7 +9,8 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Menu from '../components/Menu.astro';
 import { LANGS, url, type Lang, type Page } from '../lib/routes';
-import { LIVE } from '../lib/site';
+import { salon } from '../lib/schema';
+import { BEACON, LIVE } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -35,6 +36,20 @@ const abs = (path: string) => new URL(path, Astro.site).href;
     {LIVE && !placeholder && <link rel="canonical" href={abs(url(lang, page))}>}
     {LIVE && translated && LANGS.map(l => <link rel="alternate" hreflang={l} href={abs(url(l, page))}>)}
     {LIVE && translated && <link rel="alternate" hreflang="x-default" href={abs('/')}>}
+    {!placeholder && <>
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="lashymeow">
+      <meta property="og:locale" content={lang === 'nl' ? 'nl_NL' : 'en_GB'}>
+      <meta property="og:title" content={title}>
+      <meta property="og:description" content={description}>
+      <meta property="og:url" content={abs(url(lang, page))}>
+      <meta property="og:image" content={abs(`/og/${lang}-${page === 'privacy' ? 'home' : page}.jpg`)}>
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta name="twitter:card" content="summary_large_image">
+    </>}
+    {!placeholder && page === 'home' && <script is:inline type="application/ld+json" set:html={JSON.stringify(salon(Astro.site!, description!)).replace(/</g, '\\u003c')} />}
+    {BEACON && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })}></script>}
     <meta name="theme-color" content="#f8f0e7">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <Font cssVariable="--font-head" preload />

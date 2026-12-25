@@ -1,12 +1,13 @@
 // All text on the site, per language. Dutch is the source: the other languages must have the same shape.
 // A page whose text is null in a language is not translated yet; the site then shows Soon.astro.
-import type { Lang } from '../lib/routes';
+import type { Lang, Page } from '../lib/routes';
 import { fill } from '../lib/text';
 import nlCommon from './nl/common.json';
 import nlHome from './nl/home.json';
 import nlSets from './nl/sets.json';
 import nlPrices from './nl/prices.json';
 import nlRefill from './nl/refill.json';
+import nlPrivacy from './nl/privacy.json';
 import nlInfo from './nl/info.json';
 import enCommon from './en/common.json';
 
@@ -15,6 +16,7 @@ export type Home = typeof nlHome;
 export type Sets = typeof nlSets;
 export type Prices = typeof nlPrices;
 export type Refill = typeof nlRefill;
+export type Privacy = typeof nlPrivacy;
 export type Info = typeof nlInfo;
 
 export const common: Record<Lang, Common> = { nl: nlCommon, en: enCommon };
@@ -22,6 +24,7 @@ export const home: Record<Lang, Home | null> = { nl: nlHome, en: null };
 export const sets: Record<Lang, Sets | null> = { nl: nlSets, en: null };
 export const prices: Record<Lang, Prices | null> = { nl: nlPrices, en: null };
 export const refill: Record<Lang, Refill | null> = { nl: nlRefill, en: null };
+export const privacy: Record<Lang, Privacy | null> = { nl: nlPrivacy, en: null };
 export const info: Record<Lang, Info | null> = { nl: nlInfo, en: null };
 
 /** Explanation of one set */
@@ -41,3 +44,7 @@ export const duration = (lang: Lang, total: number) => {
 /** 105 → "1u45", for tables */
 export const compact = (lang: Lang, total: number) =>
   fill(common[lang].duration.compact, { h: Math.floor(total / 60), m: total % 60 ? String(total % 60).padStart(2, '0') : '' });
+
+/** Has this page real text in this language? */
+const texts: Record<Page, Record<Lang, object | null>> = { home, prices, refill, info, privacy };
+export const written = (page: Page, lang: Lang) => texts[page][lang] !== null;

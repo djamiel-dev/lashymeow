@@ -1,7 +1,7 @@
 # Techniek (stap 6, 23-12-2026)
 
 De site is een **statische site**: bij elke wijziging worden kant-en-klare pagina's gebouwd, en de hosting geeft alleen bestanden door.
-Geen database, geen inlog op de site zelf, geen cookies en geen verzoeken naar andere diensten.
+Geen database, geen inlog op de site zelf, geen cookies en geen verzoeken naar andere diensten (behalve het tellen van bezoekers, als dat aan staat).
 
 ## Keuzes
 | Onderdeel | Keuze | Waarom | Kosten |
@@ -19,7 +19,7 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 |---|---|
 | `src/data/services.json` | **Het enige bestand met prijzen, duur en Setmore-id's.** Titels en "vanaf €45" worden hieruit berekend |
 | `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`) |
-| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `refill`, `info` (policy en vragen), `sets` (uitleg per set) |
+| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `refill`, `privacy`, `info` (policy en vragen), `sets` (uitleg per set) |
 | `src/assets/sets/<id>.jpg` | Eén foto per set. Kleinere versies worden bij het bouwen gemaakt. Originelen: `docs/fotos/emily/` |
 | `src/styles/tokens.css` | Kleuren en afstanden (`--lucht`, `--blok`, `--kop`). Letters staan in `astro.config.mjs` |
 | `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `refill.css`, `info.css` per pagina |
@@ -60,6 +60,13 @@ Eenmalig, door de gebruiker. De site moet eerst op `main` staan.
 5. **Save and Deploy**. Het adres wordt `https://lashymeow.<jouw-naam>.workers.dev`.
 
 Daarna wordt elke wijziging op `main` vanzelf geplaatst. Met *builds for non-production branches* aan krijgt elke andere branch een eigen voorbeeldadres.
+
+**Bezoekers tellen (cookieloos, nog uit):** ga in Cloudflare naar **Web Analytics**, voeg de site toe en kies de handmatige installatie met een JS-snippet. Kopieer daaruit
+alleen de waarde van `token` en zet die als bouwvariabele `CF_BEACON` bij het project (Settings > Build > Variables). Bij de volgende build staat de teller aan, en de
+privacyverklaring noemt hem dan vanzelf.
+
+**Vindbaarheid:** `src/lib/schema.ts` (bedrijfsgegevens voor Google), `sitemap.xml` en `robots.txt` (in `src/pages/`) volgen vanzelf uit de databestanden. Pagina's zonder vertaling
+staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `node tools/og.mjs "<pad naar Chrome>"`. De kaart: `tools/map.py`. Voor Engels (7b) zijn ook `public/og/en-*.jpg` nodig.
 
 **Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
 

@@ -1,15 +1,18 @@
 ---
+import PageLink from './PageLink.astro';
 import { common } from '../i18n';
 import type { Lang } from '../lib/routes';
 import { rich } from '../lib/text';
 import Social from './Social.astro';
 
 interface Props { lang: Lang }
-const t = common[Astro.props.lang].footer;
+const { lang } = Astro.props;
+const t = common[lang].footer;
 ---
 <footer class="voet">
   <p class="logo">lashymeow</p>
   <p>{t.line}</p>
   <p class="soc"><Social /></p>
+  <p class="soc"><PageLink lang={lang} to="privacy">{common[lang].pages.privacy}</PageLink></p>
   <p set:html={rich(t.missing)} />
 </footer>

@@ -1,4 +1,5 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import { ADDRESS } from './src/lib/site.ts';
 
 // Self-hosted fonts: the files come from the @fontsource packages, so no visitor ever contacts Google.
 const font = (name, cssVariable, weight, src, fallback) => ({
@@ -10,7 +11,7 @@ const font = (name, cssVariable, weight, src, fallback) => ({
 });
 
 export default defineConfig({
-  site: 'https://lashymeow.com',
+  site: ADDRESS,
   trailingSlash: 'always',
   fonts: [
     font('Paytone One', '--font-head', 400, '@fontsource/paytone-one/files/paytone-one-latin-400-normal.woff2', 'sans-serif'),

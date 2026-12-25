@@ -4,13 +4,13 @@
     "close": "Close menu",
     "label": "Pages"
   },
-  "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info" },
+  "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "privacy": "Privacy" },
   "hints": { "prices": "from €{price}", "refill": "from €{price}", "info": "rules and aftercare" },
   "later": "{page} will follow in the next step.",
   "book": { "all": "See available times", "picked": "Available times" },
   "footer": {
     "line": "Lash extensions in Tilburg",
-    "missing": "{{KvK number and privacy statement}}"
+    "missing": "{{KvK number}}"
   },
   "duration": {
     "0": "{h} hours",

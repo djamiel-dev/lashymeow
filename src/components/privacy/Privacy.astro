@@ -1,0 +1,33 @@
+---
+// Privacy statement. The part about counting visitors only shows when that is switched on (BEACON in src/lib/site.ts).
+import business from '../../data/business.json';
+import type { Privacy } from '../../i18n';
+import type { Lang } from '../../lib/routes';
+import { BEACON } from '../../lib/site';
+import { fill, rich } from '../../lib/text';
+
+interface Props { lang: Lang; t: Privacy }
+const { t } = Astro.props;
+const sections: { title: string; text: string[]; visitors?: boolean }[] = t.sections;
+---
+<header class="begin">
+  <h1>{t.title}</h1>
+  <p>{t.intro}</p>
+</header>
+
+<div class="verklaring">
+  {sections.map(s => (
+    <section>
+      <h2>{s.title}</h2>
+      {s.text.map(p => <p set:html={rich(fill(p, { phone: business.phone }))} />)}
+      {s.visitors && BEACON && <p>{t.visitors}</p>}
+    </section>
+  ))}
+  <p class="klein">{t.date}</p>
+</div>
+
+<style>
+  .verklaring { display: grid; gap: 36px; padding: 0 var(--pad) calc(var(--lucht) + 40px); }
+  .verklaring section { display: grid; gap: 12px; }
+  .verklaring h2 { font: 700 20px/1.25 var(--font-text); text-transform: none; }
+</style>
