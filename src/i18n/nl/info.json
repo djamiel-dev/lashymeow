@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Voorbereiding, aftercare en policy | lashymeow",
+    "description": "Wat je moet weten voor en na je afspraak: aanbetaling, voorbereiding, te laat komen, annuleren, bijvullen en aftercare."
+  },
+  "title": "Goed om\nte weten",
+  "intro": "Alle regels, in de volgorde waarin je ze nodig hebt. Tik voor het hele verhaal.",
+  "refill": "Bekijk wat bijvullen kost",
+  "groups": [
+    {
+      "title": "Je boekt",
+      "items": [
+        { "id": "boeken", "title": "Hoe je boekt", "short": "Online, via Setmore", "text": [
+          "Tik op “Bekijk vrije tijden” en kies de behandeling die je wilt.",
+          "Weet je nog niet welke set je wilt? Kies dan Consultation onder Extra. Tijdens de afspraak bespreken we je wensen, bepalen we de prijs en zet ik de set meteen. Ook hiervoor betaal je €{deposit} aan."
+        ] },
+        { "id": "aanbetaling", "title": "Aanbetaling", "short": "€{deposit} online, gaat van de prijs af", "text": [
+          "Bij het boeken betaal je direct online €{deposit} aan. Pas daarna is je afspraak bevestigd.",
+          "De aanbetaling gaat van het totaalbedrag af. Je krijgt hem niet terug."
+        ] },
+        { "id": "annuleren", "title": "Verzetten of annuleren", "short": "Zonder extra kosten tot 24 uur van tevoren", "text": [
+          "Tot 24 uur van tevoren kun je verzetten of annuleren zonder extra kosten. Annuleer je, dan krijg je de aanbetaling van €{deposit} niet terug.",
+          "Verzet je binnen 24 uur, dan vervalt je aanbetaling en is er een nieuwe aanbetaling nodig."
+        ] },
+        { "id": "no-show", "title": "Niet komen opdagen", "short": "Je betaalt het volledige bedrag", "text": [
+          "Je betaalt eerst het volledige bedrag van de gemiste behandeling. Daarna kun je weer een nieuwe afspraak maken."
+        ] },
+        { "id": "voorwaarden", "title": "Voorwaarden", "short": "Boeken is akkoord", "text": [
+          "Door een afspraak te maken ga je automatisch akkoord met deze voorwaarden."
+        ] }
+      ]
+    },
+    {
+      "title": "Voor je komt",
+      "items": [
+        { "id": "voorbereiding", "title": "Voorbereiding", "short": "Zonder oogmake-up, en alleen", "text": [
+          "Kom zonder oogmake-up, mascara of clusterlijm. Anders kunnen er extra reinigingskosten bij komen of kan de afspraak geannuleerd worden.",
+          "Je mag niemand meenemen naar je afspraak. Ik werk vanuit huis, dus voor de veiligheid en de rust ontvang ik alleen jou.",
+          "Draag liever geen contactlenzen tijdens de behandeling."
+        ] },
+        { "id": "locatie", "title": "Locatie en parkeren", "short": "Tilburg, 10 minuten lopen vanaf Centraal", "text": [
+          "Ik werk vanuit huis in Tilburg, ongeveer 10 minuten lopen vanaf Centraal Station.",
+          "Na je boeking neem ik binnen 24 uur contact met je op en stuur ik je het exacte adres.",
+          "Parkeren in de straat is betaald."
+        ] }
+      ]
+    },
+    {
+      "title": "Op de dag zelf",
+      "items": [
+        { "id": "te-laat", "title": "Te laat", "short": "Vanaf 10 minuten kost het €10", "text": [
+          "Laat het altijd weten als je later komt.",
+          "Ben je 10 minuten te laat, dan komt er €10 bij. Bij 15 minuten wordt de afspraak geannuleerd."
+        ] },
+        { "id": "betalen", "title": "Betalen", "short": "Na afloop, het liefst contant", "text": [
+          "Het restbedrag betaal je direct na de behandeling, het liefst contant.",
+          "Tikkie kan ook, met €5 toeslag."
+        ] }
+      ]
+    },
+    {
+      "title": "Weer thuis",
+      "items": [
+        { "id": "aftercare", "title": "Aftercare", "short": "Wassen, borstelen, geen olie", "text": [], "list": [
+          "Was je wimpers minstens één keer per dag",
+          "Borstel je wimpers",
+          "Slaap op je rug",
+          "Gebruik geen olieproducten rond je ogen",
+          "Trek niet aan je wimpers",
+          "Gebruik geen mascara of clusterwimpers"
+        ] },
+        { "id": "garantie", "title": "Garantie", "short": "3 dagen", "text": [
+          "Je hebt 3 dagen garantie. Is er iets niet goed, stuur dan binnen die 3 dagen een bericht. Dan zoeken we samen een oplossing.",
+          "De garantie geldt alleen als je zonder oogmake-up kwam en de aftercare goed hebt gevolgd. Schade die je zelf hebt gemaakt en allergische reacties vallen er niet onder."
+        ] },
+        { "id": "bijvullen", "title": "Bijvullen", "short": "Tot 3 weken na je vorige afspraak", "text": [
+          "Bijvullen kan tot maximaal 3 weken na je vorige afspraak. Is het langer geleden, dan reken ik een nieuwe set.",
+          "Ik vul alleen sets bij die ik zelf heb gezet.",
+          "Zitten er resten clusterlijm of mascara in je extensions, dan kan bijvullen onmogelijk zijn en is een nieuwe set nodig."
+        ] }
+      ]
+    },
+    {
+      "title": "Vaak gevraagd",
+      "items": [
+        { "id": "pijn", "title": "Doet het pijn?", "short": "", "text": ["Nee. Ik werk rustig en haast me niet."] },
+        { "id": "eigen-wimpers", "title": "Is het slecht voor mijn eigen wimpers?", "short": "", "text": [
+          "Niet als ze goed gezet worden. Ik zet elke extension los van de wimpers ernaast, en kies een gewicht en lengte die jouw wimper aankan. Dat heb ik geleerd in cursussen met certificaat.",
+          "{{Welke cursussen of certificaten wil je noemen?}}"
+        ] },
+        { "id": "krullen", "title": "Welke krullen en lengtes heb je?", "short": "", "text": [
+          "{{Krullen, bijvoorbeeld C, CC of D, en lengtes in mm}}",
+          "Je hoeft het niet zelf te weten. Ik kijk wat je eigen wimpers aankunnen."
+        ] },
+        { "id": "gevoelige-ogen", "title": "Ik heb gevoelige ogen", "short": "", "text": [
+          "Dan kun je eerst een patch test doen: {patchMinutes} minuten, €{patchPrice}. Zo weet je of je op de producten reageert."
+        ] },
+        { "id": "katten", "title": "Ik ben allergisch voor katten", "short": "", "text": [
+          "Ik heb er twee. Ze kunnen in een andere kamer, maar ze wonen hier wel. [[App me even voor je boekt.]]"
+        ] }
+      ]
+    }
+  ]
+}

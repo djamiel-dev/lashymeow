@@ -18,14 +18,14 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 | Map of bestand | Inhoud |
 |---|---|
 | `src/data/services.json` | **Het enige bestand met prijzen, duur en Setmore-id's.** Titels en "vanaf €45" worden hieruit berekend |
-| `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden |
-| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `sets` (uitleg per set) |
+| `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`) |
+| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `info` (policy en vragen), `sets` (uitleg per set) |
 | `src/assets/sets/<id>.jpg` | Eén foto per set. Kleinere versies worden bij het bouwen gemaakt. Originelen: `docs/fotos/emily/` |
 | `src/styles/tokens.css` | Kleuren en afstanden (`--lucht`, `--blok`, `--kop`). Letters staan in `astro.config.mjs` |
-| `src/styles/base.css`, `frame.css`, `home.css` | Basis, gedeelde onderdelen (header, menu, footer, boekknop, uitlegvenster), home |
+| `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `info.css` per pagina |
 | `src/layouts/Base.astro` | Het geraamte van elke pagina |
 | `src/lib/routes.ts` | Pagina's en adressen. `ready: false` = staat in het menu, maar geeft alleen een korte melding |
-| `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten) |
+| `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten), `open.js` (rijen op Prijzen en Info), `pick.js` (boekknop volgt de gekozen set) |
 | `.pages.yml` | Het prijsformulier voor Emily |
 | `wrangler.jsonc`, `public/_headers` | Alleen voor het testadres op Cloudflare |
 
@@ -35,8 +35,10 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 **Taal:** `/` stuurt door naar `/en/` als de telefoon op Engels staat, anders naar `/nl/`. Wie zelf NL of EN kiest, komt daar voortaan terecht.
 Een pagina zonder Engelse tekst (`null` in `src/i18n/index.ts`) toont "English is coming".
 
+**Linken naar één onderwerp:** elke rij heeft een eigen adres en klapt dan vanzelf open, bijvoorbeeld `/nl/info/#aftercare`, `/nl/info/#te-laat` of `/nl/prijzen/#wet`.
+
 **Nieuwe pagina:** zet de tekst in `src/i18n/nl/<pagina>.json` en voeg hem toe in `src/i18n/index.ts`. Maak de pagina meteen voor beide talen, op de adressen uit
-`src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/index.astro`. Zet de pagina daarna op `ready: true`: de links in
+`src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/[info].astro`. Zet de pagina daarna op `ready: true`: de links in
 menu, home en taalwissel gaan dan vanzelf werken.
 
 ## Lokaal draaien

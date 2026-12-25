@@ -1,0 +1,41 @@
+---
+// The info page: the full policy in the order you need it. One line per topic, the full text behind a tap, all in the HTML.
+import '../../styles/info.css';
+import business from '../../data/business.json';
+import { prices, type Info } from '../../i18n';
+import { url, type Lang } from '../../lib/routes';
+import { extra } from '../../lib/services';
+import { fill, rich } from '../../lib/text';
+
+interface Props { lang: Lang; t: Info }
+const { lang, t } = Astro.props;
+type Item = { id: string; title: string; short: string; text: string[]; list?: string[] };
+const groups: { title: string; items: Item[] }[] = t.groups;
+const refillId = prices[lang]?.refill.id;
+const patch = extra('patch-test');
+const html = (text: string) => rich(fill(text, { deposit: business.deposit, patchPrice: patch.price, patchMinutes: patch.minutes }));
+---
+<header class="begin">
+  <h1 set:html={rich(t.title)} />
+  <p>{t.intro}</p>
+</header>
+
+{groups.map(g => (
+  <section class="groep">
+    <h2>{g.title}</h2>
+    {g.items.map(x => (
+      <details class="open" id={x.id}>
+        <summary><h3>{x.title}{x.short && <small set:html={html(x.short)} />}</h3></summary>
+        <div class="tekst">
+          {x.text.map(p => <p set:html={html(p)} />)}
+          {x.list && <ul>{x.list.map(l => <li>{l}</li>)}</ul>}
+          {x.id === refillId && <a class="lnk" href={`${url(lang, 'prices')}#${refillId}`}>{t.refill}</a>}
+        </div>
+      </details>
+    ))}
+  </section>
+))}
+
+<script>
+  import '../../scripts/open.js';
+</script>

@@ -1,23 +1,18 @@
 ---
 // Sheet with explanation and prices per set. All sets are in the HTML; scripts/home.js shows one of them.
-import { duration, sets as setTexts, type Home } from '../../i18n';
+import business from '../../data/business.json';
+import { about, sets as setTexts, type Home } from '../../i18n';
 import type { Lang } from '../../lib/routes';
-import { bookingUrl, sets, type LashSet } from '../../lib/services';
+import { bookingUrl, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
+import PriceRows from '../PriceRows.astro';
 import SetPhoto from '../SetPhoto.astro';
 
 interface Props { lang: Lang; t: Home }
 const { lang } = Astro.props;
 const t = Astro.props.t.sheet;
 const text = setTexts[lang]!;
-const about = (id: string) => {
-  const found = text.about[id as keyof typeof text.about];
-  if (!found) throw new Error(`No text for set "${id}" in src/i18n/${lang}/sets.json`);
-  return found;
-};
-const rows = (s: LashSet) =>
-  (['new', 'week1', 'week2', 'week3'] as const).flatMap(k => { const row = s[k]; return row ? [{ label: text[k], ...row }] : []; });
 ---
 <dialog class="sheet" id="sheet">
   <button class="dicht" data-act="dicht" aria-label={t.close}><i></i><i></i></button>
@@ -28,9 +23,9 @@ const rows = (s: LashSet) =>
       <div class="sh-in">
         <p class="nr">{fill(t.count, { n: i + 1, total: sets.length })}</p>
         <h2 id={`set-${s.id}`}>{s.name}</h2>
-        <p set:html={rich(about(s.id))} />
-        <dl>{rows(s).map(r => <div><dt>{r.label}</dt><dd>{duration(lang, r.minutes)}</dd><dd>€{r.price}</dd></div>)}</dl>
-        <p class="klein">{t.note}</p>
+        <p set:html={rich(about(lang, s.id))} />
+        <PriceRows lang={lang} set={s} />
+        <p class="klein">{fill(t.note, { deposit: business.deposit })}</p>
         <a class="roze" href={bookingUrl(s.setmore.new)} target="_blank" rel="noopener">{fill(t.book, { name: s.name })}</a>
       </div>
     </article>

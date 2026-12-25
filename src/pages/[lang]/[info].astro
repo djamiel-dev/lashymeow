@@ -1,0 +1,21 @@
+---
+import Info from '../../components/info/Info.astro';
+import Soon from '../../components/Soon.astro';
+import { info } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { pagePaths } from '../../lib/routes';
+
+export const getStaticPaths = pagePaths('info');
+const { lang } = Astro.props;
+const t = info[lang];
+const translated = Object.values(info).every(Boolean);
+---
+{t ? (
+  <Base lang={lang} page="info" translated={translated} title={t.meta.title} description={t.meta.description}>
+    <Info lang={lang} t={t} />
+  </Base>
+) : (
+  <Base lang={lang} page="info" title="lashymeow" placeholder>
+    <Soon page="info" />
+  </Base>
+)}

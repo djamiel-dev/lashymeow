@@ -5,15 +5,28 @@ import { fill } from '../lib/text';
 import nlCommon from './nl/common.json';
 import nlHome from './nl/home.json';
 import nlSets from './nl/sets.json';
+import nlPrices from './nl/prices.json';
+import nlInfo from './nl/info.json';
 import enCommon from './en/common.json';
 
 export type Common = typeof nlCommon;
 export type Home = typeof nlHome;
 export type Sets = typeof nlSets;
+export type Prices = typeof nlPrices;
+export type Info = typeof nlInfo;
 
 export const common: Record<Lang, Common> = { nl: nlCommon, en: enCommon };
 export const home: Record<Lang, Home | null> = { nl: nlHome, en: null };
 export const sets: Record<Lang, Sets | null> = { nl: nlSets, en: null };
+export const prices: Record<Lang, Prices | null> = { nl: nlPrices, en: null };
+export const info: Record<Lang, Info | null> = { nl: nlInfo, en: null };
+
+/** Explanation of one set */
+export const about = (lang: Lang, id: string) => {
+  const found = sets[lang]?.about[id as keyof Sets['about']];
+  if (!found) throw new Error(`No text for set "${id}" in src/i18n/${lang}/sets.json`);
+  return found;
+};
 
 /** 135 → "2 uur en een kwartier" */
 export const duration = (lang: Lang, total: number) => {

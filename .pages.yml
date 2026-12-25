@@ -57,7 +57,7 @@ content:
               - { name: week3, type: string }
       - name: extras
         label: Extra's
-        description: "Prijs 0 betekent gratis. Deze staan nog niet op de site; ze komen op de pagina Prijzen."
+        description: "Prijs 0 betekent gratis."
         type: object
         list:
           min: 7

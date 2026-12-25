@@ -90,10 +90,7 @@ cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--
 .sh-in{padding:18px var(--pad) 0}
 .nr{font-size:14px;color:var(--taupe)}
 .sh-in h2{margin:4px 0 8px}
-.sh-in dl{margin:18px 0 10px}
-.sh-in dl div{display:grid;grid-template-columns:1fr auto 52px;gap:10px;border-top:1px solid var(--cocoa);padding:10px 0}
-.sh-in dd{text-align:right;color:var(--taupe)}.sh-in dd+dd{color:var(--cocoa);font-weight:700}
 .sh-nav{display:flex;justify-content:space-between;padding:10px var(--pad) 22px}
 .sh-nav>*{min-height:44px;font-weight:600;padding:0 4px}
-.sh-nav .alles{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px}
+.sh-nav .alles{display:flex;align-items:center;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px}
 }

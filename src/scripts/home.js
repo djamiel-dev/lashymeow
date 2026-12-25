@@ -1,16 +1,9 @@
 // Home: the sheet with details per set, the booking button that follows the chosen set, and the cats.
+import { pick } from './pick.js';
+
 const $ = id => document.getElementById(id);
 const strip = $('strook').strip, sheet = $('sheet');
 const sets = [...sheet.querySelectorAll('article')];
-
-// Booking button: general, or for the set whose details you opened
-const pick = set => {
-  const b = $('boek'), name = b.querySelector('.set');
-  b.href = set.dataset.book;
-  b.querySelector('.alle').hidden = true;
-  b.querySelector('.van').hidden = name.hidden = false;
-  name.textContent = `${set.dataset.name}, ${set.dataset.price}`;
-};
 
 const show = () => {
   sets.forEach((s, i) => { s.hidden = i !== strip.now; });

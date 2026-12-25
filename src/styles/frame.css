@@ -50,6 +50,24 @@
 .sheet>.dicht{z-index:1}
 @keyframes op{from{transform:translateY(40%);opacity:.4}}
 
+/* prices of one set: what and how long on the left, the price on the right */
+.prijs{margin:18px 0 10px}
+.prijs div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;border-top:1px solid var(--cocoa);padding:9px 0;line-height:1.35}
+.prijs dt{font-weight:600}.prijs .duur{grid-row:2;font-size:14px;color:var(--taupe)}
+.prijs .euro{grid-area:1/2/span 2;font-weight:700;font-size:18px}
+
+/* top of the pages other than the home */
+.begin{padding:56px var(--pad) var(--kop)}
+.begin h1{font-size:clamp(34px,12cqw,52px);line-height:.95;text-transform:uppercase}
+.begin p{margin-top:16px;font-size:18px;line-height:1.45;text-wrap:balance}
+
+/* rows that open on a tap; the text is always in the HTML */
+.open{border-top:1px solid var(--cocoa);scroll-margin-top:56px}
+.open summary{display:grid;align-items:center;gap:0 14px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.open summary::-webkit-details-marker{display:none}
+.open summary::after{content:"";width:9px;height:9px;margin:0 4px 5px 0;border:solid var(--cocoa);border-width:0 2.5px 2.5px 0;rotate:45deg}
+.open[open] summary::after{rotate:225deg;margin-bottom:-5px}
+
 /* short message */
 .toast{position:fixed;left:50%;bottom:98px;z-index:60;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 36px);background:var(--cocoa);color:var(--cream);border-radius:8px;padding:12px 16px;font-size:15px;opacity:0;pointer-events:none;transition:.2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}

@@ -1,0 +1,25 @@
+---
+import Prices from '../../components/prices/Prices.astro';
+import Soon from '../../components/Soon.astro';
+import { prices } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { pagePaths } from '../../lib/routes';
+import { fromRefill, sets } from '../../lib/services';
+import { fill } from '../../lib/text';
+
+export const getStaticPaths = pagePaths('prices');
+const { lang } = Astro.props;
+const t = prices[lang];
+const translated = Object.values(prices).every(Boolean);
+const first = sets[0], last = sets[sets.length - 1];
+const range = { first: first.name.toLowerCase(), firstPrice: first.new.price, last: last.name.toLowerCase(), lastPrice: last.new.price, refill: fromRefill };
+---
+{t ? (
+  <Base lang={lang} page="prices" translated={translated} title={t.meta.title} description={fill(t.meta.description, range)}>
+    <Prices lang={lang} t={t} />
+  </Base>
+) : (
+  <Base lang={lang} page="prices" title="lashymeow" placeholder>
+    <Soon page="prices" />
+  </Base>
+)}

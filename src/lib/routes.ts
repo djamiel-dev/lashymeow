@@ -5,12 +5,15 @@ export type Lang = (typeof LANGS)[number];
 // `ready: false`: the page is in the menu, but only shows a short message until it is built.
 export const PAGES = {
   home: { nl: '', en: '', ready: true },
-  prices: { nl: 'prijzen', en: 'prices', ready: false },
-  refill: { nl: 'bijvullen', en: 'refill', ready: false },
-  info: { nl: 'info', en: 'info', ready: false },
+  prices: { nl: 'prijzen', en: 'prices', ready: true },
+  info: { nl: 'info', en: 'info', ready: true },
 } as const;
 export type Page = keyof typeof PAGES;
 
 export const url = (lang: Lang, page: Page) => `/${lang}/${PAGES[page][lang] && `${PAGES[page][lang]}/`}`;
 
 export const langPaths = () => LANGS.map(lang => ({ params: { lang }, props: { lang } }));
+
+/** Paths for a page whose address differs per language: src/pages/[lang]/[<page>].astro */
+export const pagePaths = <P extends Page>(page: P) => () =>
+  LANGS.map(lang => ({ params: { lang, [page]: PAGES[page][lang] } as Record<string, string>, props: { lang } }));

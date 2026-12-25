@@ -1,0 +1,12 @@
+---
+// Prices and durations of one set: new and per refill week.
+import { duration, sets as setTexts } from '../i18n';
+import type { Lang } from '../lib/routes';
+import type { LashSet } from '../lib/services';
+
+interface Props { lang: Lang; set: LashSet }
+const { lang, set } = Astro.props;
+const text = setTexts[lang]!;
+const rows = (['new', 'week1', 'week2', 'week3'] as const).flatMap(k => { const row = set[k]; return row ? [{ label: text[k], ...row }] : []; });
+---
+<dl class="prijs">{rows.map(r => <div><dt>{r.label}</dt><dd class="duur">{duration(lang, r.minutes)}</dd><dd class="euro">€{r.price}</dd></div>)}</dl>

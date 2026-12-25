@@ -1,0 +1,44 @@
+/* The prices page. Shared parts are in base.css and frame.css. */
+@layer base,frame,page;
+@layer page{
+/* all sets: small photo, name and price; a tap opens the rest */
+.sets{padding:0 var(--pad) var(--lucht)}
+.sets summary{grid-template-columns:92px 1fr auto auto;padding:12px 0}
+.duim{height:72px;border-radius:var(--hoek);overflow:hidden;background:var(--sand)}
+.sets h2{font:700 18px/1.25 var(--font-text);text-transform:none}
+.sets small{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--taupe)}
+.sets summary b{font:400 24px/1 var(--font-head)}
+.sets .open[open] .duim{display:none}
+.sets .open[open] summary{grid-template-columns:1fr auto auto}
+.uitleg{padding-bottom:36px}
+.groot{aspect-ratio:394/270;border-radius:10px;overflow:hidden;margin-bottom:16px;background:var(--sand)}
+
+/* refills: every price goes straight to that service on Setmore */
+.bijvul{background:var(--sand);padding:var(--lucht) var(--pad);scroll-margin-top:0}
+.bijvul>p{margin:20px 0 28px;font-size:18px;line-height:1.45}
+.bijvul table{width:100%;border-collapse:collapse}
+.bijvul th{text-align:left;font-weight:700;line-height:1.25;padding:0 6px 0 0}
+.bijvul thead th{font-size:14px;font-weight:400;color:var(--taupe);text-align:center;padding:0 0 8px}
+.bijvul td{width:66px;padding:7px 0 7px 8px;text-align:center;color:var(--taupe)}
+.bijvul tbody tr{border-top:1px solid #3d2b2533}
+.bijvul thead th+th{padding-left:8px}
+.bijvul td a{display:grid;place-items:center;min-height:44px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);color:var(--cocoa);font-weight:700;text-decoration:none}
+.bijvul ul{margin-top:var(--kop);display:grid;gap:20px}
+.bijvul h3{margin-bottom:4px}
+
+.extra{padding:var(--lucht) var(--pad)}
+.extra ul{margin-top:var(--kop)}
+.extra li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;border-top:1px solid var(--cocoa);padding:16px 0 18px}
+.extra li>b{font-size:18px;line-height:1.3}
+.extra li p{grid-column:1;color:var(--taupe)}
+.extra li span{display:block;font-size:14px}
+.extra li .lnk{grid-column:1;justify-self:start}
+
+/* the deposit */
+.nu{background:var(--cocoa);color:var(--cream);padding:var(--lucht) var(--pad)}
+.nu .scr{color:var(--powder);margin-bottom:6px}
+.nu .bedrag{margin:var(--kop) 0 20px;font:400 clamp(88px,30cqw,128px)/.8 var(--font-head);color:var(--powder)}
+.nu>p:not(.scr,.bedrag){font-size:18px;line-height:1.45;margin-bottom:16px}
+/* the footer is the same brown */
+.site:has(.nu) .voet{border-top:1px solid var(--cocoa-line)}
+}

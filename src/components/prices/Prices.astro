@@ -1,0 +1,98 @@
+---
+// The prices page: all sets, refills, extras and the deposit. Numbers come from src/data.
+import '../../styles/prices.css';
+import business from '../../data/business.json';
+import { about, duration, sets as setTexts, type Prices } from '../../i18n';
+import type { Lang } from '../../lib/routes';
+import { bookingUrl, extra, extras, sets } from '../../lib/services';
+import { fill, rich } from '../../lib/text';
+import PageLink from '../PageLink.astro';
+import PriceRows from '../PriceRows.astro';
+import SetPhoto from '../SetPhoto.astro';
+
+interface Props { lang: Lang; t: Prices }
+const { lang, t } = Astro.props;
+const photoAlt = setTexts[lang]!.photo;
+const { refill } = t;
+// A refill week that no set offers gets no column
+const weeks = (['week1', 'week2', 'week3'] as const).filter(w => sets.some(s => s[w]));
+
+type ExtraText = { name: string; text: string; book?: string };
+const texts: Record<string, ExtraText> = t.extras.list;
+for (const e of extras) if (!texts[e.id]) throw new Error(`No text for extra "${e.id}" in src/i18n/${lang}/prices.json`);
+const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top of the time for the set
+---
+<header class="begin">
+  <h1>{t.title}</h1>
+  <p>{t.intro}</p>
+</header>
+
+<section class="sets">
+  {sets.map((s, i) => (
+    <details class="open" id={s.id} data-name={s.name} data-price={`€${s.new.price}`} data-book={bookingUrl(s.setmore.new)}>
+      <summary>
+        <span class="duim"><SetPhoto id={s.id} box={[92, 72]} loading={i < 5 ? 'eager' : 'lazy'} /></span>
+        <h2>{s.name}<small>{duration(lang, s.new.minutes)}</small></h2>
+        <b>€{s.new.price}</b>
+      </summary>
+      <div class="uitleg">
+        <div class="groot"><SetPhoto id={s.id} box={[394, 270]} fluid alt={fill(photoAlt, { name: s.name })} /></div>
+        <p set:html={rich(about(lang, s.id))} />
+        <PriceRows lang={lang} set={s} />
+        <a class="roze" href={bookingUrl(s.setmore.new)} target="_blank" rel="noopener">{fill(t.book, { name: s.name })}</a>
+      </div>
+    </details>
+  ))}
+</section>
+
+<section class="bijvul" id={refill.id}>
+  <h2>{refill.title}</h2>
+  <p>{refill.text}</p>
+  <table>
+    <thead><tr><th scope="col"><span class="stil">{refill.set}</span></th>{weeks.map(w => <th scope="col">{refill.weeks[w]}</th>)}</tr></thead>
+    <tbody>
+      {sets.map(s => (
+        <tr>
+          <th scope="row">{s.name}</th>
+          {weeks.map(w => {
+            const row = s[w];
+            return <td>{row
+              ? <a href={bookingUrl(s.setmore[w])} target="_blank" rel="noopener" aria-label={fill(refill.link, { name: s.name, week: refill.weeks[w].toLowerCase(), price: row.price })}>€{row.price}</a>
+              : <><span aria-hidden="true">–</span><span class="stil">{refill.none}</span></>}</td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <ul>{refill.rules.map(r => <li><h3>{r.title}</h3><p set:html={rich(fill(r.text, { removal: extra('remove-new').price }))} /></li>)}</ul>
+</section>
+
+<section class="extra">
+  <h2>{t.extras.title}</h2>
+  <ul>
+    {Object.keys(texts).map(id => {
+      const e = extra(id), x = texts[id], time = duration(lang, e.minutes);
+      return (
+        <li>
+          <h3>{x.name}</h3>
+          <b>{e.price ? `€${e.price}` : t.extras.free}</b>
+          <p>{x.text} <span>{ADDED.includes(id) ? fill(t.extras.added, { duration: time }) : time}</span></p>
+          {x.book && <a class="lnk" href={bookingUrl(e.setmore)} target="_blank" rel="noopener">{x.book}</a>}
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<section class="nu">
+  <p class="scr">{t.pay.script}</p>
+  <h2 set:html={rich(t.pay.title)} />
+  <p class="bedrag">€{business.deposit}</p>
+  <p>{t.pay.text}</p>
+  <p>{t.pay.rest}</p>
+  <PageLink lang={lang} to="info" class="lnk">{t.pay.all}</PageLink>
+</section>
+
+<script>
+  import '../../scripts/open.js';
+</script>

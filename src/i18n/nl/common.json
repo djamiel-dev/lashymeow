@@ -4,8 +4,8 @@
     "close": "Menu sluiten",
     "label": "Pagina's"
   },
-  "pages": { "home": "Home", "prices": "Prijzen", "refill": "Bijvullen", "info": "Info" },
-  "hints": { "prices": "vanaf €{price}", "refill": "vanaf €{price}", "info": "regels en aftercare" },
+  "pages": { "home": "Home", "prices": "Prijzen", "info": "Info" },
+  "hints": { "prices": "vanaf €{price}", "info": "regels en aftercare" },
   "later": "{page} volgt in de volgende stap.",
   "book": { "all": "Bekijk vrije tijden", "picked": "Vrije tijden" },
   "footer": {

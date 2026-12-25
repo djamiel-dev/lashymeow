@@ -1,6 +1,6 @@
-# Sitemap en SEO (stap 4, voorstel 20-12-2026)
+# Sitemap en SEO (stap 4, bijgewerkt 25-12-2026)
 
-> Nog niet besloten. De pagina's zelf zijn besloten (zie `decisions.md`); URL's, titels en volgorde zijn een voorstel.
+> De pagina's en adressen zijn besloten (zie `decisions.md`). De titels en omschrijvingen staan op de site, maar zijn nog een voorstel.
 
 ## URL's
 | Pagina | NL | EN |
@@ -8,7 +8,7 @@
 | Home | `/nl/` | `/en/` |
 | Stijlen & prijzen | `/nl/prijzen/` | `/en/prices/` |
 | Info & policy | `/nl/info/` | `/en/info/` |
-| Bijvullen (nieuw voorstel, voor vaste klanten; ook handig als link in een DM of highlight) | `/nl/bijvullen/` | `/en/refill/` |
+| Bijvullen: blok op Prijzen, geen eigen pagina (handig als link in een DM of highlight) | `/nl/prijzen/#bijvullen` | volgt in stap 7b |
 | Privacyverklaring (alleen footer) | `/nl/privacy/` | `/en/privacy/` |
 
 `/` kiest de taal van de telefoon, of de taal die iemand eerder koos. Elke pagina linkt naar dezelfde pagina in de andere taal.

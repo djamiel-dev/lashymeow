@@ -1,0 +1,14 @@
+/* The info page. Shared parts are in base.css and frame.css. */
+@layer base,frame,page;
+@layer page{
+.groep{padding:var(--lucht) var(--pad)}
+.groep:nth-of-type(odd){background:var(--sand)}
+.groep h2{margin-bottom:var(--kop)}
+.groep summary{grid-template-columns:1fr auto;min-height:64px;padding:14px 0}
+.groep small{display:block;margin-top:2px;font-size:16px;font-weight:400;color:var(--taupe)}
+.tekst{display:grid;gap:12px;padding:0 24px 26px 0}
+.tekst ul{display:grid;gap:8px}
+.tekst li{position:relative;padding-left:18px}
+.tekst li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--cocoa)}
+.tekst .lnk{justify-self:start}
+}

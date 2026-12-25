@@ -12,7 +12,7 @@ Elke stap is een eigen chat met een startprompt in `docs/prompts/` (genummerd). 
         ↓
 6 Techniek & home bouwen ⏳   (home is gebouwd; testadres nog koppelen)
         ↓
-7 Bouwen ⬅️                  (7a Prijzen, Info en Bijvullen; 7b Engels; 7c koppelingen en SEO)
+7 Bouwen ⏳                  (7a Prijzen en Info ✅; 7c koppelingen en SEO ⬅️; 7b Engels na akkoord Emily)
         ↓
 8 Testen & live
         ↓
@@ -85,7 +85,7 @@ richting kiezen voor sfeer en layout.
 - [x] Antwoorden van Emily verwerkt → `business-info.md`, `policy.md`, `decisions.md`
 - [x] Ronde 3, één versie: **https://claude.ai/artifact/MUux8JSM7NDGCcAVe7NaQE** (bron: `docs/wireframes/ronde-3/`)
 - [x] Voorstel URL's, SEO-titels en sectievolgorde → [`sitemap.md`](sitemap.md)
-- [x] Knoptekst "Bekijk vrije tijden" staat in de home. Akkoord op een aparte pagina Bijvullen is nog open → stap 7a
+- [x] Knoptekst "Bekijk vrije tijden" staat in de home. Geen aparte pagina Bijvullen (besloten 25-12-2026)
 - [x] Feedback op ronde 3: inhoud klopt, maar te veel op één pagina, visueel te zwak, te weinig gevoel, menu onduidelijk
 - [x] Ronde 4, vijf concepten voor de home (alleen home en menu): **https://claude.ai/artifact/UwcNzJ1ntmiesYozu33KXD** (bron: `docs/wireframes/ronde-4/`, prompt: [`prompts/04b-vijf-concepten.md`](prompts/04b-vijf-concepten.md))
   1. Al klaar (gemak): vergrendelscherm, meldingen, een dag die je verschuift
@@ -152,11 +152,14 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - [ ] **Gebruiker:** Pages CMS koppelen en Emily uitnodigen, stappen in `tech.md`
 - [ ] **Gebruiker:** home bekijken op een echte iPhone en Android, vooral de glazen boekknop, ook in de browser van Instagram
 
-## Stap 7: Bouwen ⬅️ (meerdere chats)
-- **7a Pagina's** (startprompt: [`prompts/07-paginas.md`](prompts/07-paginas.md)): Prijzen, Info en Bijvullen in de stijl van de home. Inhoud uit `docs/wireframes/ronde-3/` en `policy.md`.
-  Eerst kiezen: komt er een aparte pagina Bijvullen?
-- **7b Engels:** alle teksten vertalen, nadat Emily de Nederlandse heeft nagelezen.
-- **7c Koppelingen & SEO:** Instagram-feed (bij build, foto's lokaal), kaart, structured data (BeautySalon), sitemap.xml,
+## Stap 7: Bouwen ⏳ (meerdere chats)
+- **7a Pagina's** (startprompt: [`prompts/07-paginas.md`](prompts/07-paginas.md)): ✅ gebouwd op 25-12-2026.
+  - [x] Prijzen: acht sets met foto en uitleg, bijvultabel met directe links, extra's, aanbetaling
+  - [x] Info: volledige policy in volgorde van de afspraak, plus vijf vragen
+  - [x] Gecontroleerd op 375 en 320px in Chromium; alle interne links en Setmore-id's aanwezig, één bijvul-link op Setmore getest
+  - [ ] **Gebruiker en Emily:** beide pagina's nalezen. Nieuw van Claude en nog niet akkoord: de korte teksten bij de extra's en "Goed om te weten"
+- **7b Engels** (wacht op Emily): alle teksten vertalen, nadat Emily de Nederlandse heeft nagelezen.
+- **7c Koppelingen & SEO** ⬅️ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)): Instagram-feed (bij build, foto's lokaal), kaart, structured data (BeautySalon), sitemap.xml,
   meta/OG-afbeeldingen, privacyverklaring, eventueel Setmore API voor prijzen.
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
@@ -182,6 +185,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [ ] Logo als origineel bestand (SVG of transparante PNG) — nodig in stap 5
 - [ ] Foto's: 9 ontvangen op 21-12-2026 (originelen in `docs/fotos/emily/`, metadata verwijderd). In de home: Mega classics, Wet set, Anime lashes (foto 5), Custom lash set, Butterfly set en Light volume (foto 9). **Nog nodig: One by one en Volume** (nu nog de Setmore-foto). Open: hoort foto 4 bij Anime lashes? Foto 8 is Light volume met wispy accenten, bruikbaar bij die extra
 - [ ] Krullen en lengtes doorgeven, en omschrijvingen van Volume en Butterfly set controleren — nodig in stap 4
+- [ ] Info-pagina: welke cursussen of certificaten noemen, en klopt "verwijderen + nieuwe set" voor een set van een andere stylist? (gemarkeerd op de site)
 - [ ] Naam van de set in het bijschrift van elke Instagram-post (scheelt "welke set is dit?")
 - [ ] **Eerst doen:** straatnaam van de openbare Setmore-pagina halen (het is haar huisadres)
 - [ ] Setmore Pro activeren + Stripe koppelen — nodig in stap 6 (links per dienst, API) en 8
@@ -193,7 +197,6 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 | Beslissing | Stap | Opmerking |
 |---|---|---|
 | Teksten van de home | 7b | Gebruiker akkoord op hoofdlijnen (23-12-2026); Emily leest ze nog na |
-| Aparte pagina Bijvullen, en de adressen van Prijzen, Bijvullen en Info | 7a | Voorstel in `sitemap.md`, zo klaargezet in `src/lib/routes.ts` |
 | Bron reviews (Setmore-screenshots, handmatig, later Google) | 4 | |
 | Juridische footer: KvK-nummer, privacyverklaring | 7c | KvK-nummer is wettelijk verplicht op een zakelijke site als ze ingeschreven is |
 | Exacte kleuren, fonts, logo-gebruik | 5 | Richting besloten: moodboard 6, Paytone One |

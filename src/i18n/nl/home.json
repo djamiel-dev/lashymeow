@@ -16,7 +16,7 @@
   "sheet": {
     "close": "Sluiten",
     "count": "{n} van {total}, van natuurlijk naar vol",
-    "note": "Bijvullen kan tot 3 weken na je vorige afspraak. Je betaalt €20 aan bij het boeken.",
+    "note": "Bijvullen kan tot 3 weken na je vorige afspraak. Je betaalt €{deposit} aan bij het boeken.",
     "book": "Bekijk vrije tijden voor {name}",
     "previous": "‹ Vorige set",
     "all": "Alle prijzen",

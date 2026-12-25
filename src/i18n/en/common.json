@@ -4,8 +4,8 @@
     "close": "Close menu",
     "label": "Pages"
   },
-  "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info" },
-  "hints": { "prices": "from €{price}", "refill": "from €{price}", "info": "rules and aftercare" },
+  "pages": { "home": "Home", "prices": "Prices", "info": "Info" },
+  "hints": { "prices": "from €{price}", "info": "rules and aftercare" },
   "later": "{page} will follow in the next step.",
   "book": { "all": "See available times", "picked": "Available times" },
   "footer": {
