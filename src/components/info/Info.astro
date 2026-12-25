@@ -2,16 +2,16 @@
 // The info page: the full policy in the order you need it. One line per topic, the full text behind a tap, all in the HTML.
 import '../../styles/info.css';
 import business from '../../data/business.json';
-import { prices, type Info } from '../../i18n';
-import { url, type Lang } from '../../lib/routes';
+import type { Info } from '../../i18n';
+import type { Lang } from '../../lib/routes';
 import { extra } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
+import PageLink from '../PageLink.astro';
 
 interface Props { lang: Lang; t: Info }
 const { lang, t } = Astro.props;
-type Item = { id: string; title: string; short: string; text: string[]; list?: string[] };
+type Item = { id: string; title: string; short: string; text: string[]; list?: string[]; refill?: boolean };
 const groups: { title: string; items: Item[] }[] = t.groups;
-const refillId = prices[lang]?.refill.id;
 const patch = extra('patch-test');
 const html = (text: string) => rich(fill(text, { deposit: business.deposit, patchPrice: patch.price, patchMinutes: patch.minutes }));
 ---
@@ -29,7 +29,7 @@ const html = (text: string) => rich(fill(text, { deposit: business.deposit, patc
         <div class="tekst">
           {x.text.map(p => <p set:html={html(p)} />)}
           {x.list && <ul>{x.list.map(l => <li>{l}</li>)}</ul>}
-          {x.id === refillId && <a class="lnk" href={`${url(lang, 'prices')}#${refillId}`}>{t.refill}</a>}
+          {x.refill && <PageLink lang={lang} to="refill" class="lnk">{t.refill}</PageLink>}
         </div>
       </details>
     ))}

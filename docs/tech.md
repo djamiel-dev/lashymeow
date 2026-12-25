@@ -19,10 +19,10 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 |---|---|
 | `src/data/services.json` | **Het enige bestand met prijzen, duur en Setmore-id's.** Titels en "vanaf €45" worden hieruit berekend |
 | `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`) |
-| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `info` (policy en vragen), `sets` (uitleg per set) |
+| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `refill`, `info` (policy en vragen), `sets` (uitleg per set) |
 | `src/assets/sets/<id>.jpg` | Eén foto per set. Kleinere versies worden bij het bouwen gemaakt. Originelen: `docs/fotos/emily/` |
 | `src/styles/tokens.css` | Kleuren en afstanden (`--lucht`, `--blok`, `--kop`). Letters staan in `astro.config.mjs` |
-| `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `info.css` per pagina |
+| `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `refill.css`, `info.css` per pagina |
 | `src/layouts/Base.astro` | Het geraamte van elke pagina |
 | `src/lib/routes.ts` | Pagina's en adressen. `ready: false` = staat in het menu, maar geeft alleen een korte melding |
 | `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten), `open.js` (rijen op Prijzen en Info), `pick.js` (boekknop volgt de gekozen set) |

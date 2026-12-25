@@ -8,7 +8,7 @@
 | Home | `/nl/` | `/en/` |
 | Stijlen & prijzen | `/nl/prijzen/` | `/en/prices/` |
 | Info & policy | `/nl/info/` | `/en/info/` |
-| Bijvullen: blok op Prijzen, geen eigen pagina (handig als link in een DM of highlight) | `/nl/prijzen/#bijvullen` | volgt in stap 7b |
+| Bijvullen (voor vaste klanten; handig als link in een DM of highlight) | `/nl/bijvullen/` | `/en/refill/` |
 | Privacyverklaring (alleen footer) | `/nl/privacy/` | `/en/privacy/` |
 
 `/` kiest de taal van de telefoon, of de taal die iemand eerder koos. Elke pagina linkt naar dezelfde pagina in de andere taal.
@@ -25,6 +25,7 @@ De zoekvolumes zijn niet gemeten.
 |---|---|---|
 | Home | Wimperextensions in Tilburg vanaf €45 \| lashymeow | Wimperextensions bij mij thuis in Tilburg, 10 minuten lopen vanaf Centraal Station. Acht stijlen, vanaf €45. Boek online. |
 | Stijlen & prijzen | Prijzen wimperextensions Tilburg \| lashymeow | Alle stijlen met foto, prijs en duur: van one by one (€45) tot volume (€60). Bijvullen vanaf €20. |
+| Bijvullen | Wimpers bijvullen in Tilburg vanaf €20 \| lashymeow | Wimperextensions bijvullen bij lashymeow in Tilburg, tot 3 weken na je vorige afspraak. Vanaf €20. Kies je set en boek online. |
 | Info & policy | Voorbereiding, aftercare en policy \| lashymeow | Wat je moet weten voor en na je afspraak: aanbetaling, voorbereiding, te laat komen, annuleren, bijvullen en aftercare. |
 
 De prijzen in titels en omschrijvingen moeten uit hetzelfde databestand komen als de prijzen op de pagina.

@@ -12,7 +12,7 @@ Elke stap is een eigen chat met een startprompt in `docs/prompts/` (genummerd). 
         ↓
 6 Techniek & home bouwen ⏳   (home is gebouwd; testadres nog koppelen)
         ↓
-7 Bouwen ⏳                  (7a Prijzen en Info ✅; 7c koppelingen en SEO ⬅️; 7b Engels na akkoord Emily)
+7 Bouwen ⏳                  (7a Prijzen, Bijvullen en Info ✅; 7c koppelingen en SEO ⬅️; 7b Engels na akkoord Emily)
         ↓
 8 Testen & live
         ↓
@@ -85,7 +85,7 @@ richting kiezen voor sfeer en layout.
 - [x] Antwoorden van Emily verwerkt → `business-info.md`, `policy.md`, `decisions.md`
 - [x] Ronde 3, één versie: **https://claude.ai/artifact/MUux8JSM7NDGCcAVe7NaQE** (bron: `docs/wireframes/ronde-3/`)
 - [x] Voorstel URL's, SEO-titels en sectievolgorde → [`sitemap.md`](sitemap.md)
-- [x] Knoptekst "Bekijk vrije tijden" staat in de home. Geen aparte pagina Bijvullen (besloten 25-12-2026)
+- [x] Knoptekst "Bekijk vrije tijden" staat in de home. Aparte pagina Bijvullen: ja (besloten 25-12-2026)
 - [x] Feedback op ronde 3: inhoud klopt, maar te veel op één pagina, visueel te zwak, te weinig gevoel, menu onduidelijk
 - [x] Ronde 4, vijf concepten voor de home (alleen home en menu): **https://claude.ai/artifact/UwcNzJ1ntmiesYozu33KXD** (bron: `docs/wireframes/ronde-4/`, prompt: [`prompts/04b-vijf-concepten.md`](prompts/04b-vijf-concepten.md))
   1. Al klaar (gemak): vergrendelscherm, meldingen, een dag die je verschuift
@@ -147,17 +147,18 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - [x] Home overgezet en met screenshots vergeleken met het prototype
 - [x] Prijsformulier voor Emily (`.pages.yml`), gecontroleerd met de code van Pages CMS
 - [x] Startprompt 7a → [`prompts/07-paginas.md`](prompts/07-paginas.md)
-- [ ] **Gebruiker:** repo op GitHub op privé zetten (Settings > General > Danger Zone): er staan privégegevens van Emily in, ook in de geschiedenis
-- [ ] **Gebruiker:** Cloudflare koppelen, stappen in `tech.md`. **Testadres:** *nog invullen*
+- [x] Repo op GitHub blijft openbaar (keuze gebruiker, 25-12-2026)
+- [ ] **Gebruiker:** Cloudflare koppelen, stappen in `tech.md`. Gekoppeld, builds slagen (25-12-2026). **Testadres:** *nog invullen*
 - [ ] **Gebruiker:** Pages CMS koppelen en Emily uitnodigen, stappen in `tech.md`
 - [ ] **Gebruiker:** home bekijken op een echte iPhone en Android, vooral de glazen boekknop, ook in de browser van Instagram
 
 ## Stap 7: Bouwen ⏳ (meerdere chats)
 - **7a Pagina's** (startprompt: [`prompts/07-paginas.md`](prompts/07-paginas.md)): ✅ gebouwd op 25-12-2026.
-  - [x] Prijzen: acht sets met foto en uitleg, bijvultabel met directe links, extra's, aanbetaling
+  - [x] Prijzen: acht sets met foto en uitleg, extra's, aanbetaling
+  - [x] Bijvullen: tabel met prijs en duur per week, elke prijs linkt direct naar Setmore
   - [x] Info: volledige policy in volgorde van de afspraak, plus vijf vragen
   - [x] Gecontroleerd op 375 en 320px in Chromium; alle interne links en Setmore-id's aanwezig, één bijvul-link op Setmore getest
-  - [ ] **Gebruiker en Emily:** beide pagina's nalezen. Nieuw van Claude en nog niet akkoord: de korte teksten bij de extra's en "Goed om te weten"
+  - [ ] **Gebruiker en Emily:** de drie pagina's nalezen. Nieuw van Claude en nog niet akkoord: de korte teksten bij de extra's en "Goed om te weten"
 - **7b Engels** (wacht op Emily): alle teksten vertalen, nadat Emily de Nederlandse heeft nagelezen.
 - **7c Koppelingen & SEO** ⬅️ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)): Instagram-feed (bij build, foto's lokaal), kaart, structured data (BeautySalon), sitemap.xml,
   meta/OG-afbeeldingen, privacyverklaring, eventueel Setmore API voor prijzen.

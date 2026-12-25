@@ -73,7 +73,7 @@
           "Je hebt 3 dagen garantie. Is er iets niet goed, stuur dan binnen die 3 dagen een bericht. Dan zoeken we samen een oplossing.",
           "De garantie geldt alleen als je zonder oogmake-up kwam en de aftercare goed hebt gevolgd. Schade die je zelf hebt gemaakt en allergische reacties vallen er niet onder."
         ] },
-        { "id": "bijvullen", "title": "Bijvullen", "short": "Tot 3 weken na je vorige afspraak", "text": [
+        { "id": "bijvullen", "refill": true, "title": "Bijvullen", "short": "Tot 3 weken na je vorige afspraak", "text": [
           "Bijvullen kan tot maximaal 3 weken na je vorige afspraak. Is het langer geleden, dan reken ik een nieuwe set.",
           "Ik vul alleen sets bij die ik zelf heb gezet.",
           "Zitten er resten clusterlijm of mascara in je extensions, dan kan bijvullen onmogelijk zijn en is een nieuwe set nodig."

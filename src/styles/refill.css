@@ -1,0 +1,20 @@
+/* The refill page. Shared parts are in base.css and frame.css. */
+@layer base,frame,page;
+@layer page{
+.weken{padding:0 var(--pad) var(--lucht)}
+.weken table{width:100%;border-collapse:collapse}
+.weken th{text-align:left;font-weight:700;line-height:1.25;padding:0 6px 0 0}
+.weken thead th{font-size:14px;font-weight:400;color:var(--taupe);padding-bottom:8px}
+.weken thead th+th{text-align:center;padding:0 0 8px 8px}
+.weken tbody tr{border-top:1px solid #3d2b2533}
+.weken td{width:66px;padding:7px 0 7px 8px;text-align:center;color:var(--taupe)}
+.weken td a{display:grid;place-content:center;min-height:52px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);color:var(--cocoa);font-weight:700;line-height:1.2;text-decoration:none}
+.weken small{font-size:13px;font-weight:400;color:var(--taupe)}
+
+.goed{background:var(--sand);padding:var(--lucht) var(--pad)}
+.goed ul{margin:var(--kop) 0 28px}
+.goed li{border-top:1px solid var(--cocoa);padding:20px 0 24px}
+.goed li:last-child{padding-bottom:0}
+.goed h3{margin-bottom:4px}
+.goed .lnk{display:flex;width:fit-content}
+}

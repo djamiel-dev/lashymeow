@@ -7,17 +7,9 @@
   "intro": "Acht sets, van natuurlijk naar vol. Tik op een set voor foto en uitleg.",
   "book": "Bekijk vrije tijden voor {name}",
   "refill": {
-    "id": "bijvullen",
     "title": "Bijvullen",
-    "text": "Hoeveel weken geleden was je bij mij? Tik op de prijs en je ziet meteen de vrije tijden.",
-    "set": "Set",
-    "weeks": { "week1": "Week 1", "week2": "Week 2", "week3": "Week 3" },
-    "none": "Niet mogelijk",
-    "link": "{name} bijvullen, {week}, €{price}",
-    "rules": [
-      { "title": "Langer dan 3 weken geleden?", "text": "Dan wordt het een nieuwe set." },
-      { "title": "Set van een andere stylist?", "text": "Die vul ik niet bij. [[Ik kan hem wel verwijderen en meteen een nieuwe set zetten, voor €{removal} extra.]]" }
-    ]
+    "text": "Vanaf €{price}, tot 3 weken na je vorige afspraak.",
+    "link": "Bekijk prijzen en tijden"
   },
   "extras": {
     "title": "Extra's",

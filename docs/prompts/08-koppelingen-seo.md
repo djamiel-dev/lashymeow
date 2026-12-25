@@ -20,6 +20,6 @@ We gaan verder met de website voor lashymeow: **stap 7c, koppelingen en vindbaar
 
 **Vast:** stijl van de home, geen straatnaam, testadres blijft `noindex`, niets verzinnen (`{{...}}` en `[[...]]` blijven zichtbaar), mobiel eerst op 375px met screenshots.
 
-**Neem mee als ik het heb:** testadres op Cloudflare, feedback op Prijzen en Info, correcties van Emily, foto's voor One by one en Volume, KvK-nummer.
+**Neem mee als ik het heb:** testadres op Cloudflare, feedback op Prijzen, Bijvullen en Info, correcties van Emily, foto's voor One by one en Volume, KvK-nummer.
 
 **Oplevering:** het bovenstaande op het testadres, docs bijgewerkt, en de startprompt voor stap 7b (Engels) als Emily de teksten heeft nagelezen, anders stap 8 (testen en live).

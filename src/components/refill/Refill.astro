@@ -1,0 +1,44 @@
+---
+// The refill page: price and time per set and week; every price goes straight to that service on Setmore.
+import '../../styles/refill.css';
+import { compact, duration, type Refill } from '../../i18n';
+import type { Lang } from '../../lib/routes';
+import { bookingUrl, extra, sets } from '../../lib/services';
+import { fill, rich } from '../../lib/text';
+import PageLink from '../PageLink.astro';
+
+interface Props { lang: Lang; t: Refill }
+const { lang, t } = Astro.props;
+// A week that no set offers gets no column
+const weeks = (['week1', 'week2', 'week3'] as const).filter(w => sets.some(s => s[w]));
+---
+<header class="begin">
+  <h1>{t.title}</h1>
+  <p>{t.intro}</p>
+</header>
+
+<section class="weken">
+  <table>
+    <thead><tr><th scope="col"><span class="stil">{t.set}</span></th>{weeks.map(w => <th scope="col">{t.weeks[w]}</th>)}</tr></thead>
+    <tbody>
+      {sets.map(s => (
+        <tr>
+          <th scope="row">{s.name}</th>
+          {weeks.map(w => {
+            const row = s[w];
+            return <td>{row
+              ? <a href={bookingUrl(s.setmore[w])} target="_blank" rel="noopener" aria-label={fill(t.link, { name: s.name, week: t.weeks[w].toLowerCase(), price: row.price, duration: duration(lang, row.minutes) })}>€{row.price}<small>{compact(lang, row.minutes)}</small></a>
+              : <><span aria-hidden="true">–</span><span class="stil">{t.none}</span></>}</td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>
+
+<section class="goed">
+  <h2 set:html={rich(t.rules.title)} />
+  <ul>{t.rules.list.map(r => <li><h3>{r.title}</h3><p set:html={rich(fill(r.text, { removal: extra('remove-new').price }))} /></li>)}</ul>
+  <PageLink lang={lang} to="prices" class="lnk">{t.rules.prices}</PageLink>
+  <PageLink lang={lang} to="info" class="lnk">{t.rules.all}</PageLink>
+</section>

@@ -1,10 +1,10 @@
 ---
-// The prices page: all sets, refills, extras and the deposit. Numbers come from src/data.
+// The prices page: all sets, extras and the deposit. Numbers come from src/data.
 import '../../styles/prices.css';
 import business from '../../data/business.json';
 import { about, duration, sets as setTexts, type Prices } from '../../i18n';
 import type { Lang } from '../../lib/routes';
-import { bookingUrl, extra, extras, sets } from '../../lib/services';
+import { bookingUrl, extra, extras, fromRefill, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
 import PriceRows from '../PriceRows.astro';
@@ -13,9 +13,6 @@ import SetPhoto from '../SetPhoto.astro';
 interface Props { lang: Lang; t: Prices }
 const { lang, t } = Astro.props;
 const photoAlt = setTexts[lang]!.photo;
-const { refill } = t;
-// A refill week that no set offers gets no column
-const weeks = (['week1', 'week2', 'week3'] as const).filter(w => sets.some(s => s[w]));
 
 type ExtraText = { name: string; text: string; book?: string };
 const texts: Record<string, ExtraText> = t.extras.list;
@@ -45,26 +42,10 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
   ))}
 </section>
 
-<section class="bijvul" id={refill.id}>
-  <h2>{refill.title}</h2>
-  <p>{refill.text}</p>
-  <table>
-    <thead><tr><th scope="col"><span class="stil">{refill.set}</span></th>{weeks.map(w => <th scope="col">{refill.weeks[w]}</th>)}</tr></thead>
-    <tbody>
-      {sets.map(s => (
-        <tr>
-          <th scope="row">{s.name}</th>
-          {weeks.map(w => {
-            const row = s[w];
-            return <td>{row
-              ? <a href={bookingUrl(s.setmore[w])} target="_blank" rel="noopener" aria-label={fill(refill.link, { name: s.name, week: refill.weeks[w].toLowerCase(), price: row.price })}>€{row.price}</a>
-              : <><span aria-hidden="true">–</span><span class="stil">{refill.none}</span></>}</td>;
-          })}
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <ul>{refill.rules.map(r => <li><h3>{r.title}</h3><p set:html={rich(fill(r.text, { removal: extra('remove-new').price }))} /></li>)}</ul>
+<section class="bijvul">
+  <h2>{t.refill.title}</h2>
+  <p>{fill(t.refill.text, { price: fromRefill })}</p>
+  <PageLink lang={lang} to="refill" class="knop">{t.refill.link}</PageLink>
 </section>
 
 <section class="extra">

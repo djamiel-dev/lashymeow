@@ -6,6 +6,7 @@ import nlCommon from './nl/common.json';
 import nlHome from './nl/home.json';
 import nlSets from './nl/sets.json';
 import nlPrices from './nl/prices.json';
+import nlRefill from './nl/refill.json';
 import nlInfo from './nl/info.json';
 import enCommon from './en/common.json';
 
@@ -13,12 +14,14 @@ export type Common = typeof nlCommon;
 export type Home = typeof nlHome;
 export type Sets = typeof nlSets;
 export type Prices = typeof nlPrices;
+export type Refill = typeof nlRefill;
 export type Info = typeof nlInfo;
 
 export const common: Record<Lang, Common> = { nl: nlCommon, en: enCommon };
 export const home: Record<Lang, Home | null> = { nl: nlHome, en: null };
 export const sets: Record<Lang, Sets | null> = { nl: nlSets, en: null };
 export const prices: Record<Lang, Prices | null> = { nl: nlPrices, en: null };
+export const refill: Record<Lang, Refill | null> = { nl: nlRefill, en: null };
 export const info: Record<Lang, Info | null> = { nl: nlInfo, en: null };
 
 /** Explanation of one set */
@@ -34,3 +37,7 @@ export const duration = (lang: Lang, total: number) => {
   if (!h) return fill(t.short, { m });
   return fill(t[String(m) as keyof typeof t] ?? t.other, { h, m });
 };
+
+/** 105 → "1u45", for tables */
+export const compact = (lang: Lang, total: number) =>
+  fill(common[lang].duration.compact, { h: Math.floor(total / 60), m: total % 60 ? String(total % 60).padStart(2, '0') : '' });

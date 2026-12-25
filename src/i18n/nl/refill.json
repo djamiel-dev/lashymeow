@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "title": "Wimpers bijvullen in Tilburg vanaf €{price} | lashymeow",
+    "description": "Wimperextensions bijvullen bij lashymeow in Tilburg, tot 3 weken na je vorige afspraak. Vanaf €{price}. Kies je set en boek online."
+  },
+  "title": "Bijvullen",
+  "intro": "Hoeveel weken geleden was je bij mij? Tik op de prijs en je ziet meteen de vrije tijden.",
+  "set": "Set",
+  "weeks": { "week1": "Week 1", "week2": "Week 2", "week3": "Week 3" },
+  "none": "Niet mogelijk",
+  "link": "{name} bijvullen, {week}, €{price}, {duration}",
+  "rules": {
+    "title": "Goed om\nte weten",
+    "list": [
+      { "title": "Langer dan 3 weken geleden?", "text": "Dan wordt het een nieuwe set." },
+      { "title": "Set van een andere stylist?", "text": "Die vul ik niet bij. [[Ik kan hem wel verwijderen en meteen een nieuwe set zetten, voor €{removal} extra.]]" },
+      { "title": "Kom zonder oogmake-up", "text": "Met resten mascara of clusterlijm kan bijvullen onmogelijk zijn. Dan is een nieuwe set nodig." }
+    ],
+    "prices": "Prijzen van een nieuwe set",
+    "all": "Alle regels en aftercare"
+  }
+}

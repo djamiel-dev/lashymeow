@@ -1,0 +1,23 @@
+---
+import Refill from '../../components/refill/Refill.astro';
+import Soon from '../../components/Soon.astro';
+import { refill } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { pagePaths } from '../../lib/routes';
+import { fromRefill } from '../../lib/services';
+import { fill } from '../../lib/text';
+
+export const getStaticPaths = pagePaths('refill');
+const { lang } = Astro.props;
+const t = refill[lang];
+const translated = Object.values(refill).every(Boolean);
+---
+{t ? (
+  <Base lang={lang} page="refill" translated={translated} title={fill(t.meta.title, { price: fromRefill })} description={fill(t.meta.description, { price: fromRefill })}>
+    <Refill lang={lang} t={t} />
+  </Base>
+) : (
+  <Base lang={lang} page="refill" title="lashymeow" placeholder>
+    <Soon page="refill" />
+  </Base>
+)}

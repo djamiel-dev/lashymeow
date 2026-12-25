@@ -6,6 +6,7 @@ export type Lang = (typeof LANGS)[number];
 export const PAGES = {
   home: { nl: '', en: '', ready: true },
   prices: { nl: 'prijzen', en: 'prices', ready: true },
+  refill: { nl: 'bijvullen', en: 'refill', ready: true },
   info: { nl: 'info', en: 'info', ready: true },
 } as const;
 export type Page = keyof typeof PAGES;
