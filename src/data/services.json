@@ -70,10 +70,6 @@
         "price": 45,
         "minutes": 150
       },
-      "week1": {
-        "price": 20,
-        "minutes": 100
-      },
       "week2": {
         "price": 25,
         "minutes": 120
@@ -84,7 +80,6 @@
       },
       "setmore": {
         "new": "1b4dfd2b-f118-4d7b-977b-ee874e3b2ee5",
-        "week1": "0c3fdc46-b465-48db-b798-4ac142627140",
         "week2": "ce22b08a-e479-48f2-8baa-9e842a5adeab",
         "week3": "3b4a0db2-c021-4383-97b6-6bdf27e63047"
       }

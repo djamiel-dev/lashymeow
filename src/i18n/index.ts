@@ -9,6 +9,7 @@ import nlPrices from './nl/prices.json';
 import nlRefill from './nl/refill.json';
 import nlPrivacy from './nl/privacy.json';
 import nlInfo from './nl/info.json';
+import nlContact from './nl/contact.json';
 import enCommon from './en/common.json';
 
 export type Common = typeof nlCommon;
@@ -18,6 +19,7 @@ export type Prices = typeof nlPrices;
 export type Refill = typeof nlRefill;
 export type Privacy = typeof nlPrivacy;
 export type Info = typeof nlInfo;
+export type Contact = typeof nlContact;
 
 export const common: Record<Lang, Common> = { nl: nlCommon, en: enCommon };
 export const home: Record<Lang, Home | null> = { nl: nlHome, en: null };
@@ -26,6 +28,7 @@ export const prices: Record<Lang, Prices | null> = { nl: nlPrices, en: null };
 export const refill: Record<Lang, Refill | null> = { nl: nlRefill, en: null };
 export const privacy: Record<Lang, Privacy | null> = { nl: nlPrivacy, en: null };
 export const info: Record<Lang, Info | null> = { nl: nlInfo, en: null };
+export const contact: Record<Lang, Contact | null> = { nl: nlContact, en: null };
 
 /** Explanation of one set */
 export const about = (lang: Lang, id: string) => {
@@ -46,5 +49,5 @@ export const compact = (lang: Lang, total: number) =>
   fill(common[lang].duration.compact, { h: Math.floor(total / 60), m: total % 60 ? String(total % 60).padStart(2, '0') : '' });
 
 /** Has this page real text in this language? */
-const texts: Record<Page, Record<Lang, object | null>> = { home, prices, refill, info, privacy };
+const texts: Record<Page, Record<Lang, object | null>> = { home, prices, refill, info, contact, privacy };
 export const written = (page: Page, lang: Lang) => texts[page][lang] !== null;

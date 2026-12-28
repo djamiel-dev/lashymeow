@@ -9,6 +9,7 @@
 | Stijlen & prijzen | `/nl/prijzen/` | `/en/prices/` |
 | Info & policy | `/nl/info/` | `/en/info/` |
 | Bijvullen (voor vaste klanten; handig als link in een DM of highlight) | `/nl/bijvullen/` | `/en/refill/` |
+| Contact | `/nl/contact/` | `/en/contact/` |
 | Privacyverklaring (alleen in de footer) | `/nl/privacy/` | `/en/privacy/` |
 
 `/` kiest de taal van de telefoon, of de taal die iemand eerder koos. Elke pagina linkt naar dezelfde pagina in de andere taal.
@@ -23,10 +24,11 @@ De zoekvolumes zijn niet gemeten.
 ## Titels en omschrijvingen (NL)
 | Pagina | Titel | Meta-omschrijving |
 |---|---|---|
-| Home | Wimperextensions in Tilburg vanaf €45 \| lashymeow | Wimperextensions bij mij thuis in Tilburg, 10 minuten lopen vanaf Centraal Station. Acht stijlen, vanaf €45. Boek online. |
-| Stijlen & prijzen | Prijzen wimperextensions Tilburg \| lashymeow | Alle stijlen met foto, prijs en duur: van one by one (€45) tot volume (€60). Bijvullen vanaf €20. |
-| Bijvullen | Wimpers bijvullen in Tilburg vanaf €20 \| lashymeow | Wimperextensions bijvullen bij lashymeow in Tilburg, tot 3 weken na je vorige afspraak. Vanaf €20. Kies je set en boek online. |
+| Home | Wimperextensions in Tilburg vanaf €45 \| lashymeow | Wimperextensions bij mij thuis in Tilburg, 10 minuten lopen vanaf Centraal Station. Van natuurlijk tot vol, vanaf €45. Boek online. |
+| Stijlen & prijzen | Prijzen wimperextensions Tilburg \| lashymeow | Alle stijlen met foto, prijs en duur: van one by one (€45) tot volume (€60). Bijvullen vanaf €25. |
+| Bijvullen | Wimpers bijvullen in Tilburg vanaf €25 \| lashymeow | Wimperextensions bijvullen bij lashymeow in Tilburg, tot 3 weken na je vorige afspraak. Vanaf €25. Kies je set en boek online. |
 | Info & policy | Voorbereiding, aftercare en policy \| lashymeow | Wat je moet weten voor en na je afspraak: aanbetaling, voorbereiding, te laat komen, annuleren, bijvullen en aftercare. |
+| Contact | Contact en locatie \| lashymeow, wimperextensions in Tilburg | Stel je vraag aan lashymeow via WhatsApp, Instagram of TikTok. Bekijk ook de openingstijden en waar in Tilburg je moet zijn. |
 
 De prijzen in titels en omschrijvingen moeten uit hetzelfde databestand komen als de prijzen op de pagina.
 

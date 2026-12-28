@@ -4,8 +4,7 @@
     "close": "Close menu",
     "label": "Pages"
   },
-  "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "privacy": "Privacy" },
-  "hints": { "prices": "from €{price}", "refill": "from €{price}", "info": "rules and aftercare" },
+  "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "contact": "Contact", "privacy": "Privacy" },
   "later": "{page} will follow in the next step.",
   "book": { "all": "See available times", "picked": "Available times" },
   "footer": {
@@ -21,6 +20,7 @@
     "short": "{m} minutes",
     "compact": "{h}h{m}"
   },
+  "place": { "map": "Map of Tilburg around the central station", "station": "Central station", "centre": "City centre", "route": "Directions to the station" },
   "days": {
     "mon": "Monday",
     "tue": "Tuesday",

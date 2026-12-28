@@ -17,10 +17,9 @@
 .dicht i{transform:rotate(45deg);margin-bottom:-2.5px}.dicht i+i{transform:rotate(-45deg)}
 .menu .dicht{left:10px;right:auto;background:none;color:var(--cream)}
 .menu nav{display:grid;gap:8px}
-.menu nav>*{display:flex;align-items:baseline;justify-content:space-between;gap:12px;text-align:left;text-decoration:none;min-height:56px}
+.menu nav>*{display:flex;align-items:baseline;text-align:left;text-decoration:none;min-height:56px}
 .menu b{font-size:clamp(40px,13cqw,56px);line-height:1.05}
 .menu [aria-current] b{color:var(--powder)}
-.menu .scr{color:var(--powder);font-size:26px;text-align:right;white-space:nowrap}
 .rij{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:20px;border-top:1px solid var(--cocoa-line)}
 .rij span{flex-basis:100%;color:var(--cocoa-soft)}
 

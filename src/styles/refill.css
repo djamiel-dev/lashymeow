@@ -7,7 +7,13 @@
 .weken thead th{font-size:14px;font-weight:400;color:var(--taupe);padding-bottom:8px}
 .weken thead th+th{text-align:center;padding:0 0 8px 8px}
 .weken tbody tr{border-top:1px solid #3d2b2533}
-.weken td{width:66px;padding:7px 0 7px 8px;text-align:center;color:var(--taupe)}
+/* points at the rules under the table */
+.lees{margin-top:24px}
+.lees::after{content:"";width:9px;height:9px;margin:-5px 0 0 12px;border:solid;border-width:0 2.5px 2.5px 0;rotate:45deg}
+a.lees{display:flex;justify-content:center;align-items:center}
+.goed{scroll-margin-top:56px}
+
+.weken td{width:84px;padding:7px 0 7px 8px;text-align:center;color:var(--taupe)}
 .weken td a{display:grid;place-content:center;min-height:52px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);color:var(--cocoa);font-weight:700;line-height:1.2;text-decoration:none}
 .weken small{font-size:13px;font-weight:400;color:var(--taupe)}
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Template for the share images in public/og (1200 x 630). Open with ?p=home, prices, refill or info; see tools/og.mjs. No prices in here: the images do not follow services.json. -->
+<!-- Template for the share images in public/og (1200 x 630). Open with ?p=home, prices, refill, info or contact; see tools/og.mjs. No prices in here: the images do not follow services.json. -->
 <meta charset="utf-8">
 <style>
 @font-face{font-family:P;src:url(../node_modules/@fontsource/paytone-one/files/paytone-one-latin-400-normal.woff2)}
@@ -15,9 +15,10 @@ img{width:560px;height:550px;margin:40px 0;object-fit:cover;border-radius:28px}
 <script>
 const [title, text, photo, eye] = {
   home: ['Mooie ogen.\nNog mooiere wimpers.', 'Wimperextensions in Tilburg', 'wet', 50],
-  prices: ['Prijzen', 'Acht sets, van natuurlijk naar vol', 'light', 58],
+  prices: ['Prijzen', 'Van natuurlijk naar vol', 'light', 58],
   refill: ['Bijvullen', 'Tot 3 weken na je vorige afspraak', 'butterfly', 47],
   info: ['Goed om\nte weten', 'Voorbereiding, regels en aftercare', 'custom', 60],
+  contact: ['Contact', 'Vragen, locatie en openingstijden', 'mega', 60],
 }[new URLSearchParams(location.search).get('p')];
 document.querySelector('h1').textContent = title;
 document.querySelector('p').textContent = text;

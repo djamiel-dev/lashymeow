@@ -112,3 +112,8 @@ Link: https://share.google/yfVc8NEYTpO7Atbb9 (Google-kennispaneel "lashymeow")
 - **Foto appen** om te vragen welke set het is mag, maar liever maakt de site dat zelf duidelijk.
 - **KvK-nummer** komt nog; voorlopig een placeholder.
 - **Bottom lashes** voorlopig niet.
+
+## Antwoorden van Emily (28-12-2026)
+- **Certificaten:** 3 verschillende.
+- **Bijvullen in week 1** hoeft niet meer op de site (stond alleen bij Anime lashes).
+- **Feedback op de site** staat verwerkt in `decisions.md`.

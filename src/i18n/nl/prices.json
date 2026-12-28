@@ -4,7 +4,7 @@
     "description": "Alle stijlen met foto, prijs en duur: van {first} (€{firstPrice}) tot {last} (€{lastPrice}). Bijvullen vanaf €{refill}."
   },
   "title": "Prijzen",
-  "intro": "Acht sets, van natuurlijk naar vol. Tik op een set voor foto en uitleg.",
+  "intro": "De sets staan op volgorde van hoe vol ze zijn. Tik op een set voor foto en uitleg.",
   "book": "Bekijk vrije tijden voor {name}",
   "refill": {
     "title": "Bijvullen",
@@ -28,8 +28,8 @@
   "pay": {
     "title": "Wat je\nnu betaalt",
     "script": "bij het boeken",
-    "text": "Die aanbetaling gaat van de prijs af. Je krijgt hem niet terug, ook niet als je annuleert.",
-    "rest": "De rest betaal je na de behandeling, het liefst contant. Tikkie kan ook, met €5 toeslag.",
+    "text": "Die aanbetaling gaat van de totaalprijs af. Hij is niet restitueerbaar, ook niet als je annuleert.",
+    "rest": "Het resterende bedrag betaal je direct na de behandeling. Dat kan contant of via een betaalverzoek.",
     "all": "Alle regels en aftercare"
   }
 }

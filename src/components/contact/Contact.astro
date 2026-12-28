@@ -1,0 +1,31 @@
+---
+// The contact page: how to reach her, then where and when.
+import '../../styles/contact.css';
+import business from '../../data/business.json';
+import type { Contact } from '../../i18n';
+import type { Lang } from '../../lib/routes';
+import Place from '../Place.astro';
+
+interface Props { lang: Lang; t: Contact }
+const { lang, t } = Astro.props;
+const handle = (link: string) => `@${new URL(link).pathname.replace(/[/@]/g, '')}`;
+const ways = [
+  { name: 'WhatsApp', detail: business.phone, href: business.whatsapp },
+  { name: 'Instagram', detail: handle(business.instagram), href: business.instagram },
+  { name: 'TikTok', detail: handle(business.tiktok), href: business.tiktok },
+];
+---
+<header class="begin">
+  <h1>{t.title}</h1>
+  <p>{t.intro}</p>
+</header>
+
+<ul class="bereik">
+  {ways.map(w => <li><a href={w.href} target="_blank" rel="noopener"><b>{w.name}</b><span>{w.detail}</span></a></li>)}
+</ul>
+
+<section class="waar">
+  <h2>{t.where.title}</h2>
+  <p>{t.where.text}</p>
+  <Place lang={lang} />
+</section>

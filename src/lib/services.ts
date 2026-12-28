@@ -8,17 +8,12 @@ const price = z.number().int().min(0).max(250);
 const minutes = z.number().int().min(5).max(360);
 const treatment = z.object({ price: price.min(1), minutes });
 const link = z.string().optional().nullable();
-// The editor may save an empty refill as nothing, null or an object without values
-const optional = z.preprocess(
-  v => (v && typeof v === 'object' && Object.values(v).some(x => x != null) ? v : undefined),
-  treatment.optional(),
-);
 
 const schema = z.object({
   sets: z.array(z.object({
     id: z.string().min(1), name: z.string().min(1),
-    new: treatment, week1: optional, week2: treatment, week3: treatment,
-    setmore: z.object({ new: link, week1: link, week2: link, week3: link }),
+    new: treatment, week2: treatment, week3: treatment,
+    setmore: z.object({ new: link, week2: link, week3: link }),
   })).min(1),
   extras: z.array(z.object({ id: z.string().min(1), name: z.string().min(1), price, minutes, setmore: link })),
 });
@@ -35,7 +30,7 @@ export type LashSet = (typeof sets)[number];
 
 /** Lowest prices, for "from €.." in menus and titles */
 export const fromNew = Math.min(...sets.map(s => s.new.price));
-export const fromRefill = Math.min(...sets.flatMap(s => [s.week1, s.week2, s.week3]).flatMap(t => (t ? [t.price] : [])));
+export const fromRefill = Math.min(...sets.flatMap(s => [s.week2.price, s.week3.price]));
 
 /**
  * Link to Setmore. With a service id the calendar opens with that service already chosen.

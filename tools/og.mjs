@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 const run = promisify(execFile), chrome = process.argv[2];
-await Promise.all(['home', 'prices', 'refill', 'info'].map(async p => {
+await Promise.all(['home', 'prices', 'refill', 'info', 'contact'].map(async p => {
   const dir = await mkdtemp(join(tmpdir(), 'og-')), png = join(dir, 'shot.png');
   await run(chrome, ['--headless=new', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,800', '--virtual-time-budget=3000', `--user-data-dir=${join(dir, 'profile')}`, `--screenshot=${png}`, `${pathToFileURL('tools/og.html')}?p=${p}`], { timeout: 40000 });
   await sharp(png).extract({ left: 0, top: 0, width: 1200, height: 630 }).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/og/nl-${p}.jpg`);

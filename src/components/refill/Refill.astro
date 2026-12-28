@@ -9,12 +9,12 @@ import PageLink from '../PageLink.astro';
 
 interface Props { lang: Lang; t: Refill }
 const { lang, t } = Astro.props;
-// A week that no set offers gets no column
-const weeks = (['week1', 'week2', 'week3'] as const).filter(w => sets.some(s => s[w]));
+const weeks = ['week2', 'week3'] as const;
 ---
 <header class="begin">
   <h1>{t.title}</h1>
   <p>{t.intro}</p>
+  <a class="knop lees" href="#belangrijk">{t.read}</a>
 </header>
 
 <section class="weken">
@@ -26,9 +26,7 @@ const weeks = (['week1', 'week2', 'week3'] as const).filter(w => sets.some(s => 
           <th scope="row">{s.name}</th>
           {weeks.map(w => {
             const row = s[w];
-            return <td>{row
-              ? <a href={bookingUrl(s.setmore[w])} target="_blank" rel="noopener" aria-label={fill(t.link, { name: s.name, week: t.weeks[w].toLowerCase(), price: row.price, duration: duration(lang, row.minutes) })}>€{row.price}<small>{compact(lang, row.minutes)}</small></a>
-              : <><span aria-hidden="true">–</span><span class="stil">{t.none}</span></>}</td>;
+            return <td><a href={bookingUrl(s.setmore[w])} target="_blank" rel="noopener" aria-label={fill(t.link, { name: s.name, week: t.weeks[w].toLowerCase(), price: row.price, duration: duration(lang, row.minutes) })}>€{row.price}<small>{compact(lang, row.minutes)}</small></a></td>;
           })}
         </tr>
       ))}
@@ -36,7 +34,7 @@ const weeks = (['week1', 'week2', 'week3'] as const).filter(w => sets.some(s => 
   </table>
 </section>
 
-<section class="goed">
+<section class="goed" id="belangrijk">
   <h2 set:html={rich(t.rules.title)} />
   <ul>{t.rules.list.map(r => <li><h3>{r.title}</h3><p set:html={rich(fill(r.text, { removal: extra('remove-new').price }))} /></li>)}</ul>
   <PageLink lang={lang} to="prices" class="lnk">{t.rules.prices}</PageLink>

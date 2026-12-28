@@ -43,16 +43,14 @@ content:
           - { name: id, type: string, hidden: true }
           - { name: name, label: Set, type: string, readonly: true }
           - { name: new, label: Nieuwe set, component: treatment, required: true }
-          - { name: week1, label: "Bijvullen, binnen 1 week (laat leeg als je dit niet aanbiedt)", component: treatment }
           - { name: week2, label: "Bijvullen, week 2", component: treatment, required: true }
           - { name: week3, label: "Bijvullen, week 3", component: treatment, required: true }
-          # Setmore ids of these four, kept apart so that "binnen 1 week" can really be emptied
+          # Setmore ids of these three
           - name: setmore
             type: object
             hidden: true
             fields:
               - { name: new, type: string }
-              - { name: week1, type: string }
               - { name: week2, type: string }
               - { name: week3, type: string }
       - name: extras

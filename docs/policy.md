@@ -13,12 +13,12 @@ De set wordt in dezelfde afspraak gezet; ook hiervoor geldt de aanbetaling van â
 > Bijgewerkt voor Stripe in Setmore (12-12-2026). Wordt zo op de site gebruikt; eigenaar controleert later.
 - Bij het boeken betaal je direct online een **aanbetaling van â‚¬20**; pas dan is je afspraak bevestigd.
 - De aanbetaling wordt **verrekend** met het totaalbedrag en is **niet restitueerbaar**.
-- Het restbedrag betaal je **direct na de behandeling**. Voorkeur: **contant**. Tikkie kan ook, met **â‚¬5 toeslag**.
+- Het restbedrag betaal je **direct na de behandeling**. **Contant of via een betaalverzoek** (Emily, 28-12-2026). Nog bevestigen: vervalt de â‚¬5 toeslag voor Tikkie?
 
 ## Voorbereiding afspraak
 - Je mag **niemand meenemen** naar je afspraak. Reden (Emily, 20-12-2026): ze werkt vanuit huis; veiligheid en rust.
 - Kom **zonder oogmake-up, mascara of clusterlijm**. Anders kunnen er extra reinigingskosten zijn of kan de afspraak geannuleerd worden.
-- Liever **geen contactlenzen** tijdens de behandeling.
+- **Geen cafeÃ¯ne** voor de afspraak en **geen contactlenzen** (Emily, 28-12-2026).
 
 ## Te laat komen
 - Laat het altijd weten als je later bent.
@@ -27,7 +27,7 @@ De set wordt in dezelfde afspraak gezet; ook hiervoor geldt de aanbetaling van â
 ## Locatie
 > Bijgewerkt (12-12-2026). Wordt zo op de site gebruikt; eigenaar controleert later.
 - Ik werk vanuit huis in Tilburg.
-- Na je boeking neem ik **binnen 24 uur contact** met je op en stuur ik je het **exacte adres**.
+- Als je afspraak bevestigd is, neem ik **binnen 24 uur contact** met je op en stuur ik je het **exacte adres**.
 - **Parkeren in de straat is betaald.**
 - Ongeveer **10 minuten lopen vanaf Tilburg Centraal Station**.
 
@@ -37,7 +37,8 @@ De set wordt in dezelfde afspraak gezet; ook hiervoor geldt de aanbetaling van â
 - **No-show:** het volledige bedrag van de gemiste behandeling moet betaald worden voordat je een nieuwe afspraak kunt maken.
 
 ## Garantie
-- **3 dagen garantie** op je wimperbehandeling. Problemen? Stuur binnen 3 dagen een bericht, dan zoeken we samen een oplossing.
+- **3 dagen garantie** op je wimperbehandeling. Problemen? Stuur binnen 3 dagen na de behandeling een bericht, dan zoeken we samen een oplossing.
+- **Geen geld terug**, omdat het om een behandeling gaat. Wel gratis aanpassen of verwijderen (Emily, 28-12-2026).
 - Geldt alleen als je zonder oogmake-up kwam en de aftercare goed hebt opgevolgd.
 - Zelf aangebrachte schade en allergische reacties vallen er niet onder.
 

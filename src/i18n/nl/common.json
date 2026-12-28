@@ -4,8 +4,7 @@
     "close": "Menu sluiten",
     "label": "Pagina's"
   },
-  "pages": { "home": "Home", "prices": "Prijzen", "refill": "Bijvullen", "info": "Info", "privacy": "Privacy" },
-  "hints": { "prices": "vanaf €{price}", "refill": "vanaf €{price}", "info": "regels en aftercare" },
+  "pages": { "home": "Home", "prices": "Prijzen", "refill": "Bijvullen", "info": "Info", "contact": "Contact", "privacy": "Privacy" },
   "later": "{page} volgt in de volgende stap.",
   "book": { "all": "Bekijk vrije tijden", "picked": "Vrije tijden" },
   "footer": {
@@ -21,6 +20,7 @@
     "short": "{m} minuten",
     "compact": "{h}u{m}"
   },
+  "place": { "map": "Kaart van Tilburg rond het Centraal Station", "station": "Centraal Station", "centre": "Centrum", "route": "Route naar het station" },
   "days": {
     "mon": "Maandag",
     "tue": "Dinsdag",

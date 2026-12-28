@@ -19,8 +19,9 @@ dit document beschrijft het geheel. Wat hier als *voorstel* staat is nog niet be
 | **Home** (scrollpagina) | Intro, sfeer, stijlen in een oogopslag, resultaten (Instagram-feed), reviews, hoe boeken werkt, contact & locatie, grote boekknop |
 | **Stijlen & prijzen** | Per stijl: foto, korte uitleg, prijs nieuwe set + bijvullen, duur, "Boek"-knop. Extra's. Korte samenvatting policy (€20 aanbetaling, bijvullen max. 3 weken) |
 | **Info & policy** | Volledige policy, voorbereiding, aftercare, FAQ (bron: [policy.md](policy.md)) |
+| **Contact** (sinds 28-12-2026) | WhatsApp, Instagram, TikTok, kaart en openingstijden |
 
-Galerij en contact zijn secties op de home; kunnen later eigen pagina's worden.
+Galerij is een sectie op de home; kan later een eigen pagina worden.
 Op elke pagina: **vaste "Boek nu"-knop** onderaan het scherm op mobiel en een **NL/EN-wissel** in de header.
 
 ## Contact & locatie (besloten)

@@ -12,7 +12,7 @@ Elke stap is een eigen chat met een startprompt in `docs/prompts/` (genummerd). 
         ↓
 6 Techniek & home bouwen ⏳   (home is gebouwd; testadres nog koppelen)
         ↓
-7 Bouwen ⏳                  (7a Prijzen, Bijvullen en Info ✅; 7c koppelingen en SEO ⬅️; 7b Engels na akkoord Emily)
+7 Bouwen ⏳                  (7a Prijzen, Bijvullen en Info ✅; 7c koppelingen en SEO ⏳; 7b Engels ⬅️)
         ↓
 8 Testen & live
         ↓
@@ -158,8 +158,9 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Bijvullen: tabel met prijs en duur per week, elke prijs linkt direct naar Setmore
   - [x] Info: volledige policy in volgorde van de afspraak, plus vijf vragen
   - [x] Gecontroleerd op 375 en 320px in Chromium; alle interne links en Setmore-id's aanwezig, één bijvul-link op Setmore getest
-  - [ ] **Gebruiker en Emily:** de drie pagina's nalezen. Nieuw van Claude en nog niet akkoord: de korte teksten bij de extra's en "Goed om te weten"
-- **7b Engels** (wacht op Emily): alle teksten vertalen, nadat Emily de Nederlandse heeft nagelezen.
+  - [x] Emily heeft de site bekeken; feedback verwerkt op 28-12-2026, inclusief een contactpagina → `decisions.md`
+  - [ ] **Emily:** vervalt de €5 toeslag voor Tikkie? Klopt "mega classics (2D)" en "designsets" in haar introductie? Nog niet op gereageerd: de korte teksten bij de extra's
+- **7b Engels** ⬅️ (startprompt: [`prompts/10-engels.md`](prompts/10-engels.md)): alle teksten vertalen. Emily heeft de Nederlandse bekeken op 28-12-2026.
 - **7c Koppelingen & SEO** ⏳ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)), grotendeels gebouwd op 25-12-2026.
   - [x] Bedrijfsgegevens voor Google (BeautySalon, zonder straat), `sitemap.xml`, `robots.txt`
   - [x] Deelafbeelding per pagina (`public/og/`)
@@ -193,7 +194,8 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [ ] Logo als origineel bestand (SVG of transparante PNG) — nodig in stap 5
 - [ ] Foto's: 9 ontvangen op 21-12-2026 (originelen in `docs/fotos/emily/`, metadata verwijderd). In de home: Mega classics, Wet set, Anime lashes (foto 5), Custom lash set, Butterfly set en Light volume (foto 9). **Nog nodig: One by one en Volume** (nu nog de Setmore-foto). Open: hoort foto 4 bij Anime lashes? Foto 8 is Light volume met wispy accenten, bruikbaar bij die extra
 - [ ] Krullen en lengtes doorgeven, en omschrijvingen van Volume en Butterfly set controleren — nodig in stap 4
-- [ ] Info-pagina: welke cursussen of certificaten noemen, en klopt "verwijderen + nieuwe set" voor een set van een andere stylist? (gemarkeerd op de site)
+- [ ] Bijvullen week 1 (Anime lashes) ook van Setmore halen; op de site staat het niet meer
+- [ ] Bijvullen-pagina: klopt "verwijderen + nieuwe set" voor een set van een andere stylist? (gemarkeerd op de site)
 - [ ] Naam van de set in het bijschrift van elke Instagram-post (scheelt "welke set is dit?")
 - [ ] **Eerst doen:** straatnaam van de openbare Setmore-pagina halen (het is haar huisadres)
 - [ ] Setmore Pro activeren + Stripe koppelen — nodig in stap 6 (links per dienst, API) en 8

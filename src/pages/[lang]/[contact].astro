@@ -1,0 +1,21 @@
+---
+import Contact from '../../components/contact/Contact.astro';
+import Soon from '../../components/Soon.astro';
+import { contact } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { pagePaths } from '../../lib/routes';
+
+export const getStaticPaths = pagePaths('contact');
+const { lang } = Astro.props;
+const t = contact[lang];
+const translated = Object.values(contact).every(Boolean);
+---
+{t ? (
+  <Base lang={lang} page="contact" translated={translated} title={t.meta.title} description={t.meta.description}>
+    <Contact lang={lang} t={t} />
+  </Base>
+) : (
+  <Base lang={lang} page="contact" title="lashymeow" placeholder>
+    <Soon page="contact" />
+  </Base>
+)}

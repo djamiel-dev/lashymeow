@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Wimperextensions in Tilburg vanaf €{price} | lashymeow",
-    "description": "Wimperextensions bij mij thuis in Tilburg, 10 minuten lopen vanaf Centraal Station. Acht stijlen, vanaf €{price}. Boek online."
+    "description": "Wimperextensions bij mij thuis in Tilburg, 10 minuten lopen vanaf Centraal Station. Van natuurlijk tot vol, vanaf €{price}. Boek online."
   },
   "hero": {
     "title": "Mooie ogen.\nNog mooiere wimpers.",
     "sub": "10 minuten lopen vanaf Tilburg Centraal.",
-    "strip": "Acht sets, van natuurlijk naar vol. Pijltjestoetsen om te bladeren.",
+    "strip": "Alle sets, van natuurlijk naar vol. Pijltjestoetsen om te bladeren.",
     "carousel": "carrousel",
     "card": "{name}, nieuwe set €{price}, prijs en uitleg",
     "previous": "Vorige set",
@@ -27,19 +27,22 @@
     "title": "Boeken in\neen knipoog",
     "list": [
       { "title": "Kies je set en een tijd", "text": "Online, in mijn agenda op Setmore." },
-      { "title": "Je krijgt het adres", "text": "Binnen 24 uur stuur ik je het adres in Tilburg." },
-      { "title": "Ogen dicht, ik doe de rest", "text": "Jij ligt lekker, ik zet je wimpers." }
+      { "title": "Je krijgt het adres", "text": "Is je afspraak bevestigd, dan stuur ik je binnen 24 uur het adres." },
+      { "title": "Tijd voor jouw afspraak", "text": "Samen creëren we een wimperset die bij jou past." }
     ]
   },
   "consult": {
     "title": "Weet je\nhet nog\nniet?",
-    "text": "Dan kiezen we samen wat bij jouw ogen past. Je gaat meteen met je nieuwe set naar huis.",
+    "text": "Je hoeft van tevoren nog niet te weten welke stijl je wilt. Tijdens de afspraak bespreken we de mogelijkheden en kiezen we samen wat het beste bij jou past.",
     "book": "Boek een consult"
   },
   "emily": {
-    "title": "Hoi, ik ben Emily",
+    "title": "Over\nlashymeow",
+    "text": [
+      "Mijn naam is Emily en ik ben een gepassioneerde wimperstyliste in Tilburg. Met inmiddels 2 jaar ervaring in het zetten van wimperextensions help ik mijn klanten graag aan wimpers die bij hun stijl passen.",
+      "Je kunt bij mij terecht voor one by one, mega classics (2D), light volume, volume en verschillende designsets."
+    ],
     "motto": "Ik doe het liever goed dan snel.",
-    "text": "Ik zet nu twee jaar wimpers, bij mij thuis in Tilburg. Een set is voor mij pas goed als hij mooi is, veilig is gezet en fijn zit.",
     "script": "wat jij daarvan merkt",
     "list": [
       "Het doet geen pijn",
@@ -72,11 +75,7 @@
   },
   "where": {
     "title": "Waar en wanneer",
-    "text": "Tilburg, zo'n 10 minuten lopen vanaf Centraal Station. Het precieze adres krijg je na je boeking.",
-    "map": "Kaart van Tilburg rond het Centraal Station",
-    "station": "Centraal Station",
-    "centre": "Centrum",
-    "route": "Route naar het station",
+    "text": "Tilburg, zo'n 10 minuten lopen vanaf Centraal Station. Het precieze adres krijg je als je afspraak bevestigd is.",
     "whatsapp": "Stuur een WhatsApp"
   }
 }

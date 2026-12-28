@@ -1,0 +1,24 @@
+---
+// Map of the area, link to the station and the opening hours. On the home and the contact page, inside a section with class "waar".
+import '../styles/place.css';
+import map from '../assets/map.svg';
+import business from '../data/business.json';
+import { common } from '../i18n';
+import type { Lang } from '../lib/routes';
+import { fill } from '../lib/text';
+
+interface Props { lang: Lang }
+const { days, hours, place } = common[Astro.props.lang];
+---
+<figure class="plattegrond">
+  <img src={map.src} width="394" height="300" alt={place.map} loading="lazy">
+  <b style="left:50%;top:50%">{place.station}</b>
+  <span style="left:58%;top:78%">{place.centre}</span>
+  <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></figcaption>
+</figure>
+<a class="lnk" href="https://www.google.com/maps/dir/?api=1&destination=Station+Tilburg" target="_blank" rel="noopener">{place.route}</a>
+<ul>
+  {business.hours.map(h => (
+    <li class:list={{ nee: !h.open }}><span>{days[h.day as keyof typeof days]}</span><span>{h.open ? fill(hours.open, { open: h.open, close: h.close! }) : hours.closed}</span></li>
+  ))}
+</ul>

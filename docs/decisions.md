@@ -66,3 +66,11 @@ Formaat: datum, beslissing, waarom. Alleen echt besloten dingen; voorstellen sta
 | 2026-12-25 | De **GitHub-repo blijft openbaar** | Keuze gebruiker. Zet er dus geen nieuwe privégegevens in |
 | 2026-12-25 | **Kaart:** een eigen, stilstaande tekening van de omgeving met alleen het station en "Centrum", zonder speld of straatnamen, gemaakt van OpenStreetMap-gegevens. Link "Route naar het station" gaat naar Google Maps | Geen cookies, geen cookiebanner, past bij de stijl en verraadt haar adres niet |
 | 2026-12-25 | **Bezoekers meten:** cookieloos met Cloudflare Web Analytics. Staat uit tot de gebruiker een code aanmaakt (zie `tech.md`) | Akkoord gebruiker op advies; geen cookiebanner |
+| 2026-12-28 | **Teksten van Emily verwerkt** op home, Prijzen, Bijvullen en Info: derde boekstap "Tijd voor jouw afspraak", eigen tekst bij het consult, "Over lashymeow" in plaats van "Hoi, ik ben Emily", "No-show", "niet restitueerbaar", adres pas als de afspraak bevestigd is, geen cafeïne en geen contactlenzen, drie certificaten | Feedback Emily |
+| 2026-12-28 | **Geen aantal sets noemen** ("acht sets") in teksten | Er kunnen sets bij komen (Emily) |
+| 2026-12-28 | **Bijvullen in week 1 staat niet meer op de site**, ook niet bij Anime lashes. Bijvullen is nu vanaf €25 | Feedback Emily. Staat nog wel op Setmore |
+| 2026-12-28 | **Bijvullen:** knop "Belangrijk om te weten" boven de tabel springt naar de regels eronder | Emily: het moet duidelijker zijn dat je naar beneden moet scrollen |
+| 2026-12-28 | **Menu toont alleen de paginanamen**, zonder "vanaf €45" en andere bijschriften | Feedback Emily |
+| 2026-12-28 | **Eigen contactpagina** `/nl/contact/` en `/en/contact/`: WhatsApp, Instagram, TikTok, kaart en openingstijden. "Waar en wanneer" blijft ook op de home | Feedback Emily |
+| 2026-12-28 | **Garantie:** melden binnen 3 dagen na de behandeling. Geen geld terug, wel gratis aanpassen of verwijderen | Feedback Emily |
+| 2026-12-28 | **Betalen:** restbedrag direct na de behandeling, contant of via een betaalverzoek. De voorkeur voor contant en de €5 toeslag staan niet meer op de site | Nieuwe tekst van Emily; of de toeslag echt vervalt moet ze nog bevestigen |
