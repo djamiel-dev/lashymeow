@@ -4,7 +4,7 @@
     "close": "Menu sluiten",
     "label": "Pagina's"
   },
-  "pages": { "home": "Home", "prices": "Prijzen", "refill": "Bijvullen", "info": "Info", "contact": "Contact", "privacy": "Privacy" },
+  "pages": { "home": "Home", "prices": "Prijzen", "refill": "Bijvullen", "info": "Info", "contact": "Contact", "booking": "Boeken", "privacy": "Privacy" },
   "later": "{page} volgt in de volgende stap.",
   "book": { "all": "Bekijk vrije tijden", "picked": "Vrije tijden" },
   "service": "Wimperextensions",

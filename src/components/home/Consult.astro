@@ -1,11 +1,13 @@
 ---
 // Consult: her sets as loose photos on a table, under a card of pink glass with the question.
 import type { Home } from '../../i18n';
-import { bookingUrl, extra } from '../../lib/services';
+import type { Lang } from '../../lib/routes';
+import { bookPage } from '../../lib/services';
 import { rich } from '../../lib/text';
 import SetPhoto from '../SetPhoto.astro';
 
-interface Props { t: Home }
+interface Props { lang: Lang; t: Home }
+const { lang } = Astro.props;
 const t = Astro.props.t.consult;
 // [id, left %, top %, width %, turn]; later ones lie on top
 const TABLE: [string, number, number, number, number][] = [
@@ -19,5 +21,5 @@ const TABLE: [string, number, number, number, number][] = [
     <h2 set:html={rich(t.title)} />
   </div>
   <p>{t.text}</p>
-  <a class="roze" href={bookingUrl(extra('consult').setmore)} target="_blank" rel="noopener">{t.book}</a>
+  <a class="roze" href={bookPage(lang, 'consult')}>{t.book}</a>
 </section>

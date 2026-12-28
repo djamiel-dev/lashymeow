@@ -12,9 +12,9 @@ Elke stap is een eigen chat met een startprompt in `docs/prompts/` (genummerd). 
         ↓
 6 Techniek & home bouwen ⏳   (home is gebouwd; testadres nog koppelen)
         ↓
-7 Bouwen ⏳                  (7a Prijzen, Bijvullen en Info ✅; 7b Engels ✅; 7c koppelingen en SEO ⏳)
+7 Bouwen ⏳                  (7a Prijzen, Bijvullen en Info ✅; 7b Engels ✅; 7c koppelingen en SEO ⏳; 7e verbeteren ⬅️ nu)
         ↓
-8 Testen & live ⬅️
+8 Testen & live ⬜            (pas als de gebruiker het zegt)
         ↓
 9 Overdracht & onderhoud
 
@@ -122,7 +122,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - **Tools:** artifact (HTML-prototype), markdown in de repo voor teksten.
 
 ## Stap 5: Visueel ontwerp & brand kit ⬜ (los, houdt de site niet op)
-> De stijl van de site ligt vast in de home (`docs/wireframes/stijl.css`). Over: logo-beeldmerk, brand kit voor Canva en de Setmore-stijl. Losse mockups zijn niet meer nodig.
+> De stijl van de site ligt vast in de home (`docs/wireframes/stijl.css`). Over: brand kit voor Canva en de Setmore-stijl. Losse mockups zijn niet meer nodig.
 **Doel:** één consistente huisstijl voor site, Instagram en Setmore.
 - **Input:** gekozen sfeerrichting, wireframes, branding-README, logo (origineel van eigenaar).
 - **Werk:**
@@ -130,6 +130,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
     iconen, knoppen, kaarten, prijsrij, spacing.
   - **Logo-beeldmerk uitwerken:** nu alleen "LASHYMEOW" in Paytone One. Idee uit stap 3: een kat met dichte ogen
     en wimpers die op de letters zit. Varianten schetsen, ook klein (favicon, Instagram-profielfoto).
+    ✅ Gekozen en ingebouwd (28-12-2026): nummer 2, "de m is de poes" → `docs/branding/logo/`. Alle tien: `docs/branding/logo-voorstellen/`, overzicht: https://claude.ai/artifact/8AW99WYZV8a9KoxnmqcETR
   - Hi-fi mockups op 375px van Home en Stijlen & prijzen (Info & policy volgt uit dezelfde onderdelen).
   - Brand kit voor Canva: kleurcodes, fonts, logo-varianten, patroon als PNG, plus voorbeeldtemplates
     (highlight-cover, prijslijst-story met link naar de site).
@@ -165,6 +166,11 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Gecontroleerd in Chromium op 375 en 320px: niets valt buiten beeld, geen Nederlands meer (ook niet voor schermlezers), prijzen en boeklinks gelijk aan het Nederlands
   - [x] Taalwissel op elke pagina en de taalkeuze op `/` getest
   - [ ] **Emily:** de Engelse tekst nalezen. Verandert er iets in het Nederlands, pas dan ook het Engels aan
+- **7d Boeken op de site** ⏳ (28-12-2026): boekpagina met de Setmore-agenda erin.
+  - [x] Boekpagina in NL en EN, alle boekknoppen gaan erheen
+  - [ ] **Gebruiker:** testen op een echte iPhone en Android en in de browser van Instagram, tot en met een proefboeking
+  - [ ] **Emily:** in Setmore verplicht inloggen uitzetten als dat kan, taal op Nederlands, lichte stijl
+  - [ ] Aanbetaling (iDEAL) in de agenda testen zodra Pro en Stripe aan staan
 - **7c Koppelingen & SEO** ⏳ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)), grotendeels gebouwd op 25-12-2026.
   - [x] Bedrijfsgegevens voor Google (BeautySalon, zonder straat), `sitemap.xml`, `robots.txt`
   - [x] Deelafbeelding per pagina (`public/og/`)
@@ -172,13 +178,21 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Privacyverklaring op `/nl/privacy/`, gelinkt in de footer. Concept van Claude, niet juridisch nagekeken
   - [ ] **Emily:** privacyverklaring nalezen en aanvullen: KvK-nummer, e-mailadres, bewaartermijn, klopt de regel over foto's?
   - [ ] **Gebruiker:** code voor het meten van bezoekers aanmaken, stappen in `tech.md`
-  - [ ] Instagram-feed: dienst kiezen (zie open beslissingen), daarna koppelt Emily haar account
+  - [x] Resultaten uit Instagram: ophalen en filteren op #bookwithsetmore gebouwd (28-12-2026), getest met nagemaakte antwoorden
+  - [ ] **Gebruiker en Emily:** Instagram koppelen, stappen in `tech.md`. Daarna testen met het echte account
+  - [ ] **Emily:** #bookwithsetmore onder de posts zetten die op de site mogen. Op 28-12-2026 hadden van de laatste 12 posts maar 2 die (14 november en 13 oktober)
   - [ ] Setmore API voor prijzen, pas als Pro actief is
+- **7e Verbeteren** ⬅️ (sinds 28-12-2026): de site mooier, leuker en beter maken voordat hij live gaat. Loopt door tot de gebruiker zegt dat we live gaan.
+  - Wat er verbeterd wordt, bepaalt de gebruiker per chat. Zet afgeronde verbeteringen hieronder en keuzes in `decisions.md`.
+  - [x] Slider "Recente resultaten" op de home (28-12-2026). Nu gevuld met de twee recente posts die #bookwithsetmore hebben, met de hand opgehaald
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
 
-## Stap 8: Testen & live ⬅️
+## Stap 8: Testen & live ⬜
+**Pas beginnen als de gebruiker zegt dat we live gaan.** Tot die tijd: stap 7e.
+
 Startprompt: [`prompts/11-testen-en-live.md`](prompts/11-testen-en-live.md).
+- [ ] **Openingstijden:** veranderen waarschijnlijk nog. Vraag de nieuwe tijden voor livegang en pas ze aan in `src/data/business.json`, `business-info.md`, Setmore en het Google Bedrijfsprofiel.
 - Testen op echte telefoons (iPhone + Android), **vooral in de Instagram in-app browser** (taaldetectie,
   Setmore-link, Stripe-betaling), Lighthouse/toegankelijkheid, alle boeklinks.
 - Setmore Pro afronden: Stripe, deposit (met uitleg vóór het betalen: €20, gaat van de prijs af, krijg je niet terug; de homepage noemt dit niet), booking form met policy-akkoord, huisstijl, branding uit, NL-taal.
@@ -204,6 +218,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [ ] Naam van de set in het bijschrift van elke Instagram-post (scheelt "welke set is dit?")
 - [ ] **Eerst doen:** straatnaam van de openbare Setmore-pagina halen (het is haar huisadres)
 - [ ] Setmore Pro activeren + Stripe koppelen — nodig in stap 6 (links per dienst, API) en 8
+- [ ] Nieuwe openingstijden doorgeven (veranderen waarschijnlijk), voor livegang
 - [ ] KvK-inschrijving: is die er? (KvK-nummer hoort op de site, zie open beslissingen)
 - [ ] Google Bedrijfsprofiel **bestaat al** (zie `business-info.md`): checken of zij er beheerder van is, categorie specifieker maken, reviews laten vragen (Setmore Pro kan dat). Website-knop later naar de nieuwe site
 - [ ] Hostinger: toegang tot het account (voor DNS) en wanneer verlopen domein en hostingpakket? Nodig in stap 6/8
@@ -215,8 +230,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 | Bron reviews (Setmore-screenshots, handmatig, later Google) | 4 | |
 | Juridische footer: KvK-nummer (privacyverklaring staat er) | 7c | KvK-nummer is wettelijk verplicht op een zakelijke site als ze ingeschreven is |
 | Exacte kleuren, fonts, logo-gebruik | 5 | Richting besloten: moodboard 6, Paytone One |
-| Logo-beeldmerk (idee: kat met wimpers op de letters) | 5 | Bewust uitgesteld, nu alleen de naam |
-| Instagram-feed: Behold vs officiële API | 7c | Behold gratis (opgezocht 25-12-2026, https://behold.so/pricing): 1 account, 1 feed, **maar 6 posts**, dagelijks bijgewerkt. Filteren op #bookwithsetmore kan dan alleen binnen die 6. Starter: $10 per maand, 50 posts. Andere pagina's van Behold noemen andere prijzen, dus bij aanmelden controleren. Officiële API: gratis, maar toegang moet elke 60 dagen automatisch vernieuwd worden |
+| Logo-beeldmerk (idee: kat met wimpers op de letters) | 5 | Besloten: de m is de poes, staat op de site |
 | Boeken per dienst: deeplink-formaat Setmore | 6/8 | Gevonden en getest zonder Pro, zie `setmore.md`. Nog kiezen: wat als een link ooit niet meer werkt |
 | Overzetten naar Hostinger: welk pakket heeft Emily, en toegang tot het account | 8 | Hosting is besloten; werkwijze staat in `tech.md`. Geplande rebuilds (feed, prijzen) kunnen via GitHub Actions |
 | Hoe ziet de site eruit op een computer? Nu een kolom van 430px in het midden | 7/8 | Ontworpen voor de telefoon; niet apart ontworpen voor brede schermen |

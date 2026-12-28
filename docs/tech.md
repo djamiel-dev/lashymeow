@@ -21,6 +21,7 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 | `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`) |
 | `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `refill`, `contact`, `privacy`, `info` (policy en vragen), `sets` (uitleg per set) |
 | `src/assets/sets/<id>.jpg` | Eén foto per set. Kleinere versies worden bij het bouwen gemaakt. Originelen: `docs/fotos/emily/` |
+| `src/data/results.json`, `src/assets/results/` | De slider "Recente resultaten". Wordt gevuld door `tools/instagram.mjs`, niet met de hand aanpassen |
 | `src/styles/tokens.css` | Kleuren en afstanden (`--lucht`, `--blok`, `--kop`). Letters staan in `astro.config.mjs` |
 | `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `refill.css`, `info.css`, `contact.css` per pagina. `place.css` hoort bij `Place.astro` (kaart en openingstijden, op home en contact) |
 | `src/layouts/Base.astro` | Het geraamte van elke pagina |
@@ -37,6 +38,9 @@ Alle pagina's bestaan in beide talen. Een nieuwe pagina zonder Engelse tekst (`n
 
 **Linken naar één onderwerp:** elke rij heeft een eigen adres en klapt dan vanzelf open, bijvoorbeeld `/nl/info/#aftercare`, `/nl/info/#te-laat` of `/nl/prijzen/#wet`.
 In het Engels heten de onderwerpen anders, bijvoorbeeld `/en/info/#late` (de `id` in `src/i18n/en/info.json`).
+
+**Boekpagina:** `/nl/boeken/` toont de lijst, en met een keuze in het adres meteen de agenda: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`.
+Handig om te delen op Instagram. De lijst volgt uit `services.json`, de agenda komt uit `src/scripts/booking.js`. Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
 
 **Nieuwe pagina:** zet de tekst in `src/i18n/nl/<pagina>.json` en voeg hem toe in `src/i18n/index.ts`. Maak de pagina meteen voor beide talen, op de adressen uit
 `src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/[info].astro`. Zet de pagina daarna op `ready: true`: de links in
@@ -82,6 +86,20 @@ dat staat boven het formulier. Namen en boeklinks kan ze niet wijzigen. Een lege
 de vorige versie online.
 
 **Later, met de Setmore API:** die vult dan hetzelfde `services.json` en het formulier vervalt. Stopt Pages CMS ooit, dan staan de prijzen nog gewoon in de repo.
+
+## Resultaten uit Instagram
+`npm run instagram` haalt de nieuwste posts met **#bookwithsetmore** op (hoogstens 10) en slaat de foto's op in de repo. De eerste regel van het bijschrift wordt de naam onder de foto.
+Haalt Emily de hashtag of de post weg, dan verdwijnt de foto van de site (in de geschiedenis van de repo blijft hij staan). Mislukt het ophalen, dan blijven de vorige foto's staan.
+`.github/workflows/instagram.yml` doet dit elke ochtend en legt wijzigingen vast op `main`, waarna Cloudflare opnieuw bouwt. Zonder sleutel doet hij niets.
+
+**Eenmalig koppelen** (nog niet gedaan; het script is alleen getest met nagemaakte antwoorden):
+1. Emily koppelt haar zakelijke Instagram aan een Facebookpagina (Instagram > Profiel bewerken > Pagina).
+2. Maak op https://developers.facebook.com/ een app aan, met het account dat die pagina beheert. Een controle door Meta is niet nodig voor je eigen account.
+3. Vraag in de Graph API Explorer een sleutel aan met `instagram_basic`, `pages_show_list` en `pages_read_engagement`, en verleng die in de Access Token Debugger.
+4. Vraag met die verlengde sleutel `me/accounts` op. De `access_token` van de pagina is de sleutel die we nodig hebben.
+5. Zet hem in GitHub bij **Settings > Secrets and variables > Actions** als `INSTAGRAM_TOKEN`, en start de workflow **Instagram** een keer met de hand. Lokaal: in `.env`. Nooit in de repo of in een chat.
+
+**Bij Hostinger (stap 8):** een commit van deze workflow start geen andere GitHub-workflow. Laat het plaatsen dus ook starten na de workflow **Instagram** (`workflow_run`).
 
 ## Live op Hostinger (stap 8, nog niet ingericht)
 GitHub Actions bouwt de site met `SITE_LIVE=true` en zet de inhoud van `dist/` op Hostinger. Zo maakt het niet uit welk pakket Emily heeft. Nog te regelen: toegang tot

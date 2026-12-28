@@ -5,8 +5,8 @@
 > (boekknop en accenten; wit erop haalt contrast 5,1:1), foto's in kleur, hoeken 6px.
 > Letters: Paytone One (logo en koppen), Nunito Sans (tekst), Caveat (handschriftaccent). Definitief in stap 5.
 > Het voorstel onderaan (ruit, boog) is daarmee vervallen voor de site.
-> **Logo, nog uit te werken (stap 5):** nu alleen de naam in Paytone One. Idee: een kat met dichte ogen en wimpers
-> op de letters (schets stond in een eerdere versie van moodboard 6). Ook open: hoe Instagram en Setmore aansluiten.
+> **Logo (28-12-2026): "de m is de poes"**, in `logo/`: `logo-bruin.svg` (op licht), `logo-creme.svg` (op donker), `profielfoto.svg`.
+> Op de site: `src/components/Logo.astro`. Nog open: hoe Instagram en Setmore aansluiten.
 
 `huidig/` bevat voorbeelden van hoe ze nu communiceert (Instagram-posts en highlights, december 2026).
 Dat is een **startpunt, geen vaste stijl**: doel van het project is ook meer consistentie.

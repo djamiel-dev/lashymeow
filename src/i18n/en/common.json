@@ -4,7 +4,7 @@
     "close": "Close menu",
     "label": "Pages"
   },
-  "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "contact": "Contact", "privacy": "Privacy" },
+  "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "contact": "Contact", "booking": "Book", "privacy": "Privacy" },
   "later": "{page} will follow in the next step.",
   "book": { "all": "See available times", "picked": "Available times" },
   "service": "Lash extensions",

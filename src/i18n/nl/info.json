@@ -10,9 +10,9 @@
     {
       "title": "Je boekt",
       "items": [
-        { "id": "boeken", "title": "Hoe je boekt", "short": "Online, via Setmore", "text": [
+        { "id": "boeken", "title": "Hoe je boekt", "short": "Online, op deze site", "text": [
           "Tik op “Bekijk vrije tijden” en kies de behandeling die je wilt.",
-          "Weet je nog niet welke set je wilt? Kies dan Consultation onder Extra. Tijdens de afspraak bespreken we je wensen, bepalen we de prijs en zet ik de set meteen. Ook hiervoor betaal je €{deposit} aan."
+          "Weet je nog niet welke set je wilt? Kies dan een consult. Tijdens de afspraak bespreken we je wensen, bepalen we de prijs en zet ik de set meteen. Ook hiervoor betaal je €{deposit} aan."
         ] },
         { "id": "aanbetaling", "title": "Aanbetaling", "short": "€{deposit} online, gaat van de totaalprijs af", "text": [
           "Bij het boeken betaal je direct online €{deposit} aan. Pas daarna is je afspraak bevestigd.",

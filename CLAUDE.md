@@ -4,6 +4,10 @@ Website voor **lashymeow**, een wimperstylist (lash extensions) aan huis in Tilb
 Instagram (@lashymeow) en boekbaar via Setmore. De website moet haar vindbaar maken en twijfelende
 Instagram-bezoekers overtuigen met info, prijzen, foto's en een makkelijke boekknop.
 
+## Huidige fase: verbeteren (sinds 28-12-2026)
+De site is gebouwd, maar gaat nog **niet live**. De gebruiker verbetert hem eerst verder en zegt zelf wanneer we live gaan.
+Begin tot die tijd niet aan stap 8 (testen en live) en stel dat niet voor als volgende stap. Zie stap 7e in de roadmap.
+
 ## Werkwijze
 - We bouwen stap voor stap, verspreid over meerdere chats. **Lees bij de start van elke chat eerst:**
   1. [docs/concept.md](docs/concept.md): wat we bouwen en waarom

@@ -22,11 +22,36 @@ const cats = () => {
   for (const e of $('kat').querySelectorAll('.elders')) e.hidden = !away;
 };
 
+// Recent results: the arrows move one photo and fade at either end. Missing when there are no results.
+const roll = $('rol');
+let aim = null; // photo an arrow is on its way to, so quick taps add up
+const turn = n => {
+  const [a, b] = roll.children;
+  if (!b) return;
+  const width = b.offsetLeft - a.offsetLeft, last = Math.ceil((roll.scrollWidth - roll.clientWidth) / width);
+  aim = Math.max(0, Math.min(last, (aim ?? Math.round(roll.scrollLeft / width)) + n));
+  roll.scrollTo({ left: aim * width, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
+if (roll) {
+  const [back, on] = roll.parentElement.querySelectorAll('.rol-nav button');
+  let rest;
+  const ends = () => {
+    clearTimeout(rest); rest = setTimeout(() => { aim = null; }, 200);
+    back.setAttribute('aria-disabled', roll.scrollLeft < 4);
+    on.setAttribute('aria-disabled', roll.scrollLeft > roll.scrollWidth - roll.clientWidth - 4);
+  };
+  roll.addEventListener('scroll', ends, { passive: true });
+  for (const e of ['pointerdown', 'wheel']) roll.addEventListener(e, () => { aim = null; }, { passive: true });
+  addEventListener('resize', ends);
+  ends();
+}
+
 const ACT = {
   vorige: () => strip.step(-1), volgende: () => strip.step(1),
   kaart: b => { const i = +b.dataset.i; if (i === strip.pos) open(); else strip.go(i); },
   meer: open, dicht: () => sheet.close(),
   shvorige: () => move(-1), shvolgende: () => move(1),
+  rolvorige: () => turn(-1), rolvolgende: () => turn(1),
   kat: cats,
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act]?.(b); });

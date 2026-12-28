@@ -1,0 +1,21 @@
+---
+import Booking from '../../components/booking/Booking.astro';
+import Soon from '../../components/Soon.astro';
+import { booking } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { pagePaths } from '../../lib/routes';
+
+export const getStaticPaths = pagePaths('booking');
+const { lang } = Astro.props;
+const t = booking[lang];
+const translated = Object.values(booking).every(Boolean);
+---
+{t ? (
+  <Base lang={lang} page="booking" translated={translated} title={t.meta.title} description={t.meta.description}>
+    <Booking lang={lang} t={t} />
+  </Base>
+) : (
+  <Base lang={lang} page="booking" title="lashymeow" placeholder>
+    <Soon page="booking" />
+  </Base>
+)}

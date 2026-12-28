@@ -3,7 +3,7 @@
 import business from '../../data/business.json';
 import { about, sets as setTexts, type Home } from '../../i18n';
 import type { Lang } from '../../lib/routes';
-import { bookingUrl, sets } from '../../lib/services';
+import { bookPage, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
 import PriceRows from '../PriceRows.astro';
@@ -18,7 +18,7 @@ const text = setTexts[lang]!;
   <button class="dicht" data-act="dicht" aria-label={t.close}><i></i><i></i></button>
   <p class="stil" id="sh-tel" aria-live="polite"></p>
   {sets.map((s, i) => (
-    <article data-name={s.name} data-price={`€${s.new.price}`} data-book={bookingUrl(s.setmore.new)} hidden>
+    <article data-name={s.name} data-price={`€${s.new.price}`} data-book={bookPage(lang, s.id)} hidden>
       <div class="sh-foto"><SetPhoto id={s.id} box={[430, 230]} fluid alt={fill(text.photo, { name: s.name })} /></div>
       <div class="sh-in">
         <p class="nr">{fill(t.count, { n: i + 1, total: sets.length })}</p>
@@ -26,7 +26,7 @@ const text = setTexts[lang]!;
         <p set:html={rich(about(lang, s.id))} />
         <PriceRows lang={lang} set={s} />
         <p class="klein">{fill(t.note, { deposit: business.deposit })}</p>
-        <a class="roze" href={bookingUrl(s.setmore.new)} target="_blank" rel="noopener">{fill(t.book, { name: s.name })}</a>
+        <a class="roze" href={bookPage(lang, s.id)}>{fill(t.book, { name: s.name })}</a>
       </div>
     </article>
   ))}

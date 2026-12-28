@@ -2,7 +2,7 @@
 // The light drifts very slowly from left to right and back, and a little faster while the page scrolls.
 // With "reduce motion" it stands still. Without WebGL the plain tint from frame.css shows.
 // Chromium browsers also bend the page behind the glass; others, such as Safari on iPhone, blur it.
-{
+if (document.getElementById('boek')) {
   const BEVEL = 22;                            // width of the curved edge in px
   const BEND = 30;                             // strongest shift of the page behind the edge in px
   const LAP = 18;                              // seconds for the light to go across and back

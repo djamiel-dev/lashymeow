@@ -1,12 +1,12 @@
 # Concept
 
-Status (28-12-2026): **alle pagina's zijn gebouwd, in het Nederlands en Engels**. Volgende stap is testen en live zetten (stap 8 in de roadmap). Vaste keuzes staan in [decisions.md](decisions.md);
+Status (28-12-2026): **alle pagina's zijn gebouwd, in het Nederlands en Engels**. We verbeteren de site nu verder (stap 7e in de roadmap); live gaan pas als de gebruiker het zegt. Vaste keuzes staan in [decisions.md](decisions.md);
 dit document beschrijft het geheel. Wat hier als *voorstel* staat is nog niet besloten.
 
 ## Doel
 1. **Vindbaar** zijn buiten Instagram (Google: "wimper extensions Tilburg", Google Maps).
 2. **Twijfelaars overtuigen**: mensen die via Instagram komen en willen weten wat het kost, hoe het werkt, hoe het eruitziet en waar het is.
-3. **Laagdrempelig boeken**: vanaf elke pagina binnen één tik naar Setmore.
+3. **Laagdrempelig boeken**: vanaf elke pagina binnen één tik naar de boekpagina.
 4. **Minder werk voor haar**: minder DM-vragen (policy/FAQ op de site), prijzen op één plek, resultaten automatisch uit Instagram.
 
 ## Doelgroep
@@ -35,7 +35,7 @@ Op elke pagina: **vaste "Boek nu"-knop** onderaan het scherm op mobiel en een **
 - De Setmore-boekingsflow zelf is in één taal (accountinstelling): Nederlands.
 
 ## Boeken (besloten)
-- Boekknoppen linken naar Setmore (algemeen; per dienst als dat formaat te vinden is). Geen iframe als standaard.
+- Boeken op de eigen site (sinds 28-12-2026): `/nl/boeken/` met eerst de keuze van de behandeling, daaronder de Setmore-agenda.
 - Aanbetaling €20 direct bij boeken via **Stripe in Setmore** (Pro).
 - Setmore Pro komt binnenkort. Dan ook: SMS-herinneringen, booking form met akkoord op de policy, Setmore-branding weg.
 
@@ -52,12 +52,12 @@ Op elke pagina: **vaste "Boek nu"-knop** onderaan het scherm op mobiel en een **
 | Automatisch (later) | Prijzen en duur | Setmore API | Af en toe |
 | Bronbestanden | Stijlen en uitleg, extra's, policy, FAQ, openingstijden, contact, vaste foto per stijl, alle teksten NL/EN | Bestanden in de repo | Zelden |
 
-### Instagram-feed: technische opties (nog te kiezen)
+### Instagram-feed (besloten 28-12-2026: officiële API, zie [tech.md](tech.md))
 De oude Instagram Basic Display API bestaat sinds eind 2024 niet meer.
 1. **Officiële Instagram API (Instagram Login).** Gratis, geen derde partij; token verloopt na 60 dagen en moet automatisch ververst worden.
 2. **Feed-dienst met JSON-feed (bijv. Behold).** Sneller op te zetten, zelf vormgeven; afhankelijk van derde partij, gratis limieten nog checken.
 
-Voorstel: optie 2 als start. Foto's bij het bouwen mee opslaan zodat de site snel en stabiel blijft. Filter op #bookwithsetmore.
+Gekozen: optie 1, via een Facebookpagina. Foto's bij het bouwen mee opslaan zodat de site snel en stabiel blijft. Filter op #bookwithsetmore.
 
 ## Techniek (besloten 23-12-2026, zie [tech.md](tech.md))
 - **Astro**: statische site met `/nl/` en `/en/`.
@@ -91,4 +91,4 @@ Volledige planning, eigenaar-spoor en open beslissingen per stap: [roadmap.md](r
 
 **Technisch / later**
 7. Setmore Pro actief → API en links per dienst testen, Stripe koppelen.
-8. Instagram-feedoptie kiezen en limieten checken.
+8. Instagram koppelen, stappen in [tech.md](tech.md).

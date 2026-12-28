@@ -1,0 +1,58 @@
+---
+// The booking page: pick a treatment here, then a time in the Setmore calendar below it, without leaving the site.
+// The choice is in the address (/nl/boeken/#wet-week2), so every booking button can link straight to a treatment.
+// Nothing loads from Setmore until a treatment is chosen; scripts/booking.js adds the calendar.
+import '../../styles/booking.css';
+import business from '../../data/business.json';
+import { duration, type Booking } from '../../i18n';
+import type { Lang } from '../../lib/routes';
+import { bookPage, extra, sets, setmoreUrl } from '../../lib/services';
+import { fill } from '../../lib/text';
+import PageLink from '../PageLink.astro';
+
+interface Props { lang: Lang; t: Booking }
+const { lang, t } = Astro.props;
+const consult = extra('consult');
+const groups = [
+  { title: t.new, items: sets.map(s => ({ key: s.id, name: s.name, full: s.name, price: `€${s.new.price}`, minutes: s.new.minutes, setmore: s.setmore.new })) },
+  { title: t.unsure, items: [{ key: 'consult', name: t.consult, full: t.consult, price: t.free, minutes: consult.minutes, setmore: consult.setmore }] },
+  ...(['week2', 'week3'] as const).map(w => ({ title: t[w], items: sets.map(s => ({
+    key: `${s.id}-${w}`, name: s.name, full: `${s.name}, ${t[w].toLowerCase()}`, price: `€${s[w].price}`, minutes: s[w].minutes, setmore: s.setmore[w],
+  })) })),
+];
+---
+<header class="begin">
+  <h1>{t.title}</h1>
+  <p class="kies">{t.intro}</p>
+</header>
+
+<div class="keuzes kies">
+  {groups.map(g => (
+    <section>
+      <h2>{g.title}</h2>
+      <ul>
+        {g.items.map(i => (
+          <li><a href={bookPage(lang, i.key)} data-key={i.key} data-name={i.full} data-setmore={setmoreUrl(i.setmore)}>
+            <b>{i.name}</b><span class="duur">{duration(lang, i.minutes)}</span><span class="euro">{i.price}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<section class="agenda" id="agenda" hidden>
+  <div class="gekozen">
+    <h2 tabindex="-1"></h2>
+    <p><span class="wat"></span> <a class="lnk" href={bookPage(lang)} data-again>{t.again}</a></p>
+    <p class="klein">{fill(t.deposit, { deposit: business.deposit })} <PageLink lang={lang} to="info">{t.rules}</PageLink></p>
+  </div>
+  <div class="venster" data-title={t.calendar}><p>{t.loading}</p></div>
+  <p class="anders">{t.trouble} <a class="lnk" id="setmore" href={setmoreUrl()} target="_blank" rel="noopener">{t.open}</a></p>
+</section>
+
+<noscript><p class="anders"><a class="lnk" href={setmoreUrl()}>{t.open}</a></p></noscript>
+
+<script>
+  import '../../scripts/booking.js';
+</script>

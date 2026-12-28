@@ -1,0 +1,34 @@
+# Every morning: fetch the newest posts with #bookwithsetmore and commit them if something changed.
+# The host builds the site again after that commit. Needs the repository secret INSTAGRAM_TOKEN, see docs/tech.md.
+name: Instagram
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+    steps:
+      - if: env.INSTAGRAM_TOKEN == ''
+        run: echo "::notice::INSTAGRAM_TOKEN is not set yet, nothing to do"
+      - if: env.INSTAGRAM_TOKEN != ''
+        uses: actions/checkout@v4
+      - if: env.INSTAGRAM_TOKEN != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: env.INSTAGRAM_TOKEN != ''
+        run: npm run instagram
+      - if: env.INSTAGRAM_TOKEN != ''
+        run: |
+          git add src/data/results.json src/assets/results
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update recent results from Instagram"
+          git push

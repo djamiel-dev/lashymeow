@@ -13,6 +13,8 @@
 - **Foto en uitleg per stijl** staan al op Setmore, behalve een foto bij Anime lashes en uitleg bij Volume en Butterfly set. Originelen nog aan haar vragen
 
 ## Openingstijden
+> Veranderen waarschijnlijk nog voor livegang (28-12-2026). Vraag de nieuwe tijden na voor stap 8.
+
 | Dag | Tijd |
 |---|---|
 | Maandag | 19:30–22:00 |

@@ -2,7 +2,7 @@
 import business from '../data/business.json';
 import { common } from '../i18n';
 import type { Lang } from './routes';
-import { bookingUrl, sets } from './services';
+import { bookPage, sets } from './services';
 
 const DAYS: Record<string, string> = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
 const prices = sets.map(s => s.new.price);
@@ -21,10 +21,10 @@ export const salon = (site: URL, lang: Lang, description: string) => ({
   priceRange: `€${Math.min(...prices)}-€${Math.max(...prices)}`,
   openingHoursSpecification: business.hours.filter(h => h.open).map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[h.day], opens: h.open, closes: h.close })),
   sameAs: [business.instagram, business.tiktok],
-  potentialAction: { '@type': 'ReserveAction', target: bookingUrl() },
+  potentialAction: { '@type': 'ReserveAction', target: new URL(bookPage(lang), site).href },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: common[lang].service,
-    itemListElement: sets.map(s => ({ '@type': 'Offer', price: s.new.price, priceCurrency: 'EUR', url: bookingUrl(s.setmore.new), itemOffered: { '@type': 'Service', name: s.name } })),
+    itemListElement: sets.map(s => ({ '@type': 'Offer', price: s.new.price, priceCurrency: 'EUR', url: new URL(bookPage(lang, s.id), site).href, itemOffered: { '@type': 'Service', name: s.name } })),
   },
 });

@@ -12,11 +12,11 @@
       "{{KvK-nummer en e-mailadres}}"
     ] },
     { "title": "Als je deze site bekijkt", "visitors": true, "text": [
-      "De site plaatst geen cookies en heeft geen formulieren. Kies je zelf Nederlands of Engels, dan onthoudt je eigen telefoon of computer die keuze. Die gaat niet naar mij.",
+      "De site plaatst zelf geen cookies. Alleen als je gaat boeken, laadt de agenda van Setmore. Kies je zelf Nederlands of Engels, dan onthoudt je eigen telefoon of computer die keuze. Die gaat niet naar mij.",
       "Het bedrijf waar de site staat, verwerkt je IP-adres om de site te kunnen tonen en te beveiligen."
     ] },
     { "title": "Als je boekt", "text": [
-      "Boeken gaat via Setmore. Daar vul je je gegevens in, zoals je naam, telefoonnummer en e-mailadres. Ik gebruik ze om je afspraak te maken en je het adres te sturen. Dat is nodig voor onze afspraak.",
+      "De agenda op de boekpagina is van Setmore en wordt geladen zodra je een behandeling kiest. Setmore krijgt dan je IP-adres, plaatst cookies en vraagt zelf welke je goed vindt. In de agenda vul je je gegevens in, zoals je naam, telefoonnummer en e-mailadres. Ik gebruik ze om je afspraak te maken en je het adres te sturen. Dat is nodig voor onze afspraak.",
       "De aanbetaling gaat via betaaldienst Stripe. Ik zie dat je hebt betaald, maar niet je volledige kaart- of rekeninggegevens.",
       "Setmore en Stripe hebben hun eigen privacyverklaring en kunnen gegevens buiten Europa verwerken."
     ] },
@@ -36,5 +36,5 @@
       "Komen we er samen niet uit, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."
     ] }
   ],
-  "date": "Laatst aangepast op 25 december 2026."
+  "date": "Laatst aangepast op 28 december 2026."
 }

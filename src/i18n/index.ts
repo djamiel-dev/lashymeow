@@ -10,6 +10,7 @@ import nlRefill from './nl/refill.json';
 import nlPrivacy from './nl/privacy.json';
 import nlInfo from './nl/info.json';
 import nlContact from './nl/contact.json';
+import nlBooking from './nl/booking.json';
 import enCommon from './en/common.json';
 import enHome from './en/home.json';
 import enSets from './en/sets.json';
@@ -18,6 +19,7 @@ import enRefill from './en/refill.json';
 import enPrivacy from './en/privacy.json';
 import enInfo from './en/info.json';
 import enContact from './en/contact.json';
+import enBooking from './en/booking.json';
 
 export type Common = typeof nlCommon;
 export type Home = typeof nlHome;
@@ -27,6 +29,7 @@ export type Refill = typeof nlRefill;
 export type Privacy = typeof nlPrivacy;
 export type Info = typeof nlInfo;
 export type Contact = typeof nlContact;
+export type Booking = typeof nlBooking;
 
 export const common: Record<Lang, Common> = { nl: nlCommon, en: enCommon };
 export const home: Record<Lang, Home | null> = { nl: nlHome, en: enHome };
@@ -36,6 +39,7 @@ export const refill: Record<Lang, Refill | null> = { nl: nlRefill, en: enRefill 
 export const privacy: Record<Lang, Privacy | null> = { nl: nlPrivacy, en: enPrivacy };
 export const info: Record<Lang, Info | null> = { nl: nlInfo, en: enInfo };
 export const contact: Record<Lang, Contact | null> = { nl: nlContact, en: enContact };
+export const booking: Record<Lang, Booking | null> = { nl: nlBooking, en: enBooking };
 
 /** Explanation of one set */
 export const about = (lang: Lang, id: string) => {
@@ -56,5 +60,5 @@ export const compact = (lang: Lang, total: number) =>
   fill(common[lang].duration.compact, { h: Math.floor(total / 60), m: total % 60 ? String(total % 60).padStart(2, '0') : '' });
 
 /** Has this page real text in this language? */
-const texts: Record<Page, Record<Lang, object | null>> = { home, prices, refill, info, contact, privacy };
+const texts: Record<Page, Record<Lang, object | null>> = { home, prices, refill, info, contact, booking, privacy };
 export const written = (page: Page, lang: Lang) => texts[page][lang] !== null;

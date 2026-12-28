@@ -1,9 +1,9 @@
 ---
-// The refill page: price and time per set and week; every price goes straight to that service on Setmore.
+// The refill page: price and time per set and week; every price goes straight to its calendar on the booking page.
 import '../../styles/refill.css';
 import { compact, duration, type Refill } from '../../i18n';
 import type { Lang } from '../../lib/routes';
-import { bookingUrl, extra, sets } from '../../lib/services';
+import { bookPage, extra, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
 
@@ -26,7 +26,7 @@ const weeks = ['week2', 'week3'] as const;
           <th scope="row">{s.name}</th>
           {weeks.map(w => {
             const row = s[w];
-            return <td><a href={bookingUrl(s.setmore[w])} target="_blank" rel="noopener" aria-label={fill(t.link, { name: s.name, week: t.weeks[w].toLowerCase(), price: row.price, duration: duration(lang, row.minutes) })}>€{row.price}<small>{compact(lang, row.minutes)}</small></a></td>;
+            return <td><a href={bookPage(lang, `${s.id}-${w}`)} aria-label={fill(t.link, { name: s.name, week: t.weeks[w].toLowerCase(), price: row.price, duration: duration(lang, row.minutes) })}>€{row.price}<small>{compact(lang, row.minutes)}</small></a></td>;
           })}
         </tr>
       ))}

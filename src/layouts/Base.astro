@@ -43,7 +43,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
       <meta property="og:title" content={title}>
       <meta property="og:description" content={description}>
       <meta property="og:url" content={abs(url(lang, page))}>
-      <meta property="og:image" content={abs(`/og/${lang}-${page === 'privacy' ? 'home' : page}.jpg`)}>
+      <meta property="og:image" content={abs(`/og/${lang}-${page === 'privacy' || page === 'booking' ? 'home' : page}.jpg`)}>
       <meta property="og:image:width" content="1200">
       <meta property="og:image:height" content="630">
       <meta name="twitter:card" content="summary_large_image">
@@ -61,7 +61,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
       <Header lang={lang} page={page} />
       <main><slot /></main>
       <Footer lang={lang} />
-      <BookButton lang={lang} />
+      {page !== 'booking' && <BookButton lang={lang} />}
     </div>
     <slot name="overlay" />
     <Menu lang={lang} page={page} />

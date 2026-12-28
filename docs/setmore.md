@@ -25,8 +25,14 @@ boekingspagina in de nieuwe huisstijl (nu donker/zwart).
 |---|---|---|
 | Link / eigen knop | Gewone link naar `https://lashymeow.setmore.com/` | Simpel, werkt altijd goed op mobiel. Geen Setmore-script nodig |
 | Link per dienst | `/book?step=time-slot&products=<dienst-id>&type=service&staff=<id>&staffSelected=true` | **Getest 20-12-2026, werkt ook zonder Pro:** opent direct de agenda met de dienst gekozen. Niet gedocumenteerd door Setmore, dus testen voor livegang. Id's in `wireframes/inhoud.js` |
-| Iframe | `<iframe src="<booking url>" allow="web-share; payment">` op een eigen pagina | Boeken zonder de site te verlaten. Op mobiel soms krap, testen |
+| **Iframe (gekozen 28-12-2026)** | `<iframe src="<booking url>" allow="web-share; payment">` op een eigen pagina | Boeken zonder de site te verlaten. Getest op 375 en 320px in Chromium tot en met het kiezen van een tijd. Zie hieronder |
 | Widget (popup / zwevende knop) | Code via Integrations > Booking Widget | Laadt een extern script. Nog te beoordelen |
+
+**Getest op de boekpagina (28-12-2026), zonder echt te boeken:**
+- Na het kiezen van een tijd vraagt Setmore om in te loggen (Google, Facebook, e-mail) of een profiel te maken. Volgens Setmore uit te zetten via Settings > Booking Page > Booking Policies (of Booking Preferences) > Booking Flow > 'Customer login'. Nog controleren.
+- Setmore toont een eigen cookiemelding in de agenda. De teksten waren in het Engels.
+- De agenda was licht of donker, afhankelijk van de pagina eromheen.
+- **Nog niet getest:** echte iPhone en Android, de browser van Instagram, inloggen in de agenda, en de aanbetaling (iDEAL via Stripe).
 
 **Taal:** de Setmore-boekingspagina ondersteunt Nederlands, maar dat is een instelling voor het hele account
 (Settings > Booking preferences > Customization > Preferred language). Geen URL-parameter gevonden om per

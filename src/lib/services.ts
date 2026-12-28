@@ -3,6 +3,7 @@
 import { z } from 'astro/zod';
 import raw from '../data/services.json';
 import business from '../data/business.json';
+import { url, type Lang } from './routes';
 
 const price = z.number().int().min(0).max(250);
 const minutes = z.number().int().min(5).max(360);
@@ -32,11 +33,14 @@ export type LashSet = (typeof sets)[number];
 export const fromNew = Math.min(...sets.map(s => s.new.price));
 export const fromRefill = Math.min(...sets.flatMap(s => [s.week2.price, s.week3.price]));
 
+/** Our own booking page. The key is a set ("wet"), a refill ("wet-week2") or "consult"; without one you get the list. */
+export const bookPage = (lang: Lang, key?: string) => url(lang, 'booking') + (key ? `#${key}` : '');
+
 /**
- * Link to Setmore. With a service id the calendar opens with that service already chosen.
+ * Address of the Setmore calendar, shown inside our booking page. With a service id the calendar opens with that service already chosen.
  * That format is undocumented (tested 20-12-2026); without an id you get the normal booking page.
  */
-export const bookingUrl = (service?: string | null) => service
+export const setmoreUrl = (service?: string | null) => service
   ? `${business.setmore.page}book?step=time-slot&products=${service}&type=service&staff=${business.setmore.staff}&staffSelected=true`
   : business.setmore.page;
 

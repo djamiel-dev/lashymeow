@@ -12,11 +12,11 @@
       "{{KvK number (Chamber of Commerce) and email address}}"
     ] },
     { "title": "When you view this site", "visitors": true, "text": [
-      "The site doesn't place cookies and has no forms. If you choose Dutch or English yourself, your own phone or computer remembers that choice. It isn't sent to me.",
+      "The site itself doesn't place cookies. Only when you go to book does the Setmore calendar load. If you choose Dutch or English yourself, your own phone or computer remembers that choice. It isn't sent to me.",
       "The company that hosts the site processes your IP address to show the site and keep it secure."
     ] },
     { "title": "When you book", "text": [
-      "Booking goes through Setmore. You fill in your details there, such as your name, phone number and email address. I use them to make your appointment and send you the address. This is needed for our appointment.",
+      "The calendar on the booking page is from Setmore and loads once you choose a treatment. Setmore then receives your IP address, places cookies and asks you which ones you accept. You fill in your details in the calendar, such as your name, phone number and email address. I use them to make your appointment and send you the address. This is needed for our appointment.",
       "The deposit goes through the payment service Stripe. I can see that you have paid, but not your full card or account details.",
       "Setmore and Stripe have their own privacy statements and may process data outside Europe."
     ] },
@@ -36,5 +36,5 @@
       "If we can't work it out together, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
     ] }
   ],
-  "date": "Last updated on 25 December 2026."
+  "date": "Last updated on 28 December 2026."
 }

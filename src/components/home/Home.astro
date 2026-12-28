@@ -9,6 +9,7 @@ import PageLink from '../PageLink.astro';
 import Place from '../Place.astro';
 import Cats from './Cats.astro';
 import Consult from './Consult.astro';
+import Results from './Results.astro';
 import Strip from './Strip.astro';
 
 interface Props { lang: Lang; t: Home }
@@ -23,11 +24,16 @@ const { lang, t } = Astro.props;
   <ol>{t.steps.list.map((s, i) => <li><b>{i + 1}</b><h3>{s.title}</h3>{s.text}</li>)}</ol>
 </section>
 
-<Consult t={t} />
+<Consult lang={lang} t={t} />
 
 <section class="hoi">
   <h2 set:html={rich(t.emily.title)} />
   {t.emily.text.map(p => <p>{p}</p>)}
+</section>
+
+<Results t={t} />
+
+<section class="hoi">
   <p class="motto">{t.emily.motto}</p>
   <p class="scr">{t.emily.script}</p>
   <ul class="merk">{t.emily.list.map(x => <li>{x}</li>)}</ul>

@@ -1,0 +1,42 @@
+---
+// Recent results: photos to swipe through, on a dark band that splits Emily's introduction.
+// Only her Instagram posts with #bookwithsetmore, newest first. tools/instagram.mjs fetches them and fills
+// src/data/results.json and src/assets/results/.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import business from '../../data/business.json';
+import results from '../../data/results.json';
+import type { Home } from '../../i18n';
+import { fill, rich } from '../../lib/text';
+
+interface Props { t: Home }
+const t = Astro.props.t.results;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/results/*.jpg', { eager: true });
+const list = (results as { photo: string; name: string; url: string }[]).map(r => {
+  const file = files[`../../assets/results/${r.photo}`];
+  if (!file) throw new Error(`No photo src/assets/results/${r.photo}`);
+  return { ...r, src: file.default };
+});
+---
+{list.length > 0 && (
+  <section class="werk">
+    <p class="scr">{t.script}</p>
+    <h2 set:html={rich(t.title)} />
+    <ul class="rol" id="rol" tabindex="0" aria-label={t.label}>
+      {list.map(r => (
+        <li>
+          <a href={r.url} target="_blank" rel="noopener" aria-label={fill(t.open, { name: r.name })} draggable="false">
+            <Image src={r.src} alt="" widths={[310, 620, 930].map(w => Math.min(w, r.src.width)).filter((w, i, all) => all.indexOf(w) === i)}
+              sizes="(min-width: 430px) 310px, 72vw" width={310} quality={70} loading="lazy" draggable="false" />
+            <span>{r.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="rol-nav">
+      <a class="lnk" href={business.instagram} target="_blank" rel="noopener">{t.more}</a>
+      <button data-act="rolvorige" aria-label={t.previous} aria-disabled="true">‹</button>
+      <button data-act="rolvolgende" aria-label={t.next}>›</button>
+    </div>
+  </section>
+)}

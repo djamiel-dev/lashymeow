@@ -26,7 +26,7 @@
     "script": "it's that easy",
     "title": "Booked in\na blink",
     "list": [
-      { "title": "Pick your set and a time", "text": "Online, in my calendar on Setmore." },
+      { "title": "Pick your set and a time", "text": "Online, in my calendar." },
       { "title": "You get the address", "text": "Once your appointment is confirmed, I send you the address within 24 hours." },
       { "title": "Time for your appointment", "text": "Together we create a lash set that suits you." }
     ]
@@ -49,6 +49,15 @@
       "Your lashes don't stick together",
       "A set your own lashes can handle"
     ]
+  },
+  "results": {
+    "script": "freshly done",
+    "title": "Recent\nresults",
+    "label": "Recent results, swipe to browse",
+    "open": "{name}, view on Instagram",
+    "more": "More on Instagram",
+    "previous": "Previous photo",
+    "next": "Next photo"
   },
   "cats": {
     "here": "There are also 2 cats walking around here.",

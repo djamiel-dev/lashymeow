@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "Book an appointment | lashymeow, lashes in Tilburg",
+    "description": "Choose your set or refill and book an available time at lashymeow in Tilburg right away."
+  },
+  "title": "Book",
+  "intro": "Choose what you'd like. Then you'll see the available times.",
+  "new": "New set",
+  "week2": "Refill, week 2",
+  "week3": "Refill, week 3",
+  "unsure": "Not sure yet?",
+  "consult": "Consultation",
+  "free": "free",
+  "again": "Choose something else",
+  "deposit": "You pay a €{deposit} deposit. It comes off the price and is non-refundable.",
+  "rules": "All rules",
+  "calendar": "Calendar with available times",
+  "loading": "Loading the calendar…",
+  "trouble": "Can't see the calendar?",
+  "open": "Open it in a new window"
+}

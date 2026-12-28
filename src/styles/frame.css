@@ -5,7 +5,10 @@
 .top{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 10px;background:var(--cream);border-bottom:1px solid #3d2b2522}
 .burger{width:44px;height:44px;display:grid;align-content:center;gap:7px;padding:0 9px}
 .burger i,.dicht i{display:block;height:2.5px;border-radius:2px;background:currentColor}
-.logo{font-size:23px;text-decoration:none;letter-spacing:-.01em}
+.naar-home{display:grid;place-items:center;min-height:44px}
+.logo{display:block;width:clamp(126px,42vw,158px);height:auto;--logo-face:var(--cream)}
+.logo-ogen{fill:none;stroke:var(--logo-face);stroke-width:9;stroke-linecap:round}
+.logo-neus{fill:var(--logo-face)}
 .taal{justify-self:end;display:flex;gap:2px;font-weight:700;font-size:15px}
 .taal>*{min-width:40px;min-height:44px;display:grid;place-items:center}
 .taal [aria-current]{text-decoration:underline;text-decoration-color:var(--cocoa);text-decoration-thickness:3px;text-underline-offset:6px}
@@ -25,7 +28,7 @@
 
 /* footer; the bottom keeps clear of the booking button */
 .voet{background:var(--cocoa);color:var(--cream);padding:64px var(--pad) 124px;display:grid;gap:12px}
-.voet .logo{font-size:26px}
+.voet .logo{width:190px;--logo-face:var(--cocoa)}
 .soc{display:flex;gap:18px;margin:6px 0 8px}
 .voet .gap{color:var(--cocoa-soft);border-color:#8a7268}
 

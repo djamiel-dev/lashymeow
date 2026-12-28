@@ -10,6 +10,7 @@
 | Info & policy | `/nl/info/` | `/en/info/` |
 | Bijvullen (voor vaste klanten; handig als link in een DM of highlight) | `/nl/bijvullen/` | `/en/refill/` |
 | Contact | `/nl/contact/` | `/en/contact/` |
+| Boeken (via de boekknoppen, niet in het menu) | `/nl/boeken/` | `/en/book/` |
 | Privacyverklaring (alleen in de footer) | `/nl/privacy/` | `/en/privacy/` |
 
 `/` kiest de taal van de telefoon, of de taal die iemand eerder koos. Elke pagina linkt naar dezelfde pagina in de andere taal.

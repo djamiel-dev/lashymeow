@@ -4,7 +4,7 @@ import '../../styles/prices.css';
 import business from '../../data/business.json';
 import { about, duration, sets as setTexts, type Prices } from '../../i18n';
 import type { Lang } from '../../lib/routes';
-import { bookingUrl, extra, extras, fromRefill, sets } from '../../lib/services';
+import { bookPage, extra, extras, fromRefill, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
 import PriceRows from '../PriceRows.astro';
@@ -26,7 +26,7 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
 
 <section class="sets">
   {sets.map((s, i) => (
-    <details class="open" id={s.id} data-name={s.name} data-price={`€${s.new.price}`} data-book={bookingUrl(s.setmore.new)}>
+    <details class="open" id={s.id} data-name={s.name} data-price={`€${s.new.price}`} data-book={bookPage(lang, s.id)}>
       <summary>
         <span class="duim"><SetPhoto id={s.id} box={[92, 72]} loading={i < 5 ? 'eager' : 'lazy'} /></span>
         <h2>{s.name}<small>{duration(lang, s.new.minutes)}</small></h2>
@@ -36,7 +36,7 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
         <div class="groot"><SetPhoto id={s.id} box={[394, 270]} fluid alt={fill(photoAlt, { name: s.name })} /></div>
         <p set:html={rich(about(lang, s.id))} />
         <PriceRows lang={lang} set={s} />
-        <a class="roze" href={bookingUrl(s.setmore.new)} target="_blank" rel="noopener">{fill(t.book, { name: s.name })}</a>
+        <a class="roze" href={bookPage(lang, s.id)}>{fill(t.book, { name: s.name })}</a>
       </div>
     </details>
   ))}
@@ -58,7 +58,7 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
           <h3>{x.name}</h3>
           <b>{e.price ? `€${e.price}` : t.extras.free}</b>
           <p>{x.text} <span>{ADDED.includes(id) ? fill(t.extras.added, { duration: time }) : time}</span></p>
-          {x.book && <a class="lnk" href={bookingUrl(e.setmore)} target="_blank" rel="noopener">{x.book}</a>}
+          {x.book && <a class="lnk" href={bookPage(lang, id)}>{x.book}</a>}
         </li>
       );
     })}

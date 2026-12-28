@@ -59,7 +59,21 @@
 .hoi{padding:var(--lucht) var(--pad)}
 .hoi>p{margin:20px 0 0;font-size:18px;line-height:1.45}
 .hoi>.motto{margin-top:var(--kop);font-size:25px;font-weight:700;line-height:1.2;text-wrap:balance}
+.hoi>.motto:first-child{margin-top:0}
 .hoi>.scr{color:var(--rose);margin-top:var(--kop);font:500 30px/.9 var(--font-script)}
+/* recent results: a dark band through Emily's introduction, photos running off the edge */
+.werk{background:var(--cocoa);color:var(--cream);padding:var(--lucht) 0}
+.werk>.scr{color:var(--powder);margin:0 var(--pad) 6px}.werk h2{padding:0 var(--pad)}
+.rol{display:flex;gap:12px;margin-top:var(--kop);padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none;outline-offset:-3px}
+.rol::-webkit-scrollbar{display:none}
+.rol li{flex:0 0 72cqw;scroll-snap-align:start}
+.rol a{display:block;text-decoration:none;font-weight:700}
+.rol img{height:auto;aspect-ratio:4/5;border-radius:10px;background:var(--cocoa-line)}
+.rol span{display:block;margin-top:12px}
+.rol-nav{display:flex;align-items:center;gap:12px;margin-top:20px;padding:0 var(--pad)}.rol-nav .lnk{margin-right:auto}
+.rol-nav button{width:46px;height:46px;border:1.5px solid var(--cream);border-radius:50%;font-size:24px;line-height:1;padding-bottom:3px}
+.rol-nav button[aria-disabled=true]{opacity:.35}
+.werk :focus-visible{outline-color:var(--powder)}
 .merk{margin-top:16px;font-weight:600}
 .merk li{position:relative;padding:9px 0 9px 42px;font-size:18px;line-height:1.3}
 .merk li::before{content:"";position:absolute;left:0;top:11px;width:28px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' fill='none' stroke='%233d2b25' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 5q12 10 24 0M5 9l-3 4M10.500 11l-1.500 5M17.500 11l1.500 5M23 9l3 4'/%3E%3C/svg%3E") center/contain no-repeat}
