@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "Privacy statement | lashymeow",
+    "description": "Which of your details lashymeow uses, what for, and what you can ask about them."
+  },
+  "title": "Privacy",
+  "intro": "Which of your details I use, and what for.",
+  "visitors": "I count how often the site is viewed with Cloudflare Web Analytics. It works without cookies, and I can't see who you are.",
+  "sections": [
+    { "title": "Who I am", "text": [
+      "I'm Emily from lashymeow, a lash stylist in Tilburg. I'm responsible for the details you give me. Questions? Send a WhatsApp to {phone}.",
+      "{{KvK number (Chamber of Commerce) and email address}}"
+    ] },
+    { "title": "When you view this site", "visitors": true, "text": [
+      "The site doesn't place cookies and has no forms. If you choose Dutch or English yourself, your own phone or computer remembers that choice. It isn't sent to me.",
+      "The company that hosts the site processes your IP address to show the site and keep it secure."
+    ] },
+    { "title": "When you book", "text": [
+      "Booking goes through Setmore. You fill in your details there, such as your name, phone number and email address. I use them to make your appointment and send you the address. This is needed for our appointment.",
+      "The deposit goes through the payment service Stripe. I can see that you have paid, but not your full card or account details.",
+      "Setmore and Stripe have their own privacy statements and may process data outside Europe."
+    ] },
+    { "title": "When you send me a message", "text": [
+      "This goes through WhatsApp, Instagram or TikTok, under the rules of those apps. I only use your message to help you.",
+      "If you tell me about an allergy or sensitive eyes, I only use that to treat you safely, and only if you're okay with it."
+    ] },
+    { "title": "Photos", "text": [
+      "[[I only post a photo of your lashes if you're okay with it. If you change your mind, I take it down.]]"
+    ] },
+    { "title": "How long I keep things", "text": [
+      "{{How long you keep appointments and messages}}",
+      "The Dutch tax authority requires me to keep payment records for 7 years."
+    ] },
+    { "title": "What you can ask", "text": [
+      "You can always ask which of your details I have. You can have them corrected or deleted, get a copy, object, or withdraw your consent. I never sell your details.",
+      "If we can't work it out together, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
+    ] }
+  ],
+  "date": "Last updated on 25 December 2026."
+}

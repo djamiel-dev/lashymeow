@@ -10,6 +10,7 @@
   "weeks": { "week2": "Week 2", "week3": "Week 3" },
   "link": "{name} bijvullen, {week}, €{price}, {duration}",
   "rules": {
+    "id": "belangrijk",
     "title": "Belangrijk\nom te weten",
     "list": [
       { "title": "Langer dan 3 weken geleden?", "text": "Dan wordt het een nieuwe set." },

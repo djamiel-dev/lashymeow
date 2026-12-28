@@ -48,7 +48,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
       <meta property="og:image:height" content="630">
       <meta name="twitter:card" content="summary_large_image">
     </>}
-    {!placeholder && page === 'home' && <script is:inline type="application/ld+json" set:html={JSON.stringify(salon(Astro.site!, description!)).replace(/</g, '\\u003c')} />}
+    {!placeholder && page === 'home' && <script is:inline type="application/ld+json" set:html={JSON.stringify(salon(Astro.site!, lang, description!)).replace(/</g, '\\u003c')} />}
     {BEACON && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })}></script>}
     <meta name="theme-color" content="#f8f0e7">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">

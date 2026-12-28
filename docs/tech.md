@@ -33,9 +33,10 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 `{{tekst}}` een vak met stippelrand (Emily moet het nog aanleveren).
 
 **Taal:** `/` stuurt door naar `/en/` als de telefoon op Engels staat, anders naar `/nl/`. Wie zelf NL of EN kiest, komt daar voortaan terecht.
-Een pagina zonder Engelse tekst (`null` in `src/i18n/index.ts`) toont "English is coming".
+Alle pagina's bestaan in beide talen. Een nieuwe pagina zonder Engelse tekst (`null` in `src/i18n/index.ts`) toont "English is coming".
 
 **Linken naar één onderwerp:** elke rij heeft een eigen adres en klapt dan vanzelf open, bijvoorbeeld `/nl/info/#aftercare`, `/nl/info/#te-laat` of `/nl/prijzen/#wet`.
+In het Engels heten de onderwerpen anders, bijvoorbeeld `/en/info/#late` (de `id` in `src/i18n/en/info.json`).
 
 **Nieuwe pagina:** zet de tekst in `src/i18n/nl/<pagina>.json` en voeg hem toe in `src/i18n/index.ts`. Maak de pagina meteen voor beide talen, op de adressen uit
 `src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/[info].astro`. Zet de pagina daarna op `ready: true`: de links in
@@ -66,7 +67,7 @@ alleen de waarde van `token` en zet die als bouwvariabele `CF_BEACON` bij het pr
 privacyverklaring noemt hem dan vanzelf.
 
 **Vindbaarheid:** `src/lib/schema.ts` (bedrijfsgegevens voor Google), `sitemap.xml` en `robots.txt` (in `src/pages/`) volgen vanzelf uit de databestanden. Pagina's zonder vertaling
-staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `node tools/og.mjs "<pad naar Chrome>"`. De kaart: `tools/map.py`. Voor Engels (7b) zijn ook `public/og/en-*.jpg` nodig.
+staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `node tools/og.mjs "<pad naar Chrome>"`. De kaart: `tools/map.py`. Dat maakt ze voor beide talen.
 
 **Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
 

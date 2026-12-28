@@ -11,6 +11,13 @@ import nlPrivacy from './nl/privacy.json';
 import nlInfo from './nl/info.json';
 import nlContact from './nl/contact.json';
 import enCommon from './en/common.json';
+import enHome from './en/home.json';
+import enSets from './en/sets.json';
+import enPrices from './en/prices.json';
+import enRefill from './en/refill.json';
+import enPrivacy from './en/privacy.json';
+import enInfo from './en/info.json';
+import enContact from './en/contact.json';
 
 export type Common = typeof nlCommon;
 export type Home = typeof nlHome;
@@ -22,13 +29,13 @@ export type Info = typeof nlInfo;
 export type Contact = typeof nlContact;
 
 export const common: Record<Lang, Common> = { nl: nlCommon, en: enCommon };
-export const home: Record<Lang, Home | null> = { nl: nlHome, en: null };
-export const sets: Record<Lang, Sets | null> = { nl: nlSets, en: null };
-export const prices: Record<Lang, Prices | null> = { nl: nlPrices, en: null };
-export const refill: Record<Lang, Refill | null> = { nl: nlRefill, en: null };
-export const privacy: Record<Lang, Privacy | null> = { nl: nlPrivacy, en: null };
-export const info: Record<Lang, Info | null> = { nl: nlInfo, en: null };
-export const contact: Record<Lang, Contact | null> = { nl: nlContact, en: null };
+export const home: Record<Lang, Home | null> = { nl: nlHome, en: enHome };
+export const sets: Record<Lang, Sets | null> = { nl: nlSets, en: enSets };
+export const prices: Record<Lang, Prices | null> = { nl: nlPrices, en: enPrices };
+export const refill: Record<Lang, Refill | null> = { nl: nlRefill, en: enRefill };
+export const privacy: Record<Lang, Privacy | null> = { nl: nlPrivacy, en: enPrivacy };
+export const info: Record<Lang, Info | null> = { nl: nlInfo, en: enInfo };
+export const contact: Record<Lang, Contact | null> = { nl: nlContact, en: enContact };
 
 /** Explanation of one set */
 export const about = (lang: Lang, id: string) => {

@@ -1,6 +1,6 @@
 # Concept
 
-Status (23-12-2026): **de home is gebouwd als echte site**, volgende stap zijn de andere pagina's (stap 7 in de roadmap). Vaste keuzes staan in [decisions.md](decisions.md);
+Status (28-12-2026): **alle pagina's zijn gebouwd, in het Nederlands en Engels**. Volgende stap is testen en live zetten (stap 8 in de roadmap). Vaste keuzes staan in [decisions.md](decisions.md);
 dit document beschrijft het geheel. Wat hier als *voorstel* staat is nog niet besloten.
 
 ## Doel

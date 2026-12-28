@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "title": "Preparation, aftercare and policy | lashymeow",
+    "description": "What to know before and after your appointment: deposit, preparation, arriving late, cancelling, refills and aftercare."
+  },
+  "title": "Good to\nknow",
+  "intro": "All the rules, in the order you need them.",
+  "links": { "refill": "See what a refill costs", "contact": "Send me a message" },
+  "groups": [
+    {
+      "title": "Booking",
+      "items": [
+        { "id": "booking", "title": "How to book", "short": "Online, through Setmore", "text": [
+          "Tap “See available times” and choose the treatment you want.",
+          "Not sure which set you want yet? Choose Consultation under Extra. During the appointment we talk about what you'd like and set the price, and I do the set right away. You pay the €{deposit} deposit for this too."
+        ] },
+        { "id": "deposit", "title": "Deposit", "short": "€{deposit} online, comes off the total price", "text": [
+          "When you book, you pay a €{deposit} deposit online right away. Your appointment is only confirmed after that.",
+          "The deposit comes off the total price and is non-refundable."
+        ] },
+        { "id": "cancelling", "title": "Rescheduling or cancelling", "short": "No extra costs up to 24 hours before", "text": [
+          "You can reschedule or cancel up to 24 hours before your appointment at no extra cost. The €{deposit} deposit is non-refundable if you cancel.",
+          "If you reschedule within 24 hours of your appointment, you lose your deposit and need to pay a new one."
+        ] },
+        { "id": "no-show", "title": "No-show", "short": "You pay the full price", "text": [
+          "You first pay the full price of the treatment you missed. After that you can book a new appointment."
+        ] },
+        { "id": "terms", "title": "Terms", "short": "By booking, you agree", "text": [
+          "By making an appointment you automatically agree to these terms."
+        ] }
+      ]
+    },
+    {
+      "title": "Before you come",
+      "items": [
+        { "id": "preparation", "title": "Preparation", "short": "No eye make-up, caffeine or contact lenses", "text": [
+          "Come without eye make-up, mascara or cluster lash glue. Otherwise there may be extra cleaning costs, or the appointment may be cancelled.",
+          "You can't bring anyone to your appointment. I work from home, so to keep it safe and calm I only welcome you.",
+          "Don't drink caffeine before you come, and don't wear contact lenses."
+        ] },
+        { "id": "location", "title": "Location and parking", "short": "Tilburg, a 10-minute walk from Central Station", "text": [
+          "I work from home in Tilburg, about a 10-minute walk from Central Station.",
+          "Once your appointment is confirmed, I contact you within 24 hours and send you the exact address.",
+          "Street parking is paid."
+        ] }
+      ]
+    },
+    {
+      "title": "On the day",
+      "items": [
+        { "id": "late", "title": "Running late", "short": "From 10 minutes it costs €10", "text": [
+          "Always let me know if you're going to be late.",
+          "If you're 10 minutes late, €10 is added. At 15 minutes the appointment is cancelled."
+        ] },
+        { "id": "paying", "title": "Paying", "short": "Afterwards, in cash or by payment request", "text": [
+          "You pay the remaining amount right after the treatment. You can pay in cash or by payment request."
+        ] }
+      ]
+    },
+    {
+      "title": "Back home",
+      "items": [
+        { "id": "aftercare", "title": "Aftercare", "short": "Wash, brush, no oil", "text": [], "list": [
+          "Wash your lashes at least once a day",
+          "Brush your lashes",
+          "Sleep on your back",
+          "Don't use oil-based products around your eyes",
+          "Don't pull on your lashes",
+          "Don't use mascara or cluster lashes"
+        ] },
+        { "id": "guarantee", "title": "Guarantee", "short": "3 days", "text": [
+          "You have a 3-day guarantee. If something isn't right, send me a message within 3 days after the treatment. We'll find a solution together.",
+          "I don't give refunds, because this is a treatment. I can adjust or remove your set for free.",
+          "The guarantee only applies if you came without eye make-up and followed the aftercare properly. Damage you caused yourself and allergic reactions are not covered."
+        ] },
+        { "id": "refill", "link": "refill", "title": "Refill", "short": "Up to 3 weeks after your last appointment", "text": [
+          "You can get a refill up to 3 weeks after your last appointment. If it's been longer, I charge for a new set.",
+          "I only refill sets I did myself.",
+          "If there is cluster lash glue or mascara left in your extensions, a refill may not be possible and you'll need a new set."
+        ] }
+      ]
+    },
+    {
+      "title": "Often asked",
+      "items": [
+        { "id": "pain", "title": "Does it hurt?", "short": "", "text": ["No. An extension is glued to your own lash, and that doesn't hurt."] },
+        { "id": "own-lashes", "title": "Is it bad for my own lashes?", "short": "", "text": [
+          "Not if they're applied properly. I keep each extension separate from the lashes next to it, and choose a weight and length your lash can handle."
+        ] },
+        { "id": "certificates", "title": "Are you certified?", "short": "", "text": ["Yes, I have 3 different certificates."] },
+        { "id": "curls", "link": "contact", "title": "Which curls and lengths do you have?", "short": "", "text": [
+          "{{Curls, for example C, CC or D, and lengths in mm}}",
+          "You don't have to know this yourself. I look at what your own lashes can handle.",
+          "Looking for something specific? Send me a message before you book."
+        ] },
+        { "id": "sensitive-eyes", "title": "I have sensitive eyes", "short": "", "text": [
+          "You can do a patch test first: {patchMinutes} minutes, €{patchPrice}. That way you know if you react to the products."
+        ] },
+        { "id": "cats", "title": "I'm allergic to cats", "short": "", "text": [
+          "I have two. They can go to another room, but they do live here. [[Send me a message before you book.]]"
+        ] }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,15 @@ De zoekvolumes zijn niet gemeten.
 | Info & policy | Voorbereiding, aftercare en policy \| lashymeow | Wat je moet weten voor en na je afspraak: aanbetaling, voorbereiding, te laat komen, annuleren, bijvullen en aftercare. |
 | Contact | Contact en locatie \| lashymeow, wimperextensions in Tilburg | Stel je vraag aan lashymeow via WhatsApp, Instagram of TikTok. Bekijk ook de openingstijden en waar in Tilburg je moet zijn. |
 
+## Titels en omschrijvingen (EN)
+| Pagina | Titel | Meta-omschrijving |
+|---|---|---|
+| Home | Lash extensions in Tilburg from €45 \| lashymeow | Lash extensions at my home in Tilburg, a 10-minute walk from Central Station. From natural to full, from €45. Book online. |
+| Prices | Lash extension prices in Tilburg \| lashymeow | All styles with photo, price and duration: from one by one (€45) to volume (€60). Refills from €25. |
+| Refill | Lash refill in Tilburg from €25 \| lashymeow | Get your lash extensions refilled at lashymeow in Tilburg, up to 3 weeks after your last appointment. From €25. Pick your set and book online. |
+| Info | Preparation, aftercare and policy \| lashymeow | What to know before and after your appointment: deposit, preparation, arriving late, cancelling, refills and aftercare. |
+| Contact | Contact and location \| lashymeow, lash extensions in Tilburg | Ask lashymeow your question on WhatsApp, Instagram or TikTok. You will also find the opening hours and where to go in Tilburg. |
+
 De prijzen in titels en omschrijvingen moeten uit hetzelfde databestand komen als de prijzen op de pagina.
 
 ## Volgorde van de home (ronde 5, voorstel)

@@ -12,9 +12,9 @@ Elke stap is een eigen chat met een startprompt in `docs/prompts/` (genummerd). 
         ↓
 6 Techniek & home bouwen ⏳   (home is gebouwd; testadres nog koppelen)
         ↓
-7 Bouwen ⏳                  (7a Prijzen, Bijvullen en Info ✅; 7c koppelingen en SEO ⏳; 7b Engels ⬅️)
+7 Bouwen ⏳                  (7a Prijzen, Bijvullen en Info ✅; 7b Engels ✅; 7c koppelingen en SEO ⏳)
         ↓
-8 Testen & live
+8 Testen & live ⬅️
         ↓
 9 Overdracht & onderhoud
 
@@ -160,7 +160,11 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Gecontroleerd op 375 en 320px in Chromium; alle interne links en Setmore-id's aanwezig, één bijvul-link op Setmore getest
   - [x] Emily heeft de site bekeken; feedback verwerkt op 28-12-2026, inclusief een contactpagina → `decisions.md`
   - [ ] **Emily:** vervalt de €5 toeslag voor Tikkie? Klopt "mega classics (2D)" en "designsets" in haar introductie? Nog niet op gereageerd: de korte teksten bij de extra's
-- **7b Engels** ⬅️ (startprompt: [`prompts/10-engels.md`](prompts/10-engels.md)): alle teksten vertalen. Emily heeft de Nederlandse bekeken op 28-12-2026.
+- **7b Engels** ✅ gebouwd op 28-12-2026 (startprompt: [`prompts/10-engels.md`](prompts/10-engels.md)).
+  - [x] Alle zes pagina's in het Engels, met eigen deelafbeeldingen (`public/og/en-*.jpg`)
+  - [x] Gecontroleerd in Chromium op 375 en 320px: niets valt buiten beeld, geen Nederlands meer (ook niet voor schermlezers), prijzen en boeklinks gelijk aan het Nederlands
+  - [x] Taalwissel op elke pagina en de taalkeuze op `/` getest
+  - [ ] **Emily:** de Engelse tekst nalezen. Verandert er iets in het Nederlands, pas dan ook het Engels aan
 - **7c Koppelingen & SEO** ⏳ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)), grotendeels gebouwd op 25-12-2026.
   - [x] Bedrijfsgegevens voor Google (BeautySalon, zonder straat), `sitemap.xml`, `robots.txt`
   - [x] Deelafbeelding per pagina (`public/og/`)
@@ -173,7 +177,8 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
 
-## Stap 8: Testen & live ⬜
+## Stap 8: Testen & live ⬅️
+Startprompt: [`prompts/11-testen-en-live.md`](prompts/11-testen-en-live.md).
 - Testen op echte telefoons (iPhone + Android), **vooral in de Instagram in-app browser** (taaldetectie,
   Setmore-link, Stripe-betaling), Lighthouse/toegankelijkheid, alle boeklinks.
 - Setmore Pro afronden: Stripe, deposit (met uitleg vóór het betalen: €20, gaat van de prijs af, krijg je niet terug; de homepage noemt dit niet), booking form met policy-akkoord, huisstijl, branding uit, NL-taal.

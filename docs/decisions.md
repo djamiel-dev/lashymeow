@@ -74,3 +74,6 @@ Formaat: datum, beslissing, waarom. Alleen echt besloten dingen; voorstellen sta
 | 2026-12-28 | **Eigen contactpagina** `/nl/contact/` en `/en/contact/`: WhatsApp, Instagram, TikTok, kaart en openingstijden. "Waar en wanneer" blijft ook op de home | Feedback Emily |
 | 2026-12-28 | **Garantie:** melden binnen 3 dagen na de behandeling. Geen geld terug, wel gratis aanpassen of verwijderen | Feedback Emily |
 | 2026-12-28 | **Betalen:** restbedrag direct na de behandeling, contant of via een betaalverzoek. De voorkeur voor contant en de €5 toeslag staan niet meer op de site | Nieuwe tekst van Emily; of de toeslag echt vervalt moet ze nog bevestigen |
+| 2026-12-28 | **Engelse versie van de hele site**, geschreven door Claude in Emily's toon (Brits Engels). Regels, prijzen en de vakken en stippellijnen voor Emily zijn gelijk aan het Nederlands | Stap 7b. Emily leest de Engelse tekst nog na |
+| 2026-12-28 | **Links naar één onderwerp zijn per taal anders**: `/nl/info/#te-laat` is `/en/info/#late`, en `/nl/bijvullen/#belangrijk` is `/en/refill/#important` | Geen Nederlands in Engelse adressen |
+| 2026-12-28 | De review van Ashley staat op de Engelse site in vertaling, met "(translated)" erbij. De review van Lisa was al Engels | Eerlijk dat het niet haar eigen woorden zijn |

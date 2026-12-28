@@ -7,20 +7,21 @@
   "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "contact": "Contact", "privacy": "Privacy" },
   "later": "{page} will follow in the next step.",
   "book": { "all": "See available times", "picked": "Available times" },
+  "service": "Lash extensions",
   "footer": {
     "line": "Lash extensions in Tilburg",
     "missing": "{{KvK number}}"
   },
   "duration": {
-    "0": "{h} hours",
-    "15": "{h} hours 15",
-    "30": "{h}.5 hours",
-    "45": "{h} hours 45",
-    "other": "{h} hours {m} min",
-    "short": "{m} minutes",
+    "0": "{h} hr",
+    "15": "{h} hr 15 min",
+    "30": "{h} hr 30 min",
+    "45": "{h} hr 45 min",
+    "other": "{h} hr {m} min",
+    "short": "{m} min",
     "compact": "{h}h{m}"
   },
-  "place": { "map": "Map of Tilburg around the central station", "station": "Central station", "centre": "City centre", "route": "Directions to the station" },
+  "place": { "map": "Map of Tilburg around Central Station", "station": "Central Station", "centre": "City centre", "route": "Directions to the station" },
   "days": {
     "mon": "Monday",
     "tue": "Tuesday",

@@ -14,7 +14,7 @@ const weeks = ['week2', 'week3'] as const;
 <header class="begin">
   <h1>{t.title}</h1>
   <p>{t.intro}</p>
-  <a class="knop lees" href="#belangrijk">{t.read}</a>
+  <a class="knop lees" href={`#${t.rules.id}`}>{t.read}</a>
 </header>
 
 <section class="weken">
@@ -34,7 +34,7 @@ const weeks = ['week2', 'week3'] as const;
   </table>
 </section>
 
-<section class="goed" id="belangrijk">
+<section class="goed" id={t.rules.id}>
   <h2 set:html={rich(t.rules.title)} />
   <ul>{t.rules.list.map(r => <li><h3>{r.title}</h3><p set:html={rich(fill(r.text, { removal: extra('remove-new').price }))} /></li>)}</ul>
   <PageLink lang={lang} to="prices" class="lnk">{t.rules.prices}</PageLink>

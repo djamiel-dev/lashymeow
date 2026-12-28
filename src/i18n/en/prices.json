@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "title": "Lash extension prices in Tilburg | lashymeow",
+    "description": "All styles with photo, price and duration: from {first} (€{firstPrice}) to {last} (€{lastPrice}). Refills from €{refill}."
+  },
+  "title": "Prices",
+  "intro": "The sets are in order of how full they are. Tap a set for a photo and details.",
+  "book": "See times for {name}",
+  "refill": {
+    "title": "Refill",
+    "text": "From €{price}, up to 3 weeks after your last appointment.",
+    "link": "See prices and times"
+  },
+  "extras": {
+    "title": "Extras",
+    "free": "free",
+    "added": "{duration} extra",
+    "list": {
+      "consult": { "name": "Consultation", "text": "Not sure yet? We choose together and I do your set right away. You then pay the price of that set.", "book": "Book a consultation" },
+      "wispy": { "name": "Wispy or spikes", "text": "Accents in your set." },
+      "brown": { "name": "Brown lashes", "text": "For light volume, wet set and one by one." },
+      "colour": { "name": "Coloured lashes", "text": "Red, green, blue, pink, orange, yellow, purple or white." },
+      "remove-new": { "name": "Removal + new set", "text": "Your old set off, your new one on." },
+      "remove": { "name": "Removal only", "text": "" },
+      "patch-test": { "name": "Patch test", "text": "Tests if you have an allergic reaction." }
+    }
+  },
+  "pay": {
+    "title": "What you\npay now",
+    "script": "when you book",
+    "text": "This deposit comes off the total price. It is non-refundable, even if you cancel.",
+    "rest": "You pay the remaining amount right after the treatment. You can pay in cash or by payment request.",
+    "all": "All rules and aftercare"
+  }
+}
