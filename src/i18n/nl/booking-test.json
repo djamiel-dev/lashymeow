@@ -1,0 +1,29 @@
+{
+  "bar": "Test: er wordt niets geboekt of betaald",
+  "choose": "Wat gaat er mis?",
+  "trouble": {
+    "none": "Niets, alles werkt",
+    "full": "Er zijn geen vrije tijden",
+    "taken": "De tijd is net bezet (één keer)",
+    "short": "Een tijd staat maar 20 seconden vast",
+    "down": "Storing: agenda niet bereikbaar"
+  },
+  "hint": "Een betaling laten mislukken doe je bij de testbank.",
+  "methods": {
+    "label": "Zo wil je betalen",
+    "ideal": "iDEAL",
+    "card": "Kaart",
+    "apple": "Apple Pay",
+    "note": "Hier komt straks het echte betaalvak van Stripe."
+  },
+  "bank": {
+    "title": "Testbank",
+    "text": "Dit is geen echte bank. Kies wat er met de betaling van €{deposit} gebeurt.",
+    "paid": "Betaling gelukt",
+    "failed": "Betaling mislukt of geannuleerd",
+    "late": "Te laat: de tijd is verlopen",
+    "stuck": "Betaald, maar de bevestiging blijft uit",
+    "none": "Deze testbetaling bestaat niet meer.",
+    "back": "Naar boeken"
+  }
+}

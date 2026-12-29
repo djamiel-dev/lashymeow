@@ -2,7 +2,9 @@
 
 **Besloten:** Setmore blijft de agenda. Wij bouwen het hele boekscherm zelf, met een Stripe-element voor de aanbetaling van €20.
 Ons eigen stukje server verbindt de twee. Reden: Setmore noemt geen iDEAL bij zijn betaalmethodes.
-Tot dit werkt blijft de huidige boekpagina (Setmore in een iframe) staan.
+Tot dit werkt blijft op `main` de huidige boekpagina (Setmore in een iframe) staan.
+
+**Stand:** stap A is gebouwd op de branch `own-booking-screen` (29-12-2026). Niet samenvoegen met `main` voor stap F.
 
 ## Wie doet wat
 | Onderdeel | Wie |
@@ -43,16 +45,32 @@ Bron: https://developers.setmore.com/ · Basis: `https://developer.setmore.com/a
 
 Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet genoemd, die hebben we ook niet nodig.
 
-## Voorstel techniek (definitief maken in stap A)
+## Zo zit het boekscherm in elkaar (stap A)
+| Bestand | Wat |
+|---|---|
+| `src/lib/booking/contract.ts` | Wat het scherm van de buitenwereld nodig heeft: `times`, `hold`, `find` en een betaalvak. **Stap B bouwt precies dit na** |
+| `src/lib/booking/index.ts` | De enige plek die kiest: nagemaakt of echt |
+| `src/lib/booking/fake.ts`, `TestBar.astro`, `testbank.astro`, `booking-test.json` | Alles wat nagemaakt is. Gaat weg als Stripe en Setmore werken |
+| `src/scripts/booking.ts`, `src/components/booking/Booking.astro` | Het scherm zelf |
+
+- **Fouten uitproberen:** tik op de roze testbalk (geen tijden, net bezet, 20 seconden vast, storing). Een betaling laten mislukken doe je bij de testbank.
+- **Alles staat in het adres:** `#wet`, `#wet/2027-01-05T10:00`, en daarachter het nummer van de boeking. Daardoor werken terugknop, herladen en taalwissel. Na de bank komt de klant terug op `?booking=<nummer>`.
+- **Het scherm gelooft de terugkeer van de bank niet**, maar vraagt de server hoe het staat (`held`, `processing`, `confirmed`, `expired`). Blijft de bevestiging uit, dan staat er: betaal niet nog een keer.
+- **De klant kan terug en een andere tijd kiezen:** het scherm stuurt dan het nummer van de vorige boeking mee, zodat de server die loslaat.
+- Naam, telefoon en e-mail blijven alleen in het tabblad van de klant staan tot de boeking bevestigd is. Hoort in de privacyverklaring (stap D).
+- **Een build voor de echte site stopt** zolang de agenda en betaling nagemaakt zijn.
+
+## Techniek
 - **Server op Cloudflare Workers**, naast de statische site. Sleutels van Stripe en Setmore staan alleen daar, nooit in de repo of een chat.
 - **Eén Durable Object** voor de lopende boekingen: handelt aanvragen één voor één af (geen dubbele boekingen) en ruimt met een timer onbetaalde blokken op.
-  Klantgegevens staan er alleen zolang de boeking loopt. Nog controleren of dit binnen het gratis pakket past.
+  Klantgegevens staan er alleen zolang de boeking loopt. Past in het gratis pakket (opgezocht op 29-12-2026): 100.000 aanvragen per dag, timers inbegrepen, en alleen met SQLite-opslag.
 - **Agenda als los onderdeel met twee versies:** een nagemaakte agenda (nu) en Setmore (later). Het boekscherm merkt het verschil niet.
+- **Stripe:** een betaling is te annuleren zolang hij niet gelukt is, daarna niet meer. Lukt annuleren niet, kijk dan of er toch betaald is en maak de afspraak.
 
 ## Wat we nu al kunnen doen
 | Stap | Wat | Wachten op Emily? |
 |---|---|---|
-| **A. Boekscherm** | Alle schermen op 375px, NL en EN: tijd kiezen, gegevens, betalen, bevestigd, mislukt, geen tijden, storing. Met nagemaakte agenda en nagemaakte betaling | Nee |
+| **A. Boekscherm** ✅ | Alle schermen op 375px, NL en EN: tijd kiezen, gegevens, betalen, bevestigd, mislukt, geen tijden, storing. Met nagemaakte agenda en nagemaakte betaling | Nee |
 | **B. Server** | Vasthouden, vrijgeven, afspraak maken, dubbele meldingen. Met tests voor elk geval onder "Als het misgaat" | Nee |
 | **C. Stripe** | Echt Stripe-element met iDEAL, in de testomgeving zonder echt geld | Alleen testsleutels |
 | **D. Teksten** | Policy, privacyverklaring (Stripe erbij, wat we bewaren) en de bevestiging, NL en EN | Nee, Emily leest na |
@@ -70,6 +88,8 @@ Op een rustig moment, met Emily erbij en met eigen testgegevens:
 - [ ] Zijn de id's van diensten en Emily gelijk aan die in `services.json` en `business.json`?
 
 ## Keuzes voor de gebruiker en Emily
+In stap A zijn de voorstellen gebruikt. De eerste drie staan in `src/data/business.json` bij `booking`; de nagemaakte agenda rekent nog zonder tijd tussen afspraken.
+
 | Vraag | Voorstel |
 |---|---|
 | Hoe kort van tevoren mag iemand boeken? | 24 uur, past bij de annuleerregel |

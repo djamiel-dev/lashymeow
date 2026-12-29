@@ -11,11 +11,102 @@
   "unsure": "Weet je het nog niet?",
   "consult": "Consult",
   "free": "gratis",
-  "again": "Kies iets anders",
-  "deposit": "Je betaalt €{deposit} aan. Dat gaat van de prijs af en is niet restitueerbaar.",
-  "rules": "Alle regels",
-  "calendar": "Agenda met vrije tijden",
-  "loading": "De agenda wordt geladen…",
-  "trouble": "Zie je de agenda niet?",
-  "open": "Open hem in een nieuw venster"
+  "back": "Terug",
+  "step": "Stap {n} van 4",
+  "when": "{day} om {time}",
+  "noscript": "Boeken werkt alleen als JavaScript aan staat. Stuur me anders een bericht op WhatsApp.",
+  "deposit": {
+    "title": "€{deposit} aanbetaling",
+    "text": "Dat gaat van de prijs af en is niet restitueerbaar, ook niet als je op tijd annuleert."
+  },
+  "time": {
+    "title": "Kies een tijd",
+    "loading": "Vrije tijden laden…",
+    "earlier": "Vorige maand",
+    "later": "Volgende maand",
+    "free": "{day}, vrije tijden: {n}",
+    "empty": "Deze maand is er niets vrij.",
+    "taken": "Die tijd is net bezet. Kies een andere tijd.",
+    "rule": "Boeken kan tot {hours} uur van tevoren, en maximaal {weeks} weken vooruit."
+  },
+  "details": {
+    "title": "Jouw gegevens",
+    "name": "Naam",
+    "phone": "Telefoonnummer",
+    "phoneWhy": "Hierop stuur ik je het adres.",
+    "email": "E-mailadres",
+    "note": "Opmerking",
+    "optional": "niet verplicht",
+    "noteWhy": "Bijvoorbeeld een extra die je wilt, een allergie of gevoelige ogen.",
+    "agree": "Ik heb de regels gelezen en ga akkoord.",
+    "rules": "Lees alle regels",
+    "next": "Naar betalen",
+    "busy": "Tijd vastzetten…",
+    "errors": {
+      "name": "Vul je naam in.",
+      "phone": "Vul een telefoonnummer in waarop ik je kan bereiken.",
+      "email": "Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl.",
+      "agree": "Vink dit aan om verder te gaan."
+    },
+    "down": "Je tijd vastzetten lukt nu niet. Er is niets betaald. Probeer het zo nog een keer."
+  },
+  "pay": {
+    "title": "Aanbetalen",
+    "held": "Ik houd deze tijd voor je vast tot {time}.",
+    "price": "Prijs",
+    "now": "Nu aanbetalen",
+    "later": "Na de behandeling",
+    "consult": "Tijdens het consult bepalen we de prijs van je set. De €{deposit} gaat daarvan af.",
+    "button": "Betaal €{deposit}",
+    "busy": "Je gaat naar je bank…",
+    "loading": "Betaalmogelijkheden laden…",
+    "failed": "De betaling is niet gelukt. Er is niets afgeschreven. Je tijd staat nog vast, dus je kunt het opnieuw proberen.",
+    "down": "Betalen lukt nu niet. Er is niets betaald. Probeer het zo nog een keer."
+  },
+  "wait": {
+    "title": "Even wachten",
+    "text": "Ik controleer je betaling."
+  },
+  "slow": {
+    "title": "Het duurt iets langer",
+    "text": "Je betaling is verstuurd, maar je afspraak is nog niet bevestigd. Betaal niet nog een keer. Je tijd blijft voor je staan.",
+    "more": "Deze pagina werkt vanzelf bij. Lukt het niet, stuur me dan een bericht."
+  },
+  "done": {
+    "title": "Je afspraak staat",
+    "text": "Tot {when}!",
+    "next": "Hoe nu verder",
+    "list": [
+      "Ik stuur je binnen 24 uur het exacte adres.",
+      "Kom zonder oogmake-up, mascara of contactlenzen, en drink geen cafeïne voor je komt.",
+      "Kom alleen. Ik werk vanuit huis."
+    ],
+    "rest": "Na de behandeling betaal je nog €{rest}, contant of via een betaalverzoek.",
+    "paid": "Aanbetaald",
+    "change": "Verzetten of annuleren? Dat kan tot 24 uur van tevoren, met een bericht op WhatsApp.",
+    "rules": "Alles voor je afspraak"
+  },
+  "expired": {
+    "title": "Je tijd is verlopen",
+    "text": "Er is niet op tijd betaald, dus deze tijd is weer vrij. Je hebt geen afspraak en er is niets afgeschreven.",
+    "button": "Kies opnieuw een tijd"
+  },
+  "none": {
+    "title": "Geen vrije tijden",
+    "text": "De komende {weeks} weken heb ik hiervoor geen plek. Stuur me een bericht, dan kijk ik wat er kan.",
+    "button": "Kies een andere behandeling"
+  },
+  "down": {
+    "title": "Dit lukt even niet",
+    "text": "Ik kan de agenda nu niet bereiken. Probeer het zo nog een keer, of boek via WhatsApp.",
+    "paid": "Heb je net betaald? Betaal dan niet nog een keer. Ik zoek het voor je uit.",
+    "button": "Probeer het opnieuw"
+  },
+  "whatsapp": {
+    "button": "Stuur een WhatsApp",
+    "book": "Hoi Emily, boeken op de site lukt niet. Ik wil graag een afspraak voor {what}.",
+    "none": "Hoi Emily, ik zie geen vrije tijden voor {what}. Heb je nog een plekje?",
+    "paid": "Hoi Emily, ik heb een aanbetaling gedaan voor {what}, maar ik zie geen bevestiging.",
+    "change": "Hoi Emily, ik heb een vraag over mijn afspraak: {what}."
+  }
 }

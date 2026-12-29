@@ -1,58 +1,192 @@
 ---
-// The booking page: pick a treatment here, then a time in the Setmore calendar below it, without leaving the site.
-// The choice is in the address (/nl/boeken/#wet-week2), so every booking button can link straight to a treatment.
-// Nothing loads from Setmore until a treatment is chosen; scripts/booking.js adds the calendar.
+// The booking page: treatment, time, details, deposit, confirmation. All on one address, one step at a time.
+// The choices are in the address (/nl/boeken/#wet-week2), so every booking button can link straight to a treatment.
+// All text is here in the HTML; scripts/booking.ts shows the right step and fills in the [data-f] parts.
 import '../../styles/booking.css';
 import business from '../../data/business.json';
 import { duration, type Booking } from '../../i18n';
-import type { Lang } from '../../lib/routes';
-import { bookPage, extra, sets, setmoreUrl } from '../../lib/services';
-import { fill } from '../../lib/text';
+import { TEST } from '../../lib/booking';
+import { bookPage, extra, sets } from '../../lib/services';
+import { url, type Lang } from '../../lib/routes';
+import { LIVE } from '../../lib/site';
+import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
+import TestBar from './TestBar.astro';
+
+if (LIVE && TEST) throw new Error('The booking page still uses a made-up calendar and payment (src/lib/booking/index.ts), so it cannot go live.');
 
 interface Props { lang: Lang; t: Booking }
 const { lang, t } = Astro.props;
+const { deposit, booking: { noticeHours: hours, weeksAhead: weeks } } = business;
 const consult = extra('consult');
 const groups = [
-  { title: t.new, items: sets.map(s => ({ key: s.id, name: s.name, full: s.name, price: `€${s.new.price}`, minutes: s.new.minutes, setmore: s.setmore.new })) },
-  { title: t.unsure, items: [{ key: 'consult', name: t.consult, full: t.consult, price: t.free, minutes: consult.minutes, setmore: consult.setmore }] },
+  { title: t.new, items: sets.map(s => ({ key: s.id, name: s.name, full: s.name, price: s.new.price, minutes: s.new.minutes })) },
+  { title: t.unsure, items: [{ key: 'consult', name: t.consult, full: t.consult, price: consult.price, minutes: consult.minutes }] },
   ...(['week2', 'week3'] as const).map(w => ({ title: t[w], items: sets.map(s => ({
-    key: `${s.id}-${w}`, name: s.name, full: `${s.name}, ${t[w].toLowerCase()}`, price: `€${s[w].price}`, minutes: s[w].minutes, setmore: s.setmore[w],
+    key: `${s.id}-${w}`, name: s.name, full: `${s.name}, ${t[w].toLowerCase()}`, price: s[w].price, minutes: s[w].minutes,
   })) })),
 ];
----
-<header class="begin">
-  <h1>{t.title}</h1>
-  <p class="kies">{t.intro}</p>
-</header>
 
-<div class="keuzes kies">
-  {groups.map(g => (
-    <section>
-      <h2>{g.title}</h2>
-      <ul>
-        {g.items.map(i => (
-          <li><a href={bookPage(lang, i.key)} data-key={i.key} data-name={i.full} data-setmore={setmoreUrl(i.setmore)}>
-            <b>{i.name}</b><span class="duur">{duration(lang, i.minutes)}</span><span class="euro">{i.price}</span>
-          </a></li>
-        ))}
-      </ul>
-    </section>
-  ))}
+/** Text with parts the script fills in: {when} becomes an empty <span data-f="when"> */
+const live = (text: string) => fill(rich(text), {
+  deposit, hours, weeks, ...Object.fromEntries(['when', 'time', 'rest'].map(f => [f, `<span data-f="${f}"></span>`])),
+});
+const fields = [
+  { name: 'name', type: 'text' as const, auto: 'name', label: t.details.name, why: '', error: t.details.errors.name },
+  { name: 'phone', type: 'tel' as const, auto: 'tel', label: t.details.phone, why: t.details.phoneWhy, error: t.details.errors.phone },
+  { name: 'email', type: 'email' as const, auto: 'email', label: t.details.email, why: '', error: t.details.errors.email },
+];
+---
+{TEST && <TestBar lang={lang} />}
+
+<div class="boeking" id="boeking" data-deposit={deposit} data-when={t.when} data-free={t.time.free}>
+  <section class="stap" data-step="list">
+    <header class="begin">
+      <h1 tabindex="-1">{t.title}</h1>
+      <p>{t.intro}</p>
+    </header>
+    <div class="keuzes">
+      {groups.map(g => (
+        <section>
+          <h2>{g.title}</h2>
+          <ul>
+            {g.items.map(i => (
+              <li><a href={bookPage(lang, i.key)} data-key={i.key} data-name={i.full} data-price={i.price}>
+                <b>{i.name}</b><span class="duur">{duration(lang, i.minutes)}</span><span class="euro">{i.price ? `€${i.price}` : t.free}</span>
+              </a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="stap" data-step="time" hidden>
+    <p class="weg"><a class="lnk" href={bookPage(lang)} data-up>{t.back}</a><span>{fill(t.step, { n: 2 })}</span></p>
+    <h2 tabindex="-1">{t.time.title}</h2>
+    <p class="wat"><b data-f="name"></b><span data-f="facts"></span></p>
+    <p class="melding" id="taken" role="alert" hidden>{t.time.taken}</p>
+    <p class="laden" id="times-loading" role="status">{t.time.loading}</p>
+    <div class="agenda" id="agenda" hidden>
+      <div class="maand">
+        <button type="button" class="pijl" data-month="-1" aria-label={t.time.earlier}></button>
+        <h3 aria-live="polite"></h3>
+        <button type="button" class="pijl" data-month="1" aria-label={t.time.later}></button>
+      </div>
+      <div class="week" aria-hidden="true"></div>
+      <div class="dagen"></div>
+      <h3 class="dag" aria-live="polite"></h3>
+      <ul class="tijden"></ul>
+      <p id="empty" hidden>{t.time.empty}</p>
+    </div>
+    <p class="klein" set:html={live(t.time.rule)} />
+  </section>
+
+  <section class="stap" data-step="details" hidden>
+    <p class="weg"><a class="lnk" href={bookPage(lang)} data-up>{t.back}</a><span>{fill(t.step, { n: 3 })}</span></p>
+    <h2 tabindex="-1">{t.details.title}</h2>
+    <p class="wat"><b data-f="name"></b><span data-f="when"></span></p>
+    <form id="details" novalidate>
+      {fields.map(f => (
+        <div class="veld">
+          <label for={`f-${f.name}`}>{f.label}</label>
+          <input id={`f-${f.name}`} name={f.name} type={f.type} autocomplete={f.auto} maxlength="120" required aria-describedby={`e-${f.name}${f.why ? ` w-${f.name}` : ''}`}>
+          <p class="fout" id={`e-${f.name}`} hidden>{f.error}</p>
+          {f.why && <p class="klein" id={`w-${f.name}`}>{f.why}</p>}
+        </div>
+      ))}
+      <div class="veld">
+        <label for="f-note">{t.details.note} <span>({t.details.optional})</span></label>
+        <textarea id="f-note" name="note" rows="3" maxlength="500" aria-describedby="w-note"></textarea>
+        <p class="klein" id="w-note">{t.details.noteWhy}</p>
+      </div>
+      <div class="borg"><b>{fill(t.deposit.title, { deposit })}</b><p>{t.deposit.text}</p></div>
+      <div class="veld akkoord">
+        <label><input type="checkbox" name="agree" required aria-describedby="e-agree"><span>{t.details.agree}</span></label>
+        <p class="fout" id="e-agree" hidden>{t.details.errors.agree}</p>
+        <a class="lnk" href={url(lang, 'info')} target="_blank">{t.details.rules}</a>
+      </div>
+      <div class="melding" id="hold-down" role="alert" hidden><p>{t.details.down}</p><a class="lnk" data-wa={t.whatsapp.book} href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a></div>
+      <button class="roze" data-busy={t.details.busy}>{t.details.next}</button>
+    </form>
+  </section>
+
+  <section class="stap" data-step="pay" hidden>
+    <p class="weg"><a class="lnk" href={bookPage(lang)} data-up>{t.back}</a><span>{fill(t.step, { n: 4 })}</span></p>
+    <h2 tabindex="-1">{t.pay.title}</h2>
+    <p class="wat"><b data-f="name"></b><span data-f="when"></span></p>
+    <p set:html={live(t.pay.held)} />
+    <div class="melding" id="pay-failed" role="alert" hidden>{t.pay.failed}</div>
+    <dl class="prijs">
+      <div><dt>{t.pay.price}</dt><dd class="euro" data-f="price"></dd></div>
+      <div class="nu"><dt>{t.pay.now}</dt><dd class="euro">€{deposit}</dd></div>
+      <div data-if="set"><dt>{t.pay.later}</dt><dd class="euro">€<span data-f="rest"></span></dd></div>
+    </dl>
+    <p data-if="consult">{fill(t.pay.consult, { deposit })}</p>
+    <p class="laden" id="pay-loading" role="status">{t.pay.loading}</p>
+    <div id="pay-box"></div>
+    <div class="borg"><b>{fill(t.deposit.title, { deposit })}</b><p>{t.deposit.text}</p></div>
+    <div class="melding" id="pay-down" role="alert" hidden><p>{t.pay.down}</p><a class="lnk" data-wa={t.whatsapp.book} href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a></div>
+    <button type="button" class="roze" id="pay" data-busy={t.pay.busy}>{fill(t.pay.button, { deposit })}</button>
+  </section>
+
+  <section class="stap" data-step="wait" hidden>
+    <h2 tabindex="-1">{t.wait.title}</h2>
+    <p role="status">{t.wait.text}</p>
+  </section>
+
+  <section class="stap" data-step="slow" hidden>
+    <h2 tabindex="-1">{t.slow.title}</h2>
+    <p class="wat"><b data-f="name"></b><span data-f="when"></span></p>
+    <p>{t.slow.text}</p>
+    <p>{t.slow.more}</p>
+    <a class="knop" data-wa={t.whatsapp.paid} href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a>
+  </section>
+
+  <section class="stap" data-step="done" hidden>
+    <h2 tabindex="-1">{t.done.title}</h2>
+    <p class="tot" set:html={live(t.done.text)} />
+    <dl class="prijs">
+      <div><dt data-f="name"></dt><dd class="euro" data-f="price"></dd></div>
+      <div><dt>{t.done.paid}</dt><dd class="euro">€{deposit}</dd></div>
+    </dl>
+    <h3>{t.done.next}</h3>
+    <ul class="punten">
+      {t.done.list.map(p => <li>{p}</li>)}
+      <li data-if="set" set:html={live(t.done.rest)} />
+      <li data-if="consult">{fill(t.pay.consult, { deposit })}</li>
+      <li>{t.done.change}</li>
+    </ul>
+    <PageLink lang={lang} to="info" class="knop">{t.done.rules}</PageLink>
+    <a class="knop" data-wa={t.whatsapp.change} href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a>
+  </section>
+
+  <section class="stap" data-step="expired" hidden>
+    <h2 tabindex="-1">{t.expired.title}</h2>
+    <p>{t.expired.text}</p>
+    <a class="roze" href={bookPage(lang)} data-again>{t.expired.button}</a>
+  </section>
+
+  <section class="stap" data-step="none" hidden>
+    <h2 tabindex="-1">{t.none.title}</h2>
+    <p class="wat"><b data-f="name"></b></p>
+    <p set:html={live(t.none.text)} />
+    <a class="knop" data-wa={t.whatsapp.none} href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a>
+    <a class="lnk" href={bookPage(lang)} data-up>{t.none.button}</a>
+  </section>
+
+  <section class="stap" data-step="down" hidden>
+    <h2 tabindex="-1">{t.down.title}</h2>
+    <p>{t.down.text}</p>
+    <p data-if="paying"><b>{t.down.paid}</b></p>
+    <button type="button" class="knop" data-retry>{t.down.button}</button>
+    <a class="knop" data-wa={t.whatsapp.book} data-if="booking" href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a>
+    <a class="knop" data-wa={t.whatsapp.paid} data-if="paying" href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a>
+  </section>
 </div>
 
-<section class="agenda" id="agenda" hidden>
-  <div class="gekozen">
-    <h2 tabindex="-1"></h2>
-    <p><span class="wat"></span> <a class="lnk" href={bookPage(lang)} data-again>{t.again}</a></p>
-    <p class="klein">{fill(t.deposit, { deposit: business.deposit })} <PageLink lang={lang} to="info">{t.rules}</PageLink></p>
-  </div>
-  <div class="venster" data-title={t.calendar}><p>{t.loading}</p></div>
-  <p class="anders">{t.trouble} <a class="lnk" id="setmore" href={setmoreUrl()} target="_blank" rel="noopener">{t.open}</a></p>
-</section>
-
-<noscript><p class="anders"><a class="lnk" href={setmoreUrl()}>{t.open}</a></p></noscript>
+<noscript><p class="anders">{t.noscript} <a class="lnk" href={business.whatsapp}>WhatsApp</a></p></noscript>
 
 <script>
-  import '../../scripts/booking.js';
+  import '../../scripts/booking.ts';
 </script>

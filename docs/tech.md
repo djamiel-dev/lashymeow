@@ -18,7 +18,7 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 | Map of bestand | Inhoud |
 |---|---|
 | `src/data/services.json` | **Het enige bestand met prijzen, duur en Setmore-id's.** Titels en "vanaf €45" worden hieruit berekend |
-| `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`) |
+| `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`), regels voor boeken (`booking`: hoe kort van tevoren, hoe ver vooruit, hoe lang een tijd vaststaat) |
 | `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `refill`, `contact`, `privacy`, `info` (policy en vragen), `sets` (uitleg per set) |
 | `src/assets/sets/<id>.jpg` | Eén foto per set. Kleinere versies worden bij het bouwen gemaakt. Originelen: `docs/fotos/emily/` |
 | `src/data/results.json`, `src/assets/results/` | De slider "Recente resultaten". Wordt gevuld door `tools/instagram.mjs`, niet met de hand aanpassen |
@@ -26,7 +26,7 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 | `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `refill.css`, `info.css`, `contact.css` per pagina. `place.css` hoort bij `Place.astro` (kaart en openingstijden, op home en contact) |
 | `src/layouts/Base.astro` | Het geraamte van elke pagina |
 | `src/lib/routes.ts` | Pagina's en adressen. `ready: false` = staat in het menu, maar geeft alleen een korte melding |
-| `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten), `open.js` (rijen op Prijzen en Info), `pick.js` (boekknop volgt de gekozen set) |
+| `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten), `open.js` (rijen op Prijzen en Info), `pick.js` (boekknop volgt de gekozen set), `booking.ts` (boekpagina) |
 | `.pages.yml` | Het prijsformulier voor Emily |
 | `wrangler.jsonc`, `public/_headers` | Alleen voor het testadres op Cloudflare |
 
@@ -39,8 +39,9 @@ Alle pagina's bestaan in beide talen. Een nieuwe pagina zonder Engelse tekst (`n
 **Linken naar één onderwerp:** elke rij heeft een eigen adres en klapt dan vanzelf open, bijvoorbeeld `/nl/info/#aftercare`, `/nl/info/#te-laat` of `/nl/prijzen/#wet`.
 In het Engels heten de onderwerpen anders, bijvoorbeeld `/en/info/#late` (de `id` in `src/i18n/en/info.json`).
 
-**Boekpagina:** `/nl/boeken/` toont de lijst, en met een keuze in het adres meteen de agenda: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`.
-Handig om te delen op Instagram. De lijst volgt uit `services.json`, de agenda komt uit `src/scripts/booking.js`. Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
+**Boekpagina:** `/nl/boeken/` toont de lijst, en met een keuze in het adres meteen de vrije tijden: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`.
+Handig om te delen op Instagram. De lijst volgt uit `services.json`, de stappen erna komen uit `src/scripts/booking.ts`.
+**Op de branch `own-booking-screen` zijn agenda en betaling nog nagemaakt**, zie [booking-plan.md](booking-plan.md). Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
 
 **Nieuwe pagina:** zet de tekst in `src/i18n/nl/<pagina>.json` en voeg hem toe in `src/i18n/index.ts`. Maak de pagina meteen voor beide talen, op de adressen uit
 `src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/[info].astro`. Zet de pagina daarna op `ready: true`: de links in

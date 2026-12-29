@@ -1,0 +1,40 @@
+---
+// Always in view while the calendar and payment are made up: says it is a test, and lets you choose what goes wrong.
+// Also holds the stand-in for the Stripe element. Goes away together with src/lib/booking/fake.ts.
+import { bookingTest } from '../../i18n';
+import { TROUBLE } from '../../lib/booking/fake';
+import type { Lang } from '../../lib/routes';
+
+interface Props { lang: Lang; plain?: boolean }
+const { lang, plain = false } = Astro.props;
+const t = bookingTest[lang];
+---
+{plain ? <p class="proef">{t.bar}</p> : (
+  <details class="proef" id="proef">
+    <summary>{t.bar}</summary>
+    <fieldset>
+      <legend>{t.choose}</legend>
+      {TROUBLE.map(k => <label><input type="radio" name="trouble" value={k}>{t.trouble[k]}</label>)}
+      <p>{t.hint}</p>
+    </fieldset>
+  </details>
+  <template id="fake-payment" data-bank={`/${lang}/testbank/`}>
+    <fieldset class="nepvak">
+      <legend>{t.methods.label}</legend>
+      {(['ideal', 'card', 'apple'] as const).map((m, i) => <label><input type="radio" name="method" value={m} checked={!i}>{t.methods[m]}</label>)}
+      <p>{t.methods.note}</p>
+    </fieldset>
+  </template>
+)}
+
+<script>
+  import { setTrouble, trouble, type Trouble } from '../../lib/booking/fake';
+  const bar = document.getElementById('proef');
+  if (bar) {
+    const mark = () => bar.querySelectorAll('input').forEach(i => { i.checked = i.value === trouble(); });
+    mark();
+    bar.addEventListener('toggle', mark);   // "just taken" switches itself off again
+    // A reload keeps the step you are on, and shows it with the new trouble
+    bar.addEventListener('change', e => { setTrouble((e.target as HTMLInputElement).value as Trouble); location.reload(); });
+  }
+</script>

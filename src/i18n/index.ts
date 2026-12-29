@@ -11,6 +11,7 @@ import nlPrivacy from './nl/privacy.json';
 import nlInfo from './nl/info.json';
 import nlContact from './nl/contact.json';
 import nlBooking from './nl/booking.json';
+import nlBookingTest from './nl/booking-test.json';
 import enCommon from './en/common.json';
 import enHome from './en/home.json';
 import enSets from './en/sets.json';
@@ -20,6 +21,7 @@ import enPrivacy from './en/privacy.json';
 import enInfo from './en/info.json';
 import enContact from './en/contact.json';
 import enBooking from './en/booking.json';
+import enBookingTest from './en/booking-test.json';
 
 export type Common = typeof nlCommon;
 export type Home = typeof nlHome;
@@ -40,6 +42,8 @@ export const privacy: Record<Lang, Privacy | null> = { nl: nlPrivacy, en: enPriv
 export const info: Record<Lang, Info | null> = { nl: nlInfo, en: enInfo };
 export const contact: Record<Lang, Contact | null> = { nl: nlContact, en: enContact };
 export const booking: Record<Lang, Booking | null> = { nl: nlBooking, en: enBooking };
+/** Text of the test bar and the test bank. Goes away together with src/lib/booking/fake.ts. */
+export const bookingTest: Record<Lang, typeof nlBookingTest> = { nl: nlBookingTest, en: enBookingTest };
 
 /** Explanation of one set */
 export const about = (lang: Lang, id: string) => {

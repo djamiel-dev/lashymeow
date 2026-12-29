@@ -1,0 +1,29 @@
+{
+  "bar": "Test: nothing is booked or paid",
+  "choose": "What goes wrong?",
+  "trouble": {
+    "none": "Nothing, it all works",
+    "full": "There are no available times",
+    "taken": "The time has just been taken (once)",
+    "short": "A time is held for only 20 seconds",
+    "down": "Outage: calendar can't be reached"
+  },
+  "hint": "To make a payment fail, use the test bank.",
+  "methods": {
+    "label": "How you want to pay",
+    "ideal": "iDEAL",
+    "card": "Card",
+    "apple": "Apple Pay",
+    "note": "The real Stripe payment form will go here."
+  },
+  "bank": {
+    "title": "Test bank",
+    "text": "This is not a real bank. Choose what happens to the €{deposit} payment.",
+    "paid": "Payment succeeded",
+    "failed": "Payment failed or cancelled",
+    "late": "Too late: the time has expired",
+    "stuck": "Paid, but no confirmation follows",
+    "none": "This test payment no longer exists.",
+    "back": "To booking"
+  }
+}

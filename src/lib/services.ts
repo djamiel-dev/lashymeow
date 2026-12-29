@@ -2,7 +2,6 @@
 // A value that cannot be right stops the build, so the previous version of the site stays online.
 import { z } from 'astro/zod';
 import raw from '../data/services.json';
-import business from '../data/business.json';
 import { url, type Lang } from './routes';
 
 const price = z.number().int().min(0).max(250);
@@ -35,14 +34,6 @@ export const fromRefill = Math.min(...sets.flatMap(s => [s.week2.price, s.week3.
 
 /** Our own booking page. The key is a set ("wet"), a refill ("wet-week2") or "consult"; without one you get the list. */
 export const bookPage = (lang: Lang, key?: string) => url(lang, 'booking') + (key ? `#${key}` : '');
-
-/**
- * Address of the Setmore calendar, shown inside our booking page. With a service id the calendar opens with that service already chosen.
- * That format is undocumented (tested 20-12-2026); without an id you get the normal booking page.
- */
-export const setmoreUrl = (service?: string | null) => service
-  ? `${business.setmore.page}book?step=time-slot&products=${service}&type=service&staff=${business.setmore.staff}&staffSelected=true`
-  : business.setmore.page;
 
 export const extra = (id: string) => {
   const found = extras.find(e => e.id === id);

@@ -1,0 +1,317 @@
+// The booking page, one step at a time. It only knows the server and the payment form through src/lib/booking/contract.ts.
+//
+// The address holds where you are, so the back button, a reload and the language switch all keep working:
+//   (nothing)                      choose a treatment
+//   #wet                           choose a time
+//   #wet/2027-01-05T10:00          your details
+//   #wet/2027-01-05T10:00/<id>     this booking: pay, wait, confirmed or expired, whatever the server says it is
+//   ?booking=<id>                  back from the bank; becomes the address above
+import { payment, server } from '../lib/booking';
+import type { Booking, Customer } from '../lib/booking/contract';
+
+type Step = 'list' | 'time' | 'details' | 'pay' | 'wait' | 'slow' | 'done' | 'expired' | 'none' | 'down';
+
+const $ = <E extends HTMLElement>(s: string, from: ParentNode = document) => from.querySelector<E>(s)!;
+const $$ = (s: string, from: ParentNode = document) => [...from.querySelectorAll<HTMLElement>(s)];
+const root = $('#boeking'), form = $<HTMLFormElement>('#details'), payButton = $<HTMLButtonElement>('#pay');
+const startTitle = document.title, locale = document.documentElement.lang === 'en' ? 'en-GB' : 'nl-NL';
+
+// ---- What this tab remembers, also while the customer is at their bank. Empty again once the booking is confirmed.
+interface Memo {
+  customer?: Partial<Customer>;
+  mine?: string;    // the booking that holds a time for me
+  visit?: string;   // the newest history entry of a booking, see skipStale()
+  done?: string;    // address of a confirmed booking
+}
+const recall = (): Memo => { try { return JSON.parse(sessionStorage.getItem('booking') ?? '{}'); } catch { return {}; } };
+let memo = recall();
+const remember = (part: Memo) => { Object.assign(memo, part); try { sessionStorage.setItem('booking', JSON.stringify(memo)); } catch {} };
+
+// ---- Dates. "2027-01-05T10:00" is a time in Tilburg, so it is shown as it is, whatever the time zone of the phone.
+const format = (day: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(new Date(`${day}T00:00Z`));
+const dayName = (day: string) => format(day, { weekday: 'long', day: 'numeric', month: 'long' });
+const moment = (start: string) => root.dataset.when!.replace('{day}', dayName(start.slice(0, 10))).replace('{time}', start.slice(11));
+
+// ---- Where we are
+const START = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+const route = () => {
+  let parts: string[] = [];
+  try { parts = decodeURIComponent(location.hash.slice(1)).split('/'); } catch {}
+  const item = $$('[data-key]').find(a => a.dataset.key === parts[0]);
+  const start = item && START.test(parts[1] ?? '') ? parts[1] : undefined;
+  return { item, key: item?.dataset.key, start, id: start && parts[2] || undefined };
+};
+const address = (b: Booking) => `#${b.key}/${b.start}/${b.id}`;
+
+/** Each step is a step for the back button. `from` tells whether "Back" in the page can simply do the same as that button. */
+const go = (hash: string, replace = false) => {
+  const state = { from: replace ? history.state?.from : location.hash };
+  history[replace ? 'replaceState' : 'pushState'](state, '', location.pathname + hash);
+  render();
+};
+const up = () => {
+  const { key, start, id } = route(), parent = id ? `#${key}/${start}` : start ? `#${key}` : '';
+  if (history.state?.from === parent) history.back(); else go(parent, true);
+};
+
+/**
+ * Coming back from the bank adds a second history entry for the same booking. This skips the older one,
+ * so the back button still goes to your details instead of seeming to do nothing.
+ */
+const skipStale = () => {
+  const visit = history.state?.visit;
+  if (visit && visit !== memo.visit) {
+    history.back();
+    setTimeout(() => { if (history.state?.visit === visit) { remember({ visit }); render(); } }, 400);   // nothing to go back to
+    return true;
+  }
+  if (!visit) {
+    const fresh = String(Math.random());
+    remember({ visit: fresh });
+    history.replaceState({ ...history.state, visit: fresh }, '');
+  }
+  return false;
+};
+
+// ---- Showing a step
+let turn = 0, rendered = '', shown: Step | undefined, listY = 0, timer: ReturnType<typeof setTimeout> | undefined;
+let known: Booking | undefined;      // just received, so no need to ask for it again
+let taken = false;                   // the chosen time turned out to be gone
+
+const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string> = {}) => {
+  const { name = '', price = '0' } = item?.dataset ?? {}, deposit = Number(root.dataset.deposit);
+  const label = item?.querySelector('.euro')?.textContent ?? '', length = item?.querySelector('.duur')?.textContent ?? '';
+  const values: Record<string, string> = { name, price: label, facts: `${label}, ${length}`, rest: String(Number(price) - deposit), when: start ? moment(start) : '', ...extra };
+  for (const e of $$('[data-f]', root)) if (e.dataset.f! in values) e.textContent = values[e.dataset.f!]!;
+  const what = [name, values.when].filter(Boolean).join(', ');
+  for (const a of $$('[data-wa]', root) as HTMLAnchorElement[]) {
+    const link = new URL(a.href);
+    if (what) link.searchParams.set('text', a.dataset.wa!.replace('{what}', what)); else link.search = '';
+    a.href = link.href;
+  }
+  const paying = !!route().id || new URLSearchParams(location.search).has('booking');
+  const shows: Record<string, boolean> = { set: Number(price) > 0, consult: Number(price) === 0, paying, booking: !paying };
+  for (const e of $$('[data-if]', root)) e.hidden = !shows[e.dataset.if!];
+};
+
+const show = (step: Step) => {
+  const first = !shown, same = shown === step;
+  shown = step;
+  let title = '';
+  for (const s of $$('[data-step]', root)) {
+    s.hidden = s.dataset.step !== step;
+    if (!s.hidden && !same) {
+      const heading = $('h1,h2', s);
+      title = heading.textContent!;
+      if (!first) { scrollTo(0, step === 'list' ? listY : 0); heading.focus({ preventScroll: true }); }
+    }
+  }
+  if (!same) document.title = step === 'list' ? startTitle : `${title} | lashymeow`;
+};
+
+const render = async () => {
+  const now = ++turn, still = () => now === turn;
+  clearTimeout(timer);
+  rendered = location.href;
+  const { item, key, start, id } = route(), returning = new URLSearchParams(location.search).get('booking');
+  // Switching language keeps the choice
+  for (const a of $$('.taal [data-lang]') as HTMLAnchorElement[]) a.hash = item ? location.hash : '';
+  if (id && !returning && skipStale()) return;
+  fillIn(item, start);
+
+  if (returning) {
+    show('wait');
+    try { known = (await server.find(returning)) ?? undefined; } catch { if (still()) show('down'); return; }
+    if (!still()) return;
+    if (!known) return show('expired');
+    history.replaceState({ from: memo.visit ? `#${known.key}/${known.start}` : undefined }, '', location.pathname + address(known));
+    return render();
+  }
+  if (!item || !key) return show('list');
+  if (id) return showBooking(id, still);
+  if (!start) return showTimes(key, still);
+  if (memo.done?.startsWith(`#${key}/${start}/`)) return go(memo.done, true);
+  showDetails();
+};
+
+// ---- Step 2: a time
+let days: Record<string, string[]> = {}, day = '', month = '';
+const plusMonths = (m: string, n: number) => new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)) - 1 + n)).toISOString().slice(0, 7);
+
+const showTimes = async (key: string, still: () => boolean) => {
+  const agenda = $('#agenda'), loading = $('#times-loading');
+  agenda.hidden = true; loading.hidden = false;
+  $('#taken').hidden = !taken; taken = false;
+  show('time');
+  try { days = await server.times(key, memo.mine); } catch { if (still()) show('down'); return; }
+  if (!still()) return;
+  const all = Object.keys(days).sort();
+  if (!all.length) return show('none');
+  if (!days[day]) day = all[0]!;
+  month = day.slice(0, 7);
+  drawMonth(); drawDay();
+  loading.hidden = true; agenda.hidden = false;
+};
+
+const drawMonth = () => {
+  const all = Object.keys(days).sort(), offset = (new Date(`${month}-01T00:00Z`).getUTCDay() + 6) % 7;
+  const count = new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 0)).getUTCDate();
+  $('.maand h3').textContent = format(`${month}-01`, { month: 'long', year: 'numeric' });
+  $<HTMLButtonElement>('[data-month="-1"]').disabled = month <= all[0]!.slice(0, 7);
+  $<HTMLButtonElement>('[data-month="1"]').disabled = month >= all.at(-1)!.slice(0, 7);
+  // 4 January 2027 is a Monday
+  $('.week').replaceChildren(...Array.from({ length: 7 }, (_, i) => Object.assign(document.createElement('span'), { textContent: format(`2027-01-${String(4 + i).padStart(2, '0')}`, { weekday: 'short' }) })));
+  $('.dagen').replaceChildren(...Array.from({ length: count }, (_, i) => {
+    const date = `${month}-${String(i + 1).padStart(2, '0')}`, free = days[date]?.length;
+    const e = document.createElement(free ? 'button' : 'span');
+    e.textContent = String(i + 1);
+    if (!i) e.style.gridColumnStart = String(offset + 1);
+    if (free) {
+      e.setAttribute('type', 'button');
+      e.dataset.day = date;
+      e.setAttribute('aria-label', root.dataset.free!.replace('{day}', dayName(date)).replace('{n}', String(free)));
+    }
+    return e;
+  }));
+};
+const drawDay = () => {
+  for (const b of $$('[data-day]')) b.setAttribute('aria-pressed', String(b.dataset.day === day));
+  const times = days[day] ?? [], key = route().key;
+  $('.dag').textContent = times.length ? dayName(day) : '';
+  $('#empty').hidden = times.length > 0;
+  $('.tijden').replaceChildren(...times.map(time => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.textContent = time; a.href = `#${key}/${day}T${time}`; a.dataset.go = '';
+    li.append(a);
+    return li;
+  }));
+};
+
+// ---- Step 3: details
+const checks: Record<string, (value: string) => boolean> = {
+  name: v => v.trim().length > 1,
+  phone: v => /^[+\d\s().-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, '')),
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+};
+const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+const mark = (name: string, wrong: boolean) => {
+  $(`#e-${name}`).hidden = !wrong;
+  if (wrong) field(name).setAttribute('aria-invalid', 'true'); else field(name).removeAttribute('aria-invalid');
+  return wrong;
+};
+const customer = (): Customer => ({ name: field('name').value.trim(), phone: field('phone').value.trim(), email: field('email').value.trim(), note: field('note').value.trim() });
+
+const busy = (button: HTMLButtonElement, on: boolean) => {
+  button.dataset.label ??= button.textContent!;
+  button.disabled = on;
+  button.textContent = on ? button.dataset.busy! : button.dataset.label;
+};
+
+const showDetails = () => {
+  for (const [name, value] of Object.entries(memo.customer ?? {})) if (!field(name).value) field(name).value = value;
+  $('#hold-down').hidden = true;
+  busy($('button', form), false);
+  show('details');
+};
+
+form.addEventListener('input', e => {
+  remember({ customer: customer() });
+  const { name } = e.target as HTMLInputElement;
+  if (field(name).getAttribute('aria-invalid')) mark(name, name === 'agree' ? !field(name).checked : !checks[name]!(field(name).value));
+});
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const button = $<HTMLButtonElement>('button', form), { key, start } = route(), now = turn;
+  const wrong = [...Object.keys(checks).filter(name => mark(name, !checks[name]!(field(name).value))), ...(mark('agree', !field('agree').checked) ? ['agree'] : [])];
+  if (wrong.length) return field(wrong[0]!).focus();
+  if (button.disabled || !key || !start) return;
+  $('#hold-down').hidden = true;
+  busy(button, true);
+  try {
+    const booking = await server.hold({ ...customer(), key, start, lang: document.documentElement.lang }, memo.mine);
+    if (booking) remember({ mine: booking.id });
+    if (now !== turn) return;           // went back in the meantime
+    if (booking) { known = booking; go(address(booking)); } else { taken = true; up(); }
+  } catch {
+    if (now === turn) $('#hold-down').hidden = false;
+  } finally {
+    busy(button, false);
+  }
+});
+
+// ---- Step 4: paying, and everything after it
+let startPayment: ((returnTo: string) => Promise<void>) | undefined;
+
+const showBooking = async (id: string, still: () => boolean) => {
+  for (let tries = 0; ; tries++) {
+    let booking = known?.id === id ? known : undefined;
+    known = undefined;
+    if (!booking) {
+      if (!tries) show('wait');
+      try { booking = (await server.find(id)) ?? undefined; }
+      catch { if (!still()) return; if (!tries) return show('down'); await later(5000); if (!still()) return; continue; }
+      if (!still()) return;
+    }
+    if (!booking || booking.status === 'expired') {
+      if (memo.mine === id) remember({ mine: undefined });
+      return show('expired');
+    }
+    if (booking.status === 'held') return showPay(booking, still);
+    if (booking.status === 'confirmed') {
+      remember({ mine: undefined, customer: undefined, done: address(booking) });
+      form.reset();
+      return show('done');
+    }
+    // Paid, but not in the calendar yet: usually a matter of seconds
+    show(tries < 8 ? 'wait' : 'slow');
+    await later(tries < 8 ? 1000 : 5000);
+    if (!still()) return;
+  }
+};
+const later = (ms: number) => new Promise(done => { timer = setTimeout(done, ms); });
+
+const showPay = async (booking: Booking, still: () => boolean) => {
+  const box = $('#pay-box'), loading = $('#pay-loading'), down = $('#pay-down');
+  fillIn(route().item, booking.start, { time: new Intl.DateTimeFormat(locale, { timeStyle: 'short' }).format(booking.heldUntil) });
+  box.replaceChildren(); loading.hidden = false; down.hidden = true;
+  $('#pay-failed').hidden = !booking.failed;
+  busy(payButton, false); payButton.disabled = true; startPayment = undefined;
+  show('pay');
+  timer = setTimeout(render, Math.max(0, booking.heldUntil - Date.now()) + 500);
+  try { startPayment = await payment.mount(box, booking); } catch { if (still()) down.hidden = false; }
+  if (!still()) return;
+  loading.hidden = true;
+  payButton.disabled = !startPayment;
+};
+
+payButton.addEventListener('click', async () => {
+  const { id } = route(), now = turn;
+  if (!startPayment || !id) return;
+  $('#pay-down').hidden = $('#pay-failed').hidden = true;
+  busy(payButton, true);
+  try { await startPayment(`${location.origin}${location.pathname}?booking=${id}`); }
+  catch { if (now === turn) { $('#pay-down').hidden = false; busy(payButton, false); } }
+});
+
+// ---- Taps and the back button
+document.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const at = (s: string) => (e.target as HTMLElement).closest<HTMLElement>(s);
+  const link = at('[data-key],[data-go]') as HTMLAnchorElement | null;
+  if (link) { e.preventDefault(); if (shown === 'list') listY = scrollY; go(link.hash); }
+  else if (at('[data-up]')) { e.preventDefault(); up(); }
+  else if (at('[data-again]')) { e.preventDefault(); const { key } = route(); go(key ? `#${key}` : ''); }
+  else if (at('[data-retry]')) render();
+  else if (at('[data-day]')) { day = at('[data-day]')!.dataset.day!; drawDay(); }
+  else if (at('[data-month]')) {
+    month = plusMonths(month, Number(at('[data-month]')!.dataset.month));
+    day = Object.keys(days).sort().find(d => d.startsWith(month)) ?? '';
+    drawMonth(); drawDay();
+  }
+});
+addEventListener('popstate', render);
+addEventListener('hashchange', () => { if (location.href !== rendered) render(); });
+// Back from the bank with the back button: the browser may bring back this page as it was, with an outdated memory
+addEventListener('pageshow', e => { if (e.persisted) { memo = recall(); render(); } });
+history.scrollRestoration = 'manual';
+render();
