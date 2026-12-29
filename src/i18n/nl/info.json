@@ -15,7 +15,7 @@
           "Weet je nog niet welke set je wilt? Kies dan een consult. Tijdens de afspraak bespreken we je wensen, bepalen we de prijs en zet ik de set meteen. Ook hiervoor betaal je €{deposit} aan."
         ] },
         { "id": "aanbetaling", "title": "Aanbetaling", "short": "€{deposit} online, gaat van de totaalprijs af", "text": [
-          "Bij het boeken betaal je direct online €{deposit} aan. Pas daarna is je afspraak bevestigd.",
+          "Bij het boeken betaal je direct online €{deposit} aan, met iDEAL of een kaart. Pas daarna is je afspraak bevestigd.",
           "De aanbetaling gaat van de totaalprijs af en is niet restitueerbaar."
         ] },
         { "id": "annuleren", "title": "Verzetten of annuleren", "short": "Zonder extra kosten tot 24 uur van tevoren", "text": [

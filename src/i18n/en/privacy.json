@@ -8,21 +8,28 @@
   "visitors": "I count how often the site is viewed with Cloudflare Web Analytics. It works without cookies, and I can't see who you are.",
   "sections": [
     { "title": "Who I am", "text": [
-      "I'm Emily from lashymeow, a lash stylist in Tilburg. I'm responsible for the details you give me. Questions? Send a WhatsApp to {phone}.",
-      "{{KvK number (Chamber of Commerce) and email address}}"
+      "I'm Emily from lashymeow, a lash stylist in Tilburg. I'm responsible for the details you give me. Questions? Send a WhatsApp to {phone} or an email to {email}.",
+      "I'm registered with the Dutch Chamber of Commerce (KvK) under number {kvk}."
     ] },
     { "title": "When you view this site", "visitors": true, "text": [
-      "The site itself doesn't place cookies. Only when you go to book does the Setmore calendar load. If you choose Dutch or English yourself, your own phone or computer remembers that choice. It isn't sent to me.",
+      "The site itself doesn't place cookies, not even when you book. If you choose Dutch or English yourself, your own phone or computer remembers that choice. It isn't sent to me.",
       "The company that hosts the site processes your IP address to show the site and keep it secure."
     ] },
     { "title": "When you book", "text": [
-      "The calendar on the booking page is from Setmore and loads once you choose a treatment. Setmore then receives your IP address, places cookies and asks you which ones you accept. You fill in your details in the calendar, such as your name, phone number and email address. I use them to make your appointment and send you the address. This is needed for our appointment.",
-      "The deposit goes through the payment service Stripe. I can see that you have paid, but not your full card or account details.",
-      "Setmore and Stripe have their own privacy statements and may process data outside Europe."
+      "You book on this site. I ask for your name, phone number and email address, and you can add a note. I use them to make your appointment, reach you and send you the address. This is needed for our appointment.",
+      "What you fill in stays in this tab on your phone or computer until your appointment is confirmed or you close the tab. That way you don't have to type it again.",
+      "When you hold a time, your details are also on a Cloudflare server, stored in the European Union. They are deleted there as soon as your appointment is confirmed or your time expires. After that they can still be recovered for up to 30 days. Your treatment, the time and the number of your payment stay a little longer, without your name: until about two days after your appointment.",
+      "[[Once your appointment is confirmed, your details are in my calendar. It is from Setmore, a company that may process data outside Europe.]]"
+    ] },
+    { "title": "When you pay the deposit", "text": [
+      "The deposit goes through the payment service Stripe. Stripe's payment form only loads once you get to paying. From me, Stripe only receives the amount and a booking number, not your name, phone number or email address.",
+      "Stripe does see your IP address and what you fill in on the payment form, such as your card number. If you pay with iDEAL, you go to your bank through Stripe. I can see that you have paid, but not your full card or account details.",
+      "Stripe checks that you're not a robot, and may store something on your phone or computer for that, within its own payment form. I have turned off Stripe's extra fraud check, which would place cookies on this site.",
+      "Stripe has its own privacy statement at stripe.com/privacy and may process data outside Europe, for example in the United States."
     ] },
     { "title": "When you send me a message", "text": [
       "This goes through WhatsApp, Instagram or TikTok, under the rules of those apps. I only use your message to help you.",
-      "If you tell me about an allergy or sensitive eyes, I only use that to treat you safely, and only if you're okay with it."
+      "If you tell me about an allergy or sensitive eyes, in a message or when you book, I only use that to treat you safely, and only if you're okay with it."
     ] },
     { "title": "Photos", "text": [
       "[[I only post a photo of your lashes if you're okay with it. If you change your mind, I take it down.]]"
@@ -36,5 +43,5 @@
       "If we can't work it out together, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
     ] }
   ],
-  "date": "Last updated on 28 December 2026."
+  "date": "Last updated on 29 December 2026."
 }

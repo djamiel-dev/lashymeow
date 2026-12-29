@@ -4,6 +4,10 @@ import { loadStripe } from '@stripe/stripe-js/pure';
 import { ask } from './api';
 import type { PaymentForm } from './contract';
 
+// No extra fraud check: that one places two cookies on our own address and follows what someone does on the page.
+// The privacy statement says it is off, so change both together (docs/decisions.md, 29-12-2026).
+loadStripe.setLoadParameters({ advancedFraudSignals: false });
+
 /** Our own colours, from src/styles/tokens.css. The form is in a frame of Stripe, so our own styles don't reach it. */
 const look = () => {
   const css = getComputedStyle(document.documentElement), colour = (name: string) => css.getPropertyValue(`--${name}`).trim();

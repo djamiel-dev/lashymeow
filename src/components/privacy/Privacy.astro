@@ -19,7 +19,7 @@ const sections: { title: string; text: string[]; visitors?: boolean }[] = t.sect
   {sections.map(s => (
     <section>
       <h2>{s.title}</h2>
-      {s.text.map(p => <p set:html={rich(fill(p, { phone: business.phone }))} />)}
+      {s.text.map(p => <p set:html={rich(fill(p, { phone: business.phone, email: business.email, kvk: business.kvk }))} />)}
       {s.visitors && BEACON && <p>{t.visitors}</p>}
     </section>
   ))}

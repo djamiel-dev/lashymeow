@@ -40,6 +40,7 @@
     "noteWhy": "Bijvoorbeeld een extra die je wilt, een allergie of gevoelige ogen.",
     "agree": "Ik heb de regels gelezen en ga akkoord.",
     "rules": "Lees alle regels",
+    "privacy": "Zo ga ik om met je gegevens",
     "next": "Naar betalen",
     "busy": "Tijd vastzetten…",
     "errors": {
@@ -58,10 +59,10 @@
     "later": "Na de behandeling",
     "consult": "Tijdens het consult bepalen we de prijs van je set. De €{deposit} gaat daarvan af.",
     "button": "Betaal €{deposit}",
-    "busy": "Je gaat naar je bank…",
+    "busy": "Betaling starten…",
     "loading": "Betaalmogelijkheden laden…",
     "failed": "De betaling is niet gelukt. Er is niets afgeschreven. Je tijd staat nog vast, dus je kunt het opnieuw proberen.",
-    "down": "Betalen lukt nu niet. Er is niets betaald. Probeer het zo nog een keer."
+    "down": "Betalen lukt nu niet. Er is niets betaald. Laad de pagina opnieuw om het nog een keer te proberen."
   },
   "wait": {
     "title": "Even wachten",
@@ -83,7 +84,7 @@
     ],
     "rest": "Na de behandeling betaal je nog €{rest}, contant of via een betaalverzoek.",
     "paid": "Aanbetaald",
-    "change": "Verzetten of annuleren? Dat kan tot 24 uur van tevoren, met een bericht op WhatsApp.",
+    "change": "Verzetten of annuleren? Dat kan tot 24 uur van tevoren zonder extra kosten, met een bericht op WhatsApp.",
     "rules": "Alles voor je afspraak"
   },
   "expired": {

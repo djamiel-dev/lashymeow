@@ -10,7 +10,7 @@
   "service": "Wimperextensions",
   "footer": {
     "line": "Wimperextensions in Tilburg",
-    "missing": "{{KvK-nummer}}"
+    "kvk": "KvK {kvk}"
   },
   "duration": {
     "0": "{h} uur",

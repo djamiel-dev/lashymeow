@@ -15,7 +15,7 @@
           "Not sure which set you want yet? Then choose a consultation. During the appointment we talk about what you'd like and set the price, and I do the set right away. You pay the €{deposit} deposit for this too."
         ] },
         { "id": "deposit", "title": "Deposit", "short": "€{deposit} online, comes off the total price", "text": [
-          "When you book, you pay a €{deposit} deposit online right away. Your appointment is only confirmed after that.",
+          "When you book, you pay a €{deposit} deposit online right away, with iDEAL or a card. Your appointment is only confirmed after that.",
           "The deposit comes off the total price and is non-refundable."
         ] },
         { "id": "cancelling", "title": "Rescheduling or cancelling", "short": "No extra costs up to 24 hours before", "text": [

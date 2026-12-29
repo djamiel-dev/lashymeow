@@ -8,21 +8,28 @@
   "visitors": "Ik tel hoe vaak de site wordt bekeken met Cloudflare Web Analytics. Dat werkt zonder cookies, en ik kan niet zien wie je bent.",
   "sections": [
     { "title": "Wie ik ben", "text": [
-      "Ik ben Emily van lashymeow, wimperstylist in Tilburg. Ik ben verantwoordelijk voor de gegevens die je mij geeft. Vragen? Stuur een WhatsApp naar {phone}.",
-      "{{KvK-nummer en e-mailadres}}"
+      "Ik ben Emily van lashymeow, wimperstylist in Tilburg. Ik ben verantwoordelijk voor de gegevens die je mij geeft. Vragen? Stuur een WhatsApp naar {phone} of een e-mail naar {email}.",
+      "Ik sta ingeschreven bij de Kamer van Koophandel onder nummer {kvk}."
     ] },
     { "title": "Als je deze site bekijkt", "visitors": true, "text": [
-      "De site plaatst zelf geen cookies. Alleen als je gaat boeken, laadt de agenda van Setmore. Kies je zelf Nederlands of Engels, dan onthoudt je eigen telefoon of computer die keuze. Die gaat niet naar mij.",
+      "De site plaatst zelf geen cookies, ook niet als je boekt. Kies je zelf Nederlands of Engels, dan onthoudt je eigen telefoon of computer die keuze. Die gaat niet naar mij.",
       "Het bedrijf waar de site staat, verwerkt je IP-adres om de site te kunnen tonen en te beveiligen."
     ] },
     { "title": "Als je boekt", "text": [
-      "De agenda op de boekpagina is van Setmore en wordt geladen zodra je een behandeling kiest. Setmore krijgt dan je IP-adres, plaatst cookies en vraagt zelf welke je goed vindt. In de agenda vul je je gegevens in, zoals je naam, telefoonnummer en e-mailadres. Ik gebruik ze om je afspraak te maken en je het adres te sturen. Dat is nodig voor onze afspraak.",
-      "De aanbetaling gaat via betaaldienst Stripe. Ik zie dat je hebt betaald, maar niet je volledige kaart- of rekeninggegevens.",
-      "Setmore en Stripe hebben hun eigen privacyverklaring en kunnen gegevens buiten Europa verwerken."
+      "Je boekt op deze site. Ik vraag je naam, telefoonnummer en e-mailadres, en je kunt een opmerking toevoegen. Ik gebruik ze om je afspraak te maken, je te bereiken en je het adres te sturen. Dat is nodig voor onze afspraak.",
+      "Wat je invult, blijft in dit tabblad op je telefoon of computer staan tot je afspraak bevestigd is of je het tabblad sluit. Zo hoef je het niet opnieuw te typen.",
+      "Zet je een tijd vast, dan staan je gegevens ook op een server van Cloudflare, opgeslagen in de Europese Unie. Ze worden daar gewist zodra je afspraak bevestigd is of je tijd verloopt. Na het wissen zijn ze nog hoogstens 30 dagen te herstellen. Je behandeling, de tijd en het nummer van je betaling blijven iets langer staan, zonder je naam: tot ongeveer twee dagen na je afspraak.",
+      "[[Is je afspraak bevestigd, dan staan je gegevens in mijn agenda. Die is van Setmore, een bedrijf dat gegevens buiten Europa kan verwerken.]]"
+    ] },
+    { "title": "Als je aanbetaalt", "text": [
+      "De aanbetaling gaat via betaaldienst Stripe. Het betaalvak van Stripe laadt pas als je bij het betalen bent. Van mij krijgt Stripe alleen het bedrag en een boekingsnummer, niet je naam, telefoonnummer of e-mailadres.",
+      "Stripe ziet wel je IP-adres en wat je in het betaalvak invult, zoals je kaartnummer. Betaal je met iDEAL, dan ga je via Stripe naar je bank. Ik zie dat je hebt betaald, maar niet je volledige kaart- of rekeninggegevens.",
+      "Stripe controleert of je geen robot bent, en kan daarvoor in zijn eigen betaalvak iets op je telefoon of computer opslaan. De extra fraudecontrole van Stripe, die cookies op deze site zou plaatsen, heb ik uitgezet.",
+      "Stripe heeft een eigen privacyverklaring op stripe.com/nl/privacy en kan gegevens buiten Europa verwerken, bijvoorbeeld in de Verenigde Staten."
     ] },
     { "title": "Als je mij een bericht stuurt", "text": [
       "Dat gaat via WhatsApp, Instagram of TikTok, met de regels van die apps. Ik gebruik je bericht alleen om je te helpen.",
-      "Vertel je me over een allergie of gevoelige ogen, dan gebruik ik dat alleen om je veilig te behandelen, en alleen als jij dat goed vindt."
+      "Vertel je me over een allergie of gevoelige ogen, in een bericht of bij het boeken, dan gebruik ik dat alleen om je veilig te behandelen, en alleen als jij dat goed vindt."
     ] },
     { "title": "Foto's", "text": [
       "[[Ik plaats alleen een foto van jouw wimpers als jij dat goed vindt. Bedenk je je, dan haal ik hem weg.]]"
@@ -36,5 +43,5 @@
       "Komen we er samen niet uit, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."
     ] }
   ],
-  "date": "Laatst aangepast op 28 december 2026."
+  "date": "Laatst aangepast op 29 december 2026."
 }

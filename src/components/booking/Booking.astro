@@ -105,6 +105,7 @@ const fields = [
         <label><input type="checkbox" name="agree" required aria-describedby="e-agree"><span>{t.details.agree}</span></label>
         <p class="fout" id="e-agree" hidden>{t.details.errors.agree}</p>
         <a class="lnk" href={url(lang, 'info')} target="_blank">{t.details.rules}</a>
+        <a class="lnk" href={url(lang, 'privacy')} target="_blank">{t.details.privacy}</a>
       </div>
       <div class="melding" id="hold-down" role="alert" hidden><p>{t.details.down}</p><a class="lnk" data-wa={t.whatsapp.book} href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a></div>
       <button class="roze" data-busy={t.details.busy}>{t.details.next}</button>

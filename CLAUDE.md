@@ -8,7 +8,7 @@ Instagram-bezoekers overtuigen met info, prijzen, foto's en een makkelijke boekk
 De site is gebouwd, maar gaat nog **niet live**. De gebruiker verbetert hem eerst verder en zegt zelf wanneer we live gaan.
 Begin tot die tijd niet aan stap 8 (testen en live) en stel dat niet voor als volgende stap. Zie stap 7e in de roadmap.
 
-**Nog niet pushen naar `main` (sinds 29-12-2026).** Stap C (Stripe) staat alleen lokaal vastgelegd. Een push zet hem op het testadres, en zonder de sleutels bij Cloudflare
+**Nog niet pushen naar `main` (sinds 29-12-2026).** Stap C (Stripe) en D (teksten) staan alleen lokaal vastgelegd. Een push zet hem op het testadres, en zonder de sleutels bij Cloudflare
 kan daar niemand een tijd vastzetten. Lokaal vastleggen mag wel. Haal deze regel weg zodra de gebruiker zegt dat de stappen in `docs/tech.md` ("Stripe op het testadres") klaar zijn en er gepusht is.
 
 ## Werkwijze

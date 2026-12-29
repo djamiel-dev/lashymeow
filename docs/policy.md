@@ -10,8 +10,8 @@ Klik op de boekknop en kies de behandeling die je wilt. Weet je nog niet welke s
 De set wordt in dezelfde afspraak gezet; ook hiervoor geldt de aanbetaling van €20 (Emily, 20-12-2026).
 
 ## Aanbetaling & betaling
-> Bijgewerkt voor Stripe in Setmore (12-12-2026). Wordt zo op de site gebruikt; eigenaar controleert later.
-- Bij het boeken betaal je direct online een **aanbetaling van €20**; pas dan is je afspraak bevestigd.
+> De aanbetaling loopt via het boekscherm op onze eigen site, met Stripe (29-12-2026). Eigenaar controleert later.
+- Bij het boeken betaal je direct online een **aanbetaling van €20**, met iDEAL of een kaart; pas dan is je afspraak bevestigd.
 - De aanbetaling wordt **verrekend** met het totaalbedrag en is **niet restitueerbaar**.
 - Het restbedrag betaal je **direct na de behandeling**. **Contant of via een betaalverzoek** (Emily, 28-12-2026). Nog bevestigen: vervalt de €5 toeslag voor Tikkie?
 
@@ -61,6 +61,8 @@ Door een afspraak te maken ga je automatisch akkoord met deze voorwaarden.
 ---
 
 ## Gevolgen voor website en Setmore
+> Van 12-12-2026. **Achterhaald** voor de aanbetaling: die gaat niet via Setmore maar via ons eigen boekscherm, en Stripe wordt niet in Setmore gekoppeld. Zie [booking-plan.md](booking-plan.md).
+
 - **Besloten: aanbetaling via Stripe in Setmore**, direct bij het boeken. De sectie *Aanbetaling & betaling*
   moet daarom op de site anders. Conceptvoorstel (eigenaar moet akkoord geven):
   > Bij het boeken betaal je direct online een aanbetaling van €20; pas dan is je afspraak bevestigd. De

@@ -178,15 +178,16 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] C. Stripe met iDEAL en kaart in testmodus (29-12-2026): 54 tests, en in Chromium doorlopen met de echte testomgeving van Stripe, in NL en EN op 375 en 320px, met alle foutgevallen. Alleen lokaal, nog niet op het testadres
   - [ ] **Gebruiker:** de geheime testsleutels vervangen (stonden in een chat), webhook en sleutels instellen voor het testadres (stappen in `tech.md`), dan pushen
   - [ ] Apple Pay testen op een echte iPhone, zodra het testadres is aangemeld bij Stripe
-  - [ ] D. Policy, privacyverklaring en bevestiging aanpassen, NL en EN ⬅️ (startprompt: [`prompts/15-boekteksten.md`](prompts/15-boekteksten.md))
-  - [ ] E. Setmore API: eerst de proef, dan aansluiten. **Wacht op Emily:** Pro en API-toegang
+  - [x] D. Policy, privacyverklaring en bevestiging aangepast, NL en EN (29-12-2026), en de extra fraudecontrole van Stripe uit, zodat er geen cookies zijn. Bekeken op 375 en 320px. Alleen lokaal
+  - [ ] **Emily en een deskundige:** de teksten nakijken, lijst in `booking-plan.md` bij "De teksten (stap D)"
+  - [ ] E. Setmore API: eerst de proef, dan aansluiten ⬅️ (startprompt: [`prompts/16-setmore.md`](prompts/16-setmore.md)). **Wacht op Emily:** Pro en API-toegang
   - [ ] F. Testen op echte telefoons en overzetten
 - **7c Koppelingen & SEO** ⏳ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)), grotendeels gebouwd op 25-12-2026.
   - [x] Bedrijfsgegevens voor Google (BeautySalon, zonder straat), `sitemap.xml`, `robots.txt`
   - [x] Deelafbeelding per pagina (`public/og/`)
   - [x] Kaart van de omgeving op de home
   - [x] Privacyverklaring op `/nl/privacy/`, gelinkt in de footer. Concept van Claude, niet juridisch nagekeken
-  - [ ] **Emily:** privacyverklaring nalezen en aanvullen: KvK-nummer, e-mailadres, bewaartermijn, klopt de regel over foto's?
+  - [ ] **Emily:** privacyverklaring nalezen en aanvullen: bewaartermijn, klopt de regel over foto's?
   - [ ] **Gebruiker:** code voor het meten van bezoekers aanmaken, stappen in `tech.md`
   - [x] Resultaten uit Instagram: ophalen en filteren op #bookwithsetmore gebouwd (28-12-2026), getest met nagemaakte antwoorden
   - [ ] **Gebruiker en Emily:** Instagram koppelen, stappen in `tech.md`. Daarna testen met het echte account
@@ -229,7 +230,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [ ] **Eerst doen:** straatnaam van de openbare Setmore-pagina halen (het is haar huisadres)
 - [ ] Setmore Pro activeren, API-toegang aanvragen en een Stripe-account maken (niet in Setmore koppelen) — nodig in 7f, Emily is bezig (29-12-2026)
 - [ ] Nieuwe openingstijden doorgeven (veranderen waarschijnlijk), voor livegang
-- [ ] KvK-inschrijving: is die er? (KvK-nummer hoort op de site, zie open beslissingen). **Stripe eist het op de site voor iDEAL**, plus minstens twee contactgegevens
+- [x] KvK-inschrijving: 42269115, staat op de site (29-12-2026)
 - [ ] Google Bedrijfsprofiel **bestaat al** (zie `business-info.md`): checken of zij er beheerder van is, categorie specifieker maken, reviews laten vragen (Setmore Pro kan dat). Website-knop later naar de nieuwe site
 - [ ] Hostinger: toegang tot het account (voor DNS) en wanneer verlopen domein en hostingpakket? Nodig in stap 6/8
 
@@ -238,7 +239,6 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 |---|---|---|
 | Teksten van de home | 7b | Gebruiker akkoord op hoofdlijnen (23-12-2026); Emily leest ze nog na |
 | Bron reviews (Setmore-screenshots, handmatig, later Google) | 4 | |
-| Juridische footer: KvK-nummer (privacyverklaring staat er) | 7c | KvK-nummer is wettelijk verplicht op een zakelijke site als ze ingeschreven is |
 | Exacte kleuren, fonts, logo-gebruik | 5 | Richting besloten: moodboard 6, Paytone One |
 | Logo-beeldmerk (idee: kat met wimpers op de letters) | 5 | Besloten: de m is de poes, staat op de site |
 | Boeken per dienst: deeplink-formaat Setmore | 6/8 | Gevonden en getest zonder Pro, zie `setmore.md`. Nog kiezen: wat als een link ooit niet meer werkt |

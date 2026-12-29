@@ -6,6 +6,8 @@
 - **Naam:** lashymeow
 - **Omschrijving:** lash extensions, home based in Tilburg
 - **Instagram:** @lashymeow ("wimper extensions | tilburg")
+- **KvK-nummer:** 42269115 (29-12-2026)
+- **E-mail:** lashymeow@gmail.com (29-12-2026)
 - **Telefoon / WhatsApp:** 06 33016763 (zelfde nummer). Op de site als tekst, niet als bel-link.
 - **Adres (Setmore):** Nijverstraat, 5041 AK Tilburg. ⚠️ Thuisadres: **niet op de site zetten**. Op de site: "Tilburg, dichtbij Centraal Station".
 - **TikTok:** https://www.tiktok.com/@lashym3ow (let op: met een 3)
@@ -112,7 +114,7 @@ Link: https://share.google/yfVc8NEYTpO7Atbb9 (Google-kennispaneel "lashymeow")
 - **Pijn en schade:** het doet geen pijn. Goed gezet en goed geïsoleerd is het niet schadelijk; ze kiest gewicht en lengte die de wimper aankan. Werkt schoon, haast zich niet, heeft cursussen met certificaten gevolgd.
 - **Reviews:** Ashley en Lisa mogen met voornaam op de site.
 - **Foto appen** om te vragen welke set het is mag, maar liever maakt de site dat zelf duidelijk.
-- **KvK-nummer** komt nog; voorlopig een placeholder.
+- **KvK-nummer** komt nog; voorlopig een placeholder. (Ontvangen op 29-12-2026, zie boven.)
 - **Bottom lashes** voorlopig niet.
 
 ## Antwoorden van Emily (28-12-2026)

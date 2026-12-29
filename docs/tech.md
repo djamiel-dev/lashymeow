@@ -1,7 +1,7 @@
 # Techniek (stap 6, 23-12-2026)
 
 De site is een **statische site**: bij elke wijziging worden kant-en-klare pagina's gebouwd, en de hosting geeft alleen bestanden door.
-Geen inlog op de site zelf, geen cookies en geen verzoeken naar andere diensten (behalve het tellen van bezoekers, als dat aan staat).
+Geen inlog op de site zelf, geen cookies en geen verzoeken naar andere diensten, behalve Stripe bij de betaalstap en het tellen van bezoekers als dat aan staat.
 **Voor het boeken** hoort er een kleine server bij op `/api/`. Die draait op Cloudflare en niet op Hostinger, zie [booking-plan.md](booking-plan.md).
 
 ## Keuzes
@@ -19,7 +19,7 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 | Map of bestand | Inhoud |
 |---|---|
 | `src/data/services.json` | **Het enige bestand met prijzen, duur en Setmore-id's.** Titels en "vanaf €45" worden hieruit berekend |
-| `src/data/business.json` | Telefoon, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`), regels voor boeken (`booking`: hoe kort van tevoren, hoe ver vooruit, hoe lang een tijd vaststaat) |
+| `src/data/business.json` | Telefoon, e-mail, KvK-nummer, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`), regels voor boeken (`booking`: hoe kort van tevoren, hoe ver vooruit, hoe lang een tijd vaststaat) |
 | `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `refill`, `contact`, `privacy`, `info` (policy en vragen), `sets` (uitleg per set) |
 | `src/assets/sets/<id>.jpg` | Eén foto per set. Kleinere versies worden bij het bouwen gemaakt. Originelen: `docs/fotos/emily/` |
 | `src/data/results.json`, `src/assets/results/` | De slider "Recente resultaten". Wordt gevuld door `tools/instagram.mjs`, niet met de hand aanpassen |

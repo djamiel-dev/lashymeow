@@ -40,6 +40,7 @@
     "noteWhy": "For example an extra you'd like, an allergy or sensitive eyes.",
     "agree": "I have read the rules and agree to them.",
     "rules": "Read all the rules",
+    "privacy": "How I handle your details",
     "next": "Continue to payment",
     "busy": "Holding your time…",
     "errors": {
@@ -58,10 +59,10 @@
     "later": "After the treatment",
     "consult": "We set the price of your set during the consultation. The €{deposit} comes off that price.",
     "button": "Pay €{deposit}",
-    "busy": "Taking you to your bank…",
+    "busy": "Starting your payment…",
     "loading": "Loading payment options…",
     "failed": "The payment didn't go through. You haven't been charged. I'm still holding your time, so you can try again.",
-    "down": "Paying isn't possible right now. Nothing has been paid. Please try again in a moment."
+    "down": "Paying isn't possible right now. Nothing has been paid. Reload the page to try again."
   },
   "wait": {
     "title": "One moment",
@@ -83,7 +84,7 @@
     ],
     "rest": "After the treatment you pay the remaining €{rest}, in cash or by payment request.",
     "paid": "Deposit paid",
-    "change": "Need to reschedule or cancel? You can up to 24 hours before, with a message on WhatsApp.",
+    "change": "Need to reschedule or cancel? You can up to 24 hours before at no extra cost, with a message on WhatsApp.",
     "rules": "Everything about your appointment"
   },
   "expired": {

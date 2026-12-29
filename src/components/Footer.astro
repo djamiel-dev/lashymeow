@@ -1,9 +1,10 @@
 ---
 import Logo from './Logo.astro';
 import PageLink from './PageLink.astro';
+import business from '../data/business.json';
 import { common } from '../i18n';
 import type { Lang } from '../lib/routes';
-import { rich } from '../lib/text';
+import { fill } from '../lib/text';
 import Social from './Social.astro';
 
 interface Props { lang: Lang }
@@ -15,5 +16,5 @@ const t = common[lang].footer;
   <p>{t.line}</p>
   <p class="soc"><Social /></p>
   <p class="soc"><PageLink lang={lang} to="privacy">{common[lang].pages.privacy}</PageLink></p>
-  <p set:html={rich(t.missing)} />
+  <p>{fill(t.kvk, { kvk: business.kvk })}</p>
 </footer>

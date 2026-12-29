@@ -35,8 +35,8 @@ Op elke pagina: **vaste "Boek nu"-knop** onderaan het scherm op mobiel en een **
 - De Setmore-boekingsflow zelf is in één taal (accountinstelling): Nederlands.
 
 ## Boeken (besloten)
-- Boeken op de eigen site (sinds 28-12-2026): `/nl/boeken/` met eerst de keuze van de behandeling, daaronder de Setmore-agenda.
-- Aanbetaling €20 direct bij boeken via **Stripe in Setmore** (Pro).
+- Boeken op de eigen site (sinds 28-12-2026): `/nl/boeken/` met eerst de keuze van de behandeling, daarna ons eigen boekscherm (sinds 29-12-2026, zie [booking-plan.md](booking-plan.md)).
+- Aanbetaling €20 direct bij boeken via **Stripe op onze eigen site**, met iDEAL of een kaart.
 - Setmore Pro komt binnenkort. Dan ook: SMS-herinneringen, booking form met akkoord op de policy, Setmore-branding weg.
 
 ## Prijzen en aanbod (besloten)

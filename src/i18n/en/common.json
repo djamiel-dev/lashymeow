@@ -10,7 +10,7 @@
   "service": "Lash extensions",
   "footer": {
     "line": "Lash extensions in Tilburg",
-    "missing": "{{KvK number}}"
+    "kvk": "KvK (Chamber of Commerce) {kvk}"
   },
   "duration": {
     "0": "{h} hr",

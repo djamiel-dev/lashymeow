@@ -4,8 +4,8 @@
 Ons eigen stukje server verbindt de twee. Reden: Setmore noemt geen iDEAL bij zijn betaalmethodes.
 Het eigen boekscherm staat al op `main` en dus op het testadres, met de testbalk in beeld. De vorige boekpagina (Setmore in een iframe) staat in de geschiedenis: commit `ff2240f`.
 
-**Stand:** stap A, B en C zijn gebouwd (29-12-2026). Betalen gaat met de echte Stripe in testmodus, de agenda is nog nagemaakt. Zolang dat zo is, weigert een build voor de echte site.
-Stap C is lokaal getest en staat **nog niet op het testadres**: eerst moeten daar de sleutels staan, zie [tech.md](tech.md).
+**Stand:** stap A, B, C en D zijn klaar (29-12-2026). Betalen gaat met de echte Stripe in testmodus, de agenda is nog nagemaakt. Zolang dat zo is, weigert een build voor de echte site.
+Stap C en D zijn lokaal getest en staan **nog niet op het testadres**: eerst moeten daar de sleutels staan, zie [tech.md](tech.md).
 
 ## Wie doet wat
 | Onderdeel | Wie |
@@ -61,7 +61,7 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
 - **Alles staat in het adres:** `#wet`, `#wet/2027-01-05T10:00`, en daarachter het nummer van de boeking. Daardoor werken terugknop, herladen en taalwissel. Na de bank komt de klant terug op `?booking=<nummer>`.
 - **Het scherm gelooft de terugkeer van de bank niet**, maar vraagt de server hoe het staat (`held`, `processing`, `confirmed`, `expired`). Blijft de bevestiging uit, dan staat er: betaal niet nog een keer.
 - **De klant kan terug en een andere tijd kiezen:** het scherm stuurt dan het nummer van de vorige boeking mee, zodat de server die loslaat.
-- Naam, telefoon en e-mail blijven alleen in het tabblad van de klant staan tot de boeking bevestigd is. Hoort in de privacyverklaring (stap D).
+- Naam, telefoon en e-mail blijven alleen in het tabblad van de klant staan tot de boeking bevestigd is of het tabblad dichtgaat. Staat in de privacyverklaring.
 - **Een build voor de echte site stopt** zolang de agenda nagemaakt is (`TEST` in `rules.ts`). Zolang `TEST` aan staat, weigert de server ook sleutels voor echt geld.
 
 ## Zo zit de server in elkaar (stap B)
@@ -80,7 +80,7 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
 - **Bank nog bezig als de tijd om is:** de tijd blijft vast tot duidelijk is of er betaald is.
 - **Agenda geeft een fout na betaling:** opnieuw na 5, 10, 20, 40 seconden enzovoort, tot elke 10 minuten. Na drie mislukte pogingen krijgt Emily één melding. **Het versturen van die melding (e-mail) bestaat nog niet**; nu staat hij alleen in de log.
 - **Klantgegevens** worden gewist zodra de boeking bevestigd of verlopen is. Foutmeldingen van buiten worden niet doorgegeven, omdat er een naam in kan staan.
-- **Voor stap D:** Cloudflare kan de opslag van een Durable Object tot 30 dagen terugzetten. Gewiste gegevens zijn dus zo lang nog te herstellen door wie bij het Cloudflare-account kan. Hoort in de privacyverklaring.
+- **Terug te zetten:** Cloudflare kan de opslag van een Durable Object tot 30 dagen terugzetten. Gewiste gegevens zijn dus zo lang nog te herstellen door wie bij het Cloudflare-account kan. Staat in de privacyverklaring.
 - **Voor stap E:** elke aanroep van de agenda moet veilig te herhalen zijn. Setmore noemt daar niets voor, dus zoek eerst op ons boekingsnummer (in de notitie of het label) voordat je opnieuw een afspraak maakt.
   Vrije tijden vragen terwijl je eigen blok meetelt als vrij (`ignore`) kan `GET /slots` waarschijnlijk niet zelf.
 - **Voor stap F:** er is nog geen rem op iemand die expres veel tijden vastzet zonder te betalen. Cloudflare heeft daar een instelling voor per bezoeker.
@@ -98,21 +98,45 @@ Documentatie gelezen op 29-12-2026, API-versie `2026-12-16.endive`.
 **Betalen zonder echt geld:** bij iDEAL kies je op de testpagina van Stripe *Authorize* of *Fail*. Kaarten: `4242 4242 4242 4242` lukt, `4000 0027 6000 3184` vraagt om bevestiging,
 `4000 0000 0000 0002` wordt geweigerd. Datum in de toekomst, willekeurige code. iDEAL dat "nog in behandeling" is kun je bij Stripe niet nabootsen; dat dekken alleen de tests.
 
-**Wat Stripe plaatst (voor de privacyverklaring, stap D).** Gemeten op 29-12-2026 in Chromium. Vóór de betaalstap: niets, geen verzoek en geen cookie. Vanaf de betaalstap:
+**Wat Stripe plaatst.** Gemeten op 29-12-2026 in Chromium. Vóór de betaalstap: niets, geen verzoek en geen cookie.
+**Sinds stap D staat de extra fraudecontrole uit** (`advancedFraudSignals: false` in `src/lib/booking/stripe.ts`). Daardoor vervallen de eerste, tweede en vierde regel hieronder. Vanaf de betaalstap:
 | Wat | Hoe lang | Waarvoor |
 |---|---|---|
-| Cookie `__stripe_mid` op onze site | 1 jaar | Fraude herkennen |
-| Cookie `__stripe_sid` op onze site | 30 minuten | Fraude herkennen |
+| ~~Cookie `__stripe_mid` op onze site~~ (uit) | 1 jaar | Fraude herkennen |
+| ~~Cookie `__stripe_sid` op onze site~~ (uit) | 30 minuten | Fraude herkennen |
 | Verzoeken naar `js.stripe.com` (ongeveer 380 KB) | | Het betaalvak. Stripe ziet daarbij het IP-adres |
-| Volgens Stripe ook naar `m.stripe.com` | | Kenmerken van het apparaat en gedrag op de betaalpagina, tegen fraude. Volgens Stripe niet voor reclame |
+| ~~Volgens Stripe ook naar `m.stripe.com`~~ (uit) | | Kenmerken van het apparaat en gedrag op de betaalpagina, tegen fraude. Volgens Stripe niet voor reclame |
 | Onzichtbare controle van hCaptcha, via een venster van `js.stripe.com` | | Robots tegenhouden. Uit te zetten via Stripe Support |
 | Bij iDEAL: `pm-redirects.stripe.com` en daarna de bank | | De betaling |
 
-Verzoeken die Stripe binnen zijn eigen vensters doet, kon ik niet meten; die regels komen uit de documentatie. De fraudecontrole is uit te zetten (`advancedFraudSignals`), maar Stripe raadt dat af
-omdat het misbruik met gestolen kaarten makkelijker maakt. Hij staat nu aan.
+Verzoeken die Stripe binnen zijn eigen vensters doet, kon ik niet meten; die regels komen uit de documentatie. Stripe raadt af de fraudecontrole uit te zetten,
+omdat het misbruik met gestolen kaarten makkelijker maakt. Zien we dat ooit gebeuren, zet hem dan weer aan en pas **tegelijk** de privacyverklaring aan.
+
+**Is er toestemming nodig voor die cookies?** Opgezocht op 29-12-2026, geen juridisch advies.
+- Geen toestemming nodig als een cookie strikt noodzakelijk is voor de dienst die de gebruiker vraagt: [artikel 11.7a Telecommunicatiewet, lid 3](https://zoek.officielebekendmakingen.nl/stb-2015-100.html) (tekst van 2015). Vertellen dat je ze plaatst moet volgens [Ondernemersplein](https://ondernemersplein.overheid.nl/gebruik-van-cookies-op-uw-website) wel.
+- De Europese toezichthouders maken een uitzondering voor beveiligingscookies van de gevraagde dienst, ook als die langer blijven staan ([WP194, 3.3](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2012/wp194_en.pdf)). Fraudecontrole bij betalen noemen ze niet.
+- Stripe noemt fraudecontrole essentieel in zijn [cookiebeleid](https://stripe.com/legal/cookies-policy), maar laat uitleg en toestemming over aan de site ([Privacy Center](https://stripe.com/legal/privacy-center)).
+- Niet gelukt: de site van de Autoriteit Persoonsgegevens en de actuele wettekst op wetten.overheid.nl weigerden automatisch openen. Er ligt een Europees voorstel voor nieuwe cookieregels; dat is nog geen wet.
+- **Gekozen: controle uit.** Dan staan er geen cookies op onze site en speelt de vraag daar niet. Wat Stripe binnen zijn eigen betaalvak opslaat blijft open.
+
+## De teksten (stap D)
+Privacyverklaring, policy, boekscherm, footer en contact zijn aangepast in NL en EN (29-12-2026).
+
+**Nog nakijken**
+- [ ] **Emily:** klopt het KvK-nummer en e-mailadres, en leest ze die mail? Hoe lang bewaart ze afspraken en berichten? Klopt de regel over foto's? Zijn haar klantgegevens in Setmore zoals beschreven?
+- [ ] **Deskundige:** mag de onzichtbare robotcontrole van Stripe zonder toestemming? Is "alleen als jij dat goed vindt" genoeg bij een allergie die iemand in de opmerking zet (gezondheidsgegeven), of moet daar een apart vinkje bij? Zijn er verwerkersovereenkomsten nodig met Cloudflare en Setmore? Mag de aanbetaling ook bij op tijd annuleren worden gehouden?
+
+**In stap E erbij, pas als getest is dat Setmore het echt verstuurt** (NL en EN, in `src/i18n/*/booking.json`)
+| Waar | Nederlands | Engels |
+|---|---|---|
+| Eerste regel van `done.list` | Je krijgt een bevestiging per e-mail. | You'll get a confirmation by email. |
+| Onder het e-mailveld, nieuw `details.emailWhy` | Hierop krijg je je bevestiging. | I'll send your confirmation here. |
+| `done.list`, alleen als er herinneringen zijn | Voor je afspraak krijg je een herinnering. | You'll get a reminder before your appointment. |
+
+Verder in stap E: de regel over Setmore in de privacyverklaring staat nu met een stippellijn. Haal die weg als hij klopt, en noem erbij dat Setmore de berichten verstuurt.
 
 **Voor livegang:**
-- [ ] **KvK-nummer op de site:** Stripe eist dat voor iDEAL bij een Nederlands bedrijf, plus minstens twee contactgegevens (zoals e-mail en telefoon)
+- [x] **KvK-nummer op de site:** Stripe eist dat voor iDEAL bij een Nederlands bedrijf, plus minstens twee contactgegevens. Staat in de footer en de privacyverklaring; e-mail en telefoon op Contact (29-12-2026)
 - [ ] Apple Pay: domein aanmelden bij Stripe. Werkt alleen op `https` en is dus **nog niet getest**
 - [ ] Webhook aanmaken in Stripe voor het echte adres, en nieuwe sleutels van Emily's account
 
@@ -129,7 +153,7 @@ omdat het misbruik met gestolen kaarten makkelijker maakt. Hij staat nu aan.
 | **A. Boekscherm** ✅ | Alle schermen op 375px, NL en EN: tijd kiezen, gegevens, betalen, bevestigd, mislukt, geen tijden, storing. Met nagemaakte agenda en nagemaakte betaling | Nee |
 | **B. Server** ✅ | Vasthouden, vrijgeven, afspraak maken, dubbele meldingen. Met tests voor elk geval onder "Als het misgaat" | Nee |
 | **C. Stripe** ✅ | Echt Stripe-element met iDEAL, kaart en Apple Pay, in de testomgeving zonder echt geld | Nee |
-| **D. Teksten** | Policy, privacyverklaring (Stripe erbij, wat we bewaren) en de bevestiging, NL en EN | Nee, Emily leest na |
+| **D. Teksten** ✅ | Policy, privacyverklaring (Stripe erbij, wat we bewaren) en de bevestiging, NL en EN | Nee, Emily leest na |
 | **E. Setmore** | De proef hieronder, daarna de nagemaakte agenda vervangen | **Ja: API-toegang** |
 | **F. Overzetten** | Testen op echte telefoons en in de Instagram-browser, iframe eruit, losse Setmore-pagina dicht of nergens meer gelinkt | Ja |
 
@@ -161,7 +185,7 @@ In stap A zijn de voorstellen gebruikt. De eerste drie staan in `src/data/busine
 - [ ] Setmore Pro (proefperiode of per maand)
 - [ ] API-toegang via api@setmore.com. Vraag meteen of API-afspraken bevestigingen en herinneringen versturen, en of dubbele boekingen geweigerd worden
 - [ ] Stripe-account, met iDEAL aan. Niet koppelen in Setmore
-- [ ] KvK-nummer (waarschijnlijk nodig voor Stripe)
+- [x] KvK-nummer: 42269115
 
 ## Kosten
 Setmore Pro $5 per maand bij jaarbetaling (los per maand duurder, eerder genoteerd als $12). Stripe €0,29 per iDEAL-betaling en 1,5% + €0,25 per gewone Europese kaart,
