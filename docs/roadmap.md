@@ -172,10 +172,10 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [ ] **Emily:** in Setmore verplicht inloggen uitzetten als dat kan, taal op Nederlands, lichte stijl
   - Aanbetaling met iDEAL gaat niet via deze agenda, maar via het eigen boekscherm (7f)
 - **7f Eigen boekscherm met iDEAL** ⏳ (sinds 29-12-2026). Plan: [`booking-plan.md`](booking-plan.md). Vervangt 7d zodra het werkt.
-  - [x] A. Boekscherm met nagemaakte agenda en betaling (29-12-2026), op de branch `own-booking-screen`. In Chromium doorlopen in NL en EN op 375 en 320px, met alle foutgevallen
+  - [x] A. Boekscherm met nagemaakte agenda en betaling (29-12-2026). In Chromium doorlopen in NL en EN op 375 en 320px, met alle foutgevallen
   - [ ] **Gebruiker en Emily:** de flow op de telefoon doorlopen en de keuzes in `booking-plan.md` bevestigen
-  - [ ] B. Server: tijd vasthouden, afspraak maken, fouten opvangen ⬅️ (startprompt: [`prompts/13-boekserver.md`](prompts/13-boekserver.md))
-  - [ ] C. Stripe met iDEAL in de testomgeving
+  - [x] B. Server met nagemaakte agenda en betaling (29-12-2026): 37 tests, en in Chromium doorlopen in NL en EN op 375 en 320px met de server lokaal aan. Nog niet online
+  - [ ] C. Stripe met iDEAL in de testomgeving ⬅️ (startprompt: [`prompts/14-stripe.md`](prompts/14-stripe.md)). **Gebruiker:** testsleutels
   - [ ] D. Policy, privacyverklaring en bevestiging aanpassen, NL en EN
   - [ ] E. Setmore API: eerst de proef, dan aansluiten. **Wacht op Emily:** Pro en API-toegang
   - [ ] F. Testen op echte telefoons en overzetten

@@ -1,7 +1,8 @@
 # Techniek (stap 6, 23-12-2026)
 
 De site is een **statische site**: bij elke wijziging worden kant-en-klare pagina's gebouwd, en de hosting geeft alleen bestanden door.
-Geen database, geen inlog op de site zelf, geen cookies en geen verzoeken naar andere diensten (behalve het tellen van bezoekers, als dat aan staat).
+Geen inlog op de site zelf, geen cookies en geen verzoeken naar andere diensten (behalve het tellen van bezoekers, als dat aan staat).
+**Voor het boeken** hoort er een kleine server bij op `/api/`. Die draait op Cloudflare en niet op Hostinger, zie [booking-plan.md](booking-plan.md).
 
 ## Keuzes
 | Onderdeel | Keuze | Waarom | Kosten |
@@ -28,7 +29,8 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 | `src/lib/routes.ts` | Pagina's en adressen. `ready: false` = staat in het menu, maar geeft alleen een korte melding |
 | `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten), `open.js` (rijen op Prijzen en Info), `pick.js` (boekknop volgt de gekozen set), `booking.ts` (boekpagina) |
 | `.pages.yml` | Het prijsformulier voor Emily |
-| `wrangler.jsonc`, `public/_headers` | Alleen voor het testadres op Cloudflare |
+| `server/` | De boekserver met zijn tests, zie [booking-plan.md](booking-plan.md) |
+| `wrangler.jsonc`, `public/_headers` | Voor Cloudflare: de bestanden, de boekserver en een testadres per branch |
 
 **Tekens in de teksten:** `\n` is een nieuwe regel, `{price}` wordt ingevuld, `[[tekst]]` krijgt een stippellijn (Emily moet het nog controleren) en
 `{{tekst}}` een vak met stippelrand (Emily moet het nog aanleveren).
@@ -41,7 +43,7 @@ In het Engels heten de onderwerpen anders, bijvoorbeeld `/en/info/#late` (de `id
 
 **Boekpagina:** `/nl/boeken/` toont de lijst, en met een keuze in het adres meteen de vrije tijden: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`.
 Handig om te delen op Instagram. De lijst volgt uit `services.json`, de stappen erna komen uit `src/scripts/booking.ts`.
-**Op de branch `own-booking-screen` zijn agenda en betaling nog nagemaakt**, zie [booking-plan.md](booking-plan.md). Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
+**Agenda en betaling zijn nog nagemaakt**, zie [booking-plan.md](booking-plan.md). Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
 
 **Nieuwe pagina:** zet de tekst in `src/i18n/nl/<pagina>.json` en voeg hem toe in `src/i18n/index.ts`. Maak de pagina meteen voor beide talen, op de adressen uit
 `src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/[info].astro`. Zet de pagina daarna op `ready: true`: de links in
@@ -55,7 +57,15 @@ npm install
 ```bash
 npm run dev
 ```
-De site staat dan op http://localhost:4321/. Controleren voor je iets vastlegt: `npm run check` (fouten in code en teksten) en `npm run build`.
+De site staat dan op http://localhost:4321/ en de boekserver op poort 8787. Alles blijft op je eigen computer; de nagemaakte agenda staat in `.wrangler/` (weggooien = opnieuw beginnen).
+Controleren voor je iets vastlegt: `npm run check` (fouten in code en teksten), `npm run test` (de boekserver) en `npm run build`.
+
+Precies zoals op Cloudflare, dus gebouwd en met de server op één adres (http://localhost:8787/):
+```bash
+npm run preview
+```
+
+**Adressen van de server** eindigen op een `/`, anders houdt Astro ze lokaal tegen.
 
 ## Testadres op Cloudflare
 Eenmalig, door de gebruiker. De site moet eerst op `main` staan.
@@ -75,6 +85,9 @@ privacyverklaring noemt hem dan vanzelf.
 staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `node tools/og.mjs "<pad naar Chrome>"`. De kaart: `tools/map.py`. Dat maakt ze voor beide talen.
 
 **Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
+
+**De boekserver online:** een push naar `main` zet hem mee op het testadres. Dat is nog niet geprobeerd. Een andere branch krijgt een eigen adres met een eigen, lege agenda (`previews` in `wrangler.jsonc`),
+maar tot livegang werken we zonder branches. De nagemaakte boekserver stuurt niets door, maar bewaart wel wat testers invullen zolang hun boeking loopt.
 
 ## Prijzen aanpassen met Pages CMS
 Eenmalig, door de gebruiker, als de site op `main` staat:

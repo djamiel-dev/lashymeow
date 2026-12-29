@@ -1,9 +1,8 @@
-// The one place that decides who answers the booking screen. Steps C and E in docs/booking-plan.md replace the fakes here.
+// The one place that decides who answers the booking screen: our own server, for now with the test bar in between.
+// Step C in docs/booking-plan.md replaces the payment, step E makes this simply `api()`.
 import type { BookingServer, PaymentForm } from './contract';
-import { fakePayment, fakeServer } from './fake';
+import { fakePayment, testServer } from './fake';
 
-/** Shows the test bar. A build for the real site stops as long as this is true, see Booking.astro. */
-export const TEST = true;
-
-export const server: BookingServer = fakeServer;
+export { TEST } from './rules';
+export const server: BookingServer = testServer;
 export const payment: PaymentForm = fakePayment;

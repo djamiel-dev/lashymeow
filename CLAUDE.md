@@ -26,7 +26,7 @@ Begin tot die tijd niet aan stap 8 (testen en live) en stel dat niet voor als vo
 
 ## De site
 - Astro, in de root van de repo. Uitleg, mappen, lokaal draaien en live zetten: [docs/tech.md](docs/tech.md).
-- `npm run dev` (lokaal), `npm run check` en `npm run build` (allebei voor elke commit).
+- `npm run dev` (lokaal), `npm run check`, `npm run test` en `npm run build` (alle drie voor elke commit).
 - Prijzen en duur alleen in `src/data/services.json`, teksten alleen in `src/i18n/`, kleuren en afstanden alleen in `src/styles/tokens.css`.
 - Alle tekst staat in de HTML, ook wat achter een tik zit. Geen verzoeken naar andere diensten zonder overleg.
 

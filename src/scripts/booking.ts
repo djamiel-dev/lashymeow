@@ -8,6 +8,7 @@
 //   ?booking=<id>                  back from the bank; becomes the address above
 import { payment, server } from '../lib/booking';
 import type { Booking, Customer } from '../lib/booking/contract';
+import { checks } from '../lib/booking/rules';
 
 type Step = 'list' | 'time' | 'details' | 'pay' | 'wait' | 'slow' | 'done' | 'expired' | 'none' | 'down';
 
@@ -188,11 +189,7 @@ const drawDay = () => {
 };
 
 // ---- Step 3: details
-const checks: Record<string, (value: string) => boolean> = {
-  name: v => v.trim().length > 1,
-  phone: v => /^[+\d\s().-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, '')),
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
-};
+const correct = (name: string) => checks[name as keyof typeof checks](field(name).value);
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 const mark = (name: string, wrong: boolean) => {
   $(`#e-${name}`).hidden = !wrong;
@@ -217,12 +214,12 @@ const showDetails = () => {
 form.addEventListener('input', e => {
   remember({ customer: customer() });
   const { name } = e.target as HTMLInputElement;
-  if (field(name).getAttribute('aria-invalid')) mark(name, name === 'agree' ? !field(name).checked : !checks[name]!(field(name).value));
+  if (field(name).getAttribute('aria-invalid')) mark(name, name === 'agree' ? !field(name).checked : !correct(name));
 });
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const button = $<HTMLButtonElement>('button', form), { key, start } = route(), now = turn;
-  const wrong = [...Object.keys(checks).filter(name => mark(name, !checks[name]!(field(name).value))), ...(mark('agree', !field('agree').checked) ? ['agree'] : [])];
+  const wrong = [...Object.keys(checks).filter(name => mark(name, !correct(name))), ...(mark('agree', !field('agree').checked) ? ['agree'] : [])];
   if (wrong.length) return field(wrong[0]!).focus();
   if (button.disabled || !key || !start) return;
   $('#hold-down').hidden = true;

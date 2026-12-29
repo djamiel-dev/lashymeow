@@ -2,9 +2,9 @@
 
 **Besloten:** Setmore blijft de agenda. Wij bouwen het hele boekscherm zelf, met een Stripe-element voor de aanbetaling van €20.
 Ons eigen stukje server verbindt de twee. Reden: Setmore noemt geen iDEAL bij zijn betaalmethodes.
-Tot dit werkt blijft op `main` de huidige boekpagina (Setmore in een iframe) staan.
+Het eigen boekscherm staat al op `main` en dus op het testadres, met de testbalk in beeld. De vorige boekpagina (Setmore in een iframe) staat in de geschiedenis: commit `ff2240f`.
 
-**Stand:** stap A is gebouwd op de branch `own-booking-screen` (29-12-2026). Niet samenvoegen met `main` voor stap F.
+**Stand:** stap A en B zijn gebouwd (29-12-2026), met nagemaakte agenda en betaling. Zolang dat zo is, weigert een build voor de echte site.
 
 ## Wie doet wat
 | Onderdeel | Wie |
@@ -48,9 +48,11 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
 ## Zo zit het boekscherm in elkaar (stap A)
 | Bestand | Wat |
 |---|---|
-| `src/lib/booking/contract.ts` | Wat het scherm van de buitenwereld nodig heeft: `times`, `hold`, `find` en een betaalvak. **Stap B bouwt precies dit na** |
+| `src/lib/booking/contract.ts` | Wat het scherm van de buitenwereld nodig heeft: `times`, `hold`, `find` en een betaalvak |
 | `src/lib/booking/index.ts` | De enige plek die kiest: nagemaakt of echt |
-| `src/lib/booking/fake.ts`, `TestBar.astro`, `testbank.astro`, `booking-test.json` | Alles wat nagemaakt is. Gaat weg als Stripe en Setmore werken |
+| `src/lib/booking/api.ts` | De verbinding met onze server |
+| `src/lib/booking/rules.ts` | Duur, regels en controles, gedeeld door scherm en server |
+| `src/lib/booking/fake.ts`, `trouble.ts`, `TestBar.astro`, `testbank.astro`, `booking-test.json` | Alles wat nagemaakt is in de browser. Gaat weg als Stripe en Setmore werken |
 | `src/scripts/booking.ts`, `src/components/booking/Booking.astro` | Het scherm zelf |
 
 - **Fouten uitproberen:** tik op de roze testbalk (geen tijden, net bezet, 20 seconden vast, storing). Een betaling laten mislukken doe je bij de testbank.
@@ -58,7 +60,28 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
 - **Het scherm gelooft de terugkeer van de bank niet**, maar vraagt de server hoe het staat (`held`, `processing`, `confirmed`, `expired`). Blijft de bevestiging uit, dan staat er: betaal niet nog een keer.
 - **De klant kan terug en een andere tijd kiezen:** het scherm stuurt dan het nummer van de vorige boeking mee, zodat de server die loslaat.
 - Naam, telefoon en e-mail blijven alleen in het tabblad van de klant staan tot de boeking bevestigd is. Hoort in de privacyverklaring (stap D).
-- **Een build voor de echte site stopt** zolang de agenda en betaling nagemaakt zijn.
+- **Een build voor de echte site stopt** zolang de agenda en betaling nagemaakt zijn (`TEST` in `rules.ts`).
+
+## Zo zit de server in elkaar (stap B)
+| Bestand | Wat |
+|---|---|
+| `server/worker.ts` | De deur: controleert alles wat binnenkomt op `/api/`. De rest is de gewone site |
+| `server/desk.ts` | De balie: tijd vasthouden, vrijgeven, afspraak maken, opnieuw proberen. Weet niets van Setmore of Stripe |
+| `server/outside.ts` | Wat de balie nodig heeft: `Calendar`, `Payments` en een melding aan Emily. **Stap C en E vullen precies dit in** |
+| `server/test-desk.ts` | De nagemaakte agenda en betalingen, en de foutgevallen van de testbalk |
+| `server/place.ts` | Waar de balie staat: opslag in de EU |
+| `server/*.test.ts` | De tests, `npm run test` |
+
+- **Een melding van de bank is alleen een reden om te kijken.** De balie vraagt de betaling zelf hoe het staat. Daardoor maakt het niet uit of een melding dubbel, te laat of nooit komt.
+- **Andere tijd kiezen:** eerst staat de nieuwe tijd vast, dan pas gaat de oude los. Mislukt de nieuwe, dan houdt de klant de oude. Blijkt de oude net betaald, dan wordt dat de afspraak en gaat de nieuwe weg.
+- **Bank nog bezig als de tijd om is:** de tijd blijft vast tot duidelijk is of er betaald is.
+- **Agenda geeft een fout na betaling:** opnieuw na 5, 10, 20, 40 seconden enzovoort, tot elke 10 minuten. Na drie mislukte pogingen krijgt Emily één melding. **Het versturen van die melding (e-mail) bestaat nog niet**; nu staat hij alleen in de log.
+- **Klantgegevens** worden gewist zodra de boeking bevestigd of verlopen is. Foutmeldingen van buiten worden niet doorgegeven, omdat er een naam in kan staan.
+- **Voor stap D:** Cloudflare kan de opslag van een Durable Object tot 30 dagen terugzetten. Gewiste gegevens zijn dus zo lang nog te herstellen door wie bij het Cloudflare-account kan. Hoort in de privacyverklaring.
+- **Voor stap E:** elke aanroep van de agenda moet veilig te herhalen zijn. Setmore noemt daar niets voor, dus zoek eerst op ons boekingsnummer (in de notitie of het label) voordat je opnieuw een afspraak maakt.
+  Vrije tijden vragen terwijl je eigen blok meetelt als vrij (`ignore`) kan `GET /slots` waarschijnlijk niet zelf.
+- **Voor stap F:** er is nog geen rem op iemand die expres veel tijden vastzet zonder te betalen. Cloudflare heeft daar een instelling voor per bezoeker.
+- **Nagemaakte agenda:** testafspraken verdwijnen na een dag. Bij "betaald, maar de bevestiging blijft uit" komt de afspraak er na ongeveer 2,5 minuut alsnog.
 
 ## Techniek
 - **Server op Cloudflare Workers**, naast de statische site. Sleutels van Stripe en Setmore staan alleen daar, nooit in de repo of een chat.
@@ -71,13 +94,13 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
 | Stap | Wat | Wachten op Emily? |
 |---|---|---|
 | **A. Boekscherm** ✅ | Alle schermen op 375px, NL en EN: tijd kiezen, gegevens, betalen, bevestigd, mislukt, geen tijden, storing. Met nagemaakte agenda en nagemaakte betaling | Nee |
-| **B. Server** | Vasthouden, vrijgeven, afspraak maken, dubbele meldingen. Met tests voor elk geval onder "Als het misgaat" | Nee |
+| **B. Server** ✅ | Vasthouden, vrijgeven, afspraak maken, dubbele meldingen. Met tests voor elk geval onder "Als het misgaat" | Nee |
 | **C. Stripe** | Echt Stripe-element met iDEAL, in de testomgeving zonder echt geld | Alleen testsleutels |
 | **D. Teksten** | Policy, privacyverklaring (Stripe erbij, wat we bewaren) en de bevestiging, NL en EN | Nee, Emily leest na |
 | **E. Setmore** | De proef hieronder, daarna de nagemaakte agenda vervangen | **Ja: API-toegang** |
 | **F. Overzetten** | Testen op echte telefoons en in de Instagram-browser, iframe eruit, losse Setmore-pagina dicht of nergens meer gelinkt | Ja |
 
-A t/m D gebeuren op een aparte branch, zodat de huidige boekpagina blijft werken.
+Alles gebeurt op `main`: tot livegang werken we zonder branches (29-12-2026).
 
 ## De proef met Setmore (stap E)
 Op een rustig moment, met Emily erbij en met eigen testgegevens:
