@@ -4,7 +4,8 @@
 Ons eigen stukje server verbindt de twee. Reden: Setmore noemt geen iDEAL bij zijn betaalmethodes.
 Het eigen boekscherm staat al op `main` en dus op het testadres, met de testbalk in beeld. De vorige boekpagina (Setmore in een iframe) staat in de geschiedenis: commit `ff2240f`.
 
-**Stand:** stap A en B zijn gebouwd (29-12-2026), met nagemaakte agenda en betaling. Zolang dat zo is, weigert een build voor de echte site.
+**Stand:** stap A, B en C zijn gebouwd (29-12-2026). Betalen gaat met de echte Stripe in testmodus, de agenda is nog nagemaakt. Zolang dat zo is, weigert een build voor de echte site.
+Stap C is lokaal getest en staat **nog niet op het testadres**: eerst moeten daar de sleutels staan, zie [tech.md](tech.md).
 
 ## Wie doet wat
 | Onderdeel | Wie |
@@ -52,25 +53,27 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
 | `src/lib/booking/index.ts` | De enige plek die kiest: nagemaakt of echt |
 | `src/lib/booking/api.ts` | De verbinding met onze server |
 | `src/lib/booking/rules.ts` | Duur, regels en controles, gedeeld door scherm en server |
-| `src/lib/booking/fake.ts`, `trouble.ts`, `TestBar.astro`, `testbank.astro`, `booking-test.json` | Alles wat nagemaakt is in de browser. Gaat weg als Stripe en Setmore werken |
+| `src/lib/booking/stripe.ts` | Het betaalvak van Stripe: iDEAL, kaart en Apple Pay |
+| `src/lib/booking/fake.ts`, `trouble.ts`, `TestBar.astro`, `booking-test.json` | De testbalk. Gaat weg als Setmore werkt |
 | `src/scripts/booking.ts`, `src/components/booking/Booking.astro` | Het scherm zelf |
 
-- **Fouten uitproberen:** tik op de roze testbalk (geen tijden, net bezet, 20 seconden vast, storing). Een betaling laten mislukken doe je bij de testbank.
+- **Fouten uitproberen:** tik op de roze testbalk (geen tijden, net bezet, 20 seconden vast, bevestiging blijft uit, storing). Daar staat ook hoe je een betaling laat lukken of mislukken, zie stap C hieronder.
 - **Alles staat in het adres:** `#wet`, `#wet/2027-01-05T10:00`, en daarachter het nummer van de boeking. Daardoor werken terugknop, herladen en taalwissel. Na de bank komt de klant terug op `?booking=<nummer>`.
 - **Het scherm gelooft de terugkeer van de bank niet**, maar vraagt de server hoe het staat (`held`, `processing`, `confirmed`, `expired`). Blijft de bevestiging uit, dan staat er: betaal niet nog een keer.
 - **De klant kan terug en een andere tijd kiezen:** het scherm stuurt dan het nummer van de vorige boeking mee, zodat de server die loslaat.
 - Naam, telefoon en e-mail blijven alleen in het tabblad van de klant staan tot de boeking bevestigd is. Hoort in de privacyverklaring (stap D).
-- **Een build voor de echte site stopt** zolang de agenda en betaling nagemaakt zijn (`TEST` in `rules.ts`).
+- **Een build voor de echte site stopt** zolang de agenda nagemaakt is (`TEST` in `rules.ts`). Zolang `TEST` aan staat, weigert de server ook sleutels voor echt geld.
 
 ## Zo zit de server in elkaar (stap B)
 | Bestand | Wat |
 |---|---|
 | `server/worker.ts` | De deur: controleert alles wat binnenkomt op `/api/`. De rest is de gewone site |
 | `server/desk.ts` | De balie: tijd vasthouden, vrijgeven, afspraak maken, opnieuw proberen. Weet niets van Setmore of Stripe |
-| `server/outside.ts` | Wat de balie nodig heeft: `Calendar`, `Payments` en een melding aan Emily. **Stap C en E vullen precies dit in** |
-| `server/test-desk.ts` | De nagemaakte agenda en betalingen, en de foutgevallen van de testbalk |
+| `server/outside.ts` | Wat de balie nodig heeft: `Calendar`, `Payments` en een melding aan Emily. **Stap E vult hier nog de agenda in** |
+| `server/stripe.ts` | De betalingen bij Stripe, en de controle van de handtekening |
+| `server/test-desk.ts` | De nagemaakte agenda en de foutgevallen van de testbalk |
 | `server/place.ts` | Waar de balie staat: opslag in de EU |
-| `server/*.test.ts` | De tests, `npm run test` |
+| `server/*.test.ts` | De tests, `npm run test`. `pretend-stripe.ts` speelt daarin Stripe na, zodat er niets online gaat |
 
 - **Een melding van de bank is alleen een reden om te kijken.** De balie vraagt de betaling zelf hoe het staat. Daardoor maakt het niet uit of een melding dubbel, te laat of nooit komt.
 - **Andere tijd kiezen:** eerst staat de nieuwe tijd vast, dan pas gaat de oude los. Mislukt de nieuwe, dan houdt de klant de oude. Blijkt de oude net betaald, dan wordt dat de afspraak en gaat de nieuwe weg.
@@ -82,6 +85,36 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
   Vrije tijden vragen terwijl je eigen blok meetelt als vrij (`ignore`) kan `GET /slots` waarschijnlijk niet zelf.
 - **Voor stap F:** er is nog geen rem op iemand die expres veel tijden vastzet zonder te betalen. Cloudflare heeft daar een instelling voor per bezoeker.
 - **Nagemaakte agenda:** testafspraken verdwijnen na een dag. Bij "betaald, maar de bevestiging blijft uit" komt de afspraak er na ongeveer 2,5 minuut alsnog.
+
+## Zo zit Stripe in elkaar (stap C)
+Documentatie gelezen op 29-12-2026, API-versie `2026-12-16.endive`.
+- **Eén betaling (PaymentIntent) per boeking**, door de server gemaakt: €20, ons boekingsnummer, iDEAL en kaart. Apple Pay hoort bij kaart. Google Pay en Link staan uit.
+- **Webhook `/api/stripe/`:** controleert de handtekening (en dat het bericht niet ouder is dan 5 minuten) en roept alleen `paymentChanged` aan. Uit het bericht komt alleen het nummer van de betaling; de balie vraagt Stripe zelf hoe het staat.
+- **Annuleren:** eerst kijken, dan annuleren. Stripe laat soms ook een betaling annuleren die de bank nog verwerkt, en dat willen we niet.
+- **Geen naam, telefoon of e-mail naar Stripe.** Het betaalvak vraagt bij iDEAL standaard om een volledige naam. Dat bleek niet nodig: we starten iDEAL zonder, en in Stripe zijn die velden leeg.
+  Bij een kaart vraagt Stripe alleen nummer, datum en code. Die gaan rechtstreeks naar Stripe, nooit langs ons.
+- **iDEAL heet nu "iDEAL | Wero".** Stripe meldt dat Wero in 2026 en 2027 iDEAL vervangt. Kijk vóór livegang wat daarvoor nodig is.
+
+**Betalen zonder echt geld:** bij iDEAL kies je op de testpagina van Stripe *Authorize* of *Fail*. Kaarten: `4242 4242 4242 4242` lukt, `4000 0027 6000 3184` vraagt om bevestiging,
+`4000 0000 0000 0002` wordt geweigerd. Datum in de toekomst, willekeurige code. iDEAL dat "nog in behandeling" is kun je bij Stripe niet nabootsen; dat dekken alleen de tests.
+
+**Wat Stripe plaatst (voor de privacyverklaring, stap D).** Gemeten op 29-12-2026 in Chromium. Vóór de betaalstap: niets, geen verzoek en geen cookie. Vanaf de betaalstap:
+| Wat | Hoe lang | Waarvoor |
+|---|---|---|
+| Cookie `__stripe_mid` op onze site | 1 jaar | Fraude herkennen |
+| Cookie `__stripe_sid` op onze site | 30 minuten | Fraude herkennen |
+| Verzoeken naar `js.stripe.com` (ongeveer 380 KB) | | Het betaalvak. Stripe ziet daarbij het IP-adres |
+| Volgens Stripe ook naar `m.stripe.com` | | Kenmerken van het apparaat en gedrag op de betaalpagina, tegen fraude. Volgens Stripe niet voor reclame |
+| Onzichtbare controle van hCaptcha, via een venster van `js.stripe.com` | | Robots tegenhouden. Uit te zetten via Stripe Support |
+| Bij iDEAL: `pm-redirects.stripe.com` en daarna de bank | | De betaling |
+
+Verzoeken die Stripe binnen zijn eigen vensters doet, kon ik niet meten; die regels komen uit de documentatie. De fraudecontrole is uit te zetten (`advancedFraudSignals`), maar Stripe raadt dat af
+omdat het misbruik met gestolen kaarten makkelijker maakt. Hij staat nu aan.
+
+**Voor livegang:**
+- [ ] **KvK-nummer op de site:** Stripe eist dat voor iDEAL bij een Nederlands bedrijf, plus minstens twee contactgegevens (zoals e-mail en telefoon)
+- [ ] Apple Pay: domein aanmelden bij Stripe. Werkt alleen op `https` en is dus **nog niet getest**
+- [ ] Webhook aanmaken in Stripe voor het echte adres, en nieuwe sleutels van Emily's account
 
 ## Techniek
 - **Server op Cloudflare Workers**, naast de statische site. Sleutels van Stripe en Setmore staan alleen daar, nooit in de repo of een chat.
@@ -95,7 +128,7 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
 |---|---|---|
 | **A. Boekscherm** ✅ | Alle schermen op 375px, NL en EN: tijd kiezen, gegevens, betalen, bevestigd, mislukt, geen tijden, storing. Met nagemaakte agenda en nagemaakte betaling | Nee |
 | **B. Server** ✅ | Vasthouden, vrijgeven, afspraak maken, dubbele meldingen. Met tests voor elk geval onder "Als het misgaat" | Nee |
-| **C. Stripe** | Echt Stripe-element met iDEAL, in de testomgeving zonder echt geld | Alleen testsleutels |
+| **C. Stripe** ✅ | Echt Stripe-element met iDEAL, kaart en Apple Pay, in de testomgeving zonder echt geld | Nee |
 | **D. Teksten** | Policy, privacyverklaring (Stripe erbij, wat we bewaren) en de bevestiging, NL en EN | Nee, Emily leest na |
 | **E. Setmore** | De proef hieronder, daarna de nagemaakte agenda vervangen | **Ja: API-toegang** |
 | **F. Overzetten** | Testen op echte telefoons en in de Instagram-browser, iframe eruit, losse Setmore-pagina dicht of nergens meer gelinkt | Ja |

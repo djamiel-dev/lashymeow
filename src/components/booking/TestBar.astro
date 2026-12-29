@@ -1,31 +1,25 @@
 ---
-// Always in view while the calendar and payment are made up: says it is a test, and lets you choose what goes wrong.
-// Also holds the stand-in for the Stripe element. Goes away together with src/lib/booking/fake.ts.
+// Always in view while the calendar is made up and Stripe is in test mode: says it is a test, lets you choose what goes wrong,
+// and says how to pay without real money. Goes away together with src/lib/booking/fake.ts.
 import { bookingTest } from '../../i18n';
 import { TROUBLE } from '../../lib/booking/fake';
 import type { Lang } from '../../lib/routes';
 
-interface Props { lang: Lang; plain?: boolean }
-const { lang, plain = false } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = bookingTest[lang];
 ---
-{plain ? <p class="proef">{t.bar}</p> : (
-  <details class="proef" id="proef">
-    <summary>{t.bar}</summary>
-    <fieldset>
-      <legend>{t.choose}</legend>
-      {TROUBLE.map(k => <label><input type="radio" name="trouble" value={k}>{t.trouble[k]}</label>)}
-      <p>{t.hint}</p>
-    </fieldset>
-  </details>
-  <template id="fake-payment" data-bank={`/${lang}/testbank/`}>
-    <fieldset class="nepvak">
-      <legend>{t.methods.label}</legend>
-      {(['ideal', 'card', 'apple'] as const).map((m, i) => <label><input type="radio" name="method" value={m} checked={!i}>{t.methods[m]}</label>)}
-      <p>{t.methods.note}</p>
-    </fieldset>
-  </template>
-)}
+<details class="proef" id="proef">
+  <summary>{t.bar}</summary>
+  <fieldset>
+    <legend>{t.choose}</legend>
+    {TROUBLE.map(k => <label><input type="radio" name="trouble" value={k}>{t.trouble[k]}</label>)}
+  </fieldset>
+  <div class="proefkaart">
+    <b>{t.pay.title}</b>
+    <ul>{t.pay.list.map(p => <li>{p}</li>)}</ul>
+  </div>
+</details>
 
 <script>
   import { setTrouble, trouble, type Trouble } from '../../lib/booking/fake';

@@ -43,7 +43,7 @@ In het Engels heten de onderwerpen anders, bijvoorbeeld `/en/info/#late` (de `id
 
 **Boekpagina:** `/nl/boeken/` toont de lijst, en met een keuze in het adres meteen de vrije tijden: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`.
 Handig om te delen op Instagram. De lijst volgt uit `services.json`, de stappen erna komen uit `src/scripts/booking.ts`.
-**Agenda en betaling zijn nog nagemaakt**, zie [booking-plan.md](booking-plan.md). Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
+**De agenda is nog nagemaakt en betalen gaat in de testmodus van Stripe**, zie [booking-plan.md](booking-plan.md). Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
 
 **Nieuwe pagina:** zet de tekst in `src/i18n/nl/<pagina>.json` en voeg hem toe in `src/i18n/index.ts`. Maak de pagina meteen voor beide talen, op de adressen uit
 `src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/[info].astro`. Zet de pagina daarna op `ready: true`: de links in
@@ -58,6 +58,14 @@ npm install
 npm run dev
 ```
 De site staat dan op http://localhost:4321/ en de boekserver op poort 8787. Alles blijft op je eigen computer; de nagemaakte agenda staat in `.wrangler/` (weggooien = opnieuw beginnen).
+**Testsleutels van Stripe** staan in `.dev.vars` in de root (genegeerd door git). Zonder dat bestand werkt alles behalve een tijd vastzetten. Alleen testsleutels; andere worden geweigerd.
+```
+STRIPE_SECRET_KEY=rk_test_...        # beperkte sleutel, alleen PaymentIntents op Write
+STRIPE_PUBLISHABLE_KEY=pk_test_...   # niet geheim, komt in de browser
+STRIPE_WEBHOOK_SECRET=whsec_...      # lokaal: iets willekeurigs, Stripe kan je computer niet bereiken
+```
+Lokaal komt er dus geen melding van Stripe binnen. Dat geeft niet: zodra de klant terug is, vraagt de server het zelf na.
+
 Controleren voor je iets vastlegt: `npm run check` (fouten in code en teksten), `npm run test` (de boekserver) en `npm run build`.
 
 Precies zoals op Cloudflare, dus gebouwd en met de server op één adres (http://localhost:8787/):
@@ -86,8 +94,13 @@ staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `no
 
 **Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
 
+**Stripe op het testadres** (nog te doen, **vóór** de push van stap C; anders kan niemand een tijd vastzetten):
+1. Stripe, in de testomgeving: **Developers > Webhooks**, adres `https://<testadres>/api/stripe/` (met de `/` aan het eind). Kies `payment_intent.succeeded`, `payment_intent.processing`, `payment_intent.payment_failed` en `payment_intent.canceled`.
+2. Cloudflare: bij het project **Settings > Variables and Secrets**, zet de drie namen hierboven erin als *Secret*. De `whsec_` is die van stap 1.
+3. Voor Apple Pay: meld het testadres aan bij Stripe onder **Settings > Payment method domains**.
+
 **De boekserver online:** een push naar `main` zet hem mee op het testadres. Online gecontroleerd op 29-12-2026, ook dat de timer onbetaalde tijden vrijgeeft. Een andere branch krijgt een eigen adres met een eigen, lege agenda (`previews` in `wrangler.jsonc`),
-maar tot livegang werken we zonder branches. De nagemaakte boekserver stuurt niets door, maar bewaart wel wat testers invullen zolang hun boeking loopt.
+maar tot livegang werken we zonder branches. De boekserver stuurt alleen een bedrag en boekingsnummer naar Stripe, en bewaart wel wat testers invullen zolang hun boeking loopt.
 
 ## Prijzen aanpassen met Pages CMS
 Eenmalig, door de gebruiker, als de site op `main` staat:

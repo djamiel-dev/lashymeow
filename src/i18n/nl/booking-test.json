@@ -6,24 +6,17 @@
     "full": "Er zijn geen vrije tijden",
     "taken": "De tijd is net bezet (één keer)",
     "short": "Een tijd staat maar 20 seconden vast",
+    "stuck": "Betaald, maar de bevestiging blijft 2 minuten uit",
     "down": "Storing: agenda niet bereikbaar"
   },
-  "hint": "Een betaling laten mislukken doe je bij de testbank.",
-  "methods": {
-    "label": "Zo wil je betalen",
-    "ideal": "iDEAL",
-    "card": "Kaart",
-    "apple": "Apple Pay",
-    "note": "Hier komt straks het echte betaalvak van Stripe."
-  },
-  "bank": {
-    "title": "Testbank",
-    "text": "Dit is geen echte bank. Kies wat er met de betaling van €{deposit} gebeurt.",
-    "paid": "Betaling gelukt",
-    "failed": "Betaling mislukt of geannuleerd",
-    "late": "Te laat: de tijd is verlopen",
-    "stuck": "Betaald, maar de bevestiging blijft uit",
-    "none": "Deze testbetaling bestaat niet meer.",
-    "back": "Naar boeken"
+  "pay": {
+    "title": "Betalen zonder echt geld",
+    "list": [
+      "iDEAL: kies op de testpagina van Stripe of de betaling lukt of mislukt.",
+      "Kaart die lukt: 4242 4242 4242 4242",
+      "Kaart die om bevestiging vraagt: 4000 0027 6000 3184",
+      "Kaart die wordt geweigerd: 4000 0000 0000 0002",
+      "Kies bij een kaart een datum in de toekomst en een willekeurige code. Gebruik nooit je eigen kaart."
+    ]
   }
 }

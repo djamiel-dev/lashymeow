@@ -2,9 +2,10 @@
 // Nothing is logged about who is booking.
 import type { Request as Booked } from '../src/lib/booking/contract';
 import { checks, longest, minutesFor, TEST } from '../src/lib/booking/rules';
-import { ANSWERS, TROUBLE } from '../src/lib/booking/trouble';
+import { TROUBLE } from '../src/lib/booking/trouble';
 import { LANGS } from '../src/lib/routes';
 import { theDesk } from './place';
+import { paymentIn } from './stripe';
 import { BookingDesk } from './test-desk';
 
 export { BookingDesk };
@@ -55,13 +56,26 @@ const read = async (incoming: Request): Promise<Fields> => {
   try { return fields(JSON.parse(body)); } catch { throw new Wrong(); }
 };
 
+/** Stripe tells us that something happened to a payment. An error makes Stripe send it again later. */
+const fromStripe = async (incoming: Request, env: Cloudflare.Env): Promise<Response> => {
+  const secret = env.STRIPE_WEBHOOK_SECRET, signature = incoming.headers.get('Stripe-Signature');
+  if (!secret) { console.error('STRIPE_WEBHOOK_SECRET is missing'); return answer({ error: 'unavailable' }, 503); }
+  if (!signature || Number(incoming.headers.get('Content-Length') ?? 0) > 262_144) return answer({ error: 'invalid' }, 400);
+  let payment: string | null;
+  try { payment = await paymentIn(await incoming.text(), signature, secret); } catch { return answer({ error: 'invalid' }, 400); }
+  try { if (payment) await theDesk(env).paymentChanged(payment); }
+  catch { console.error('/api/stripe did not work'); return answer({ error: 'unavailable' }, 503); }
+  return answer(true);
+};
+
 export default {
   async fetch(incoming, env): Promise<Response> {
     const path = new URL(incoming.url).pathname;
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(incoming);
     const what = path.slice(5).replace(/\/$/, '');      // with a slash at the end, like every address on the site
-    if (!['times', 'hold', 'find', ...(TEST ? ['test/bank'] : [])].includes(what)) return answer({ error: 'unknown' }, 404);
+    if (!['times', 'hold', 'find', 'pay', 'stripe'].includes(what)) return answer({ error: 'unknown' }, 404);
     if (incoming.method !== 'POST') return answer({ error: 'method' }, 405);
+    if (what === 'stripe') return fromStripe(incoming, env);
     try {
       const body = await read(incoming);
       const trouble = TEST ? TROUBLE.find(t => t === incoming.headers.get('X-Test-Trouble')) : undefined;
@@ -70,10 +84,7 @@ export default {
       if (what === 'hold') return answer(await desk.hold(request(body.request), number(body.mine), trouble));
       const id = number(body.id);
       if (what === 'find') return answer(id ? await desk.find(id, trouble) : null);
-      const said = ANSWERS.find(a => a === body.answer);
-      if (!id || !said) throw new Wrong();
-      await desk.bank(id, said);
-      return answer(true);
+      return answer(id ? await desk.pay(id, trouble) : null);
     } catch (e) {
       if (e instanceof Wrong) return answer({ error: 'invalid' }, 400);
       console.error(`/api/${what} did not work`);

@@ -17,7 +17,9 @@
     "@fontsource-variable/nunito-sans": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",
     "@fontsource/paytone-one": "^5.3.1",
-    "astro": "^7.5.3"
+    "@stripe/stripe-js": "^10.5.1",
+    "astro": "^7.5.3",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

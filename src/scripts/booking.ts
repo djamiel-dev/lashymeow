@@ -237,7 +237,7 @@ form.addEventListener('submit', async e => {
 });
 
 // ---- Step 4: paying, and everything after it
-let startPayment: ((returnTo: string) => Promise<void>) | undefined;
+let startPayment: Awaited<ReturnType<typeof payment.mount>> | undefined;
 
 const showBooking = async (id: string, still: () => boolean) => {
   for (let tries = 0; ; tries++) {
@@ -286,7 +286,11 @@ payButton.addEventListener('click', async () => {
   if (!startPayment || !id) return;
   $('#pay-down').hidden = $('#pay-failed').hidden = true;
   busy(payButton, true);
-  try { await startPayment(`${location.origin}${location.pathname}?booking=${id}`); }
+  try {
+    if (await startPayment(`${location.origin}${location.pathname}?booking=${id}`) !== false || now !== turn) return;
+    busy(payButton, false);
+    $('#pay-box').scrollIntoView();     // what has to be corrected is above the button, often out of sight
+  }
   catch { if (now === turn) { $('#pay-down').hidden = false; busy(payButton, false); } }
 });
 

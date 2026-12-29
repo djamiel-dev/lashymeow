@@ -3,6 +3,10 @@ import { cloudflareTest } from '@cloudflare/vitest-plugin';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [cloudflareTest({ wrangler: { configPath: './wrangler.jsonc' } })],
+  plugins: [cloudflareTest({
+    wrangler: { configPath: './wrangler.jsonc' },
+    // Made up on purpose, instead of the ones in .dev.vars. Stripe itself is pretended too, see server/pretend-stripe.ts
+    miniflare: { bindings: { STRIPE_SECRET_KEY: 'rk_test_made_up', STRIPE_PUBLISHABLE_KEY: 'pk_test_made_up', STRIPE_WEBHOOK_SECRET: 'whsec_made_up' } },
+  })],
   test: { include: ['server/**/*.test.ts'] },
 });

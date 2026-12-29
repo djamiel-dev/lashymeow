@@ -1,10 +1,11 @@
-// The door of the server: what may come in, what goes out, and everything the test bar and the test bank can do.
+// The door of the server: what may come in, what goes out, and everything the test bar can do. Paying is in stripe.test.ts.
 import { env, exports } from 'cloudflare:workers';
-import { reset, runDurableObjectAlarm, runInDurableObject } from 'cloudflare:test';
+import { reset, runInDurableObject } from 'cloudflare:test';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { Booking } from '../src/lib/booking/contract';
 import { plusDays } from '../src/lib/booking/rules';
 import { theDesk } from './place';
+import { pretendStripe } from './pretend-stripe';
 
 const send = (what: string, body: unknown, headers: Record<string, string> = {}) => exports.default.fetch(new Request(`https://test.local/api/${what}/`, {
   method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -17,36 +18,21 @@ const request = async (part = {}) => {
   return { ...NOBODY, key: 'wet', start: `${day}T${list[0]}`, lang: 'nl', ...part };
 };
 const hold = (r: object, trouble?: string, mine?: string) => ask<Booking | null>('hold', { request: r, mine }, trouble);
-const find = (id: string) => ask<Booking | null>('find', { id });
 const desk = () => theDesk(env);
 
 let printed: string[] = [];
 beforeEach(() => {
   printed = [];
+  pretendStripe();
   for (const how of ['log', 'warn', 'error'] as const) vi.spyOn(console, how).mockImplementation((...a) => { printed.push(a.map(String).join(' ')); });
 });
 afterEach(async () => { expect(printed.join('\n')).not.toMatch(/zonnebloem|0000 0000/i); vi.restoreAllMocks(); await reset(); });
 
-test('a booking through the test bank', async () => {
-  const r = await request(), b = (await hold(r))!;
+test('my own time counts as free for me, and not for others', async () => {
+  const r = await request(), b = (await hold(r))!, day = r.start.slice(0, 10), time = r.start.slice(11);
   expect(b.id).toMatch(/^[0-9a-f]{32}$/);
-  expect((await times())[r.start.slice(0, 10)] ?? []).not.toContain(r.start.slice(11));
-  expect((await times(b.id))[r.start.slice(0, 10)]).toContain(r.start.slice(11));
-  await ask('test/bank', { id: b.id, answer: 'failed' });
-  expect(await find(b.id)).toMatchObject({ status: 'held', failed: true });
-  await ask('test/bank', { id: b.id, answer: 'paid' });
-  await runDurableObjectAlarm(desk());
-  await vi.waitFor(async () => expect(await find(b.id)).toMatchObject({ status: 'confirmed' }), 3000);
-});
-
-test('the test bank: too late, and paid without a confirmation', async () => {
-  const late = (await hold(await request()))!;
-  await ask('test/bank', { id: late.id, answer: 'late' });
-  expect(await find(late.id)).toMatchObject({ status: 'expired' });
-  const stuck = (await hold(await request()))!;
-  await ask('test/bank', { id: stuck.id, answer: 'stuck' });
-  await runDurableObjectAlarm(desk());
-  expect(await find(stuck.id)).toMatchObject({ status: 'processing' });
+  expect((await times())[day] ?? []).not.toContain(time);
+  expect((await times(b.id))[day]).toContain(time);
 });
 
 test('the test bar: no times, just taken, 20 seconds, outage', async () => {
@@ -55,7 +41,7 @@ test('the test bar: no times, just taken, 20 seconds, outage', async () => {
   expect(await hold(r, 'taken')).toBeNull();
   expect((await times())[r.start.slice(0, 10)] ?? []).not.toContain(r.start.slice(11));
   expect((await hold(await request(), 'short'))!.heldUntil - Date.now()).toBeLessThanOrEqual(20_000);
-  for (const [what, body] of [['times', { key: 'wet' }], ['hold', { request: r }], ['find', { id: 'a'.repeat(32) }]] as const)
+  for (const [what, body] of [['times', { key: 'wet' }], ['hold', { request: r }], ['find', { id: 'a'.repeat(32) }], ['pay', { id: 'a'.repeat(32) }]] as const)
     expect((await send(what, body, { 'X-Test-Trouble': 'down' })).status).toBe(503);
 });
 
@@ -82,7 +68,7 @@ test('another website cannot book: only JSON, only POST, no permission for other
 });
 
 test('an unknown or impossible booking number is simply no booking', async () => {
-  for (const id of ['a'.repeat(32), 'x', '', null, { a: 1 }]) expect(await ask('find', { id })).toBeNull();
+  for (const id of ['a'.repeat(32), 'x', '', null, { a: 1 }]) for (const what of ['find', 'pay']) expect(await ask(what, { id })).toBeNull();
   expect(await hold(await request(), 'none', 'not-a-number')).toMatchObject({ status: 'held' });
 });
 

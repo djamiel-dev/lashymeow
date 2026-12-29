@@ -1,5 +1,5 @@
 // What our server needs from the outside world: a calendar, payments and a way to warn Emily.
-// Now made up in test-desk.ts. Later Setmore (step E) and Stripe (step C) fill in exactly these.
+// Payments are Stripe (stripe.ts). The calendar is still made up (test-desk.ts), until Setmore fills it in (step E).
 //
 // Every call may fail or take too long; the desk then tries again. So every call must be safe to repeat with the same booking id.
 import type { Customer, Key, Start } from '../src/lib/booking/contract';

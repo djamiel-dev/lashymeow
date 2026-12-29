@@ -6,24 +6,17 @@
     "full": "There are no available times",
     "taken": "The time has just been taken (once)",
     "short": "A time is held for only 20 seconds",
+    "stuck": "Paid, but the confirmation takes 2 minutes",
     "down": "Outage: calendar can't be reached"
   },
-  "hint": "To make a payment fail, use the test bank.",
-  "methods": {
-    "label": "How you want to pay",
-    "ideal": "iDEAL",
-    "card": "Card",
-    "apple": "Apple Pay",
-    "note": "The real Stripe payment form will go here."
-  },
-  "bank": {
-    "title": "Test bank",
-    "text": "This is not a real bank. Choose what happens to the €{deposit} payment.",
-    "paid": "Payment succeeded",
-    "failed": "Payment failed or cancelled",
-    "late": "Too late: the time has expired",
-    "stuck": "Paid, but no confirmation follows",
-    "none": "This test payment no longer exists.",
-    "back": "To booking"
+  "pay": {
+    "title": "Paying without real money",
+    "list": [
+      "iDEAL: on Stripe's test page, choose whether the payment works or fails.",
+      "Card that works: 4242 4242 4242 4242",
+      "Card that asks for confirmation: 4000 0027 6000 3184",
+      "Card that is declined: 4000 0000 0000 0002",
+      "For a card, choose a date in the future and any code. Never use your own card."
+    ]
   }
 }

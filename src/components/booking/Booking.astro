@@ -13,7 +13,7 @@ import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
 import TestBar from './TestBar.astro';
 
-if (LIVE && TEST) throw new Error('The booking page still uses a made-up calendar and payment (src/lib/booking/index.ts), so it cannot go live.');
+if (LIVE && TEST) throw new Error('The booking page still uses a made-up calendar and test payments (src/lib/booking/index.ts), so it cannot go live.');
 
 interface Props { lang: Lang; t: Booking }
 const { lang, t } = Astro.props;

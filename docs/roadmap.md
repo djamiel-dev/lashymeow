@@ -175,8 +175,10 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] A. Boekscherm met nagemaakte agenda en betaling (29-12-2026). In Chromium doorlopen in NL en EN op 375 en 320px, met alle foutgevallen
   - [ ] **Gebruiker en Emily:** de flow op de telefoon doorlopen en de keuzes in `booking-plan.md` bevestigen
   - [x] B. Server met nagemaakte agenda en betaling (29-12-2026): 37 tests, en in Chromium doorlopen in NL en EN op 375 en 320px met de server lokaal aan. Staat sinds 29-12-2026 op het testadres
-  - [ ] C. Stripe met iDEAL in de testomgeving ⬅️ (startprompt: [`prompts/14-stripe.md`](prompts/14-stripe.md)). **Gebruiker:** testsleutels
-  - [ ] D. Policy, privacyverklaring en bevestiging aanpassen, NL en EN
+  - [x] C. Stripe met iDEAL en kaart in testmodus (29-12-2026): 54 tests, en in Chromium doorlopen met de echte testomgeving van Stripe, in NL en EN op 375 en 320px, met alle foutgevallen. Alleen lokaal, nog niet op het testadres
+  - [ ] **Gebruiker:** de geheime testsleutels vervangen (stonden in een chat), webhook en sleutels instellen voor het testadres (stappen in `tech.md`), dan pushen
+  - [ ] Apple Pay testen op een echte iPhone, zodra het testadres is aangemeld bij Stripe
+  - [ ] D. Policy, privacyverklaring en bevestiging aanpassen, NL en EN ⬅️ (startprompt: [`prompts/15-boekteksten.md`](prompts/15-boekteksten.md))
   - [ ] E. Setmore API: eerst de proef, dan aansluiten. **Wacht op Emily:** Pro en API-toegang
   - [ ] F. Testen op echte telefoons en overzetten
 - **7c Koppelingen & SEO** ⏳ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)), grotendeels gebouwd op 25-12-2026.
@@ -227,7 +229,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [ ] **Eerst doen:** straatnaam van de openbare Setmore-pagina halen (het is haar huisadres)
 - [ ] Setmore Pro activeren, API-toegang aanvragen en een Stripe-account maken (niet in Setmore koppelen) — nodig in 7f, Emily is bezig (29-12-2026)
 - [ ] Nieuwe openingstijden doorgeven (veranderen waarschijnlijk), voor livegang
-- [ ] KvK-inschrijving: is die er? (KvK-nummer hoort op de site, zie open beslissingen)
+- [ ] KvK-inschrijving: is die er? (KvK-nummer hoort op de site, zie open beslissingen). **Stripe eist het op de site voor iDEAL**, plus minstens twee contactgegevens
 - [ ] Google Bedrijfsprofiel **bestaat al** (zie `business-info.md`): checken of zij er beheerder van is, categorie specifieker maken, reviews laten vragen (Setmore Pro kan dat). Website-knop later naar de nieuwe site
 - [ ] Hostinger: toegang tot het account (voor DNS) en wanneer verlopen domein en hostingpakket? Nodig in stap 6/8
 

@@ -4,7 +4,7 @@ import business from '../../data/business.json';
 import services from '../../data/services.json';
 import type { Customer, Key, Start } from './contract';
 
-/** True as long as the calendar and the payment are made up. Shows the test bar, and a build for the real site stops (see Booking.astro). */
+/** True as long as the calendar is made up. Shows the test bar, refuses Stripe keys for real money, and a build for the real site stops (see Booking.astro). */
 export const TEST = true;
 
 export const { deposit, booking: { noticeHours, weeksAhead, holdMinutes } } = business;

@@ -1,11 +1,12 @@
-// The desk with a made-up calendar and made-up payments, and the things a tester can let go wrong.
-// Steps C and E in docs/booking-plan.md replace this. No customer details are kept here.
+// The desk with a made-up calendar and Stripe in test mode, and the things a tester can let go wrong.
+// Step E in docs/booking-plan.md replaces this. No customer details are kept here.
 import type { Booking, Key, Request } from '../src/lib/booking/contract';
-import type { Answer, Trouble } from '../src/lib/booking/trouble';
+import type { Trouble } from '../src/lib/booking/trouble';
 import { asTime, DAY, inMinutes, MINUTE, overlap, plusDays, type Slot } from '../src/lib/booking/rules';
 import business from '../src/data/business.json';
 import { Desk } from './desk';
-import type { Alert, Calendar, PaymentState, Payments } from './outside';
+import type { Alert, Calendar } from './outside';
+import { stripePayments } from './stripe';
 
 type Sql = DurableObjectStorage['sql'];
 const slow = () => new Promise(done => setTimeout(done, 150));     // about as slow as a real one
@@ -25,6 +26,11 @@ export const fakeCalendar = (sql: Sql): Calendar => {
   sql.exec('CREATE TABLE IF NOT EXISTS fake_stuck (id TEXT PRIMARY KEY, until INTEGER)');
   const put = (id: string, { start, minutes }: Slot, kind: string) =>
     sql.exec('INSERT OR REPLACE INTO fake_calendar VALUES (?, ?, ?, ?, ?)', id, start, minutes, kind, Date.now());
+  /** The first 2 minutes after paying: long enough to see the screen that asks for patience, and then that trying again works */
+  const stuck = (id: string) => {
+    sql.exec('UPDATE fake_stuck SET until = ? WHERE id = ? AND until IS NULL', Date.now() + 2 * MINUTE, id);
+    return sql.exec('SELECT id FROM fake_stuck WHERE id = ? AND until > ?', id, Date.now()).toArray().length > 0;
+  };
   return {
     async free(from, to, minutes, ignore = '') {
       await slow();
@@ -44,32 +50,16 @@ export const fakeCalendar = (sql: Sql): Calendar => {
     async block(id, slot) { await slow(); put(id, slot, 'block'); return id; },
     async confirm(appointment) {
       await slow();
-      if (sql.exec('SELECT id FROM fake_stuck WHERE id = ? AND until > ?', appointment.id, Date.now()).toArray().length) throw new Error('Test: stuck');
+      if (stuck(appointment.id)) throw new Error('Test: stuck');
       put(appointment.id, appointment, 'appointment');
     },
     async release(id) { await slow(); sql.exec(`DELETE FROM fake_calendar WHERE id = ? AND kind = 'block'`, id); },
   };
 };
 
-export const fakePayments = (sql: Sql): Payments & { say(payment: string, state: PaymentState): void } => {
-  sql.exec('CREATE TABLE IF NOT EXISTS fake_payments (id TEXT PRIMARY KEY, state TEXT)');
-  const state = (id: string) => sql.exec<{ state: PaymentState }>('SELECT state FROM fake_payments WHERE id = ?', id).one().state;
-  const say = (id: string, to: PaymentState) => sql.exec(`UPDATE fake_payments SET state = ? WHERE id = ? AND state NOT IN ('paid', 'cancelled')`, to, id);
-  return {
-    say,
-    async create(id) { await slow(); sql.exec(`INSERT OR IGNORE INTO fake_payments VALUES (?, 'open')`, `pay_${id}`); return `pay_${id}`; },
-    async state(id) { return state(id); },
-    async cancel(id) {
-      await slow();
-      if (state(id) !== 'pending') say(id, 'cancelled');
-      return state(id) as 'cancelled' | 'paid' | 'pending';
-    },
-  };
-};
-
 export class BookingDesk extends Desk {
   calendar = fakeCalendar(this.ctx.storage.sql);
-  payments = fakePayments(this.ctx.storage.sql);
+  payments = stripePayments(this.env);
   async alert({ start, key }: Alert) { console.warn(`Test: Emily now gets a message. Paid, but not in the calendar: ${key} on ${start}`); }
 
   override async times(key: Key, mine?: string, trouble?: Trouble): Promise<Record<string, string[]>> {
@@ -91,17 +81,14 @@ export class BookingDesk extends Desk {
     return super.find(id);
   }
 
-  /** The test bank. Nothing happens to a booking that is already paid or expired. */
-  async bank(id: string, answer: Answer): Promise<void> {
-    const sql = this.ctx.storage.sql, payment = `pay_${id}`;
-    if (!sql.exec('SELECT id FROM fake_payments WHERE id = ?', payment).toArray().length) return;
-    if (answer === 'late') {
-      sql.exec(`UPDATE bookings SET held_until = ?, due = ? WHERE id = ? AND status = 'held'`, this.now(), this.now(), id);
-    } else {
-      // Long enough to see the screen that asks for patience, and then that trying again works
-      if (answer === 'stuck') sql.exec('INSERT OR REPLACE INTO fake_stuck VALUES (?, ?)', id, Date.now() + 2 * MINUTE);
-      this.payments.say(payment, answer === 'failed' ? 'failed' : 'paid');
-    }
-    await this.paymentChanged(payment);
+  /** What the browser needs to show the payment form. null: there is nothing to pay for this booking. */
+  async pay(id: string, trouble?: Trouble): Promise<{ key: string; secret: string } | null> {
+    if (trouble === 'down') throw new Error('Test: down');
+    const { sql } = this.ctx.storage;
+    const [b] = sql.exec<{ payment: string | null }>(`SELECT payment FROM bookings WHERE id = ? AND status = 'held'`, id).toArray();
+    if (!b?.payment) return null;
+    if (trouble === 'stuck') sql.exec('INSERT OR IGNORE INTO fake_stuck VALUES (?, NULL)', id);
+    else sql.exec('DELETE FROM fake_stuck WHERE id = ? AND until IS NULL', id);      // the tester changed their mind
+    return this.payments.form(b.payment);
   }
 }

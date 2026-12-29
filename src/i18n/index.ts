@@ -42,7 +42,7 @@ export const privacy: Record<Lang, Privacy | null> = { nl: nlPrivacy, en: enPriv
 export const info: Record<Lang, Info | null> = { nl: nlInfo, en: enInfo };
 export const contact: Record<Lang, Contact | null> = { nl: nlContact, en: enContact };
 export const booking: Record<Lang, Booking | null> = { nl: nlBooking, en: enBooking };
-/** Text of the test bar and the test bank. Goes away together with src/lib/booking/fake.ts. */
+/** Text of the test bar. Goes away together with src/lib/booking/fake.ts. */
 export const bookingTest: Record<Lang, typeof nlBookingTest> = { nl: nlBookingTest, en: enBookingTest };
 
 /** Explanation of one set */

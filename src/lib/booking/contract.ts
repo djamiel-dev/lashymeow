@@ -1,5 +1,5 @@
 // What the booking screen needs from the outside: a server that knows the calendar, and a payment form.
-// The screen only knows these types. ./index.ts decides who answers: now ./fake.ts, later our own server and Stripe.
+// The screen only knows these types. ./index.ts decides who answers: our own server (./api.ts) and Stripe (./stripe.ts).
 //
 // Every call may fail (no connection, Setmore down). Then the promise is rejected and the screen offers WhatsApp.
 
@@ -42,8 +42,11 @@ export interface BookingServer {
 }
 
 export interface PaymentForm {
-  /** Puts the ways to pay in the box. Resolves to a function that starts the payment. */
-  mount(box: HTMLElement, booking: Booking): Promise<(returnTo: string) => Promise<void>>;
+  /**
+   * Puts the ways to pay in the box. Resolves to a function that starts the payment.
+   * That one answers false if the customer has to correct something first; the form says what.
+   */
+  mount(box: HTMLElement, booking: Booking): Promise<(returnTo: string) => Promise<void | false>>;
   // Starting a payment sends the customer to their bank, and from there to `returnTo`. It only rejects if that does not work.
   // Coming back proves nothing: whether it was paid is up to BookingServer.find().
 }
