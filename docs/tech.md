@@ -95,8 +95,9 @@ staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `no
 **Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
 
 **Stripe op het testadres** (nog te doen, **vóór** de push van stap C; anders kan niemand een tijd vastzetten):
-1. Stripe, in de testomgeving: **Developers > Webhooks**, adres `https://<testadres>/api/stripe/` (met de `/` aan het eind). Kies `payment_intent.succeeded`, `payment_intent.processing`, `payment_intent.payment_failed` en `payment_intent.canceled`.
+1. Stripe, in de testomgeving: **Workbench > Webhooks > Create an event destination**, adres `https://lashymeow.djamielsaou.workers.dev/api/stripe/` (met de `/` aan het eind). Formaat **Snapshot** (niet Thin, daar werkt onze server niet mee), versie `2026-12-16.endive`. Kies `payment_intent.succeeded`, `payment_intent.processing`, `payment_intent.payment_failed` en `payment_intent.canceled`.
 2. Cloudflare: bij het project **Settings > Variables and Secrets**, zet de drie namen hierboven erin als *Secret*. De `whsec_` is die van stap 1.
+   De drie moeten bij hetzelfde Stripe-account en dezelfde testomgeving horen.
 3. Voor Apple Pay: meld het testadres aan bij Stripe onder **Settings > Payment method domains**.
 
 **De boekserver online:** een push naar `main` zet hem mee op het testadres. Online gecontroleerd op 29-12-2026, ook dat de timer onbetaalde tijden vrijgeeft. Een andere branch krijgt een eigen adres met een eigen, lege agenda (`previews` in `wrangler.jsonc`),
