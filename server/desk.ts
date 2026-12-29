@@ -11,7 +11,7 @@
 // Customer details are wiped as soon as a booking is confirmed or expired, and never appear in a log, an error or an answer.
 import { DurableObject } from 'cloudflare:workers';
 import type { Booking, Customer, Key, Request, Start } from '../src/lib/booking/contract';
-import { bookable, DAY, deposit, holdMinutes, MINUTE, minutesFor, overlap, type Slot } from '../src/lib/booking/rules';
+import { bookable, DAY, deposit, holdMinutes, longestMinutes, MINUTE, minutesFor, overlap, type Slot } from '../src/lib/booking/rules';
 import type { Alert, Calendar, PaymentState, Payments } from './outside';
 
 type Row = {
@@ -60,8 +60,8 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
 
   // ---- What the booking screen asks (src/lib/booking/contract.ts)
 
-  async times(key: Key, mine?: string): Promise<Record<string, string[]>> {
-    const minutes = minutesFor(key);
+  async times(key: Key | undefined, mine?: string): Promise<Record<string, string[]>> {
+    const minutes = key === undefined ? longestMinutes : minutesFor(key);
     if (!minutes) throw new Error('Unknown treatment');
     const own = this.#held(mine), { today, first, lastDay } = bookable(this.now());
     const free = await outside('Reading the calendar', () => this.calendar.free(today, lastDay, minutes, own?.block ?? undefined));

@@ -4,9 +4,9 @@
 .boeking{min-height:100svh}
 .boeking [tabindex="-1"]{outline:0}
 
-/* 1: the list of treatments */
-.keuzes{display:grid;gap:var(--blok);padding:0 var(--pad) var(--lucht)}
-.keuzes h2{font-size:28px;margin-bottom:16px}
+/* the list of treatments */
+.keuzes{display:grid;gap:var(--blok);margin-top:14px}
+.keuzes h3{margin-bottom:12px;font-size:20px}
 .keuzes li{border-top:1px solid var(--cocoa)}
 .keuzes a{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 14px;min-height:68px;padding:10px 0;line-height:1.35;text-decoration:none}
 .keuzes b{font-size:18px}
@@ -14,13 +14,15 @@
 .keuzes .euro{grid-area:1/2/span 2;font-weight:700;font-size:18px}
 .keuzes a::after{content:"";grid-area:1/3/span 2;width:9px;height:9px;margin-right:6px;border:solid var(--cocoa);border-width:2.5px 2.5px 0 0;rotate:45deg}
 
-/* every step after that */
-.stap:not([data-step=list]){display:grid;gap:18px;align-content:start;padding:14px var(--pad) var(--lucht)}
-.stap:not([data-step=list],:has(.weg)){padding-top:var(--blok)}
+/* every step */
+.stap{display:grid;gap:18px;align-content:start;padding:14px var(--pad) var(--lucht)}
+.stap:not(:has(.weg)){padding-top:var(--blok)}
 .stap>h1,.stap>h2{font-size:clamp(30px,10cqw,40px)}
 .stap .roze{width:100%;margin-top:0}
 .stap .roze:disabled{opacity:.6}
 .weg{display:flex;justify-content:space-between;align-items:center;color:var(--taupe);font-size:14px}
+.weg span{margin-left:auto}
+.weg{min-height:44px}
 .weg .lnk{color:var(--cocoa);font-size:16px}
 .wat b,.wat span{display:block}
 .wat b{font-size:18px}
@@ -29,7 +31,7 @@
 .borg{background:var(--sand);border-radius:var(--hoek);padding:14px 16px}
 .anders{padding:20px var(--pad) 36px}
 
-/* 2: month and times */
+/* month and times */
 .agenda{display:grid;gap:12px}
 .maand{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
 .maand h3::first-letter,.dag::first-letter{text-transform:uppercase}
@@ -39,13 +41,13 @@
 .pijl:disabled{opacity:.25;cursor:default}
 .week,.dagen{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .week{font-size:14px;color:var(--taupe)}
-.dagen>*{display:grid;place-items:center;height:44px;border-radius:var(--hoek)}
+.dagen>*{display:grid;place-items:center;height:44px;border-radius:var(--rond)}
 .dagen span{color:#a08d83}
 .dagen button{background:var(--sand);font-weight:700}
 .dagen [aria-pressed=true]{background:var(--cocoa);color:var(--cream)}
 .dag{margin-top:12px}
 .tijden{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
-.tijden a{display:grid;place-items:center;min-height:48px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);font-weight:700;text-decoration:none}
+.tijden a{display:grid;place-items:center;min-height:48px;border:1.5px solid var(--cocoa);border-radius:var(--rond);font-weight:700;text-decoration:none}
 
 /* 3: details */
 #details{display:grid;gap:20px}

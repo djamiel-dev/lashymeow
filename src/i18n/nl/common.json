@@ -6,7 +6,7 @@
   },
   "pages": { "home": "Home", "prices": "Prijzen", "refill": "Bijvullen", "info": "Info", "contact": "Contact", "booking": "Boeken", "privacy": "Privacy" },
   "later": "{page} volgt in de volgende stap.",
-  "book": { "all": "Bekijk vrije tijden", "picked": "Vrije tijden" },
+  "book": "Bekijk vrije tijden",
   "service": "Wimperextensions",
   "footer": {
     "line": "Wimperextensions in Tilburg",

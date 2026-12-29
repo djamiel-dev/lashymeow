@@ -1,8 +1,10 @@
 // The booking page, one step at a time. It only knows the server and the payment form through src/lib/booking/contract.ts.
 //
 // The address holds where you are, so the back button, a reload and the language switch all keep working:
-//   (nothing)                      choose a treatment
-//   #wet                           choose a time
+//   (nothing)                      choose a time that has room for every treatment
+//   #choose/2027-01-05T10:00       choose a treatment for that time
+//   #wet                           choose a time for a treatment you already chose, for example on the home
+//   #choose                        choose that treatment first; then come its times
 //   #wet/2027-01-05T10:00          your details
 //   #wet/2027-01-05T10:00/<id>     this booking: pay, wait, confirmed or expired, whatever the server says it is
 //   ?booking=<id>                  back from the bank; becomes the address above
@@ -39,8 +41,9 @@ const route = () => {
   let parts: string[] = [];
   try { parts = decodeURIComponent(location.hash.slice(1)).split('/'); } catch {}
   const item = $$('[data-key]').find(a => a.dataset.key === parts[0]);
-  const start = item && START.test(parts[1] ?? '') ? parts[1] : undefined;
-  return { item, key: item?.dataset.key, start, id: start && parts[2] || undefined };
+  const choose = parts[0] === 'choose';
+  const start = (item || choose) && START.test(parts[1] ?? '') ? parts[1] : undefined;
+  return { item, key: item?.dataset.key, choose, start, id: item && start && parts[2] || undefined };
 };
 const address = (b: Booking) => `#${b.key}/${b.start}/${b.id}`;
 
@@ -51,8 +54,9 @@ const go = (hash: string, replace = false) => {
   render();
 };
 const up = () => {
-  const { key, start, id } = route(), parent = id ? `#${key}/${start}` : start ? `#${key}` : '';
-  if (history.state?.from === parent) history.back(); else go(parent, true);
+  const { key, start, id } = route(), from = history.state?.from, list = `#choose/${start}`;
+  const parent = id ? `#${key}/${start}` : key && start ? (from === list ? list : `#${key}`) : key ? '#choose' : '';
+  if (from === parent) history.back(); else go(parent, true);
 };
 
 /**
@@ -82,7 +86,7 @@ let taken = false;                   // the chosen time turned out to be gone
 const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string> = {}) => {
   const { name = '', price = '0' } = item?.dataset ?? {}, deposit = Number(root.dataset.deposit);
   const label = item?.querySelector('.euro')?.textContent ?? '', length = item?.querySelector('.duur')?.textContent ?? '';
-  const values: Record<string, string> = { name, price: label, facts: `${label}, ${length}`, rest: String(Number(price) - deposit), when: start ? moment(start) : '', ...extra };
+  const values: Record<string, string> = { name, price: label, facts: `${label}, ${length}`, rest: String(Number(price) - deposit), when: start ? moment(start) : '', n: (route().choose ? start : item) ? '2' : '1', ...extra };
   for (const e of $$('[data-f]', root)) if (e.dataset.f! in values) e.textContent = values[e.dataset.f!]!;
   const what = [name, values.when].filter(Boolean).join(', ');
   for (const a of $$('[data-wa]', root) as HTMLAnchorElement[]) {
@@ -90,8 +94,8 @@ const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string
     if (what) link.searchParams.set('text', a.dataset.wa!.replace('{what}', what)); else link.search = '';
     a.href = link.href;
   }
-  const paying = !!route().id || new URLSearchParams(location.search).has('booking');
-  const shows: Record<string, boolean> = { set: Number(price) > 0, consult: Number(price) === 0, paying, booking: !paying };
+  const { id, start: timed } = route(), paying = !!id || new URLSearchParams(location.search).has('booking');
+  const shows: Record<string, boolean> = { set: Number(price) > 0, consult: Number(price) === 0, paying, booking: !paying, chosen: !!item, open: !item, timed: !!timed, untimed: !timed };
   for (const e of $$('[data-if]', root)) e.hidden = !shows[e.dataset.if!];
 };
 
@@ -107,16 +111,18 @@ const show = (step: Step) => {
       if (!first) { scrollTo(0, step === 'list' ? listY : 0); heading.focus({ preventScroll: true }); }
     }
   }
-  if (!same) document.title = step === 'list' ? startTitle : `${title} | lashymeow`;
+  if (!same) document.title = step === 'time' ? startTitle : `${title} | lashymeow`;
 };
 
 const render = async () => {
   const now = ++turn, still = () => now === turn;
   clearTimeout(timer);
   rendered = location.href;
-  const { item, key, start, id } = route(), returning = new URLSearchParams(location.search).get('booking');
+  const { item, key, choose, start, id } = route(), returning = new URLSearchParams(location.search).get('booking');
   // Switching language keeps the choice
-  for (const a of $$('.taal [data-lang]') as HTMLAnchorElement[]) a.hash = item ? location.hash : '';
+  for (const a of $$('.taal [data-lang]') as HTMLAnchorElement[]) a.hash = item || choose ? location.hash : '';
+  // A treatment keeps the time that was already chosen
+  for (const a of $$('[data-key]') as HTMLAnchorElement[]) a.hash = choose && start ? `${a.dataset.key}/${start}` : a.dataset.key!;
   if (id && !returning && skipStale()) return;
   fillIn(item, start);
 
@@ -128,18 +134,18 @@ const render = async () => {
     history.replaceState({ from: memo.visit ? `#${known.key}/${known.start}` : undefined }, '', location.pathname + address(known));
     return render();
   }
-  if (!item || !key) return show('list');
+  if (choose) return show('list');
   if (id) return showBooking(id, still);
-  if (!start) return showTimes(key, still);
+  if (!key || !start) return showTimes(key, still);
   if (memo.done?.startsWith(`#${key}/${start}/`)) return go(memo.done, true);
   showDetails();
 };
 
-// ---- Step 2: a time
+// ---- A time
 let days: Record<string, string[]> = {}, day = '', month = '';
 const plusMonths = (m: string, n: number) => new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)) - 1 + n)).toISOString().slice(0, 7);
 
-const showTimes = async (key: string, still: () => boolean) => {
+const showTimes = async (key: string | undefined, still: () => boolean) => {
   const agenda = $('#agenda'), loading = $('#times-loading');
   agenda.hidden = true; loading.hidden = false;
   $('#taken').hidden = !taken; taken = false;
@@ -182,7 +188,7 @@ const drawDay = () => {
   $('#empty').hidden = times.length > 0;
   $('.tijden').replaceChildren(...times.map(time => {
     const li = document.createElement('li'), a = document.createElement('a');
-    a.textContent = time; a.href = `#${key}/${day}T${time}`; a.dataset.go = '';
+    a.textContent = time; a.href = `#${key ?? 'choose'}/${day}T${time}`; a.dataset.go = '';
     li.append(a);
     return li;
   }));
@@ -228,7 +234,7 @@ form.addEventListener('submit', async e => {
     const booking = await server.hold({ ...customer(), key, start, lang: document.documentElement.lang }, memo.mine);
     if (booking) remember({ mine: booking.id });
     if (now !== turn) return;           // went back in the meantime
-    if (booking) { known = booking; go(address(booking)); } else { taken = true; up(); }
+    if (booking) { known = booking; go(address(booking)); } else { taken = true; if (history.state?.from === `#${key}`) up(); else go(`#${key}`, true); }
   } catch {
     if (now === turn) $('#hold-down').hidden = false;
   } finally {
@@ -299,7 +305,7 @@ document.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   const at = (s: string) => (e.target as HTMLElement).closest<HTMLElement>(s);
   const link = at('[data-key],[data-go]') as HTMLAnchorElement | null;
-  if (link) { e.preventDefault(); if (shown === 'list') listY = scrollY; go(link.hash); }
+  if (link) { e.preventDefault(); listY = shown === 'list' ? scrollY : 0; go(link.hash); }
   else if (at('[data-up]')) { e.preventDefault(); up(); }
   else if (at('[data-again]')) { e.preventDefault(); const { key } = route(); go(key ? `#${key}` : ''); }
   else if (at('[data-retry]')) render();

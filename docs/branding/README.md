@@ -2,7 +2,7 @@
 
 > **Gekozen richting (20-12-2026): [moodboard 6](https://claude.ai/artifact/Ar5JEyQPGkANJYJ8kHmYM2)**, bron `../moodboard/v6.html`.
 > Cacaobruin `#3d2b25`, zand `#efe1d1`, crème `#f8f0e7`, poederroze `#f6d9d9`, één diepere roze `#b44a60`
-> (boekknop en accenten; wit erop haalt contrast 5,1:1), foto's in kleur, hoeken 6px.
+> (boekknop en accenten; wit erop haalt contrast 5,1:1), foto's in kleur, knoppen helemaal rond, vakken en velden hoeken van 6px.
 > Letters: Paytone One (logo en koppen), Nunito Sans (tekst), Caveat (handschriftaccent). Definitief in stap 5.
 > Het voorstel onderaan (ruit, boog) is daarmee vervallen voor de site.
 > **Logo (28-12-2026): "de m is de poes"**, in `logo/`: `logo-bruin.svg` (op licht), `logo-creme.svg` (op donker), `profielfoto.svg`.

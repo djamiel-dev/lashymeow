@@ -3,8 +3,10 @@
     "title": "Book an appointment | lashymeow, lashes in Tilburg",
     "description": "Choose your set or refill and book an available time at lashymeow in Tilburg right away."
   },
-  "title": "Book",
-  "intro": "Choose what you'd like. Then you'll see the available times.",
+  "list": {
+    "title": "What would you like?",
+    "intro": "Then you'll see the available times."
+  },
   "new": "New set",
   "week2": "Refill, week 2",
   "week3": "Refill, week 3",
@@ -21,6 +23,7 @@
   },
   "time": {
     "title": "Choose a time",
+    "intro": "Then you choose which treatment you'd like.",
     "loading": "Loading available times…",
     "earlier": "Previous month",
     "later": "Next month",
@@ -95,7 +98,9 @@
   "none": {
     "title": "No available times",
     "text": "I have no space for this in the next {weeks} weeks. Send me a message and I'll see what I can do.",
-    "button": "Choose another treatment"
+    "open": "In the next {weeks} weeks I have no space that is long enough for every treatment. Choose what you'd like first, it may still fit.",
+    "button": "Choose another treatment",
+    "choose": "Choose a treatment"
   },
   "down": {
     "title": "This isn't working right now",

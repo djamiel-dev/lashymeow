@@ -62,7 +62,7 @@ export class BookingDesk extends Desk {
   payments = stripePayments(this.env);
   async alert({ start, key }: Alert) { console.warn(`Test: Emily now gets a message. Paid, but not in the calendar: ${key} on ${start}`); }
 
-  override async times(key: Key, mine?: string, trouble?: Trouble): Promise<Record<string, string[]>> {
+  override async times(key: Key | undefined, mine?: string, trouble?: Trouble): Promise<Record<string, string[]>> {
     if (trouble === 'down') throw new Error('Test: down');
     return trouble === 'full' ? {} : super.times(key, mine);
   }

@@ -80,7 +80,7 @@ export default {
       const body = await read(incoming);
       const trouble = TEST ? TROUBLE.find(t => t === incoming.headers.get('X-Test-Trouble')) : undefined;
       const desk = theDesk(env);
-      if (what === 'times') return answer(await desk.times(treatment(body.key), number(body.mine), trouble));
+      if (what === 'times') return answer(await desk.times(body.key === undefined ? undefined : treatment(body.key), number(body.mine), trouble));
       if (what === 'hold') return answer(await desk.hold(request(body.request), number(body.mine), trouble));
       const id = number(body.id);
       if (what === 'find') return answer(id ? await desk.find(id, trouble) : null);

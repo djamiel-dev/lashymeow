@@ -1,6 +1,6 @@
 ---
-// The booking page: treatment, time, details, deposit, confirmation. All on one address, one step at a time.
-// The choices are in the address (/nl/boeken/#wet-week2), so every booking button can link straight to a treatment.
+// The booking page: time, treatment, details, deposit, confirmation. All on one address, one step at a time.
+// The choices are in the address (/nl/boeken/#wet-week2), so a button for one treatment links straight to its times.
 // All text is here in the HTML; scripts/booking.ts shows the right step and fills in the [data-f] parts.
 import '../../styles/booking.css';
 import business from '../../data/business.json';
@@ -29,7 +29,7 @@ const groups = [
 
 /** Text with parts the script fills in: {when} becomes an empty <span data-f="when"> */
 const live = (text: string) => fill(rich(text), {
-  deposit, hours, weeks, ...Object.fromEntries(['when', 'time', 'rest'].map(f => [f, `<span data-f="${f}"></span>`])),
+  deposit, hours, weeks, ...Object.fromEntries(['when', 'time', 'rest', 'n'].map(f => [f, `<span data-f="${f}"></span>`])),
 });
 const fields = [
   { name: 'name', type: 'text' as const, auto: 'name', label: t.details.name, why: '', error: t.details.errors.name },
@@ -40,31 +40,11 @@ const fields = [
 {TEST && <TestBar lang={lang} />}
 
 <div class="boeking" id="boeking" data-deposit={deposit} data-when={t.when} data-free={t.time.free}>
-  <section class="stap" data-step="list">
-    <header class="begin">
-      <h1 tabindex="-1">{t.title}</h1>
-      <p>{t.intro}</p>
-    </header>
-    <div class="keuzes">
-      {groups.map(g => (
-        <section>
-          <h2>{g.title}</h2>
-          <ul>
-            {g.items.map(i => (
-              <li><a href={bookPage(lang, i.key)} data-key={i.key} data-name={i.full} data-price={i.price}>
-                <b>{i.name}</b><span class="duur">{duration(lang, i.minutes)}</span><span class="euro">{i.price ? `€${i.price}` : t.free}</span>
-              </a></li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </section>
-
-  <section class="stap" data-step="time" hidden>
-    <p class="weg"><a class="lnk" href={bookPage(lang)} data-up>{t.back}</a><span>{fill(t.step, { n: 2 })}</span></p>
-    <h2 tabindex="-1">{t.time.title}</h2>
-    <p class="wat"><b data-f="name"></b><span data-f="facts"></span></p>
+  <section class="stap" data-step="time">
+    <p class="weg"><a class="lnk" href={bookPage(lang)} data-up data-if="chosen" hidden>{t.back}</a><span set:html={live(t.step)} /></p>
+    <h1 tabindex="-1">{t.time.title}</h1>
+    <p data-if="open">{t.time.intro}</p>
+    <p class="wat" data-if="chosen" hidden><b data-f="name"></b><span data-f="facts"></span></p>
     <p class="melding" id="taken" role="alert" hidden>{t.time.taken}</p>
     <p class="laden" id="times-loading" role="status">{t.time.loading}</p>
     <div class="agenda" id="agenda" hidden>
@@ -80,6 +60,27 @@ const fields = [
       <p id="empty" hidden>{t.time.empty}</p>
     </div>
     <p class="klein" set:html={live(t.time.rule)} />
+  </section>
+
+  <section class="stap" data-step="list" hidden>
+    <p class="weg"><a class="lnk" href={bookPage(lang)} data-up>{t.back}</a><span set:html={live(t.step)} /></p>
+    <h2 tabindex="-1">{t.list.title}</h2>
+    <p class="wat" data-if="timed"><b data-f="when"></b></p>
+    <p data-if="untimed">{t.list.intro}</p>
+    <div class="keuzes">
+      {groups.map(g => (
+        <section>
+          <h3>{g.title}</h3>
+          <ul>
+            {g.items.map(i => (
+              <li><a href={bookPage(lang, i.key)} data-key={i.key} data-name={i.full} data-price={i.price}>
+                <b>{i.name}</b><span class="duur">{duration(lang, i.minutes)}</span><span class="euro">{i.price ? `€${i.price}` : t.free}</span>
+              </a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   </section>
 
   <section class="stap" data-step="details" hidden>
@@ -171,9 +172,10 @@ const fields = [
   <section class="stap" data-step="none" hidden>
     <h2 tabindex="-1">{t.none.title}</h2>
     <p class="wat"><b data-f="name"></b></p>
-    <p set:html={live(t.none.text)} />
+    <p data-if="chosen" set:html={live(t.none.text)} />
+    <p data-if="open" set:html={live(t.none.open)} />
     <a class="knop" data-wa={t.whatsapp.none} href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a>
-    <a class="lnk" href={bookPage(lang)} data-up>{t.none.button}</a>
+    <a class="lnk" href={bookPage(lang, 'choose')} data-go><span data-if="chosen">{t.none.button}</span><span data-if="open">{t.none.choose}</span></a>
   </section>
 
   <section class="stap" data-step="down" hidden>
@@ -186,7 +188,7 @@ const fields = [
   </section>
 </div>
 
-<noscript><p class="anders">{t.noscript} <a class="lnk" href={business.whatsapp}>WhatsApp</a></p></noscript>
+<noscript><style>.boeking{display:none}</style><p class="anders">{t.noscript} <a class="lnk" href={business.whatsapp}>WhatsApp</a></p></noscript>
 
 <script>
   import '../../scripts/booking.ts';

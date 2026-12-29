@@ -26,7 +26,7 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
 
 <section class="sets">
   {sets.map((s, i) => (
-    <details class="open" id={s.id} data-name={s.name} data-price={`€${s.new.price}`} data-book={bookPage(lang, s.id)}>
+    <details class="open" id={s.id}>
       <summary>
         <span class="duim"><SetPhoto id={s.id} box={[92, 72]} loading={i < 5 ? 'eager' : 'lazy'} /></span>
         <h2>{s.name}<small>{duration(lang, s.new.minutes)}</small></h2>

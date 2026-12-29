@@ -37,7 +37,7 @@ float lamp(vec3 N, vec2 p, vec3 c, float len, float sharp){
 void main(){
   vec2 p = vec2(gl_FragCoord.x, size.y * dpr - gl_FragCoord.y) / dpr - size / 2., n, m;
   vec2 h = size / 2.; float v = p.y / h.y, d = sd(p, r, n), e = -d;             // v: -1 top to 1 bottom, e: px from the edge
-  float dn = sd(p, BEVEL + 2., m), b = clamp(1. + dn / BEVEL, 0., 1.);           // rounder, so light runs smoothly through the corners
+  float dn = sd(p, max(r, BEVEL + 2.), m), b = clamp(1. + dn / BEVEL, 0., 1.);           // never tighter than the bevel, so light runs smoothly through the corners
   float tilt = .96 * b * b * (1.5 - .5 * b);                                   // flat on top, steep at the edge
   vec2 g = m * tilt + p / h * vec2(.05, .07) * (1. - b);
   vec3 N = vec3(g, sqrt(max(1. - dot(g, g), 0.)));
@@ -128,7 +128,7 @@ void main(){
     const w = a.offsetWidth, h = a.offsetHeight, key = [w, h, devicePixelRatio].join();
     if (!w || key === was) return;
     was = key;
-    const r = parseFloat(getComputedStyle(a).borderTopLeftRadius);
+    const r = Math.min(parseFloat(getComputedStyle(a).borderTopLeftRadius), w / 2, h / 2);
     if (L) { L.fit(w, h, r); L.draw(phase); a.classList.add('glas'); }
     if (/Chrom(e|ium)\//.test(navigator.userAgent)) bend(w, h, r);
   };

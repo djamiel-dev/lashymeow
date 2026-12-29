@@ -223,7 +223,8 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [ ] Policyteksten *Aanbetaling* en *Locatie* nalezen
 - [ ] Logo als origineel bestand (SVG of transparante PNG) — nodig in stap 5
 - [ ] Foto's: 9 ontvangen op 21-12-2026 (originelen in `docs/fotos/emily/`, metadata verwijderd). In de home: Mega classics, Wet set, Anime lashes (foto 5), Custom lash set, Butterfly set en Light volume (foto 9). **Nog nodig: One by one en Volume** (nu nog de Setmore-foto). Open: hoort foto 4 bij Anime lashes? Foto 8 is Light volume met wispy accenten, bruikbaar bij die extra
-- [ ] Krullen en lengtes doorgeven, en omschrijvingen van Volume en Butterfly set controleren — nodig in stap 4
+- [x] Krullen doorgeven (ontvangen op 29-12-2026, staan op Info)
+- [ ] Lengtes in mm doorgeven, en omschrijvingen van Volume en Butterfly set controleren — nodig in stap 4
 - [ ] Bijvullen week 1 (Anime lashes) ook van Setmore halen; op de site staat het niet meer
 - [ ] Bijvullen-pagina: klopt "verwijderen + nieuwe set" voor een set van een andere stylist? (gemarkeerd op de site)
 - [ ] Naam van de set in het bijschrift van elke Instagram-post (scheelt "welke set is dit?")

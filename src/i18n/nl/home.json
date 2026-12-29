@@ -68,10 +68,9 @@
   },
   "reviews": {
     "list": [
-      { "lang": "nl", "quote": "“Fijne sfeer en er wordt echt de tijd genomen.”", "by": "Ashley, op Setmore" },
-      { "lang": "en", "quote": "“Listened to what I wanted, and the end result is great!!”", "by": "Lisa, op Setmore" }
-    ],
-    "score": "5,0 op Setmore"
+      { "lang": "nl", "quote": "Fijne sfeer en er wordt echt de tijd genomen.", "name": "Ashley", "on": "op Setmore" },
+      { "lang": "en", "quote": "Listened to what I wanted, and the end result is great!!", "name": "Lisa", "on": "op Setmore" }
+    ]
   },
   "rules": {
     "title": "Voor je komt",

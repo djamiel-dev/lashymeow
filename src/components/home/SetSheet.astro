@@ -18,7 +18,7 @@ const text = setTexts[lang]!;
   <button class="dicht" data-act="dicht" aria-label={t.close}><i></i><i></i></button>
   <p class="stil" id="sh-tel" aria-live="polite"></p>
   {sets.map((s, i) => (
-    <article data-name={s.name} data-price={`€${s.new.price}`} data-book={bookPage(lang, s.id)} hidden>
+    <article data-name={s.name} hidden>
       <div class="sh-foto"><SetPhoto id={s.id} box={[430, 230]} fluid alt={fill(text.photo, { name: s.name })} /></div>
       <div class="sh-in">
         <p class="nr">{fill(t.count, { n: i + 1, total: sets.length })}</p>

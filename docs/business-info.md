@@ -117,6 +117,9 @@ Link: https://share.google/yfVc8NEYTpO7Atbb9 (Google-kennispaneel "lashymeow")
 - **KvK-nummer** komt nog; voorlopig een placeholder. (Ontvangen op 29-12-2026, zie boven.)
 - **Bottom lashes** voorlopig niet.
 
+## Krullen (29-12-2026)
+B 0,05 en 0,07 mm; CC 0,05, 0,07 en 0,15 mm; LB 0,07 mm; LC 0,07 mm. Diktes bevestigd. Lengtes volgen nog.
+
 ## Antwoorden van Emily (28-12-2026)
 - **Certificaten:** 3 verschillende.
 - **Bijvullen in week 1** hoeft niet meer op de site (stond alleen bij Anime lashes).

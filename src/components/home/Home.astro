@@ -39,8 +39,7 @@ const { lang, t } = Astro.props;
   <ul class="merk">{t.emily.list.map(x => <li>{x}</li>)}</ul>
   <Cats t={t} />
   <div class="reviews">
-    {t.reviews.list.map(r => <blockquote><span lang={r.lang === lang ? undefined : r.lang}>{r.quote}</span><cite>{r.by}</cite></blockquote>)}
-    <p class="ster">{t.reviews.score}</p>
+    {t.reviews.list.map(r => <blockquote><p lang={r.lang === lang ? undefined : r.lang}>{r.quote}</p><cite><b>{r.name}</b> {r.on}</cite></blockquote>)}
   </div>
 </section>
 

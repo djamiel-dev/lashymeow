@@ -34,15 +34,13 @@
 
 /* booking button: a rounded piece of deep pink glass that floats above the page, with white text and no shadow.
    scripts/glass.js draws the glass on the canvas, with light that drifts very slowly; until then the plain tint shows. */
-.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:68px;margin:-80px 10px 12px;border-radius:14px;color:#fff;text-decoration:none;
+.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:68px;margin:-80px 10px 12px;border-radius:var(--rond);color:#fff;text-decoration:none;
   background:#b23c54e3;-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);transition:transform .2s;-webkit-tap-highlight-color:transparent}
 .boek.glas{background:none}
 .boek canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.boek-in{position:relative;z-index:1;height:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 22px;white-space:nowrap;font-weight:700;font-size:19px;text-shadow:0 1px 2px #5e182a99}
-.boek-in .alle{margin:auto}
-.boek-in .set{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis}
+.boek-in{position:relative;z-index:1;height:100%;display:flex;justify-content:center;align-items:center;padding:0 28px;white-space:nowrap;font-weight:700;font-size:19px;text-shadow:0 1px 2px #5e182a99}
 .boek:active{transform:scale(.97)}
-@container(max-width:350px){.boek-in{padding:0 18px;gap:8px;font-size:17px}.boek-in .set{font-size:14px}}
+@container(max-width:350px){.boek-in{padding:0 24px;font-size:17px}}
 @media(hover:hover){.boek:hover:not(:active){transform:translateY(-2px)}}
 
 /* sheet from the bottom */

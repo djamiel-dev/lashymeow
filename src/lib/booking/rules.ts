@@ -17,6 +17,9 @@ export const minutesFor = (key: Key): number | undefined => {
   return services.sets.find(s => s.id === id)?.[week as 'new' | 'week2' | 'week3'].minutes;
 };
 
+/** The longest treatment: a time with this much room is right for everything */
+export const longestMinutes = Math.max(...services.sets.flatMap(s => [s.new.minutes, s.week2.minutes, s.week3.minutes]), minutesFor('consult')!);
+
 // ---- Days and times are plain text and minutes in Tilburg, so no other time zone ever matters
 export const inMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 export const asTime = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;

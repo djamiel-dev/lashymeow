@@ -14,7 +14,7 @@ a.lees{display:flex;justify-content:center;align-items:center}
 .goed{scroll-margin-top:56px}
 
 .weken td{width:84px;padding:7px 0 7px 8px;text-align:center;color:var(--taupe)}
-.weken td a{display:grid;place-content:center;min-height:52px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);color:var(--cocoa);font-weight:700;line-height:1.2;text-decoration:none}
+.weken td a{display:grid;place-content:center;min-height:52px;border:1.5px solid var(--cocoa);border-radius:var(--rond);color:var(--cocoa);font-weight:700;line-height:1.2;text-decoration:none}
 .weken small{font-size:13px;font-weight:400;color:var(--taupe)}
 
 .goed{background:var(--sand);padding:var(--lucht) var(--pad)}

@@ -6,7 +6,7 @@
   },
   "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "contact": "Contact", "booking": "Book", "privacy": "Privacy" },
   "later": "{page} will follow in the next step.",
-  "book": { "all": "See available times", "picked": "Available times" },
+  "book": "See available times",
   "service": "Lash extensions",
   "footer": {
     "line": "Lash extensions in Tilburg",

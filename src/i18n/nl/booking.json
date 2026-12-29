@@ -3,8 +3,10 @@
     "title": "Afspraak maken | lashymeow, wimpers in Tilburg",
     "description": "Kies je set of bijvulling en boek meteen een vrije tijd bij lashymeow in Tilburg."
   },
-  "title": "Boeken",
-  "intro": "Kies wat je wilt. Daarna zie je de vrije tijden.",
+  "list": {
+    "title": "Wat wil je laten doen?",
+    "intro": "Daarna zie je de vrije tijden."
+  },
   "new": "Nieuwe set",
   "week2": "Bijvullen, week 2",
   "week3": "Bijvullen, week 3",
@@ -21,6 +23,7 @@
   },
   "time": {
     "title": "Kies een tijd",
+    "intro": "Daarna kies je welke behandeling je wilt.",
     "loading": "Vrije tijden laden…",
     "earlier": "Vorige maand",
     "later": "Volgende maand",
@@ -95,7 +98,9 @@
   "none": {
     "title": "Geen vrije tijden",
     "text": "De komende {weeks} weken heb ik hiervoor geen plek. Stuur me een bericht, dan kijk ik wat er kan.",
-    "button": "Kies een andere behandeling"
+    "open": "De komende {weeks} weken heb ik geen plek waar elke behandeling in past. Kies eerst wat je wilt, misschien past dat nog wel.",
+    "button": "Kies een andere behandeling",
+    "choose": "Kies een behandeling"
   },
   "down": {
     "title": "Dit lukt even niet",

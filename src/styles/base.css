@@ -25,9 +25,9 @@ h3{font-size:18px;font-weight:700;line-height:1.3}
 a.lnk{display:inline-flex;align-items:center}
 
 /* buttons: outline for actions on the page, .roze for booking buttons */
-.knop{width:100%;min-height:48px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);font-weight:700}
+.knop{width:100%;min-height:48px;border:1.5px solid var(--cocoa);border-radius:var(--rond);font-weight:700}
 a.knop{display:grid;place-items:center;text-decoration:none}
-.roze{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:700;border-radius:var(--hoek);padding:15px;margin-top:18px;text-decoration:none}
+.roze{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:700;border-radius:var(--rond);padding:15px;margin-top:18px;text-decoration:none}
 
 .site{max-width:430px;margin:0 auto;background:var(--cream);position:relative;container-type:inline-size}
 

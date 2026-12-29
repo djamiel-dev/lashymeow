@@ -75,7 +75,7 @@ Dit vervangt de keuze tussen twee versies hierboven: het wordt Jouw set, met de 
 | Doe je ook stijl X? | Alle acht sets in beeld, met "een andere stijl zet ik niet" |
 | Wanneer heb je plek? | Knop opent de agenda |
 | Laat je het weten als er iets vrijkomt? | "App me wanneer je kunt", met de stijl ingevuld (voorstel, kost haar nog steeds tijd) |
-| Welke krullen en lengtes? | Eigen vraag; antwoord moet nog komen |
+| Welke krullen en lengtes? | Eigen vraag op Info; krullen staan erop, lengtes moeten nog komen |
 | Welke set is dit? | Vergelijken met de acht foto's. Op Instagram: naam van de set in elk bijschrift |
 
 De vraag "kan ik een afspraak maken?" ondanks de boekingslink laat zien dat die link niet opvalt of niet uitnodigt.

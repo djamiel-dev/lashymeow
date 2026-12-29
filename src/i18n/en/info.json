@@ -11,7 +11,7 @@
       "title": "Booking",
       "items": [
         { "id": "booking", "title": "How to book", "short": "Online, on this site", "text": [
-          "Tap “See available times” and choose the treatment you want.",
+          "Tap “See available times” and choose a day and time. Then you choose the treatment you want.",
           "Not sure which set you want yet? Then choose a consultation. During the appointment we talk about what you'd like and set the price, and I do the set right away. You pay the €{deposit} deposit for this too."
         ] },
         { "id": "deposit", "title": "Deposit", "short": "€{deposit} online, comes off the total price", "text": [
@@ -89,7 +89,8 @@
         ] },
         { "id": "certificates", "title": "Are you certified?", "short": "", "text": ["Yes, I have 3 different certificates."] },
         { "id": "curls", "link": "contact", "title": "Which curls and lengths do you have?", "short": "", "text": [
-          "{{Curls, for example C, CC or D, and lengths in mm}}",
+          "These are the curls I have, with their thickness:\nB: 0.05 and 0.07 mm\nCC: 0.05, 0.07 and 0.15 mm\nLB: 0.07 mm\nLC: 0.07 mm",
+          "{{Lengths in mm}}",
           "You don't have to know this yourself. I look at what your own lashes can handle.",
           "Looking for something specific? Send me a message before you book."
         ] },

@@ -45,6 +45,17 @@ test('the test bar: no times, just taken, 20 seconds, outage', async () => {
     expect((await send(what, body, { 'X-Test-Trouble': 'down' })).status).toBe(503);
 });
 
+test('a time chosen before the treatment has room for every treatment', async () => {
+  const any = await ask<Record<string, string[]>>('times', {});
+  expect(Object.keys(any).length).toBeGreaterThan(3);
+  for (const key of ['consult', 'one', 'volume', 'anime-week3', 'butterfly-week2']) {
+    const own = await ask<Record<string, string[]>>('times', { key });
+    for (const [day, list] of Object.entries(any)) expect(own[day], `${key} on ${day}`).toEqual(expect.arrayContaining(list));
+  }
+  expect((await send('times', { key: null })).status).toBe(400);
+  expect((await send('hold', { request: await request({ key: undefined }) })).status).toBe(400);
+});
+
 test('what does not fit is refused', async () => {
   const good = await request();
   const wrong: Record<string, unknown>[] = [

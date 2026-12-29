@@ -68,10 +68,9 @@
   },
   "reviews": {
     "list": [
-      { "lang": "en", "quote": "“Lovely atmosphere, and she really takes the time.”", "by": "Ashley, on Setmore (translated)" },
-      { "lang": "en", "quote": "“Listened to what I wanted, and the end result is great!!”", "by": "Lisa, on Setmore" }
-    ],
-    "score": "5.0 on Setmore"
+      { "lang": "en", "quote": "Lovely atmosphere, and she really takes the time.", "name": "Ashley", "on": "on Setmore (translated)" },
+      { "lang": "en", "quote": "Listened to what I wanted, and the end result is great!!", "name": "Lisa", "on": "on Setmore" }
+    ]
   },
   "rules": {
     "title": "Before you come",
