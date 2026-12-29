@@ -1,5 +1,8 @@
 # Setmore: onderzoek integraties (12-12-2026)
 
+> **Bijgewerkt 29-12-2026:** de aanbetaling loopt niet via Setmore maar via ons eigen boekscherm met Stripe en iDEAL, gekoppeld met de Setmore API.
+> Dat plan en wat de API kan staan in [booking-plan.md](booking-plan.md) en gaan voor op wat hieronder over Stripe, deposits en de API staat.
+
 **Besloten:** Setmore Pro (komt binnenkort), aanbetaling via **Stripe**, Setmore leidend voor prijzen,
 boekingsflow in het Nederlands. Setmore kan het adres niet alleen in de bevestiging tonen: zij stuurt het zelf.
 

@@ -20,7 +20,7 @@ Begin tot die tijd niet aan stap 8 (testen en live) en stel dat niet voor als vo
 ## Harde eisen
 - **Mobile first.** De meeste bezoekers komen via Instagram op de telefoon. Ontwerp en test eerst op ~375px.
 - **Tweetalig NL/EN**, met een taalwissel die altijd zichtbaar en met één tik bereikbaar is.
-- **Boeken via Setmore** (Pro). Zie [docs/setmore.md](docs/setmore.md).
+- **Setmore (Pro) is de agenda.** We bouwen een eigen boekscherm met iDEAL via Stripe ervoor: [docs/booking-plan.md](docs/booking-plan.md). Achtergrond: [docs/setmore.md](docs/setmore.md).
 - **Prijzen moeten makkelijk te onderhouden zijn** door de eigenaar zelf, zonder code, en mogen niet uit de pas lopen met Setmore.
 - **Locatie vindbaar** op de site.
 

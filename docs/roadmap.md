@@ -170,7 +170,14 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Boekpagina in NL en EN, alle boekknoppen gaan erheen
   - [ ] **Gebruiker:** testen op een echte iPhone en Android en in de browser van Instagram, tot en met een proefboeking
   - [ ] **Emily:** in Setmore verplicht inloggen uitzetten als dat kan, taal op Nederlands, lichte stijl
-  - [ ] Aanbetaling (iDEAL) in de agenda testen zodra Pro en Stripe aan staan
+  - Aanbetaling met iDEAL gaat niet via deze agenda, maar via het eigen boekscherm (7f)
+- **7f Eigen boekscherm met iDEAL** ⏳ (sinds 29-12-2026). Plan: [`booking-plan.md`](booking-plan.md). Vervangt 7d zodra het werkt.
+  - [ ] A. Boekscherm met nagemaakte agenda en betaling ⬅️ (startprompt: [`prompts/12-boekscherm.md`](prompts/12-boekscherm.md))
+  - [ ] B. Server: tijd vasthouden, afspraak maken, fouten opvangen
+  - [ ] C. Stripe met iDEAL in de testomgeving
+  - [ ] D. Policy, privacyverklaring en bevestiging aanpassen, NL en EN
+  - [ ] E. Setmore API: eerst de proef, dan aansluiten. **Wacht op Emily:** Pro en API-toegang
+  - [ ] F. Testen op echte telefoons en overzetten
 - **7c Koppelingen & SEO** ⏳ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)), grotendeels gebouwd op 25-12-2026.
   - [x] Bedrijfsgegevens voor Google (BeautySalon, zonder straat), `sitemap.xml`, `robots.txt`
   - [x] Deelafbeelding per pagina (`public/og/`)
@@ -195,7 +202,7 @@ Startprompt: [`prompts/11-testen-en-live.md`](prompts/11-testen-en-live.md).
 - [ ] **Openingstijden:** veranderen waarschijnlijk nog. Vraag de nieuwe tijden voor livegang en pas ze aan in `src/data/business.json`, `business-info.md`, Setmore en het Google Bedrijfsprofiel.
 - Testen op echte telefoons (iPhone + Android), **vooral in de Instagram in-app browser** (taaldetectie,
   Setmore-link, Stripe-betaling), Lighthouse/toegankelijkheid, alle boeklinks.
-- Setmore Pro afronden: Stripe, deposit (met uitleg vóór het betalen: €20, gaat van de prijs af, krijg je niet terug; de homepage noemt dit niet), booking form met policy-akkoord, huisstijl, branding uit, NL-taal.
+- Setmore Pro afronden: herinneringen, NL-taal, en de losse Setmore-pagina dicht of nergens meer gelinkt (zie `booking-plan.md`, stap F).
 - Oude WordPress-site uit, domein lashymeow.com koppelen, Google Bedrijfsprofiel (servicegebied, adres verborgen) + Reserve with Google,
   Search Console, link in Instagram-bio, prijslijst-story vervangen.
 - **Afronden:** site live op eigen domein; checklist in `docs/launch.md` afgevinkt.
@@ -217,7 +224,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [ ] Bijvullen-pagina: klopt "verwijderen + nieuwe set" voor een set van een andere stylist? (gemarkeerd op de site)
 - [ ] Naam van de set in het bijschrift van elke Instagram-post (scheelt "welke set is dit?")
 - [ ] **Eerst doen:** straatnaam van de openbare Setmore-pagina halen (het is haar huisadres)
-- [ ] Setmore Pro activeren + Stripe koppelen — nodig in stap 6 (links per dienst, API) en 8
+- [ ] Setmore Pro activeren, API-toegang aanvragen en een Stripe-account maken (niet in Setmore koppelen) — nodig in 7f, Emily is bezig (29-12-2026)
 - [ ] Nieuwe openingstijden doorgeven (veranderen waarschijnlijk), voor livegang
 - [ ] KvK-inschrijving: is die er? (KvK-nummer hoort op de site, zie open beslissingen)
 - [ ] Google Bedrijfsprofiel **bestaat al** (zie `business-info.md`): checken of zij er beheerder van is, categorie specifieker maken, reviews laten vragen (Setmore Pro kan dat). Website-knop later naar de nieuwe site
