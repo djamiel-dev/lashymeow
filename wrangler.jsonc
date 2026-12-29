@@ -1,17 +1,16 @@
 {
-  // Cloudflare: the static files from dist, plus the booking server on /api/ (server/worker.ts). See docs/tech.md.
-  "$schema": "node_modules/wrangler/config-schema.json",
+  // Test address on Cloudflare: serves the static files from dist, no server code.
+  // Not needed on Hostinger; see docs/tech.md.
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
   "name": "lashymeow",
-  "main": "server/worker.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "preview_urls": true,
+  // Gives every branch other than main its own test address (wrangler preview). Has to be here, even empty.
+  "previews": {},
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
-  },
-  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "BookingDesk" }] },
-  "exports": { "BookingDesk": { "type": "durable-object", "storage": "sqlite" } }
+  }
 }

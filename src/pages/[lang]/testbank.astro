@@ -33,8 +33,8 @@ const t = bookingTest[lang].bank;
   const search = new URLSearchParams(location.search), id = search.get('booking'), back = search.get('back');
   const to = back ? new URL(back, location.origin) : null;
   if (id && to?.origin === location.origin) {
-    for (const b of document.querySelectorAll<HTMLElement>('[data-answer]')) b.addEventListener('click', async () => {
-      try { await bankSays(id, b.dataset.answer as Answer); } catch {}    // no matter: the booking page asks the server how it went
+    for (const b of document.querySelectorAll<HTMLElement>('[data-answer]')) b.addEventListener('click', () => {
+      bankSays(id, b.dataset.answer as Answer);
       location.replace(to);
     });
   } else {
