@@ -4,6 +4,9 @@ import { Font } from 'astro:assets';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/frame.css';
+import '../styles/motion.css';
+import arrive from '../scripts/arrive.js?raw';
+import place from '../scripts/place.js?raw';
 import BookButton from '../components/BookButton.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -55,8 +58,10 @@ const abs = (path: string) => new URL(path, Astro.site).href;
     <Font cssVariable="--font-head" preload />
     <Font cssVariable="--font-text" preload />
     <Font cssVariable="--font-script" />
+    {/* Inline on purpose: these have to run before the first paint */}
+    <script is:inline set:html={arrive}></script>
   </head>
-  <body>
+  <body data-page={page}>
     <div class="site" id="top">
       <Header lang={lang} page={page} />
       <main><slot /></main>
@@ -66,6 +71,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
     <slot name="overlay" />
     <Menu lang={lang} page={page} />
     <div class="toast" id="toast" role="status"></div>
+    <script is:inline set:html={place}></script>
     <script>
       import '../scripts/frame.js';
       import '../scripts/glass.js';

@@ -2,7 +2,10 @@
 // The booking page: time, treatment, details, deposit, confirmation. All on one address, one step at a time.
 // The choices are in the address (/nl/boeken/#wet-week2), so a button for one treatment links straight to its times.
 // All text is here in the HTML; scripts/booking.ts shows the right step and fills in the [data-f] parts.
+import { Image } from 'astro:assets';
 import '../../styles/booking.css';
+import black from '../../assets/cats/black.webp';
+import tabby from '../../assets/cats/tabby.webp';
 import business from '../../data/business.json';
 import { duration, type Booking } from '../../i18n';
 import { TEST } from '../../lib/booking';
@@ -147,6 +150,11 @@ const fields = [
 
   <section class="stap" data-step="done" hidden>
     <h2 tabindex="-1">{t.done.title}</h2>
+    {/* The cats come and have a look, unless they were sent away */}
+    <div class="gluur bezoek" aria-hidden="true">
+      <span class="aai" data-aai><Image src={black} alt="" widths={[150, 300, 450]} sizes="150px" width={150} quality={75} loading="lazy" /></span>
+      <span class="aai" data-aai><Image src={tabby} alt="" widths={[97, 194, 291]} sizes="97px" width={97} quality={75} loading="lazy" /></span>
+    </div>
     <p class="tot" set:html={live(t.done.text)} />
     <dl class="prijs">
       <div><dt data-f="name"></dt><dd class="euro" data-f="price"></dd></div>

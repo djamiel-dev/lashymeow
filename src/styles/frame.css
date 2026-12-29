@@ -44,8 +44,8 @@
 @media(hover:hover){.boek:hover:not(:active){transform:translateY(-2px)}}
 
 /* sheet from the bottom */
-.sheet{width:100%;max-width:430px;max-height:90dvh;margin:auto auto 0;padding:0;border:0;border-radius:16px 16px 0 0;background:var(--cream);color:var(--cocoa);overflow:auto;overscroll-behavior:contain}
-.sheet[open]{animation:op .28s ease-out}
+.sheet{width:100%;max-width:430px;max-height:90dvh;margin:auto auto 0;padding:0;border:0;border-radius:16px 16px 0 0;background:var(--cream);color:var(--cocoa);overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y}
+.sheet.in{animation:op var(--venster) var(--zacht)}
 .sheet::backdrop{background:#3d2b258c}
 .sheet>.dicht{z-index:1}
 @keyframes op{from{transform:translateY(40%);opacity:.4}}

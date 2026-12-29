@@ -197,6 +197,8 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - Wat er verbeterd wordt, bepaalt de gebruiker per chat. Zet afgeronde verbeteringen hieronder en keuzes in `decisions.md`.
   - [x] Slider "Recente resultaten" op de home (28-12-2026). Nu gevuld met de twee recente posts die #bookwithsetmore hebben, met de hand opgehaald
   - [x] Boekknop altijd "Bekijk vrije tijden", en eerst de agenda, dan de behandeling (29-12-2026). 55 tests, en in Chromium doorlopen op 375px (NL) en bekeken op 320px (NL en EN)
+  - [x] Beweging: tastbare knoppen, paginaovergangen, kaart wordt venster, levende katten en drie scrollmomenten (29-12-2026). Getest in Chromium en WebKit op 390 en 320px, niet op een echte telefoon
+  - [ ] **Gebruiker:** de beweging bekijken op een echte iPhone en Android, ook in de browser van Instagram
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
 

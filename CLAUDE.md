@@ -33,6 +33,18 @@ kan daar niemand een tijd vastzetten. Lokaal vastleggen mag wel. Haal deze regel
 - Prijzen en duur alleen in `src/data/services.json`, teksten alleen in `src/i18n/`, kleuren en afstanden alleen in `src/styles/tokens.css`.
 - Alle tekst staat in de HTML, ook wat achter een tik zit. Geen verzoeken naar andere diensten zonder overleg.
 
+## Design en beweging
+- Sfeer: warm, persoonlijk, speels. Elke beweging heeft een reden: antwoord op een tik, laten zien waar iets vandaan komt, of de katten.
+- Geen standaardeffecten: geen infadende secties, zwevende vormen, kleurverlopen als versiering of scroll-kaping.
+- Hooguit drie scrollmomenten op de home (die zijn er nu: knipoog, consultfoto's, reviews), geen op de andere pagina's.
+- Eerst CSS en browsertechniek. Geen GSAP, Lenis of `ClientRouter` zonder overleg.
+- Animeer `transform`, `translate`, `rotate`, `scale` en `opacity`. Iets anders alleen als het gemeten 60fps haalt.
+- Duur en curve uit `tokens.css` (`--tik`, `--wissel`, `--venster`, `--zacht`). Een veer alleen voor wat je kunt vastpakken.
+- Alles is te onderbreken en volgt de vinger. Verticaal scrollen wint van een veeg, en elke veeg heeft ook een knop. Tikvlakken minstens 44px.
+- Bij "minder beweging" werkt alles, zonder verplaatsing. Zonder ondersteuning zie je direct het eindbeeld.
+- Niets beweegt eindeloos, behalve het licht in de boekknop. Beweging vertraagt het boeken nooit.
+- Controleer op 390 en 320px, in NL en EN, in Chromium en WebKit. Uitleg: "Beweging" in [docs/tech.md](docs/tech.md).
+
 ## Bronnen
 - Goedgekeurd ontwerp van de home (prototype, nu nagebouwd in `src/`): [docs/wireframes/](docs/wireframes/), originele foto's in `docs/fotos/emily/`
 - Bedrijfsgegevens, diensten, prijzen, openingstijden: [docs/business-info.md](docs/business-info.md)

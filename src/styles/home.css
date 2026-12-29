@@ -60,7 +60,7 @@
   box-shadow:inset 0 0 0 1px #ffffff99,inset 0 1.5px 1px #fff,inset 0 -12px 20px -12px #fffa,0 16px 32px -6px #3d2b2552}
 .twijfel p{text-align:center;font-size:18px;line-height:1.45;text-wrap:balance}
 .twijfel .roze{background:var(--cocoa);margin-top:var(--kop)}
-.hoi{padding:var(--lucht) var(--pad)}
+.hoi{padding:var(--lucht) var(--pad);overflow-x:clip}
 .hoi>p{margin:20px 0 0;font-size:18px;line-height:1.45}
 .hoi>.motto{margin-top:var(--kop);font-size:25px;font-weight:700;line-height:1.2;text-wrap:balance}
 .hoi>.motto:first-child{margin-top:0}
@@ -86,12 +86,13 @@
 .katten{display:flex;justify-content:center;align-items:flex-end;margin:20px 0}
 .katten div{position:relative;width:47%;transition:translate .9s ease-out}
 .katten div+div{width:30.3%}
+.katten.stil-weg,.katten.stil-weg *{transition:none!important;animation:none!important}
 .katten img{width:100%;height:auto}
 /* sent away: they sob and cry first, then walk off, each to their own side */
 .katten.weg div{translate:-420px 0;transition:translate 1.1s 1.4s ease-in}
 .katten.weg div+div{translate:420px 0}
 .katten.weg img{animation:snik .35s 7 ease-in-out}
-.katten i{position:absolute;width:7px;height:7px;margin-left:-3.5px;border-radius:0 50% 50% 50%;background:var(--traan);box-shadow:inset -1.5px -1.5px 1px #fff;opacity:0}
+.katten i{pointer-events:none;position:absolute;width:7px;height:7px;margin-left:-3.5px;border-radius:0 50% 50% 50%;background:var(--traan);box-shadow:inset -1.5px -1.5px 1px #fff;opacity:0}
 .katten.weg i{animation:traan .8s 3 ease-in}
 .katten.weg i:last-child{animation-delay:.3s}
 .katten.weg div+div i{animation-delay:.15s}.katten.weg div+div i:last-child{animation-delay:.45s}
@@ -113,14 +114,44 @@ cite b{font:500 30px/1 var(--font-script)}
 .regels li{border-top:1px solid var(--cocoa);padding:20px 0 24px}.regels h3{margin-bottom:4px}
 
 .wa{display:block;text-align:center;border:1.5px solid var(--cocoa);border-radius:var(--rond);padding:14px;margin-top:var(--kop);font-weight:700;text-decoration:none}
+/* once sent away, one of them looks over the edge of the footer */
+.waar{position:relative}
+.waar .gluur{display:none;position:absolute;right:12px;bottom:0;width:92px;height:74px}
+.katten-weg .waar .gluur{display:block}
+.waar .gluur .aai{translate:0 105%;transition:translate .7s .25s var(--zacht)}
+.waar .gluur.zie .aai{translate:0 0}
 .tel{margin-top:14px;text-align:center;color:var(--taupe)}
 
 /* sheet with details of one set */
 .sh-foto{position:relative;height:230px}
+.greep{position:absolute;z-index:1;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#fffc;box-shadow:0 1px 4px #3d2b2566}
 .sh-in{padding:18px var(--pad) 0}
 .nr{font-size:14px;color:var(--taupe)}
 .sh-in h2{margin:4px 0 8px}
 .sh-nav{display:flex;justify-content:space-between;padding:10px var(--pad) 22px}
 .sh-nav>*{min-height:44px;font-weight:600;padding:0 4px}
 .sh-nav .alles{display:flex;align-items:center;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px}
+
+/* The three moments that follow the scroll, no more. Each ends in the plain picture, which is also what other browsers show */
+.knipoog .wakker-oog{opacity:0}
+/* Written out on purpose: the build joins "animation" and "animation-timeline" into one line that browsers reject */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+/* 1: the second eye closes into a wink */
+.knipoog{view-timeline:--oog block}
+.knipoog .wakker-oog,.knipoog .dicht-oog{animation-name:oog-weg;animation-duration:1ms;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--oog;animation-range:cover 30% cover 48%}
+.knipoog .dicht-oog{animation-name:oog-komt}
+.knipoog .wakker-oog{transform-box:fill-box;transform-origin:50% 60%}
+/* 2: the photos slide together under the question */
+.tafel{view-timeline:--tafel block}
+.tafel img{animation-name:samen;animation-duration:1ms;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--tafel;animation-range:cover 8% cover 48%}
+/* 3: the reviews land on the table */
+.reviews{view-timeline:--reviews block}
+blockquote{animation-name:landt;animation-duration:1ms;animation-timing-function:ease-out;animation-fill-mode:both;animation-timeline:--reviews;animation-range:cover 5% cover 34%}
+blockquote+blockquote{animation-name:landt-rechts;animation-range:cover 16% cover 45%}
+}}
+@keyframes oog-weg{0%{opacity:1}85%{opacity:1;transform:scaleY(.12)}100%{opacity:0;transform:scaleY(.12)}}
+@keyframes oog-komt{0%,80%{opacity:0}100%{opacity:1}}
+@keyframes samen{from{translate:var(--weg)}}
+@keyframes landt{from{translate:-24px -46px;rotate:-9deg}}
+@keyframes landt-rechts{from{translate:24px -46px;rotate:9deg}}
 }

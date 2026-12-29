@@ -64,7 +64,8 @@
     "away": "They go to another room.",
     "allergy": "Allergic? [[Send me a message before you book.]]",
     "send": "Rather not? Tap them away",
-    "call": "Miss them? Call them back"
+    "call": "Miss them? Call them back",
+    "pet": ["Stroke the black cat", "Stroke the tabby cat"]
   },
   "reviews": {
     "list": [

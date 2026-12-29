@@ -49,6 +49,19 @@ Handig om te delen op Instagram. De lijst met behandelingen volgt uit `services.
 `src/lib/routes.ts`; zonder Engelse tekst toont de Engelse versie `Soon.astro`, zoals in `src/pages/[lang]/[info].astro`. Zet de pagina daarna op `ready: true`: de links in
 menu, home en taalwissel gaan dan vanzelf werken.
 
+## Beweging
+De regels staan in `CLAUDE.md`. Alles is CSS en gewone JavaScript, zonder pakketten.
+| Bestand | Wat |
+|---|---|
+| `src/styles/motion.css` | Tikken, openen en sluiten, paginaovergangen, de kat in het logo, het aaien |
+| `src/scripts/arrive.js` | In de head: hoe een pagina binnenkomt (vanuit het menu, andere taal, verder of terug) |
+| `src/scripts/place.js` | Aan het eind van de pagina: na een taalwissel terug naar dezelfde plek. `frame.js` onthoudt die. Werkt omdat beide talen dezelfde blokken in dezelfde volgorde hebben |
+| `src/scripts/sheet.js` | Het venster met prijs en uitleg: de foto uit de kaart, en het vegen |
+| `src/scripts/cats.js`, `leave.js` | De katten op elke pagina, en zacht sluiten |
+
+De drie scrollmomenten staan onderaan `home.css`. **Let op:** schrijf daar `animation-name`, `animation-duration` enzovoort los uit. Met de korte `animation` ernaast maakt de build er een regel van die geen browser begrijpt.
+In `sessionStorage` staan alleen `komst`, `plek`, `katten` en `wakker`, geen gegevens van klanten.
+
 ## Lokaal draaien
 Nodig: Node 22.23.4 of hoger.
 ```bash

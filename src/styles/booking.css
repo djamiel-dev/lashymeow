@@ -64,6 +64,19 @@
 .akkoord>label span{color:inherit}
 .boeking input[type=checkbox],.proef input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--cocoa)}
 
+/* one step makes way for the next: forward from the right, back from the left */
+.stap.verder{animation:stap var(--wissel) var(--zacht)}
+.stap.terug{animation:stap-terug var(--wissel) var(--zacht)}
+@keyframes stap{from{translate:36px 0;opacity:0}}
+@keyframes stap-terug{from{translate:-36px 0;opacity:0}}
+
+/* the cats look over the line under the title */
+.bezoek{display:flex;justify-content:center;align-items:flex-start;height:104px;border-bottom:1px solid var(--cocoa)}
+.bezoek .aai{width:150px;animation:gluur .8s .35s var(--zacht) both}
+.bezoek .aai+.aai{width:97px;animation-delay:.6s}
+.bezoek img{height:auto}
+.katten-weg .bezoek{display:none}
+
 /* 4: paying, and what comes after */
 #pay-box{scroll-margin-top:120px}   /* clear of the header and the test bar */
 .boeking .prijs{margin:0;border-bottom:1px solid var(--cocoa)}

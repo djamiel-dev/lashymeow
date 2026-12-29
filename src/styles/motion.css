@@ -1,0 +1,91 @@
+/* All shared movement: answers to a tap, opening and closing, and going from page to page. Rules: CLAUDE.md, "Design en beweging".
+   Times and curves come from tokens.css. "Reduce motion" switches everything off in base.css; page transitions only exist without it. */
+@layer base,frame,page;
+
+/* ---- From page to page, by the browser itself. Browsers without it just go to the next page. scripts/arrive.js picks the vt- class */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.top{view-transition-name:kop}
+.boek{view-transition-name:boek}
+/* Under the open menu or the sheet, header and button belong to the page behind it */
+.site[inert] :is(.top,.boek),.vt-vel :is(.top,.boek){view-transition-name:none}
+.vt-menu main h1{view-transition-name:titel}
+.vt-vel .sheet{view-transition-name:vel}
+.vt-vel .sheet>.dicht{view-transition-name:sluit}
+
+::view-transition{pointer-events:none}   /* a tap during the movement still counts */
+::view-transition-group(*){animation-duration:var(--venster);animation-timing-function:var(--zacht)}
+::view-transition-old(*),::view-transition-new(*){animation-duration:var(--wissel)}
+.vt-verder::view-transition-new(root){animation:vt-op var(--wissel) var(--zacht) both,vt-rechts var(--wissel) var(--zacht) both}
+.vt-terug::view-transition-new(root){animation:vt-op var(--wissel) var(--zacht) both,vt-links var(--wissel) var(--zacht) both}
+/* The glass of the new button still has to be drawn, so the old one stays until the end */
+::view-transition-old(boek){animation:none}
+::view-transition-new(boek){animation:none;opacity:0}
+::view-transition-old(boek):only-child{animation:vt-op var(--wissel) reverse both}
+::view-transition-new(boek):only-child{animation:vt-op var(--wissel) both;opacity:1}
+/* Card and sheet: the photo keeps its shape while its frame grows */
+::view-transition-old(foto),::view-transition-new(foto){height:100%;object-fit:cover}
+::view-transition-group(sluit){z-index:2}
+::view-transition-group(foto){z-index:1;overflow:clip;border-radius:16px;animation-duration:var(--venster)}
+::view-transition-new(vel):only-child{animation:vt-omhoog var(--venster) var(--zacht) both}
+::view-transition-old(vel):only-child{animation:vt-omlaag var(--wissel) ease-in both}
+@keyframes vt-op{from{opacity:0}}
+@keyframes vt-rechts{from{translate:28px 0}}
+@keyframes vt-links{from{translate:-28px 0}}
+@keyframes vt-omhoog{from{translate:0 100%}}
+@keyframes vt-omlaag{to{translate:0 100%}}
+
+@layer frame{
+/* ---- Everything you tap gives a little */
+:is(.knop,.roze,.wa,.lnk,.burger,.dicht,.pijl,.pijlen button,.rol-nav button,.rol a,.kaart,.tijden a,.dagen button,.weken td a,.taal a,.sh-nav>*,.menu nav>*,.keuzes a,.bereik a,.open summary){transition:scale var(--tik) ease-out;-webkit-tap-highlight-color:transparent}
+:is(.knop,.roze,.wa,.rol a,.kaart):active{scale:.97}
+:is(.burger,.dicht,.pijl,.pijlen button,.rol-nav button,.tijden a,.dagen button,.weken td a):active{scale:.93}
+:is(.lnk,.taal a,.sh-nav>*,.menu nav>*,.keuzes a,.bereik a,.open summary):active{scale:.985}
+
+/* ---- Menu and sheet close the way they came */
+.menu.uit,.sheet.uit{animation:neer var(--wissel) ease-in both}
+.sheet.in::backdrop{animation:vt-op var(--wissel) both}
+.sheet.uit::backdrop{animation:vt-op var(--wissel) reverse both}
+@keyframes neer{to{transform:translateY(40%);opacity:0}}
+.menu.uit{animation-name:weg-op}
+@keyframes weg-op{to{transform:translateY(-6%);opacity:0}}
+
+/* ---- Rows that open: the text slides in; where the browser can, the row grows along */
+.open[open]>:not(summary){animation:rij var(--venster) var(--zacht)}
+@keyframes rij{from{translate:0 -10px;opacity:0}}
+.open summary::after{transition:rotate var(--wissel) var(--zacht)}
+@supports(interpolate-size:allow-keywords){
+  .open{interpolate-size:allow-keywords}
+  .open::details-content{height:0;overflow:clip;transition:height var(--venster) var(--zacht),content-visibility var(--venster) allow-discrete}
+  .open[open]::details-content{height:auto}
+}
+@media(prefers-reduced-motion:reduce){.open::details-content{transition:none!important}}
+
+/* ---- The cat in the logo: asleep, now and then awake for a moment, with a wink before it dozes off */
+.logo .open-oog{opacity:0}
+.logo .open-oog circle{fill:var(--logo-face)}
+.logo .open-oog circle+circle{fill:currentColor}
+.logo.wakker .links{animation:oog-dicht 2.2s}
+.logo.wakker .rechts{animation:oog-knip 2.2s}
+.logo.wakker .links-open{animation:oog-open 2.2s}
+.logo.wakker .rechts-open{animation:oog-open-knip 2.2s}
+@keyframes oog-dicht{0%,8%{opacity:1}10%,88%{opacity:0}90%,100%{opacity:1}}
+@keyframes oog-open{0%,8%{opacity:0}10%,88%{opacity:1}90%,100%{opacity:0}}
+@keyframes oog-knip{0%,8%{opacity:1}10%,48%{opacity:0}50%,66%{opacity:1}68%,88%{opacity:0}90%,100%{opacity:1}}
+@keyframes oog-open-knip{0%,8%{opacity:0}10%,48%{opacity:1}50%,66%{opacity:0}68%,88%{opacity:1}90%,100%{opacity:0}}
+
+/* ---- Stroking a cat: it leans into your hand and purrs */
+.aai{position:relative;display:block;width:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.aai img{transform-origin:50% 100%}
+.aai::after{content:"prrr";position:absolute;left:14%;top:14px;font:500 30px/1 var(--font-script);color:var(--cocoa);opacity:0;pointer-events:none}
+.aai.spint img{animation:kopje .9s var(--zacht)}
+.aai.spint::after{animation:prrr 1.1s ease-out}
+div+div>.aai::after{left:104%}
+.gluur .aai::after{content:none}
+@keyframes kopje{20%{transform:scale(1.03,.95)}45%{transform:rotate(-3.5deg) scale(1.01,1.01)}65%{transform:rotate(2deg)}}
+@keyframes prrr{0%{opacity:0;transform:translate(-50%,14px) rotate(-6deg)}25%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px) rotate(6deg)}}
+
+/* ---- A cat that looks over an edge */
+.gluur{overflow:clip;pointer-events:none}
+.gluur>*{pointer-events:auto}
+@keyframes gluur{from{translate:0 105%}}
+}

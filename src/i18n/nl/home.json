@@ -64,7 +64,8 @@
     "away": "Ze gaan naar een andere kamer.",
     "allergy": "Allergisch? [[App me even voor je boekt.]]",
     "send": "Liever zonder? Tik ze weg",
-    "call": "Toch gezellig? Roep ze terug"
+    "call": "Toch gezellig? Roep ze terug",
+    "pet": ["Aai de zwarte kat", "Aai de gestreepte kat"]
   },
   "reviews": {
     "list": [

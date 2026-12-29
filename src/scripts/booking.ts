@@ -56,7 +56,7 @@ const go = (hash: string, replace = false) => {
 const up = () => {
   const { key, start, id } = route(), from = history.state?.from, list = `#choose/${start}`;
   const parent = id ? `#${key}/${start}` : key && start ? (from === list ? list : `#${key}`) : key ? '#choose' : '';
-  if (from === parent) history.back(); else go(parent, true);
+  if (from === parent) history.back(); else { backwards = true; go(parent, true); }
 };
 
 /**
@@ -99,12 +99,15 @@ const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string
   for (const e of $$('[data-if]', root)) e.hidden = !shows[e.dataset.if!];
 };
 
+let backwards = false;               // the next step comes in from the left
 const show = (step: Step) => {
-  const first = !shown, same = shown === step;
+  const first = !shown, same = shown === step, side = backwards ? 'terug' : 'verder';
+  if (!same) backwards = false;
   shown = step;
   let title = '';
   for (const s of $$('[data-step]', root)) {
     s.hidden = s.dataset.step !== step;
+    if (!same) { s.classList.remove('verder', 'terug'); if (!first && !s.hidden) s.classList.add(side); }
     if (!s.hidden && !same) {
       const heading = $('h1,h2', s);
       title = heading.textContent!;
@@ -316,7 +319,7 @@ document.addEventListener('click', e => {
     drawMonth(); drawDay();
   }
 });
-addEventListener('popstate', render);
+addEventListener('popstate', () => { backwards = true; render(); });
 addEventListener('hashchange', () => { if (location.href !== rendered) render(); });
 // Back from the bank with the back button: the browser may bring back this page as it was, with an outdated memory
 addEventListener('pageshow', e => { if (e.persisted) { memo = recall(); render(); } });

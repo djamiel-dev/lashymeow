@@ -14,11 +14,11 @@ const t = Astro.props.t.cats;
   <p class="allergie" set:html={rich(t.allergy)} />
   <div class="katten">
     <div>
-      <Image src={black} alt="" widths={[170, 340, 510]} sizes="170px" width={170} quality={75} loading="lazy" />
+      <button class="aai" data-aai aria-label={t.pet[0]}><Image src={black} alt="" widths={[170, 340, 510]} sizes="170px" width={170} quality={75} loading="lazy" /></button>
       <i style="left:68%;top:22.5%" /><i style="left:85.5%;top:21.5%" />
     </div>
     <div>
-      <Image src={tabby} alt="" widths={[110, 220, 330]} sizes="110px" width={110} quality={75} loading="lazy" />
+      <button class="aai" data-aai aria-label={t.pet[1]}><Image src={tabby} alt="" widths={[110, 220, 330]} sizes="110px" width={110} quality={75} loading="lazy" /></button>
       <i style="left:25.5%;top:21.5%" /><i style="left:52.5%;top:21.5%" />
     </div>
   </div>

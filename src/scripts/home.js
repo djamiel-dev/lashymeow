@@ -1,4 +1,7 @@
 // Home: the sheet with details per set, the recent results and the cats.
+import { cats, wink } from './cats.js';
+import { setUp } from './sheet.js';
+
 const $ = id => document.getElementById(id);
 const strip = $('strook').strip, sheet = $('sheet');
 const sets = [...sheet.querySelectorAll('article')];
@@ -7,16 +10,33 @@ const show = () => {
   sets.forEach((s, i) => { s.hidden = i !== strip.now; });
   sheet.setAttribute('aria-labelledby', sets[strip.now].querySelector('h2').id);
 };
-const open = () => { show(); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
 const move = n => { strip.step(n, false); show(); $('sh-tel').textContent = sets[strip.now].dataset.name; };
-sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
-sheet.addEventListener('close', () => strip.go(strip.pos, false));
+const { open: openSheet, shut, turn: turnSheet } = setUp({
+  sheet, step: move,
+  card: () => $('strook').querySelector(`[data-i="${strip.pos}"] .ft`),
+  closed: () => strip.go(strip.pos, false),
+});
+const open = () => { show(); openSheet(); };
 
-const cats = () => {
-  const away = $('kat').querySelector('.katten').classList.toggle('weg');
+const room = $('kat').querySelector('.katten');
+const showCats = away => {
+  room.classList.toggle('weg', away); room.inert = away;
   for (const e of $('kat').querySelectorAll('.hier')) e.hidden = away;
   for (const e of $('kat').querySelectorAll('.elders')) e.hidden = !away;
 };
+// Sent away earlier in this visit: they are gone already, without the tears
+if (cats.away) { room.classList.add('stil-weg'); showCats(true); }
+const sendCats = () => {
+  const away = !cats.away;
+  room.classList.remove('stil-weg');
+  void room.offsetWidth;
+  cats.away = away;
+  showCats(away);
+  if (!away) wink();
+};
+// Then one of them looks over the edge of the footer
+const edge = document.querySelector('.waar .gluur');
+new IntersectionObserver(([e]) => edge.classList.toggle('zie', e.isIntersecting), { rootMargin: '0px 0px -90px' }).observe(document.querySelector('.waar .tel'));
 
 // Recent results: the arrows move one photo and fade at either end; a mouse can drag, touch scrolls natively. Missing when there are no results.
 const roll = $('rol');
@@ -69,9 +89,9 @@ if (roll) {
 const ACT = {
   vorige: () => strip.step(-1), volgende: () => strip.step(1),
   kaart: b => { const i = +b.dataset.i; if (i === strip.pos) open(); else strip.go(i); },
-  meer: open, dicht: () => sheet.close(),
-  shvorige: () => move(-1), shvolgende: () => move(1),
+  meer: open, dicht: shut,
+  shvorige: () => turnSheet(-1), shvolgende: () => turnSheet(1),
   rolvorige: () => turn(-1), rolvolgende: () => turn(1),
-  kat: cats,
+  kat: sendCats,
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act]?.(b); });

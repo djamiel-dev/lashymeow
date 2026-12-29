@@ -20,5 +20,10 @@
   --blok:56px;                         /* between blocks within a section */
   --kop:34px;                          /* between a heading and what follows */
   --rond:999px;                        /* buttons: fully round ends */
+  --tik:120ms;                         /* answer to a tap */
+  --wissel:240ms;                      /* one thing makes way for another */
+  --venster:320ms;                     /* something large opens */
+  --zacht:cubic-bezier(.2,.8,.2,1);    /* quick start, soft landing */
+
   --hoek:6px;                          /* corners of boxes and fields */
 }

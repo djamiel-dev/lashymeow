@@ -1,6 +1,8 @@
 ---
 // The home page. Text comes from src/i18n/<lang>/home.json, facts from src/data.
+import { Image } from 'astro:assets';
 import '../../styles/home.css';
+import tabby from '../../assets/cats/tabby.webp';
 import business from '../../data/business.json';
 import type { Home } from '../../i18n';
 import type { Lang } from '../../lib/routes';
@@ -18,7 +20,7 @@ const { lang, t } = Astro.props;
 <Strip t={t} />
 
 <section class="nacht">
-  <svg class="knipoog" viewBox="0 0 120 56" aria-hidden="true"><path d="M8 30Q30 10 52 30Q30 48 8 30Z"/><circle cx="30" cy="30" r="6.5" class="pupil"/><path d="M16 22l-4-6M24 18l-2-7M33 17l1-7M42 20l3-6"/><path d="M68 28q22 16 44 0"/><path d="M72 33l-4 5M81 37l-2 6M90 38v6M99 37l2 6M108 33l4 5"/></svg>
+  <svg class="knipoog" viewBox="0 0 120 56" aria-hidden="true"><path d="M8 30Q30 10 52 30Q30 48 8 30Z"/><circle cx="30" cy="30" r="6.5" class="pupil"/><path d="M16 22l-4-6M24 18l-2-7M33 17l1-7M42 20l3-6"/><g class="dicht-oog"><path d="M68 28q22 16 44 0"/><path d="M72 33l-4 5M81 37l-2 6M90 38v6M99 37l2 6M108 33l4 5"/></g><g class="wakker-oog"><path d="M68 30Q90 10 112 30Q90 48 68 30Z"/><circle cx="90" cy="30" r="6.5" class="pupil"/><path d="M76 22l-4-6M84 18l-2-7M93 17l1-7M102 20l3-6"/></g></svg>
   <p class="scr">{t.steps.script}</p>
   <h2 set:html={rich(t.steps.title)} />
   <ol>{t.steps.list.map((s, i) => <li><b>{i + 1}</b><h3>{s.title}</h3>{s.text}</li>)}</ol>
@@ -55,6 +57,7 @@ const { lang, t } = Astro.props;
   <Place lang={lang} />
   <a class="wa" href={business.whatsapp} target="_blank" rel="noopener">{t.where.whatsapp}</a>
   <p class="tel">{business.phone}</p>
+  <div class="gluur" aria-hidden="true"><span class="aai" data-aai><Image src={tabby} alt="" widths={[92, 184, 276]} sizes="92px" width={92} quality={75} loading="lazy" /></span></div>
 </section>
 
 <script>
