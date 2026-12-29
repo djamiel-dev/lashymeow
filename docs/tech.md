@@ -86,7 +86,7 @@ staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `no
 
 **Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
 
-**De boekserver online:** een push naar `main` zet hem mee op het testadres. Dat is nog niet geprobeerd. Een andere branch krijgt een eigen adres met een eigen, lege agenda (`previews` in `wrangler.jsonc`),
+**De boekserver online:** een push naar `main` zet hem mee op het testadres. Online gecontroleerd op 29-12-2026, ook dat de timer onbetaalde tijden vrijgeeft. Een andere branch krijgt een eigen adres met een eigen, lege agenda (`previews` in `wrangler.jsonc`),
 maar tot livegang werken we zonder branches. De nagemaakte boekserver stuurt niets door, maar bewaart wel wat testers invullen zolang hun boeking loopt.
 
 ## Prijzen aanpassen met Pages CMS
