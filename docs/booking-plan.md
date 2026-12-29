@@ -19,8 +19,8 @@ Stap C en D zijn lokaal getest en staan **nog niet op het testadres**: eerst moe
 Stripe hoeft dus **niet** in Setmore gekoppeld te worden.
 
 ## De stappen van een boeking
-1. Klant kiest een behandeling. De server vraagt de vrije tijden op bij Setmore.
-2. Klant kiest een tijd, vult naam, telefoon en e-mail in en gaat akkoord met de policy.
+1. Klant kiest een tijd. De server vraagt de vrije tijden op bij Setmore, met ruimte voor de langste behandeling.
+2. Klant kiest een behandeling (of had die al gekozen: dan toont stap 1 de tijden daarvoor), vult naam, telefoon en e-mail in en gaat akkoord met de policy.
 3. De server controleert of de tijd nog vrij is, zet een tijdelijk blok in Setmore en maakt de betaling aan bij Stripe.
    Duur en bedrag komen altijd uit onze eigen data, nooit uit de browser.
 4. Klant betaalt. Stripe meldt dat rechtstreeks aan de server (webhook). Die melding telt, niet de terugkeer van de klant naar de site.
@@ -58,7 +58,7 @@ Er is geen testomgeving: alles gebeurt in de echte agenda. Webhooks worden niet 
 | `src/scripts/booking.ts`, `src/components/booking/Booking.astro` | Het scherm zelf |
 
 - **Fouten uitproberen:** tik op de roze testbalk (geen tijden, net bezet, 20 seconden vast, bevestiging blijft uit, storing). Daar staat ook hoe je een betaling laat lukken of mislukken, zie stap C hieronder.
-- **Alles staat in het adres:** `#wet`, `#wet/2027-01-05T10:00`, en daarachter het nummer van de boeking. Daardoor werken terugknop, herladen en taalwissel. Na de bank komt de klant terug op `?booking=<nummer>`.
+- **Alles staat in het adres:** niets (agenda voor elke behandeling), `#choose/2027-01-05T10:00` (behandeling kiezen bij die tijd), `#wet` (tijden voor één behandeling), `#choose` (eerst de behandeling), `#wet/2027-01-05T10:00`, en daarachter het nummer van de boeking. Daardoor werken terugknop, herladen en taalwissel. Na de bank komt de klant terug op `?booking=<nummer>`.
 - **Het scherm gelooft de terugkeer van de bank niet**, maar vraagt de server hoe het staat (`held`, `processing`, `confirmed`, `expired`). Blijft de bevestiging uit, dan staat er: betaal niet nog een keer.
 - **De klant kan terug en een andere tijd kiezen:** het scherm stuurt dan het nummer van de vorige boeking mee, zodat de server die loslaat.
 - Naam, telefoon en e-mail blijven alleen in het tabblad van de klant staan tot de boeking bevestigd is of het tabblad dichtgaat. Staat in de privacyverklaring.

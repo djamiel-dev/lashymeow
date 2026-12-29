@@ -41,8 +41,8 @@ Alle pagina's bestaan in beide talen. Een nieuwe pagina zonder Engelse tekst (`n
 **Linken naar één onderwerp:** elke rij heeft een eigen adres en klapt dan vanzelf open, bijvoorbeeld `/nl/info/#aftercare`, `/nl/info/#te-laat` of `/nl/prijzen/#wet`.
 In het Engels heten de onderwerpen anders, bijvoorbeeld `/en/info/#late` (de `id` in `src/i18n/en/info.json`).
 
-**Boekpagina:** `/nl/boeken/` toont de lijst, en met een keuze in het adres meteen de vrije tijden: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`.
-Handig om te delen op Instagram. De lijst volgt uit `services.json`, de stappen erna komen uit `src/scripts/booking.ts`.
+**Boekpagina:** `/nl/boeken/` toont de agenda met tijden waarop elke behandeling past, en met een keuze in het adres de tijden voor die behandeling: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`.
+Handig om te delen op Instagram. De lijst met behandelingen volgt uit `services.json`, de stappen erna komen uit `src/scripts/booking.ts`.
 **De agenda is nog nagemaakt en betalen gaat in de testmodus van Stripe**, zie [booking-plan.md](booking-plan.md). Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
 
 **Nieuwe pagina:** zet de tekst in `src/i18n/nl/<pagina>.json` en voeg hem toe in `src/i18n/index.ts`. Maak de pagina meteen voor beide talen, op de adressen uit

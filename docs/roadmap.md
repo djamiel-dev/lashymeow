@@ -196,6 +196,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - **7e Verbeteren** ⬅️ (sinds 28-12-2026): de site mooier, leuker en beter maken voordat hij live gaat. Loopt door tot de gebruiker zegt dat we live gaan.
   - Wat er verbeterd wordt, bepaalt de gebruiker per chat. Zet afgeronde verbeteringen hieronder en keuzes in `decisions.md`.
   - [x] Slider "Recente resultaten" op de home (28-12-2026). Nu gevuld met de twee recente posts die #bookwithsetmore hebben, met de hand opgehaald
+  - [x] Boekknop altijd "Bekijk vrije tijden", en eerst de agenda, dan de behandeling (29-12-2026). 55 tests, en in Chromium doorlopen op 375px (NL) en bekeken op 320px (NL en EN)
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
 

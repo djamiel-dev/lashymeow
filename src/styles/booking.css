@@ -17,7 +17,7 @@
 /* every step */
 .stap{display:grid;gap:18px;align-content:start;padding:14px var(--pad) var(--lucht)}
 .stap:not(:has(.weg)){padding-top:var(--blok)}
-.stap>h1,.stap>h2{font-size:clamp(30px,10cqw,40px)}
+.stap>h1,.stap>h2{font-size:clamp(30px,10cqw,40px);line-height:.95;text-transform:uppercase}
 .stap .roze{width:100%;margin-top:0}
 .stap .roze:disabled{opacity:.6}
 .weg{display:flex;justify-content:space-between;align-items:center;color:var(--taupe);font-size:14px}
@@ -26,6 +26,7 @@
 .weg .lnk{color:var(--cocoa);font-size:16px}
 .wat b,.wat span{display:block}
 .wat b{font-size:18px}
+.wat b::first-letter{text-transform:uppercase}
 .laden{padding:32px 0;color:var(--taupe);text-align:center}
 .melding{background:var(--powder);border-radius:var(--hoek);padding:14px 16px;font-weight:600}
 .borg{background:var(--sand);border-radius:var(--hoek);padding:14px 16px}
