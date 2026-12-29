@@ -13,6 +13,8 @@ const font = (name, cssVariable, weight, src, fallback) => ({
 export default defineConfig({
   site: ADDRESS,
   trailingSlash: 'always',
+  // Only for `npm run dev`: the booking server runs next to the site, see tools/dev.mjs
+  vite: { server: { proxy: { '/api/': `http://127.0.0.1:${process.env.API_PORT ?? 8787}` } } },
   fonts: [
     font('Paytone One', '--font-head', 400, '@fontsource/paytone-one/files/paytone-one-latin-400-normal.woff2', 'sans-serif'),
     font('Nunito Sans', '--font-text', '200 1000', '@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2', 'sans-serif'),
