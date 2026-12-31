@@ -11,15 +11,15 @@
       "title": "Booking",
       "items": [
         { "id": "booking", "title": "How to book", "short": "Online, on this site", "text": [
-          "Tap “See available times” and choose a day and time. Then you choose the treatment you want.",
+          "Tap “Book an appointment” and choose what you would like. Then you choose a day and time.",
           "Not sure which set you want yet? Then choose a consultation. During the appointment we talk about what you'd like and set the price, and I do the set right away. You pay the €{deposit} deposit for this too."
         ] },
         { "id": "deposit", "title": "Deposit", "short": "€{deposit} online, comes off the total price", "text": [
           "When you book, you pay a €{deposit} deposit online right away, with iDEAL or a card. Your appointment is only confirmed after that.",
           "The deposit comes off the total price and is non-refundable."
         ] },
-        { "id": "cancelling", "title": "Rescheduling or cancelling", "short": "No extra costs up to 24 hours before", "text": [
-          "You can reschedule or cancel up to 24 hours before your appointment at no extra cost. The €{deposit} deposit is non-refundable if you cancel.",
+        { "id": "cancelling", "title": "Rescheduling or cancelling", "short": "Reschedule up to 24 hours before. If you cancel, you lose the €{deposit}", "text": [
+          "You can reschedule up to 24 hours before your appointment at no extra cost. You can cancel until then too, but you don't get the €{deposit} deposit back.",
           "If you reschedule within 24 hours of your appointment, you lose your deposit and need to pay a new one."
         ] },
         { "id": "no-show", "title": "No-show", "short": "You pay the full price", "text": [
@@ -98,7 +98,7 @@
           "You can do a patch test first: {patchMinutes} minutes, €{patchPrice}. That way you know if you react to the products."
         ] },
         { "id": "cats", "title": "I'm allergic to cats", "short": "", "text": [
-          "I have two. They can go to another room, but they do live here. [[Send me a message before you book.]]"
+          "I have two. They can go to another room, but they do live here. {allergy}"
         ] }
       ]
     }

@@ -6,12 +6,13 @@
   },
   "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "contact": "Contact", "booking": "Book", "privacy": "Privacy" },
   "later": "{page} will follow in the next step.",
-  "book": "See available times",
+  "book": "Book an appointment",
   "service": "Lash extensions",
   "footer": {
     "line": "Lash extensions in Tilburg",
     "kvk": "KvK (Chamber of Commerce) {kvk}"
   },
+  "allergy": { "link": "Send me a message before you book", "message": "Hi Emily, I'm allergic to cats. Can I still come to you?" },
   "duration": {
     "0": "{h} hr",
     "15": "{h} hr 15 min",

@@ -1,17 +1,20 @@
 // What our server needs from the outside world: a calendar, payments and a way to warn Emily.
-// Payments are Stripe (stripe.ts). The calendar is still made up (test-desk.ts), until Setmore fills it in (step E).
+// Payments are Stripe (stripe.ts). The calendar is Setmore (setmore.ts), or a made-up one for testing (test-desk.ts).
 //
 // Every call may fail or take too long; the desk then tries again. So every call must be safe to repeat with the same booking id.
 import type { Customer, Key, Start } from '../src/lib/booking/contract';
-import type { Slot } from '../src/lib/booking/rules';
+import type { Length, Slot } from '../src/lib/booking/rules';
 
 export interface Appointment extends Slot { id: string; key: Key; customer: Customer; lang: string; /** in euro cents */ paid: number }
 
 export interface Calendar {
-  /** Free start times per day, first and last day included. `ignore`: a block that counts as free. */
-  free(from: string, to: string, minutes: number, ignore?: string): Promise<Record<string, string[]>>;
+  /**
+   * Free start times per day, first and last day included. `ignore`: a block that counts as free.
+   * `wanted.over`: this many of the minutes (the extras) may fall after closing time. All of them must be clear of other appointments.
+   */
+  free(from: string, to: string, wanted: Length & { key: Key }, ignore?: string): Promise<Record<string, string[]>>;
   /** Keep a time without a customer. Returns the calendar's own number for the block. */
-  block(id: string, slot: Slot): Promise<string>;
+  block(id: string, slot: Slot & { key: Key }): Promise<string>;
   /**
    * Replace the block by a real appointment. If this fails, the block must still be there.
    * Asked again for the same id, for example because the first answer got lost: there must still be only one appointment.

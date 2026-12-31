@@ -7,9 +7,9 @@ export const PAGES = {
   home: { nl: '', en: '', ready: true },
   prices: { nl: 'prijzen', en: 'prices', ready: true },
   refill: { nl: 'bijvullen', en: 'refill', ready: true },
+  booking: { nl: 'boeken', en: 'book', ready: true },
   info: { nl: 'info', en: 'info', ready: true },
   contact: { nl: 'contact', en: 'contact', ready: true },
-  booking: { nl: 'boeken', en: 'book', ready: true },      // reached with the booking buttons, not in the menu
   privacy: { nl: 'privacy', en: 'privacy', ready: true },   // only in the footer, see Menu.astro
 } as const;
 export type Page = keyof typeof PAGES;

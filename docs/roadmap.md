@@ -169,7 +169,8 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 - **7d Boeken op de site** ⏳ (28-12-2026): boekpagina met de Setmore-agenda erin.
   - [x] Boekpagina in NL en EN, alle boekknoppen gaan erheen
   - [ ] **Gebruiker:** testen op een echte iPhone en Android en in de browser van Instagram, tot en met een proefboeking
-  - [ ] **Emily:** in Setmore verplicht inloggen uitzetten als dat kan, taal op Nederlands, lichte stijl
+  - [x] **Emily:** in Setmore verplicht inloggen uitgezet (31-12-2026)
+  - [ ] **Emily:** in Setmore taal op Nederlands, lichte stijl
   - Aanbetaling met iDEAL gaat niet via deze agenda, maar via het eigen boekscherm (7f)
 - **7f Eigen boekscherm met iDEAL** ⏳ (sinds 29-12-2026). Plan: [`booking-plan.md`](booking-plan.md). Vervangt 7d zodra het werkt.
   - [x] A. Boekscherm met nagemaakte agenda en betaling (29-12-2026). In Chromium doorlopen in NL en EN op 375 en 320px, met alle foutgevallen
@@ -180,7 +181,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [ ] Apple Pay testen op een echte iPhone, zodra het testadres is aangemeld bij Stripe
   - [x] D. Policy, privacyverklaring en bevestiging aangepast, NL en EN (29-12-2026), en de extra fraudecontrole van Stripe uit, zodat er geen cookies zijn. Bekeken op 375 en 320px. Alleen lokaal
   - [ ] **Emily en een deskundige:** de teksten nakijken, lijst in `booking-plan.md` bij "De teksten (stap D)"
-  - [ ] E. Setmore API: eerst de proef, dan aansluiten ⬅️ (startprompt: [`prompts/16-setmore.md`](prompts/16-setmore.md)). **Wacht op Emily:** Pro en API-toegang
+  - [ ] E. Setmore API: eerst de proef, dan aansluiten ⬅️ (vervolg: [`prompts/17-setmore-afronden.md`](prompts/17-setmore-afronden.md), vragen: [`open-vragen.md`](open-vragen.md)). API-toegang is er (31-12-2026). De sleutel staat lokaal; vervang hem vóór livegang (stond in een chat). Proef gedaan en aansluiting gebouwd (1-1-2027), standaard uit. Vrije tijden in de echte agenda gelijk aan haar Setmore-pagina. Eén hele testboeking met testkaart is gelukt. **Nog:** de melding aan Emily, en de teksten over de bevestiging
   - [ ] F. Testen op echte telefoons en overzetten
 - **7c Koppelingen & SEO** ⏳ (startprompt: [`prompts/08-koppelingen-seo.md`](prompts/08-koppelingen-seo.md)), grotendeels gebouwd op 25-12-2026.
   - [x] Bedrijfsgegevens voor Google (BeautySalon, zonder straat), `sitemap.xml`, `robots.txt`
@@ -198,6 +199,10 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Slider "Recente resultaten" op de home (28-12-2026). Nu gevuld met de twee recente posts die #bookwithsetmore hebben, met de hand opgehaald
   - [x] Boekknop altijd "Bekijk vrije tijden", en eerst de agenda, dan de behandeling (29-12-2026). 55 tests, en in Chromium doorlopen op 375px (NL) en bekeken op 320px (NL en EN)
   - [x] Beweging: tastbare knoppen, paginaovergangen, kaart wordt venster, levende katten en drie scrollmomenten (29-12-2026). Getest in Chromium en WebKit op 390 en 320px, niet op een echte telefoon
+  - [x] Feedback van Emily (31-12-2026): WhatsApp bij het telefoonnummer, regels als venster over het boekscherm, privacylink daar weg, Boeken in het menu, extra's en foto's bij de behandelingen, tekstblok op de home weg. 56 tests, en doorlopen in Chromium en WebKit op 390 en 320px in NL en EN, niet op een echte telefoon
+  - [x] UX-review met acht bezoekers, en de zeven dringendste punten opgelost (31-12-2026): [`ux-review.md`](ux-review.md). 57 tests, en doorlopen in Chromium en WebKit op 390, 375 en 320px in NL en EN, met testbetalingen, niet op een echte telefoon
+  - [x] Knop "Boek een afspraak", en eerst kiezen wat je wilt, dan de tijd (01-01-2027). 57 tests, en doorlopen met testbetaling in Chromium en WebKit op 390, 375 en 320px in NL en EN, niet op een echte telefoon
+  - [ ] **Emily:** de zes vragen in `ux-review.md`, vooral waar week 2 ophoudt en week 3 begint
   - [ ] **Gebruiker:** de beweging bekijken op een echte iPhone en Android, ook in de browser van Instagram
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.

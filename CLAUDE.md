@@ -8,8 +8,9 @@ Instagram-bezoekers overtuigen met info, prijzen, foto's en een makkelijke boekk
 De site is gebouwd, maar gaat nog **niet live**. De gebruiker verbetert hem eerst verder en zegt zelf wanneer we live gaan.
 Begin tot die tijd niet aan stap 8 (testen en live) en stel dat niet voor als volgende stap. Zie stap 7e in de roadmap.
 
-**Nog niet pushen naar `main` (sinds 29-12-2026).** Stap C (Stripe) en D (teksten) staan alleen lokaal vastgelegd. Een push zet hem op het testadres, en zonder de sleutels bij Cloudflare
-kan daar niemand een tijd vastzetten. Lokaal vastleggen mag wel. Haal deze regel weg zodra de gebruiker zegt dat de stappen in `docs/tech.md` ("Stripe op het testadres") klaar zijn en er gepusht is.
+**Het testadres** loopt sinds 1-1-2027 gelijk met `main`, op verzoek van de gebruiker. Pushen zet alles daar meteen op: vraag het eerst.
+Een tijd vastzetten lukte daar op 1-1-2027 nog niet, waarschijnlijk omdat de sleutels van Stripe bij Cloudflare ontbreken: zie "Stripe op het testadres" in [docs/tech.md](docs/tech.md).
+De agenda is daar nagemaakt. Zet er nooit `CALENDAR=setmore` aan. Alle open vragen staan in [docs/open-vragen.md](docs/open-vragen.md).
 
 ## Werkwijze
 - We bouwen stap voor stap, verspreid over meerdere chats. **Lees bij de start van elke chat eerst:**

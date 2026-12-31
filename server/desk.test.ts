@@ -370,16 +370,26 @@ test('the server stops halfway: the timer still cleans up', async () => {
   expect(await runInDurableObject(desk, (_, { storage }) => storage.getAlarm())).toBeGreaterThan(Date.now());
 });
 
+test('a block that turns up after we gave up on it is still removed', async () => {
+  broken.add('block');
+  await expect(runInDurableObject(desk, d => d.hold(ask()))).rejects.toThrow();
+  const [id] = await runInDurableObject(desk, (_, { storage }) => storage.sql.exec<{ id: string }>('SELECT id FROM bookings').toArray().map(r => r.id));
+  blocks.set(id!, `${day}T10:00`);          // the calendar was only slow
+  await later(6 * MINUTE);
+  expect(kept()).toEqual([]);
+  expect(await stored()).not.toContain(id);
+});
+
 test('the made-up calendar: opening hours, blocks and appointments', async () => {
   await runInDurableObject(desk, async (_, { storage }) => {
-    const c = fakeCalendar(storage.sql), days = await c.free('2027-01-04', '2027-01-31', 135);
+    const c = fakeCalendar(storage.sql), wet = { key: 'wet', minutes: 135, over: 0 }, days = await c.free('2027-01-04', '2027-01-31', wet);
     expect(days).not.toHaveProperty('2027-01-07');                       // Thursday
     expect(days).not.toHaveProperty('2027-01-09');                       // Saturday
-    const [free, [time]] = Object.entries(days)[0]! as [string, [string]], slot = { start: `${free}T${time}`, minutes: 135 };
+    const [free, [time]] = Object.entries(days)[0]! as [string, [string]], slot = { key: 'wet', start: `${free}T${time}`, minutes: 135 };
     await c.block('x', slot);
-    expect((await c.free(free, free, 135))[free] ?? []).not.toContain(time);
-    expect((await c.free(free, free, 135, 'x'))[free]).toContain(time);
+    expect((await c.free(free, free, wet))[free] ?? []).not.toContain(time);
+    expect((await c.free(free, free, wet, 'x'))[free]).toContain(time);
     await c.release('x', 'x');
-    expect((await c.free(free, free, 135))[free]).toContain(time);
+    expect((await c.free(free, free, wet))[free]).toContain(time);
   });
 });

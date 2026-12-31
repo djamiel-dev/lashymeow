@@ -3,27 +3,40 @@
     "title": "Book an appointment | lashymeow, lashes in Tilburg",
     "description": "Choose your set or refill and book an available time at lashymeow in Tilburg right away."
   },
-  "list": {
+  "kind": {
     "title": "What would you like?",
-    "intro": "Then you'll see the available times."
+    "new": "New set",
+    "newText": "Your first set, or a completely fresh start.",
+    "refill": "Refill",
+    "refillText": "Up to 3 weeks after your last appointment with me.",
+    "consultText": "Not sure which set you want? We choose together and I do it right away."
   },
-  "new": "New set",
+  "list": {
+    "new": "Choose your set. Then you'll see the available times.",
+    "week2": "Week 2",
+    "week3": "Week 3"
+  },
   "week2": "Refill, week 2",
   "week3": "Refill, week 3",
-  "unsure": "Not sure yet?",
   "consult": "Consultation",
-  "free": "free",
+  "from": "from €{price}",
+  "consultText": "We choose together and I do your set right away. You only pay the price of that set. When you book, you pay a €{deposit} deposit, which comes off that price.",
+  "count": "Week 2 or week 3? Count from your last appointment to the day of your new one, not to today. If that's more than 3 weeks, choose a new set.",
   "back": "Back",
   "step": "Step {n} of 4",
   "when": "{day} at {time}",
   "noscript": "Booking only works with JavaScript turned on. Otherwise, send me a message on WhatsApp.",
+  "extras": {
+    "title": "Add an extra?",
+    "list": { "wispy": "Wispy or spikes", "remove-new": "Remove your old set" }
+  },
+  "rules": { "title": "All the rules", "close": "Close" },
   "deposit": {
     "title": "€{deposit} deposit",
     "text": "It comes off the price and is non-refundable, even if you cancel on time."
   },
   "time": {
     "title": "Choose a time",
-    "intro": "Then you choose which treatment you'd like.",
     "loading": "Loading available times…",
     "earlier": "Previous month",
     "later": "Next month",
@@ -34,21 +47,25 @@
   },
   "details": {
     "title": "Your details",
+    "move": "Need to reschedule an appointment? Please don't book again, or you'll pay the deposit twice.",
     "name": "Name",
     "phone": "Phone number",
-    "phoneWhy": "I'll send you the address on this number.",
+    "phoneWhy": "Use a number that has WhatsApp. That's where I'll send you the address.",
     "email": "Email address",
     "note": "Note",
     "optional": "optional",
     "noteWhy": "For example an extra you'd like, an allergy or sensitive eyes.",
     "agree": "I have read the rules and agree to them.",
     "rules": "Read all the rules",
-    "privacy": "How I handle your details",
     "next": "Continue to payment",
     "busy": "Holding your time…",
     "errors": {
       "name": "Fill in your name.",
-      "phone": "Fill in a phone number where I can reach you.",
+      "phone": {
+        "form": "Fill in a phone number where I can reach you on WhatsApp.",
+        "count": "Please check your number: a Dutch mobile number has 10 digits, starting with 06. Is it from another country? Then start with your country code, like +44.",
+        "code": "Start with your country code, like +44. For a Dutch number, start with 06."
+      },
       "email": "Fill in a valid email address, like name@example.com.",
       "agree": "Tick this box to continue."
     },
@@ -80,14 +97,15 @@
     "title": "You're booked",
     "text": "See you on {when}!",
     "next": "What happens next",
+    "address": "I'll send you the exact address on WhatsApp within 24 hours.",
+    "addressTo": "I'll send the exact address on WhatsApp to {phone} within 24 hours. Is that number wrong? Send me a message.",
     "list": [
-      "I'll send you the exact address within 24 hours.",
       "Come without eye make-up, mascara or contact lenses, and don't drink caffeine before you come.",
       "Come alone. I work from home."
     ],
     "rest": "After the treatment you pay the remaining €{rest}, in cash or by payment request.",
     "paid": "Deposit paid",
-    "change": "Need to reschedule or cancel? You can up to 24 hours before at no extra cost, with a message on WhatsApp.",
+    "change": "You can reschedule up to 24 hours before at no extra cost, with a message on WhatsApp. If you cancel, you don't get the €{deposit} back.",
     "rules": "Everything about your appointment"
   },
   "expired": {
@@ -98,9 +116,7 @@
   "none": {
     "title": "No available times",
     "text": "I have no space for this in the next {weeks} weeks. Send me a message and I'll see what I can do.",
-    "open": "In the next {weeks} weeks I have no space that is long enough for every treatment. Choose what you'd like first, it may still fit.",
-    "button": "Choose another treatment",
-    "choose": "Choose a treatment"
+    "button": "Choose another treatment"
   },
   "down": {
     "title": "This isn't working right now",
@@ -111,6 +127,7 @@
   "whatsapp": {
     "button": "Send a WhatsApp",
     "book": "Hi Emily, booking on the site isn't working. I'd like an appointment for {what}.",
+    "move": "Hi Emily, I already have an appointment and would like to reschedule it. This would suit me: {what}.",
     "none": "Hi Emily, I don't see any available times for {what}. Do you have a spot left?",
     "paid": "Hi Emily, I paid a deposit for {what}, but I don't see a confirmation.",
     "change": "Hi Emily, I have a question about my appointment: {what}."

@@ -11,15 +11,15 @@
       "title": "Je boekt",
       "items": [
         { "id": "boeken", "title": "Hoe je boekt", "short": "Online, op deze site", "text": [
-          "Tik op “Bekijk vrije tijden” en kies een dag en tijd. Daarna kies je de behandeling die je wilt.",
+          "Tik op “Boek een afspraak” en kies wat je wilt laten doen. Daarna kies je een dag en tijd.",
           "Weet je nog niet welke set je wilt? Kies dan een consult. Tijdens de afspraak bespreken we je wensen, bepalen we de prijs en zet ik de set meteen. Ook hiervoor betaal je €{deposit} aan."
         ] },
         { "id": "aanbetaling", "title": "Aanbetaling", "short": "€{deposit} online, gaat van de totaalprijs af", "text": [
           "Bij het boeken betaal je direct online €{deposit} aan, met iDEAL of een kaart. Pas daarna is je afspraak bevestigd.",
           "De aanbetaling gaat van de totaalprijs af en is niet restitueerbaar."
         ] },
-        { "id": "annuleren", "title": "Verzetten of annuleren", "short": "Zonder extra kosten tot 24 uur van tevoren", "text": [
-          "Tot 24 uur van tevoren kun je verzetten of annuleren zonder extra kosten. De aanbetaling van €{deposit} is niet restitueerbaar als je annuleert.",
+        { "id": "annuleren", "title": "Verzetten of annuleren", "short": "Verzetten tot 24 uur van tevoren. Annuleer je, dan ben je de €{deposit} kwijt", "text": [
+          "Tot 24 uur van tevoren kun je verzetten zonder extra kosten. Annuleren kan dan ook, maar de aanbetaling van €{deposit} krijg je niet terug.",
           "Verzet je binnen 24 uur, dan vervalt je aanbetaling en is er een nieuwe aanbetaling nodig."
         ] },
         { "id": "no-show", "title": "No-show", "short": "Je betaalt het volledige bedrag", "text": [
@@ -98,7 +98,7 @@
           "Dan kun je eerst een patch test doen: {patchMinutes} minuten, €{patchPrice}. Zo weet je of je op de producten reageert."
         ] },
         { "id": "katten", "title": "Ik ben allergisch voor katten", "short": "", "text": [
-          "Ik heb er twee. Ze kunnen in een andere kamer, maar ze wonen hier wel. [[App me even voor je boekt.]]"
+          "Ik heb er twee. Ze kunnen in een andere kamer, maar ze wonen hier wel. {allergy}"
         ] }
       ]
     }

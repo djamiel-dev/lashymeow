@@ -11,7 +11,7 @@
 // Customer details are wiped as soon as a booking is confirmed or expired, and never appear in a log, an error or an answer.
 import { DurableObject } from 'cloudflare:workers';
 import type { Booking, Customer, Key, Request, Start } from '../src/lib/booking/contract';
-import { bookable, DAY, deposit, holdMinutes, longestMinutes, MINUTE, minutesFor, overlap, type Slot } from '../src/lib/booking/rules';
+import { bookable, DAY, deposit, holdMinutes, lengthOf, MINUTE, overlap, type Length, type Slot } from '../src/lib/booking/rules';
 import type { Alert, Calendar, PaymentState, Payments } from './outside';
 
 type Row = {
@@ -60,11 +60,11 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
 
   // ---- What the booking screen asks (src/lib/booking/contract.ts)
 
-  async times(key: Key | undefined, mine?: string): Promise<Record<string, string[]>> {
-    const minutes = key === undefined ? longestMinutes : minutesFor(key);
-    if (!minutes) throw new Error('Unknown treatment');
-    const own = this.#held(mine), { today, first, lastDay } = bookable(this.now());
-    const free = await outside('Reading the calendar', () => this.calendar.free(today, lastDay, minutes, own?.block ?? undefined));
+  async times(key: Key, mine?: string): Promise<Record<string, string[]>> {
+    const length = lengthOf(key);
+    if (!length) throw new Error('Unknown treatment');
+    const { minutes } = length, own = this.#held(mine), { today, first, lastDay } = bookable(this.now());
+    const free = await outside('Reading the calendar', () => this.calendar.free(today, lastDay, { key, ...length }, own?.block ?? undefined));
     const kept = this.#kept(own), days: Record<string, string[]> = {};
     for (const [day, times] of Object.entries(free)) {
       const left = times.filter(time => {
@@ -102,10 +102,10 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
 
   // ---- Keeping a time
 
-  protected keep({ key, start, lang, name, phone, email, note }: Request, mine: string | undefined, length: number): Promise<Booking | null> {
-    const minutes = minutesFor(key);
-    if (!minutes) throw new Error('Unknown treatment');
-    const slot = { start, minutes }, customer = JSON.stringify({ name, phone, email, note, lang });
+  protected keep({ key, start, lang, name, phone, email, note }: Request, mine: string | undefined, keepFor: number): Promise<Booking | null> {
+    const length = lengthOf(key);
+    if (!length) throw new Error('Unknown treatment');
+    const slot = { start, minutes: length.minutes }, customer = JSON.stringify({ name, phone, email, note, lang });
     return this.#alone(async () => {
       // Without `mine`, the same customer asking for the same time again never got our first answer
       let earlier = this.#held(mine) ?? this.#rows(`WHERE status = 'held' AND key = ? AND start = ?`, key, start).find(b => {
@@ -118,10 +118,10 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
         if (earlier.status !== 'held') earlier = undefined;
         else if (earlier.key === key && earlier.start === start) return view(this.#save(earlier, { customer }));
       }
-      if (!await this.#free(slot, earlier)) return null;
+      if (!await this.#free({ key, start, ...length }, earlier)) return null;
 
       // First the new time, then let go of the earlier one. If the new one fails, the customer still has the earlier one.
-      const fresh = await this.#open(key, slot, customer, length);
+      const fresh = await this.#open(key, slot, customer, keepFor);
       if (!earlier) return view(fresh);
       try { earlier = await this.#letGo(earlier); }
       catch (e) { await this.#drop(fresh); throw e; }
@@ -131,10 +131,10 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
     });
   }
 
-  async #free(slot: Slot, own?: Row) {
+  async #free(slot: Slot & Length & { key: Key }, own?: Row) {
     const day = slot.start.slice(0, 10), { first, lastDay } = bookable(this.now());
     if (slot.start < first || day > lastDay || this.#kept(own).some(k => overlap(k, slot))) return false;
-    const free = await outside('Reading the calendar', () => this.calendar.free(day, day, slot.minutes, own?.block ?? undefined));
+    const free = await outside('Reading the calendar', () => this.calendar.free(day, day, slot, own?.block ?? undefined));
     return !!free[day]?.includes(slot.start.slice(11));
   }
 
@@ -146,7 +146,7 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
     await this.#plan();               // from here on the timer cleans up, even if this server stops halfway
     let b = this.#get(id)!;
     try {
-      b = this.#save(b, { block: await outside('Blocking the time', () => this.calendar.block(id, slot)) });
+      b = this.#save(b, { block: await outside('Blocking the time', () => this.calendar.block(id, { ...slot, key })) });
       return this.#save(b, { payment: await outside('Creating the payment', () => this.payments.create(id, b.amount)) });
     } catch (e) { await this.#drop(b); throw e; }
   }
@@ -197,8 +197,12 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
         this.#save(b, { status: 'confirmed', customer: null, blocked: 0, due: Date.parse(`${b.start}Z`) + 2 * DAY });
       } else if (b.blocked) {
         await outside('Releasing the time', () => this.calendar.release(id, b.block));
-        this.#save(b, { blocked: 0, due: this.now() + DAY });
-      } else this.ctx.storage.sql.exec('DELETE FROM bookings WHERE id = ?', id);
+        // No answer to block() means it may still turn up after this, so then look once more soon
+        this.#save(b, { blocked: 0, due: this.now() + (b.block ? DAY : 5 * MINUTE) });
+      } else {
+        if (b.status === 'expired' && !b.block) await outside('Releasing the time', () => this.calendar.release(id, null));
+        this.ctx.storage.sql.exec('DELETE FROM bookings WHERE id = ?', id);
+      }
     } catch (e) {
       const tries = b.tries + 1;
       console.warn(`Booking for ${b.start}: ${(e as Error).message}, try ${tries}`);

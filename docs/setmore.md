@@ -32,7 +32,7 @@ boekingspagina in de nieuwe huisstijl (nu donker/zwart).
 | Widget (popup / zwevende knop) | Code via Integrations > Booking Widget | Laadt een extern script. Nog te beoordelen |
 
 **Getest op de boekpagina (28-12-2026), zonder echt te boeken:**
-- Na het kiezen van een tijd vraagt Setmore om in te loggen (Google, Facebook, e-mail) of een profiel te maken. Volgens Setmore uit te zetten via Settings > Booking Page > Booking Policies (of Booking Preferences) > Booking Flow > 'Customer login'. Nog controleren.
+- Na het kiezen van een tijd vraagt Setmore om in te loggen (Google, Facebook, e-mail) of een profiel te maken. Volgens Setmore uit te zetten via Settings > Booking Page > Booking Policies (of Booking Preferences) > Booking Flow > 'Customer login'. Op 31-12-2026 door Emily uitgezet.
 - Setmore toont een eigen cookiemelding in de agenda. De teksten waren in het Engels.
 - De agenda was licht of donker, afhankelijk van de pagina eromheen.
 - **Nog niet getest:** echte iPhone en Android, de browser van Instagram, inloggen in de agenda, en de aanbetaling (iDEAL via Stripe).

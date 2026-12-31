@@ -1,0 +1,18 @@
+---
+// Extras to add to a treatment with one tap. scripts/booking.ts shows the ones that fit the treatment.
+import type { Booking } from '../../i18n';
+import { addOns } from '../../lib/booking/rules';
+import { extra } from '../../lib/services';
+
+interface Props { t: Booking }
+const { t } = Astro.props;
+const names: Record<string, string> = t.extras.list;
+---
+<fieldset class="extras">
+  <legend>{t.extras.title}</legend>
+  <div>
+    {addOns('new').map(id => (
+      <label><input type="checkbox" data-extra={id} data-name={names[id]} data-price={extra(id).price} data-minutes={extra(id).minutes}><span>{names[id]}</span><b>+ €{extra(id).price}</b></label>
+    ))}
+  </div>
+</fieldset>

@@ -3,7 +3,7 @@ import { env, exports } from 'cloudflare:workers';
 import { reset, runInDurableObject } from 'cloudflare:test';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { Booking } from '../src/lib/booking/contract';
-import { plusDays } from '../src/lib/booking/rules';
+import { phoneFault, plusDays } from '../src/lib/booking/rules';
 import { theDesk } from './place';
 import { pretendStripe } from './pretend-stripe';
 
@@ -45,29 +45,46 @@ test('the test bar: no times, just taken, 20 seconds, outage', async () => {
     expect((await send(what, body, { 'X-Test-Trouble': 'down' })).status).toBe(503);
 });
 
-test('a time chosen before the treatment has room for every treatment', async () => {
-  const any = await ask<Record<string, string[]>>('times', {});
-  expect(Object.keys(any).length).toBeGreaterThan(3);
-  for (const key of ['consult', 'one', 'volume', 'anime-week3', 'butterfly-week2']) {
-    const own = await ask<Record<string, string[]>>('times', { key });
-    for (const [day, list] of Object.entries(any)) expect(own[day], `${key} on ${day}`).toEqual(expect.arrayContaining(list));
-  }
-  expect((await send('times', { key: null })).status).toBe(400);
+test('there are only times for a treatment we know', async () => {
+  for (const body of [{}, { key: null }, { key: 'choose' }]) expect((await send('times', body)).status).toBe(400);
   expect((await send('hold', { request: await request({ key: undefined }) })).status).toBe(400);
+});
+
+test('extras make the appointment longer, may go on after closing time, but never through another appointment', async () => {
+  const plain = await ask<Record<string, string[]>>('times', { key: 'mega' }), more = await ask<Record<string, string[]>>('times', { key: 'mega+wispy+remove-new' });
+  const evenings = (days: Record<string, string[]>) => Object.entries(days).filter(([, list]) => list.includes('19:30')).map(([day]) => day);
+  expect(evenings(more).length).toBeGreaterThan(3);         // 19:30 to 22:00 is exactly 150 minutes
+  expect(evenings(more)).toEqual(evenings(plain));
+  for (const [day, list] of Object.entries(more)) expect(plain[day]).toEqual(expect.arrayContaining(list));
+  const count = (days: Record<string, string[]>) => Object.values(days).flat().length;
+  expect(count(more)).toBeLessThan(count(plain));           // on Tuesdays there is a next appointment to keep clear of
+
+  const day = evenings(more)[0]!;
+  expect(await hold(await request({ key: 'mega+wispy+remove-new', start: `${day}T19:30` }))).toMatchObject({ status: 'held', key: 'mega+wispy+remove-new' });
+  const [row] = await runInDurableObject(desk(), (_, { storage }) => storage.sql.exec('SELECT * FROM bookings').toArray());
+  expect(row).toMatchObject({ minutes: 170, amount: 2000 });
 });
 
 test('what does not fit is refused', async () => {
   const good = await request();
   const wrong: Record<string, unknown>[] = [
-    { key: 'wispy' }, { key: 'wet-new' }, { key: 'wet-week4' }, { key: '__proto__' }, { key: 5 }, { key: undefined },
+    { key: 'wispy' }, { key: 'wet-new' }, { key: 'wet-week4' }, { key: '__proto__' },
+    { key: 'wet+brown' }, { key: 'wet+wispy+wispy' }, { key: 'wet-week2+remove-new' }, { key: 'consult+wispy' }, { key: 'wet+' }, { key: '+wispy' }, { key: 5 }, { key: undefined },
     { start: '2027-02-31T10:00' }, { start: '2027-01-05' }, { start: `${good.start}:00` }, { start: "2027-01-05T10:00' OR 1=1" },
-    { name: '' }, { name: 'x'.repeat(121) }, { name: ['a', 'b'] }, { phone: '12' }, { phone: 'bel me' }, { email: 'geen adres' }, { email: null },
+    { name: '' }, { name: 'x'.repeat(121) }, { name: ['a', 'b'] }, { phone: '12' }, { phone: 'bel me' }, { phone: '06 1234567' }, { phone: '98765 43210' }, { email: 'geen adres' }, { email: null },
     { note: 'x'.repeat(501) }, { note: undefined }, { lang: 'de' },
   ];
   for (const part of wrong) expect((await send('hold', { request: { ...good, ...part } })).status, JSON.stringify(part)).toBe(400);
   for (const body of ['', '{', '[]', 'null', '"wet"', 'x'.repeat(9000)]) expect((await send('hold', body)).status, body.slice(0, 9)).toBe(400);
   expect((await send('times', { key: 'nope' })).status).toBe(400);
   expect(await runInDurableObject(desk(), (_, { storage }) => storage.sql.exec('SELECT * FROM bookings').toArray())).toEqual([]);
+});
+
+test('a phone number: Dutch with 10 digits, or with a country code', () => {
+  for (const good of ['0612345678', '06-12 34 56 78', '(06) 12345678', '013 1234567', '+31612345678', '+31 (0)6 12345678', '0031612345678', '+44 7911 123456', '0048 512 345 678', ' +32 470 12 34 56 ']) expect(phoneFault(good), good).toBeUndefined();
+  for (const count of ['06 1234567', '06 123456789', '+31 6 1234567', '07911 123456']) expect(phoneFault(count), count).toBe('count');
+  for (const code of ['98765 43210', '612345678']) expect(phoneFault(code), code).toBe('code');
+  for (const form of ['', '12', 'bel me', '06+12345678', '+44 12', '0000000000']) expect(phoneFault(form), form).toBe('form');
 });
 
 test('another website cannot book: only JSON, only POST, no permission for others', async () => {

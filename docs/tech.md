@@ -41,7 +41,7 @@ Alle pagina's bestaan in beide talen. Een nieuwe pagina zonder Engelse tekst (`n
 **Linken naar één onderwerp:** elke rij heeft een eigen adres en klapt dan vanzelf open, bijvoorbeeld `/nl/info/#aftercare`, `/nl/info/#te-laat` of `/nl/prijzen/#wet`.
 In het Engels heten de onderwerpen anders, bijvoorbeeld `/en/info/#late` (de `id` in `src/i18n/en/info.json`).
 
-**Boekpagina:** `/nl/boeken/` toont de agenda met tijden waarop elke behandeling past, en met een keuze in het adres de tijden voor die behandeling: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`.
+**Boekpagina:** `/nl/boeken/` toont de agenda met tijden waarop elke behandeling past, en met een keuze in het adres de tijden voor die behandeling: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`. Met een extra erbij: `/nl/boeken/#wet+wispy`.
 Handig om te delen op Instagram. De lijst met behandelingen volgt uit `services.json`, de stappen erna komen uit `src/scripts/booking.ts`.
 **De agenda is nog nagemaakt en betalen gaat in de testmodus van Stripe**, zie [booking-plan.md](booking-plan.md). Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
 
@@ -86,6 +86,9 @@ Precies zoals op Cloudflare, dus gebouwd en met de server op één adres (http:/
 npm run preview
 ```
 
+**Met Emily's echte agenda:** `npm run dev:setmore`. Een boeking komt dan **echt** in haar agenda, alleen het betalen is een test. Spreek dat eerst met haar af en ruim testafspraken op.
+Nodig in `.dev.vars`: `SETMORE_REFRESH_TOKEN`. De gewone `npm run dev` gebruikt altijd de nagemaakte agenda.
+
 **Adressen van de server** eindigen op een `/`, anders houdt Astro ze lokaal tegen.
 
 ## Testadres op Cloudflare
@@ -107,7 +110,7 @@ staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `no
 
 **Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
 
-**Stripe op het testadres** (nog te doen, **vóór** de push van stap C; anders kan niemand een tijd vastzetten):
+**Stripe op het testadres** (nog te doen; tot dan kan op het testadres niemand een tijd vastzetten):
 1. Stripe, in de testomgeving: **Workbench > Webhooks > Create an event destination**, adres `https://lashymeow.djamielsaou.workers.dev/api/stripe/` (met de `/` aan het eind). Formaat **Snapshot** (niet Thin, daar werkt onze server niet mee), versie `2026-12-16.endive`. Kies `payment_intent.succeeded`, `payment_intent.processing`, `payment_intent.payment_failed` en `payment_intent.canceled`.
 2. Cloudflare: bij het project **Settings > Variables and Secrets**, zet de drie namen hierboven erin als *Secret*. De `whsec_` is die van stap 1.
    De drie moeten bij hetzelfde Stripe-account en dezelfde testomgeving horen.

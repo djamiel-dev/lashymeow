@@ -10,5 +10,8 @@ declare namespace Cloudflare {
     STRIPE_SECRET_KEY?: string;
     STRIPE_PUBLISHABLE_KEY?: string;
     STRIPE_WEBHOOK_SECRET?: string;
+    SETMORE_REFRESH_TOKEN?: string;
+    /** 'setmore': Emily's real calendar. Anything else: the made-up one. */
+    CALENDAR?: string;
   }
 }

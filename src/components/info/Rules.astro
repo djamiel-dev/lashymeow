@@ -1,0 +1,37 @@
+---
+// All rules, one line per topic with the full text behind a tap. On the info page, and in the sheet on the booking page.
+import '../../styles/info.css';
+import business from '../../data/business.json';
+import { allergyLink, type Info } from '../../i18n';
+import type { Lang } from '../../lib/routes';
+import { extra } from '../../lib/services';
+import { fill, rich } from '../../lib/text';
+import PageLink from '../PageLink.astro';
+
+interface Props {
+  lang: Lang;
+  t: Info;
+  /** In a sheet: no addresses per topic, and no links that take you away from what you were doing */
+  sheet?: boolean;
+}
+const { lang, t, sheet = false } = Astro.props;
+type Item = { id: string; title: string; short: string; text: string[]; list?: string[]; link?: string };
+const groups: { title: string; items: Item[] }[] = t.groups;
+const patch = extra('patch-test');
+const html = (text: string) => fill(rich(text), { deposit: business.deposit, patchPrice: patch.price, patchMinutes: patch.minutes, allergy: allergyLink(lang) });
+---
+{groups.map(g => (
+  <section class="groep">
+    <h2>{g.title}</h2>
+    {g.items.map(x => (
+      <details class="open" id={sheet ? undefined : x.id}>
+        <summary><h3>{x.title}{x.short && <small set:html={html(x.short)} />}</h3></summary>
+        <div class="tekst">
+          {x.text.map(p => <p set:html={html(p)} />)}
+          {x.list && <ul>{x.list.map(l => <li>{l}</li>)}</ul>}
+          {x.link && !sheet && <PageLink lang={lang} to={x.link as keyof Info['links']} class="lnk">{t.links[x.link as keyof Info['links']]}</PageLink>}
+        </div>
+      </details>
+    ))}
+  </section>
+))}

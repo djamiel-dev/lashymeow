@@ -36,10 +36,10 @@
 
 @layer frame{
 /* ---- Everything you tap gives a little */
-:is(.knop,.roze,.wa,.lnk,.burger,.dicht,.pijl,.pijlen button,.rol-nav button,.rol a,.kaart,.tijden a,.dagen button,.weken td a,.taal a,.sh-nav>*,.menu nav>*,.keuzes a,.bereik a,.open summary){transition:scale var(--tik) ease-out;-webkit-tap-highlight-color:transparent}
+:is(.knop,.roze,.wa,.lnk,.burger,.dicht,.pijl,.pijlen button,.rol-nav button,.rol a,.kaart,.tijden a,.dagen button,.weken td a,.taal a,.sh-nav>*,.menu nav>*,.keuzes a,.soorten a,.bereik a,.open summary){transition:scale var(--tik) ease-out;-webkit-tap-highlight-color:transparent}
 :is(.knop,.roze,.wa,.rol a,.kaart):active{scale:.97}
 :is(.burger,.dicht,.pijl,.pijlen button,.rol-nav button,.tijden a,.dagen button,.weken td a):active{scale:.93}
-:is(.lnk,.taal a,.sh-nav>*,.menu nav>*,.keuzes a,.bereik a,.open summary):active{scale:.985}
+:is(.lnk,.taal a,.sh-nav>*,.menu nav>*,.keuzes a,.soorten a,.bereik a,.open summary):active{scale:.985}
 
 /* ---- Menu and sheet close the way they came */
 .menu.uit,.sheet.uit{animation:neer var(--wissel) ease-in both}

@@ -4,21 +4,39 @@ import business from '../../data/business.json';
 import services from '../../data/services.json';
 import type { Customer, Key, Start } from './contract';
 
-/** True as long as the calendar is made up. Shows the test bar, refuses Stripe keys for real money, and a build for the real site stops (see Booking.astro). */
+/** True until we go live. Shows the test bar, refuses Stripe keys for real money, and a build for the real site stops (see Booking.astro).
+ *  Which calendar is used is something else: CALENDAR, see docs/tech.md. */
 export const TEST = true;
 
 export const { deposit, booking: { noticeHours, weeksAhead, holdMinutes } } = business;
 export const MINUTE = 60_000, DAY = 1440 * MINUTE;
 
-/** How long a treatment takes, from our own data. undefined: this cannot be booked on the site. */
-export const minutesFor = (key: Key): number | undefined => {
-  if (key === 'consult') return services.extras.find(e => e.id === key)?.minutes;
-  const [, id, week = 'new'] = /^(.+?)(?:-(week2|week3))?$/.exec(key) ?? [];
-  return services.sets.find(s => s.id === id)?.[week as 'new' | 'week2' | 'week3'].minutes;
+type Week = 'new' | 'week2' | 'week3';
+const WEEKS: Week[] = ['new', 'week2', 'week3'];
+
+/** Extras a customer can add to a treatment, and to which kind. Price and duration are in services.json. */
+const ADD_ONS: { id: string; to: Week[] }[] = [
+  { id: 'wispy', to: WEEKS },
+  { id: 'remove-new', to: ['new'] },
+];
+export const addOns = (week: Week) => ADD_ONS.filter(a => a.to.includes(week)).map(a => a.id);
+
+/** `over`: the part that extras add. Only that part may go on after closing time, never through another appointment. */
+export interface Length { minutes: number; over: number }
+const longer = (minutes: number, extras: string[]): Length => {
+  const over = extras.reduce((sum, id) => sum + services.extras.find(e => e.id === id)!.minutes, 0);
+  return { minutes: minutes + over, over };
 };
 
-/** The longest treatment: a time with this much room is right for everything */
-export const longestMinutes = Math.max(...services.sets.flatMap(s => [s.new.minutes, s.week2.minutes, s.week3.minutes]), minutesFor('consult')!);
+/** How long a treatment takes with its extras, from our own data. undefined: this cannot be booked on the site. */
+export const lengthOf = (key: Key): Length | undefined => {
+  const [main = '', ...added] = key.split('+');
+  if (main === 'consult') return added.length ? undefined : longer(services.extras.find(e => e.id === main)!.minutes, []);
+  const [, id, week = 'new'] = /^(.+?)(?:-(week2|week3))?$/.exec(main) ?? [];
+  const set = services.sets.find(s => s.id === id), allowed = addOns(week as Week);
+  if (!set || new Set(added).size !== added.length || !added.every(a => allowed.includes(a))) return undefined;
+  return longer(set[week as Week].minutes, added);
+};
 
 // ---- Days and times are plain text and minutes in Tilburg, so no other time zone ever matters
 export const inMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
@@ -40,10 +58,20 @@ export const overlap = (a: Slot, b: Slot) => {
 };
 
 // ---- What a customer fills in
+/** What is wrong with a phone number: no number at all, a digit too few or too many, or no country code. undefined: nothing. */
+export type PhoneFault = 'form' | 'count' | 'code';
+export const phoneFault = (value: string): PhoneFault | undefined => {
+  const v = value.trim(), digits = v.replace(/\D/g, '');
+  if (!/^\(?\+?[\d\s().-]+$/.test(v) || digits.length < 4) return 'form';
+  if (!/^\(?\+/.test(v) && !digits.startsWith('00')) return !digits.startsWith('0') ? 'code' : digits.length === 10 ? undefined : 'count';
+  const abroad = digits.replace(/^00/, '');
+  if (abroad.startsWith('31')) return abroad.slice(2).replace(/^0/, '').length === 9 ? undefined : 'count';   // also +31 (0)6
+  return /^[1-9]\d{7,14}$/.test(abroad) ? undefined : 'form';
+};
 export const checks: Record<Exclude<keyof Customer, 'note'>, (value: string) => boolean> = {
   name: v => v.trim().length > 1,
-  phone: v => /^[+\d\s().-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, '')),
+  phone: v => !phoneFault(v),
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
 };
 /** The longest text per field, the same as maxlength in Booking.astro */
-export const longest: Record<keyof Customer, number> = { name: 120, phone: 120, email: 120, note: 500 };
+export const maxLength: Record<keyof Customer, number> = { name: 120, phone: 120, email: 120, note: 500 };

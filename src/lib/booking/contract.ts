@@ -3,7 +3,10 @@
 //
 // Every call may fail (no connection, Setmore down). Then the promise is rejected and the screen offers WhatsApp.
 
-/** What someone books: a set ("wet"), a refill ("wet-week2") or "consult". The same keys as in the address of the page. */
+/**
+ * What someone books: a set ("wet"), a refill ("wet-week2") or "consult", with any extras behind it ("wet+wispy+remove-new").
+ * The same keys as in the address of the page.
+ */
 export type Key = string;
 
 /** A moment in Tilburg, without time zone: "2027-01-05T19:30" */
@@ -33,9 +36,8 @@ export interface Booking {
 }
 
 export interface BookingServer {
-  /** Free start times per day: { "2027-01-05": ["10:00", "10:30"] }. Days without free times are left out. `mine`: my own held time counts as free.
-   *  Without a key: only times that have room for every treatment, so any choice after that fits. */
-  times(key: Key | undefined, mine?: string): Promise<Record<string, string[]>>;
+  /** Free start times per day: { "2027-01-05": ["10:00", "10:30"] }. Days without free times are left out. `mine`: my own held time counts as free. */
+  times(key: Key, mine?: string): Promise<Record<string, string[]>>;
   /** Keep a time while the customer pays. Lets go of `mine`, an earlier time held by the same customer. null: someone else was first. */
   hold(request: Request, mine?: string): Promise<Booking | null>;
   /** null: unknown, or too long ago */

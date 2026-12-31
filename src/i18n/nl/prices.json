@@ -5,7 +5,7 @@
   },
   "title": "Prijzen",
   "intro": "De sets staan op volgorde van hoe vol ze zijn. Tik op een set voor foto en uitleg.",
-  "book": "Bekijk vrije tijden voor {name}",
+  "book": "Boek {name}",
   "refill": {
     "title": "Bijvullen",
     "text": "Vanaf €{price}, tot 3 weken na je vorige afspraak.",
@@ -13,7 +13,7 @@
   },
   "extras": {
     "title": "Extra's",
-    "free": "gratis",
+    "from": "vanaf €{price}",
     "added": "{duration} extra",
     "list": {
       "consult": { "name": "Consult", "text": "Weet je het nog niet? We kiezen samen en ik zet je set meteen. Je betaalt dan de prijs van die set.", "book": "Boek een consult" },

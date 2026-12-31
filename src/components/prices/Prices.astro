@@ -4,7 +4,7 @@ import '../../styles/prices.css';
 import business from '../../data/business.json';
 import { about, duration, sets as setTexts, type Prices } from '../../i18n';
 import type { Lang } from '../../lib/routes';
-import { bookPage, extra, extras, fromRefill, sets } from '../../lib/services';
+import { bookPage, extra, extras, fromNew, fromRefill, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
 import PriceRows from '../PriceRows.astro';
@@ -56,7 +56,7 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
       return (
         <li>
           <h3>{x.name}</h3>
-          <b>{e.price ? `€${e.price}` : t.extras.free}</b>
+          <b>{e.price ? `€${e.price}` : fill(t.extras.from, { price: fromNew })}</b>
           <p>{x.text} <span>{ADDED.includes(id) ? fill(t.extras.added, { duration: time }) : time}</span></p>
           {x.book && <a class="lnk" href={bookPage(lang, id)}>{x.book}</a>}
         </li>

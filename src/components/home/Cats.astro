@@ -3,15 +3,16 @@
 import { Image } from 'astro:assets';
 import black from '../../assets/cats/black.webp';
 import tabby from '../../assets/cats/tabby.webp';
-import type { Home } from '../../i18n';
-import { rich } from '../../lib/text';
+import { allergyLink, type Home } from '../../i18n';
+import type { Lang } from '../../lib/routes';
+import { fill, rich } from '../../lib/text';
 
-interface Props { t: Home }
+interface Props { lang: Lang; t: Home }
 const t = Astro.props.t.cats;
 ---
 <div class="kat" id="kat">
   <h3 aria-live="polite"><span class="hier">{t.here}</span><span class="elders" hidden>{t.away}</span></h3>
-  <p class="allergie" set:html={rich(t.allergy)} />
+  <p class="allergie" set:html={fill(rich(t.allergy), { link: allergyLink(Astro.props.lang) })} />
   <div class="katten">
     <div>
       <button class="aai" data-aai aria-label={t.pet[0]}><Image src={black} alt="" widths={[170, 340, 510]} sizes="170px" width={170} quality={75} loading="lazy" /></button>

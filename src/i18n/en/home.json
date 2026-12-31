@@ -17,7 +17,7 @@
     "close": "Close",
     "count": "{n} of {total}, from natural to full",
     "note": "You can get a refill up to 3 weeks after your last appointment. You pay a €{deposit} deposit when you book.",
-    "book": "See times for {name}",
+    "book": "Book {name}",
     "previous": "‹ Previous set",
     "all": "All prices",
     "next": "Next ›"
@@ -33,7 +33,7 @@
   },
   "consult": {
     "title": "Not\nsure\nyet?",
-    "text": "You don't need to know which style you want beforehand. During the appointment we go over the options, and together we choose what suits you best.",
+    "text": "You don't need to know which style you want beforehand. Together we choose what suits you best, and I do your set right away. You only pay for the set, from €{price}.",
     "book": "Book a consultation"
   },
   "emily": {
@@ -41,13 +41,6 @@
     "text": [
       "My name is Emily and I'm a passionate lash stylist in Tilburg. With 2 years of experience in lash extensions, I love helping my clients get lashes that match their style.",
       "You can come to me for one by one, mega classics (2D), light volume, volume and various design sets."
-    ],
-    "motto": "I'd rather do it right than do it fast.",
-    "script": "what that means for you",
-    "list": [
-      "It doesn't hurt",
-      "Your lashes don't stick together",
-      "A set your own lashes can handle"
     ]
   },
   "results": {
@@ -62,7 +55,7 @@
   "cats": {
     "here": "There are also 2 cats walking around here.",
     "away": "They go to another room.",
-    "allergy": "Allergic? [[Send me a message before you book.]]",
+    "allergy": "Allergic? {link}",
     "send": "Rather not? Tap them away",
     "call": "Miss them? Call them back",
     "pet": ["Stroke the black cat", "Stroke the tabby cat"]

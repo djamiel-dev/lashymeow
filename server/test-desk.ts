@@ -1,11 +1,12 @@
-// The desk with a made-up calendar and Stripe in test mode, and the things a tester can let go wrong.
-// Step E in docs/booking-plan.md replaces this. No customer details are kept here.
+// The desk while we are testing: Stripe in test mode, and a made-up calendar with things a tester can let go wrong.
+// With CALENDAR=setmore it is Emily's real calendar (npm run dev:setmore), and nothing can be made to go wrong. No customer details are kept here.
 import type { Booking, Key, Request } from '../src/lib/booking/contract';
 import type { Trouble } from '../src/lib/booking/trouble';
-import { asTime, DAY, inMinutes, MINUTE, overlap, plusDays, type Slot } from '../src/lib/booking/rules';
+import { asTime, DAY, inMinutes, MINUTE, overlap, plusDays, TEST, type Slot } from '../src/lib/booking/rules';
 import business from '../src/data/business.json';
 import { Desk } from './desk';
 import type { Alert, Calendar } from './outside';
+import { setmoreCalendar } from './setmore';
 import { stripePayments } from './stripe';
 
 type Sql = DurableObjectStorage['sql'];
@@ -32,7 +33,7 @@ export const fakeCalendar = (sql: Sql): Calendar => {
     return sql.exec('SELECT id FROM fake_stuck WHERE id = ? AND until > ?', id, Date.now()).toArray().length > 0;
   };
   return {
-    async free(from, to, minutes, ignore = '') {
+    async free(from, to, { minutes, over }, ignore = '') {
       await slow();
       sql.exec(`DELETE FROM fake_calendar WHERE kind = 'appointment' AND added < ?`, Date.now() - DAY);     // or testing would fill it up
       const busy = sql.exec<{ start: string; minutes: number }>('SELECT start, minutes FROM fake_calendar WHERE id <> ?', ignore).toArray();
@@ -41,7 +42,7 @@ export const fakeCalendar = (sql: Sql): Calendar => {
         const hours = business.hours.find(h => h.day === weekday(day));
         if (!hours?.open || !hours.close) continue;
         const taken = [...appointments(day), ...busy];
-        for (let t = inMinutes(hours.open); t + minutes <= inMinutes(hours.close); t += 30) {
+        for (let t = inMinutes(hours.open); t + minutes - over <= inMinutes(hours.close); t += 30) {
           if (!taken.some(b => overlap(b, { start: `${day}T${asTime(t)}`, minutes }))) (days[day] ??= []).push(asTime(t));
         }
       }
@@ -58,11 +59,16 @@ export const fakeCalendar = (sql: Sql): Calendar => {
 };
 
 export class BookingDesk extends Desk {
-  calendar = fakeCalendar(this.ctx.storage.sql);
+  calendar = this.#calendar();
   payments = stripePayments(this.env);
+  #calendar() {
+    if (this.env.CALENDAR === 'setmore') return setmoreCalendar(this.env);
+    if (!TEST) throw new Error('The real site needs CALENDAR=setmore');
+    return fakeCalendar(this.ctx.storage.sql);
+  }
   async alert({ start, key }: Alert) { console.warn(`Test: Emily now gets a message. Paid, but not in the calendar: ${key} on ${start}`); }
 
-  override async times(key: Key | undefined, mine?: string, trouble?: Trouble): Promise<Record<string, string[]>> {
+  override async times(key: Key, mine?: string, trouble?: Trouble): Promise<Record<string, string[]>> {
     if (trouble === 'down') throw new Error('Test: down');
     return trouble === 'full' ? {} : super.times(key, mine);
   }
@@ -87,6 +93,7 @@ export class BookingDesk extends Desk {
     const { sql } = this.ctx.storage;
     const [b] = sql.exec<{ payment: string | null }>(`SELECT payment FROM bookings WHERE id = ? AND status = 'held'`, id).toArray();
     if (!b?.payment) return null;
+    if (this.env.CALENDAR === 'setmore') return this.payments.form(b.payment);      // nothing to go wrong on purpose
     if (trouble === 'stuck') sql.exec('INSERT OR IGNORE INTO fake_stuck VALUES (?, NULL)', id);
     else sql.exec('DELETE FROM fake_stuck WHERE id = ? AND until IS NULL', id);      // the tester changed their mind
     return this.payments.form(b.payment);

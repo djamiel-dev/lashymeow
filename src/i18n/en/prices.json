@@ -5,7 +5,7 @@
   },
   "title": "Prices",
   "intro": "The sets are in order of how full they are. Tap a set for a photo and details.",
-  "book": "See times for {name}",
+  "book": "Book {name}",
   "refill": {
     "title": "Refill",
     "text": "From €{price}, up to 3 weeks after your last appointment.",
@@ -13,7 +13,7 @@
   },
   "extras": {
     "title": "Extras",
-    "free": "free",
+    "from": "from €{price}",
     "added": "{duration} extra",
     "list": {
       "consult": { "name": "Consultation", "text": "Not sure yet? We choose together and I do your set right away. You then pay the price of that set.", "book": "Book a consultation" },

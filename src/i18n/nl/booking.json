@@ -3,27 +3,40 @@
     "title": "Afspraak maken | lashymeow, wimpers in Tilburg",
     "description": "Kies je set of bijvulling en boek meteen een vrije tijd bij lashymeow in Tilburg."
   },
-  "list": {
+  "kind": {
     "title": "Wat wil je laten doen?",
-    "intro": "Daarna zie je de vrije tijden."
+    "new": "Nieuwe set",
+    "newText": "Je eerste set, of helemaal opnieuw.",
+    "refill": "Bijvullen",
+    "refillText": "Tot 3 weken na je vorige afspraak bij mij.",
+    "consultText": "Weet je nog niet welke set? We kiezen samen en ik zet hem meteen."
   },
-  "new": "Nieuwe set",
+  "list": {
+    "new": "Kies je set. Daarna zie je de vrije tijden.",
+    "week2": "Week 2",
+    "week3": "Week 3"
+  },
   "week2": "Bijvullen, week 2",
   "week3": "Bijvullen, week 3",
-  "unsure": "Weet je het nog niet?",
   "consult": "Consult",
-  "free": "gratis",
+  "from": "vanaf €{price}",
+  "consultText": "We kiezen samen en ik zet je set meteen. Je betaalt alleen de prijs van die set. Bij het boeken betaal je €{deposit} aan, en die gaat daarvan af.",
+  "count": "Week 2 of week 3? Tel vanaf je vorige afspraak tot de dag van je nieuwe afspraak, niet tot vandaag. Is het langer dan 3 weken, kies dan een nieuwe set.",
   "back": "Terug",
   "step": "Stap {n} van 4",
   "when": "{day} om {time}",
   "noscript": "Boeken werkt alleen als JavaScript aan staat. Stuur me anders een bericht op WhatsApp.",
+  "extras": {
+    "title": "Extra erbij?",
+    "list": { "wispy": "Wispy of spikes", "remove-new": "Oude set verwijderen" }
+  },
+  "rules": { "title": "Alle regels", "close": "Sluiten" },
   "deposit": {
     "title": "€{deposit} aanbetaling",
     "text": "Dat gaat van de prijs af en is niet restitueerbaar, ook niet als je op tijd annuleert."
   },
   "time": {
     "title": "Kies een tijd",
-    "intro": "Daarna kies je welke behandeling je wilt.",
     "loading": "Vrije tijden laden…",
     "earlier": "Vorige maand",
     "later": "Volgende maand",
@@ -34,21 +47,25 @@
   },
   "details": {
     "title": "Jouw gegevens",
+    "move": "Wil je een afspraak verzetten? Boek dan niet opnieuw, want dan betaal je nog een keer aan.",
     "name": "Naam",
     "phone": "Telefoonnummer",
-    "phoneWhy": "Hierop stuur ik je het adres.",
+    "phoneWhy": "Gebruik een nummer met WhatsApp. Daarop stuur ik je het adres.",
     "email": "E-mailadres",
     "note": "Opmerking",
     "optional": "niet verplicht",
     "noteWhy": "Bijvoorbeeld een extra die je wilt, een allergie of gevoelige ogen.",
     "agree": "Ik heb de regels gelezen en ga akkoord.",
     "rules": "Lees alle regels",
-    "privacy": "Zo ga ik om met je gegevens",
     "next": "Naar betalen",
     "busy": "Tijd vastzetten…",
     "errors": {
       "name": "Vul je naam in.",
-      "phone": "Vul een telefoonnummer in waarop ik je kan bereiken.",
+      "phone": {
+        "form": "Vul een telefoonnummer in waarop ik je via WhatsApp kan bereiken.",
+        "count": "Kijk je nummer nog even na: een 06-nummer heeft 10 cijfers. Is het geen Nederlands nummer? Begin dan met je landcode, zoals +44.",
+        "code": "Begin met 06, of met je landcode, zoals +44."
+      },
       "email": "Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl.",
       "agree": "Vink dit aan om verder te gaan."
     },
@@ -80,14 +97,15 @@
     "title": "Je afspraak staat",
     "text": "Tot {when}!",
     "next": "Hoe nu verder",
+    "address": "Ik stuur je binnen 24 uur het exacte adres via WhatsApp.",
+    "addressTo": "Ik stuur je binnen 24 uur het exacte adres via WhatsApp naar {phone}. Klopt dat nummer niet? Stuur me dan een bericht.",
     "list": [
-      "Ik stuur je binnen 24 uur het exacte adres.",
       "Kom zonder oogmake-up, mascara of contactlenzen, en drink geen cafeïne voor je komt.",
       "Kom alleen. Ik werk vanuit huis."
     ],
     "rest": "Na de behandeling betaal je nog €{rest}, contant of via een betaalverzoek.",
     "paid": "Aanbetaald",
-    "change": "Verzetten of annuleren? Dat kan tot 24 uur van tevoren zonder extra kosten, met een bericht op WhatsApp.",
+    "change": "Verzetten kan zonder extra kosten tot 24 uur van tevoren, met een bericht op WhatsApp. Annuleer je, dan krijg je de €{deposit} niet terug.",
     "rules": "Alles voor je afspraak"
   },
   "expired": {
@@ -98,9 +116,7 @@
   "none": {
     "title": "Geen vrije tijden",
     "text": "De komende {weeks} weken heb ik hiervoor geen plek. Stuur me een bericht, dan kijk ik wat er kan.",
-    "open": "De komende {weeks} weken heb ik geen plek waar elke behandeling in past. Kies eerst wat je wilt, misschien past dat nog wel.",
-    "button": "Kies een andere behandeling",
-    "choose": "Kies een behandeling"
+    "button": "Kies een andere behandeling"
   },
   "down": {
     "title": "Dit lukt even niet",
@@ -111,6 +127,7 @@
   "whatsapp": {
     "button": "Stuur een WhatsApp",
     "book": "Hoi Emily, boeken op de site lukt niet. Ik wil graag een afspraak voor {what}.",
+    "move": "Hoi Emily, ik heb al een afspraak en wil die graag verzetten. Dit zou me passen: {what}.",
     "none": "Hoi Emily, ik zie geen vrije tijden voor {what}. Heb je nog een plekje?",
     "paid": "Hoi Emily, ik heb een aanbetaling gedaan voor {what}, maar ik zie geen bevestiging.",
     "change": "Hoi Emily, ik heb een vraag over mijn afspraak: {what}."

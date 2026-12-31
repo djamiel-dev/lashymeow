@@ -1,5 +1,6 @@
 {
   "bar": "Test: nothing is booked or paid",
+  "real": "Careful: a booking really goes into Emily's calendar. Only the payment is a test",
   "choose": "What goes wrong?",
   "trouble": {
     "none": "Nothing, it all works",

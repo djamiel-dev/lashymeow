@@ -36,10 +36,7 @@ const { lang, t } = Astro.props;
 <Results t={t} />
 
 <section class="hoi">
-  <p class="motto">{t.emily.motto}</p>
-  <p class="scr">{t.emily.script}</p>
-  <ul class="merk">{t.emily.list.map(x => <li>{x}</li>)}</ul>
-  <Cats t={t} />
+  <Cats lang={lang} t={t} />
   <div class="reviews">
     {t.reviews.list.map(r => <blockquote><p lang={r.lang === lang ? undefined : r.lang}>{r.quote}</p><cite><b>{r.name}</b> {r.on}</cite></blockquote>)}
   </div>

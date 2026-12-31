@@ -1,18 +1,19 @@
 // The booking page, one step at a time. It only knows the server and the payment form through src/lib/booking/contract.ts.
 //
 // The address holds where you are, so the back button, a reload and the language switch all keep working:
-//   (nothing)                      choose a time that has room for every treatment
-//   #choose/2027-01-05T10:00       choose a treatment for that time
-//   #wet                           choose a time for a treatment you already chose, for example on the home
-//   #choose                        choose that treatment first; then come its times
+//   (nothing)                      choose: a new set, a refill or a consultation
+//   #new, #refill                  choose the set
+//   #wet                           choose a time for that treatment. Buttons elsewhere on the site link straight to this
+//   #wet+wispy                     a treatment with extras, everywhere a treatment can be
 //   #wet/2027-01-05T10:00          your details
 //   #wet/2027-01-05T10:00/<id>     this booking: pay, wait, confirmed or expired, whatever the server says it is
 //   ?booking=<id>                  back from the bank; becomes the address above
 import { payment, server } from '../lib/booking';
 import type { Booking, Customer } from '../lib/booking/contract';
-import { checks } from '../lib/booking/rules';
+import { checks, phoneFault } from '../lib/booking/rules';
+import { leave } from './leave.js';
 
-type Step = 'list' | 'time' | 'details' | 'pay' | 'wait' | 'slow' | 'done' | 'expired' | 'none' | 'down';
+type Step = 'kind' | 'new' | 'refill' | 'time' | 'details' | 'pay' | 'wait' | 'slow' | 'done' | 'expired' | 'none' | 'down';
 
 const $ = <E extends HTMLElement>(s: string, from: ParentNode = document) => from.querySelector<E>(s)!;
 const $$ = (s: string, from: ParentNode = document) => [...from.querySelectorAll<HTMLElement>(s)];
@@ -25,6 +26,7 @@ interface Memo {
   mine?: string;    // the booking that holds a time for me
   visit?: string;   // the newest history entry of a booking, see skipStale()
   done?: string;    // address of a confirmed booking
+  pages?: number;   // how long the history was when paying started
 }
 const recall = (): Memo => { try { return JSON.parse(sessionStorage.getItem('booking') ?? '{}'); } catch { return {}; } };
 let memo = recall();
@@ -37,13 +39,18 @@ const moment = (start: string) => root.dataset.when!.replace('{day}', dayName(st
 
 // ---- Where we are
 const START = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+/** The extras that go with a treatment, always in the same order */
+const fits = (item: HTMLElement) => item.dataset.extras!.split(' ').filter(Boolean);
+const isRefill = (item?: HTMLElement) => /-week\d$/.test(item?.dataset.key ?? '');
+const withExtras = (item: HTMLElement, extras: string[]) => [item.dataset.key!, ...extras].join('+');
 const route = () => {
   let parts: string[] = [];
   try { parts = decodeURIComponent(location.hash.slice(1)).split('/'); } catch {}
-  const item = $$('[data-key]').find(a => a.dataset.key === parts[0]);
-  const choose = parts[0] === 'choose';
-  const start = (item || choose) && START.test(parts[1] ?? '') ? parts[1] : undefined;
-  return { item, key: item?.dataset.key, choose, start, id: item && start && parts[2] || undefined };
+  const [main, ...added] = (parts[0] ?? '').split('+'), item = $$('[data-key]').find(a => a.dataset.key === main);
+  const extras = item ? fits(item).filter(id => added.includes(id)) : [];
+  const list: Step | undefined = parts[0] === 'new' || parts[0] === 'refill' ? parts[0] : undefined;
+  const start = item && START.test(parts[1] ?? '') ? parts[1] : undefined;
+  return { item, extras, key: item && withExtras(item, extras), list, start, id: item && start && parts[2] || undefined };
 };
 const address = (b: Booking) => `#${b.key}/${b.start}/${b.id}`;
 
@@ -54,8 +61,8 @@ const go = (hash: string, replace = false) => {
   render();
 };
 const up = () => {
-  const { key, start, id } = route(), from = history.state?.from, list = `#choose/${start}`;
-  const parent = id ? `#${key}/${start}` : key && start ? (from === list ? list : `#${key}`) : key ? '#choose' : '';
+  const { item, key, start, id } = route(), from = history.state?.from, main = item?.dataset.key;
+  const parent = id ? `#${key}/${start}` : start ? `#${key}` : !main || main === 'consult' ? '' : isRefill(item) ? '#refill' : '#new';
   if (from === parent) history.back(); else { backwards = true; go(parent, true); }
 };
 
@@ -82,11 +89,31 @@ const skipStale = () => {
 let turn = 0, rendered = '', shown: Step | undefined, listY = 0, timer: ReturnType<typeof setTimeout> | undefined;
 let known: Booking | undefined;      // just received, so no need to ask for it again
 let taken = false;                   // the chosen time turned out to be gone
+let sentTo: { id: string; phone: string } | undefined;   // where the address goes. Only as long as this page is open: the memory is emptied after booking
+
+/** Name, price and duration of a treatment with its extras */
+const sum = (item: HTMLElement, extras: string[]) => {
+  const added = extras.map(id => $(`[data-extra="${id}"]`).dataset), total = (what: 'price' | 'minutes') => added.reduce((n, e) => n + Number(e[what]), 0);
+  const price = Number(item.dataset.price) + total('price');
+  return {
+    name: [item.dataset.name!, ...added.map(e => e.name!.toLowerCase())].join(' + '), price,
+    label: price ? `€${price}` : item.dataset.label!,
+    length: JSON.parse(item.dataset.lengths!)[total('minutes')] as string,
+  };
+};
+/** Shows the extras that go with a treatment, with the chosen ones ticked */
+const offer = (box: HTMLElement, item: HTMLElement, chosen: string[]) => {
+  for (const e of $$('[data-extra]', box) as HTMLInputElement[]) {
+    e.closest('label')!.hidden = !fits(item).includes(e.dataset.extra!);
+    e.checked = chosen.includes(e.dataset.extra!);
+  }
+};
+const ticked = (box: HTMLElement) => ($$('[data-extra]', box) as HTMLInputElement[]).filter(e => e.checked).map(e => e.dataset.extra!);
 
 const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string> = {}) => {
-  const { name = '', price = '0' } = item?.dataset ?? {}, deposit = Number(root.dataset.deposit);
-  const label = item?.querySelector('.euro')?.textContent ?? '', length = item?.querySelector('.duur')?.textContent ?? '';
-  const values: Record<string, string> = { name, price: label, facts: `${label}, ${length}`, rest: String(Number(price) - deposit), when: start ? moment(start) : '', n: (route().choose ? start : item) ? '2' : '1', ...extra };
+  const { name, price, label, length } = item ? sum(item, route().extras) : { name: '', price: 0, label: '', length: '' }, deposit = Number(root.dataset.deposit);
+  if (item) offer($('#add'), item, route().extras);
+  const values: Record<string, string> = { name, price: label, facts: `${label}, ${length}`, rest: String(price - deposit), when: start ? moment(start) : '', phone: sentTo?.phone ?? '', ...extra };
   for (const e of $$('[data-f]', root)) if (e.dataset.f! in values) e.textContent = values[e.dataset.f!]!;
   const what = [name, values.when].filter(Boolean).join(', ');
   for (const a of $$('[data-wa]', root) as HTMLAnchorElement[]) {
@@ -94,11 +121,13 @@ const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string
     if (what) link.searchParams.set('text', a.dataset.wa!.replace('{what}', what)); else link.search = '';
     a.href = link.href;
   }
-  const { id, start: timed } = route(), paying = !!id || new URLSearchParams(location.search).has('booking');
-  const shows: Record<string, boolean> = { set: Number(price) > 0, consult: Number(price) === 0, paying, booking: !paying, chosen: !!item, open: !item, timed: !!timed, untimed: !timed };
+  const { id } = route(), paying = !!id || new URLSearchParams(location.search).has('booking');
+  const known = !!sentTo && sentTo.id === id;
+  const shows: Record<string, boolean> = { set: price > 0, consult: !!item && price === 0, refill: isRefill(item), sent: known, unsent: !known, extras: !!item && fits(item).length > 0, paying, booking: !paying };
   for (const e of $$('[data-if]', root)) e.hidden = !shows[e.dataset.if!];
 };
 
+const isList = (step?: Step) => step === 'new' || step === 'refill';
 let backwards = false;               // the next step comes in from the left
 const show = (step: Step) => {
   const first = !shown, same = shown === step, side = backwards ? 'terug' : 'verder';
@@ -111,21 +140,20 @@ const show = (step: Step) => {
     if (!s.hidden && !same) {
       const heading = $('h1,h2', s);
       title = heading.textContent!;
-      if (!first) { scrollTo(0, step === 'list' ? listY : 0); heading.focus({ preventScroll: true }); }
+      if (!first) { scrollTo(0, isList(step) ? listY : 0); heading.focus({ preventScroll: true }); }
     }
   }
-  if (!same) document.title = step === 'time' ? startTitle : `${title} | lashymeow`;
+  if (!same) document.title = step === 'kind' ? startTitle : `${title} | lashymeow`;
 };
 
 const render = async () => {
   const now = ++turn, still = () => now === turn;
   clearTimeout(timer);
   rendered = location.href;
-  const { item, key, choose, start, id } = route(), returning = new URLSearchParams(location.search).get('booking');
+  if (rules.open) rules.close();
+  const { item, key, list, start, id } = route(), returning = new URLSearchParams(location.search).get('booking');
   // Switching language keeps the choice
-  for (const a of $$('.taal [data-lang]') as HTMLAnchorElement[]) a.hash = item || choose ? location.hash : '';
-  // A treatment keeps the time that was already chosen
-  for (const a of $$('[data-key]') as HTMLAnchorElement[]) a.hash = choose && start ? `${a.dataset.key}/${start}` : a.dataset.key!;
+  for (const a of $$('.taal [data-lang]') as HTMLAnchorElement[]) a.hash = item || list ? location.hash : '';
   if (id && !returning && skipStale()) return;
   fillIn(item, start);
 
@@ -134,12 +162,14 @@ const render = async () => {
     try { known = (await server.find(returning)) ?? undefined; } catch { if (still()) show('down'); return; }
     if (!still()) return;
     if (!known) return show('expired');
-    history.replaceState({ from: memo.visit ? `#${known.key}/${known.start}` : undefined }, '', location.pathname + address(known));
+    // Usually the pages of the bank are in between now, and "Back" must not go there. Only straight after our own page it can do the same as the back button.
+    const near = !!memo.pages && history.length === memo.pages + 1;
+    history.replaceState({ from: near ? `#${known.key}/${known.start}` : undefined }, '', location.pathname + address(known));
     return render();
   }
-  if (choose) return show('list');
   if (id) return showBooking(id, still);
-  if (!key || !start) return showTimes(key, still);
+  if (!key) return show(list ?? 'kind');
+  if (!start) return showTimes(key, still);
   if (memo.done?.startsWith(`#${key}/${start}/`)) return go(memo.done, true);
   showDetails();
 };
@@ -148,9 +178,10 @@ const render = async () => {
 let days: Record<string, string[]> = {}, day = '', month = '';
 const plusMonths = (m: string, n: number) => new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)) - 1 + n)).toISOString().slice(0, 7);
 
-const showTimes = async (key: string | undefined, still: () => boolean) => {
+const showTimes = async (key: string, still: () => boolean) => {
   const agenda = $('#agenda'), loading = $('#times-loading');
-  agenda.hidden = true; loading.hidden = false;
+  // Another extra: the calendar stays where it is while the times are checked again
+  if (shown === 'time' && !agenda.hidden) agenda.inert = true; else { agenda.hidden = true; loading.hidden = false; }
   $('#taken').hidden = !taken; taken = false;
   show('time');
   try { days = await server.times(key, memo.mine); } catch { if (still()) show('down'); return; }
@@ -160,7 +191,7 @@ const showTimes = async (key: string | undefined, still: () => boolean) => {
   if (!days[day]) day = all[0]!;
   month = day.slice(0, 7);
   drawMonth(); drawDay();
-  loading.hidden = true; agenda.hidden = false;
+  loading.hidden = true; agenda.hidden = agenda.inert = false;
 };
 
 const drawMonth = () => {
@@ -191,7 +222,7 @@ const drawDay = () => {
   $('#empty').hidden = times.length > 0;
   $('.tijden').replaceChildren(...times.map(time => {
     const li = document.createElement('li'), a = document.createElement('a');
-    a.textContent = time; a.href = `#${key ?? 'choose'}/${day}T${time}`; a.dataset.go = '';
+    a.textContent = time; a.href = `#${key}/${day}T${time}`; a.dataset.go = '';
     li.append(a);
     return li;
   }));
@@ -202,6 +233,7 @@ const correct = (name: string) => checks[name as keyof typeof checks](field(name
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 const mark = (name: string, wrong: boolean) => {
   $(`#e-${name}`).hidden = !wrong;
+  if (name === 'phone') for (const e of $$('[data-fault]', form)) e.hidden = e.dataset.fault !== phoneFault(field(name).value);
   if (wrong) field(name).setAttribute('aria-invalid', 'true'); else field(name).removeAttribute('aria-invalid');
   return wrong;
 };
@@ -216,7 +248,7 @@ const busy = (button: HTMLButtonElement, on: boolean) => {
 const showDetails = () => {
   for (const [name, value] of Object.entries(memo.customer ?? {})) if (!field(name).value) field(name).value = value;
   $('#hold-down').hidden = true;
-  busy($('button', form), false);
+  busy($('.roze', form), false);
   show('details');
 };
 
@@ -227,7 +259,7 @@ form.addEventListener('input', e => {
 });
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const button = $<HTMLButtonElement>('button', form), { key, start } = route(), now = turn;
+  const button = $<HTMLButtonElement>('.roze', form), { key, start } = route(), now = turn;
   const wrong = [...Object.keys(checks).filter(name => mark(name, !correct(name))), ...(mark('agree', !field('agree').checked) ? ['agree'] : [])];
   if (wrong.length) return field(wrong[0]!).focus();
   if (button.disabled || !key || !start) return;
@@ -264,8 +296,10 @@ const showBooking = async (id: string, still: () => boolean) => {
     }
     if (booking.status === 'held') return showPay(booking, still);
     if (booking.status === 'confirmed') {
+      if (memo.mine === id && memo.customer?.phone) sentTo = { id, phone: memo.customer.phone };
       remember({ mine: undefined, customer: undefined, done: address(booking) });
       form.reset();
+      fillIn(route().item, booking.start);
       return show('done');
     }
     // Paid, but not in the calendar yet: usually a matter of seconds
@@ -295,6 +329,7 @@ payButton.addEventListener('click', async () => {
   if (!startPayment || !id) return;
   $('#pay-down').hidden = $('#pay-failed').hidden = true;
   busy(payButton, true);
+  remember({ pages: history.length });
   try {
     if (await startPayment(`${location.origin}${location.pathname}?booking=${id}`) !== false || now !== turn) return;
     busy(payButton, false);
@@ -303,16 +338,33 @@ payButton.addEventListener('click', async () => {
   catch { if (now === turn) { $('#pay-down').hidden = false; busy(payButton, false); } }
 });
 
+// ---- Extras, above the times
+$('#add').addEventListener('change', () => {
+  const { item } = route();
+  if (item) go(`#${withExtras(item, ticked($('#add')))}`, true);
+});
+
+// ---- All rules, over the screen
+const rules = $<HTMLDialogElement>('#rules');
+const closeRules = () => leave(rules, () => rules.close());
+rules.addEventListener('cancel', e => { e.preventDefault(); closeRules(); });
+rules.addEventListener('click', e => { if (e.target === rules || (e.target as HTMLElement).closest('[data-rules-close]')) closeRules(); });
+
 // ---- Taps and the back button
 document.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   const at = (s: string) => (e.target as HTMLElement).closest<HTMLElement>(s);
   const link = at('[data-key],[data-go]') as HTMLAnchorElement | null;
-  if (link) { e.preventDefault(); listY = shown === 'list' ? scrollY : 0; go(link.hash); }
+  if (at('[data-rules]')) { rules.classList.remove('uit'); rules.classList.add('in'); rules.showModal(); rules.scrollTop = 0; }
+  else if (link) { e.preventDefault(); listY = isList(shown) ? scrollY : 0; go(link.hash); }
   else if (at('[data-up]')) { e.preventDefault(); up(); }
   else if (at('[data-again]')) { e.preventDefault(); const { key } = route(); go(key ? `#${key}` : ''); }
   else if (at('[data-retry]')) render();
-  else if (at('[data-day]')) { day = at('[data-day]')!.dataset.day!; drawDay(); }
+  else if (at('[data-day]')) { 
+    day = at('[data-day]')!.dataset.day!; drawDay();
+    // On a small phone the times are below the edge of the screen, and it would look as if nothing happened
+    $('.tijden').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
   else if (at('[data-month]')) {
     month = plusMonths(month, Number(at('[data-month]')!.dataset.month));
     day = Object.keys(days).sort().find(d => d.startsWith(month)) ?? '';

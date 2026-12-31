@@ -13,8 +13,10 @@ const t = common[lang];
 <div class="menu" id="menu" hidden>
   <button class="dicht licht" data-act="sluit" aria-label={t.menu.close}><i></i><i></i></button>
   <nav aria-label={t.menu.label}>
-    {(Object.keys(PAGES) as Page[]).filter(p => p !== 'privacy' && p !== 'booking').map(p => {
+    {(Object.keys(PAGES) as Page[]).filter(p => p !== 'privacy').map(p => {
       const name = t.pages[p];
+      // On the booking page the address holds your choices, so there it only closes the menu
+      if (p === page && p === 'booking') return <button data-act="sluit" aria-current="page"><b>{name}</b></button>;
       if (p === page) return <a href="#top" data-act="sluit" aria-current="page"><b>{name}</b></a>;
       if (PAGES[p].ready) return <a href={url(lang, p)}><b>{name}</b></a>;
       return <button data-later={fill(t.later, { page: name })}><b>{name}</b></button>;

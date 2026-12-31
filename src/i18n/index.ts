@@ -1,5 +1,6 @@
 // All text on the site, per language. Dutch is the source: the other languages must have the same shape.
 // A page whose text is null in a language is not translated yet; the site then shows Soon.astro.
+import business from '../data/business.json';
 import type { Lang, Page } from '../lib/routes';
 import { fill } from '../lib/text';
 import nlCommon from './nl/common.json';
@@ -50,6 +51,12 @@ export const about = (lang: Lang, id: string) => {
   const found = sets[lang]?.about[id as keyof Sets['about']];
   if (!found) throw new Error(`No text for set "${id}" in src/i18n/${lang}/sets.json`);
   return found;
+};
+
+/** Link to WhatsApp for someone who is allergic to cats, with the message ready. On the home page and with the rules. */
+export const allergyLink = (lang: Lang) => {
+  const { link, message } = common[lang].allergy;
+  return `<a class="lnk" href="${business.whatsapp}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${link}</a>`;
 };
 
 /** 135 → "2 uur en een kwartier" */

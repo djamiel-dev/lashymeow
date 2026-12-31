@@ -1,20 +1,20 @@
 ---
-// Always in view while the calendar is made up and Stripe is in test mode: says it is a test, lets you choose what goes wrong,
+// Always in view while we are testing: says it is a test, or that the calendar is real, lets you choose what goes wrong,
 // and says how to pay without real money. Goes away together with src/lib/booking/fake.ts.
 import { bookingTest } from '../../i18n';
 import { TROUBLE } from '../../lib/booking/fake';
 import type { Lang } from '../../lib/routes';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; real: boolean }
+const { lang, real } = Astro.props;
 const t = bookingTest[lang];
 ---
 <details class="proef" id="proef">
-  <summary>{t.bar}</summary>
-  <fieldset>
+  <summary>{real ? t.real : t.bar}</summary>
+  {!real && <fieldset>
     <legend>{t.choose}</legend>
     {TROUBLE.map(k => <label><input type="radio" name="trouble" value={k}>{t.trouble[k]}</label>)}
-  </fieldset>
+  </fieldset>}
   <div class="proefkaart">
     <b>{t.pay.title}</b>
     <ul>{t.pay.list.map(p => <li>{p}</li>)}</ul>

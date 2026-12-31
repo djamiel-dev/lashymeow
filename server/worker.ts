@@ -1,7 +1,7 @@
 // The booking server: checks what comes in from the browser and passes it on to the desk. Everything else is the static site.
 // Nothing is logged about who is booking.
 import type { Request as Booked } from '../src/lib/booking/contract';
-import { checks, longest, minutesFor, TEST } from '../src/lib/booking/rules';
+import { checks, lengthOf, maxLength, TEST } from '../src/lib/booking/rules';
 import { TROUBLE } from '../src/lib/booking/trouble';
 import { LANGS } from '../src/lib/routes';
 import { theDesk } from './place';
@@ -21,7 +21,7 @@ const fields = (value: unknown): Fields => {
 /** A booking number of ours, or undefined: an unknown number is not a mistake, just not a booking */
 const number = (value: unknown) => typeof value === 'string' && /^[0-9a-f]{32}$/.test(value) ? value : undefined;
 const treatment = (value: unknown) => {
-  if (typeof value !== 'string' || value.length > 40 || !minutesFor(value)) throw new Wrong();
+  if (typeof value !== 'string' || value.length > 60 || !lengthOf(value)) throw new Wrong();
   return value;
 };
 const moment = (value: unknown) => {
@@ -30,8 +30,8 @@ const moment = (value: unknown) => {
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 16) !== value) throw new Wrong();     // no 31 February
   return value;
 };
-const text = (value: unknown, name: keyof typeof longest) => {
-  if (typeof value !== 'string' || value.length > longest[name]) throw new Wrong();
+const text = (value: unknown, name: keyof typeof maxLength) => {
+  if (typeof value !== 'string' || value.length > maxLength[name]) throw new Wrong();
   // Only a note can have more than one line, and nothing has invisible control characters
   const clean = (name === 'note' ? value.replace(/\r\n?/g, '\n') : value).replace(name === 'note' ? /[^\P{Cc}\n]/gu : /\p{Cc}/gu, ' ').trim();
   if (name !== 'note' && !checks[name](clean)) throw new Wrong();
@@ -78,9 +78,9 @@ export default {
     if (what === 'stripe') return fromStripe(incoming, env);
     try {
       const body = await read(incoming);
-      const trouble = TEST ? TROUBLE.find(t => t === incoming.headers.get('X-Test-Trouble')) : undefined;
+      const trouble = TEST && env.CALENDAR !== 'setmore' ? TROUBLE.find(t => t === incoming.headers.get('X-Test-Trouble')) : undefined;
       const desk = theDesk(env);
-      if (what === 'times') return answer(await desk.times(body.key === undefined ? undefined : treatment(body.key), number(body.mine), trouble));
+      if (what === 'times') return answer(await desk.times(treatment(body.key), number(body.mine), trouble));
       if (what === 'hold') return answer(await desk.hold(request(body.request), number(body.mine), trouble));
       const id = number(body.id);
       if (what === 'find') return answer(id ? await desk.find(id, trouble) : null);

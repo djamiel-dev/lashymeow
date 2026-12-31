@@ -4,7 +4,7 @@
     "description": "Get your lash extensions refilled at lashymeow in Tilburg, up to 3 weeks after your last appointment. From €{price}. Pick your set and book online."
   },
   "title": "Refill",
-  "intro": "How many weeks ago did you visit me? Tap the price to see the available times right away.",
+  "intro": "How many weeks are there between your last and your new appointment? Tap the price to see the available times right away.",
   "read": "Important to know",
   "set": "Set",
   "weeks": { "week2": "Week 2", "week3": "Week 3" },

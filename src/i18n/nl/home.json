@@ -17,7 +17,7 @@
     "close": "Sluiten",
     "count": "{n} van {total}, van natuurlijk naar vol",
     "note": "Bijvullen kan tot 3 weken na je vorige afspraak. Je betaalt €{deposit} aan bij het boeken.",
-    "book": "Bekijk vrije tijden voor {name}",
+    "book": "Boek {name}",
     "previous": "‹ Vorige set",
     "all": "Alle prijzen",
     "next": "Volgende ›"
@@ -33,7 +33,7 @@
   },
   "consult": {
     "title": "Weet je\nhet nog\nniet?",
-    "text": "Je hoeft van tevoren nog niet te weten welke stijl je wilt. Tijdens de afspraak bespreken we de mogelijkheden en kiezen we samen wat het beste bij jou past.",
+    "text": "Je hoeft van tevoren nog niet te weten welke stijl je wilt. We kiezen samen wat het beste bij jou past en ik zet je set meteen. Je betaalt alleen de set, vanaf €{price}.",
     "book": "Boek een consult"
   },
   "emily": {
@@ -41,13 +41,6 @@
     "text": [
       "Mijn naam is Emily en ik ben een gepassioneerde wimperstyliste in Tilburg. Met inmiddels 2 jaar ervaring in het zetten van wimperextensions help ik mijn klanten graag aan wimpers die bij hun stijl passen.",
       "Je kunt bij mij terecht voor one by one, mega classics (2D), light volume, volume en verschillende designsets."
-    ],
-    "motto": "Ik doe het liever goed dan snel.",
-    "script": "wat jij daarvan merkt",
-    "list": [
-      "Het doet geen pijn",
-      "Je wimpers plakken niet aan elkaar",
-      "Een set die je wimpers aankunnen"
     ]
   },
   "results": {
@@ -62,7 +55,7 @@
   "cats": {
     "here": "Er lopen hier ook 2 katten rond.",
     "away": "Ze gaan naar een andere kamer.",
-    "allergy": "Allergisch? [[App me even voor je boekt.]]",
+    "allergy": "Allergisch? {link}",
     "send": "Liever zonder? Tik ze weg",
     "call": "Toch gezellig? Roep ze terug",
     "pet": ["Aai de zwarte kat", "Aai de gestreepte kat"]

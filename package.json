@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "node tools/dev.mjs",
     "build": "astro build",
+    "dev:setmore": "node tools/dev.mjs --setmore",
     "preview": "astro build && wrangler dev",
     "check": "astro check && tsc -p server",
     "test": "vitest run",
