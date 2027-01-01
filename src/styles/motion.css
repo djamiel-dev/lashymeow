@@ -6,11 +6,8 @@
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .top{view-transition-name:kop}
 .boek{view-transition-name:boek}
-/* Under the open menu or the sheet, header and button belong to the page behind it */
-.site[inert] :is(.top,.boek),.vt-vel :is(.top,.boek){view-transition-name:none}
-.vt-menu main h1{view-transition-name:titel}
-.vt-vel .sheet{view-transition-name:vel}
-.vt-vel .sheet>.dicht{view-transition-name:sluit}
+/* Under the open menu, header and button belong to the page behind it */
+.site[inert] :is(.top,.boek){view-transition-name:none}
 
 ::view-transition{pointer-events:none}   /* a tap during the movement still counts */
 ::view-transition-group(*){animation-duration:var(--venster);animation-timing-function:var(--zacht)}
@@ -22,32 +19,64 @@
 ::view-transition-new(boek){animation:none;opacity:0}
 ::view-transition-old(boek):only-child{animation:vt-op var(--wissel) reverse both}
 ::view-transition-new(boek):only-child{animation:vt-op var(--wissel) both;opacity:1}
-/* Card and sheet: the photo keeps its shape while its frame grows */
-::view-transition-old(foto),::view-transition-new(foto){height:100%;object-fit:cover}
-::view-transition-group(sluit){z-index:2}
-::view-transition-group(foto){z-index:1;overflow:clip;border-radius:16px;animation-duration:var(--venster)}
-::view-transition-new(vel):only-child{animation:vt-omhoog var(--venster) var(--zacht) both}
-::view-transition-old(vel):only-child{animation:vt-omlaag var(--wissel) ease-in both}
 @keyframes vt-op{from{opacity:0}}
 @keyframes vt-rechts{from{translate:28px 0}}
 @keyframes vt-links{from{translate:-28px 0}}
-@keyframes vt-omhoog{from{translate:0 100%}}
-@keyframes vt-omlaag{to{translate:0 100%}}
 
 @layer frame{
 /* ---- Everything you tap gives a little */
-:is(.knop,.roze,.wa,.lnk,.burger,.dicht,.pijl,.pijlen button,.rol-nav button,.rol a,.kaart,.tijden a,.dagen button,.weken td a,.taal a,.sh-nav>*,.menu nav>*,.keuzes a,.soorten a,.bereik a,.open summary){transition:scale var(--tik) ease-out;-webkit-tap-highlight-color:transparent}
+:is(.knop,.roze,.wa,.lnk,.terugknop,.burger,.dicht,.pijl,.pijlen button,.rol-nav button,.rol a,.kaart,.tijden a,.dagen button,.weken td a,.taal a,.menu nav>*,.keuzes a,.soorten a,.bereik a,.open summary){transition:scale var(--tik) ease-out;-webkit-tap-highlight-color:transparent}
 :is(.knop,.roze,.wa,.rol a,.kaart):active{scale:.97}
 :is(.burger,.dicht,.pijl,.pijlen button,.rol-nav button,.tijden a,.dagen button,.weken td a):active{scale:.93}
-:is(.lnk,.taal a,.sh-nav>*,.menu nav>*,.keuzes a,.soorten a,.bereik a,.open summary):active{scale:.985}
+:is(.lnk,.taal a,.menu nav>*,.keuzes a,.soorten a,.bereik a,.open summary):active{scale:.985}
 
 /* ---- Menu and sheet close the way they came */
-.menu.uit,.sheet.uit{animation:neer var(--wissel) ease-in both}
+.sheet.uit{animation:neer var(--wissel) ease-in both}
 .sheet.in::backdrop{animation:vt-op var(--wissel) both}
 .sheet.uit::backdrop{animation:vt-op var(--wissel) reverse both}
 @keyframes neer{to{transform:translateY(40%);opacity:0}}
-.menu.uit{animation-name:weg-op}
-@keyframes weg-op{to{transform:translateY(-6%);opacity:0}}
+
+/* ---- The menu falls over the page, and the two lines of the burger become the cross.
+   Transitions, so a tap halfway turns it around. Closing lifts it again; choosing a page lets it fall on. */
+.lid{translate:0 -100%;transition:translate var(--lid) var(--lidslag)}
+.menu nav b{translate:0 -44px;transition:translate var(--lid) var(--zacht),color var(--tik),opacity var(--tik)}
+.menu .dicht{transition:scale var(--tik) ease-out,color 60ms calc(var(--lid)*.7)}
+.menu .taal{transition:color 60ms calc(var(--lid)*.7)}
+.menu .dicht i{transition:translate var(--venster) var(--zacht),rotate var(--venster) var(--zacht)}
+.menu.zichtbaar .lid,.menu.zichtbaar nav b{translate:none}
+.menu.zichtbaar .dicht{color:var(--cream);transition-delay:0s,calc(var(--lid)*.08)}
+.menu.zichtbaar .taal{color:var(--cream);transition-delay:calc(var(--lid)*.08)}
+.menu.zichtbaar .dicht i{translate:0 4.75px;rotate:45deg}
+.menu.zichtbaar .dicht i+i{translate:0 -4.75px;rotate:-45deg}
+/* The words hang behind the panel and land one after another, the lowest first */
+.menu.zichtbaar nav>:nth-last-child(1) b{transition-delay:80ms,0s,0s}
+.menu.zichtbaar nav>:nth-last-child(2) b{transition-delay:120ms,0s,0s}
+.menu.zichtbaar nav>:nth-last-child(3) b{transition-delay:160ms,0s,0s}
+.menu.zichtbaar nav>:nth-last-child(4) b{transition-delay:200ms,0s,0s}
+.menu.zichtbaar nav>:nth-last-child(n+5) b{transition-delay:240ms,0s,0s}
+/* While the menu is there, its own button and languages stand in for those of the header */
+.menu:not([hidden])~.site .top :is(.burger,.taal),.lid-op .top :is(.burger,.taal){opacity:0}
+
+/* You choose a page: your word lights up and the others step back. The next page starts under the same panel
+   (class lid-op, from scripts/arrive.js). There it falls on, out of the screen at the bottom, and the cross becomes the burger again.
+   Starts at the first paint, without waiting for scripts; the 80ms are for a slow phone that is still busy with the page */
+.menu.kiest nav b,.lid-op .menu nav b{color:inherit;opacity:.35}
+.menu.kiest .gekozen b,.lid-op .menu nav [aria-current] b{color:var(--powder);opacity:1}
+.lid-op .menu{display:block}
+.lid-op .lid,.lid-op .menu nav b{translate:none}
+.lid-op .lid{animation:lid-door var(--lid) var(--lidslag) 80ms both}
+.lid-op .menu :is(.dicht,.taal){animation:dicht-op 60ms calc(80ms + var(--lid)*.08) both}
+.lid-op .menu .dicht i{animation:kruis-een var(--venster) var(--zacht) 80ms both}
+.lid-op .menu .dicht i+i{animation-name:kruis-twee}
+/* ---- A booking button grows over the screen (.vloed, scripts/frame.js). The booking page starts under that pink and it falls on, as the menu does
+   (class roze-op, from scripts/arrive.js) */
+.vloed,.roze-op body::after{position:fixed;inset:0;z-index:60;width:100%;max-width:430px;height:auto;margin:0 auto;padding:0;border:0;background:var(--pink)}
+.vloed::backdrop{display:none}
+.roze-op body::after{content:"";bottom:-90px;pointer-events:none;animation:lid-door var(--lid) var(--lidslag) 80ms both}
+@keyframes lid-door{from{translate:0 0}to{translate:0 100%}}
+@keyframes dicht-op{from{color:var(--cream)}}
+@keyframes kruis-een{from{translate:0 4.75px;rotate:45deg}}
+@keyframes kruis-twee{from{translate:0 -4.75px;rotate:-45deg}}
 
 /* ---- Rows that open: the text slides in; where the browser can, the row grows along */
 .open[open]>:not(summary){animation:rij var(--venster) var(--zacht)}
@@ -57,6 +86,7 @@
   .open{interpolate-size:allow-keywords}
   .open::details-content{height:0;overflow:clip;transition:height var(--venster) var(--zacht),content-visibility var(--venster) allow-discrete}
   .open[open]::details-content{height:auto}
+  .open:has(.boek)::details-content{overflow:visible}   /* the booking button flies in and out */
 }
 @media(prefers-reduced-motion:reduce){.open::details-content{transition:none!important}}
 

@@ -235,7 +235,7 @@ In stap A zijn de voorstellen gebruikt. De eerste drie staan in `src/data/busine
 | Kan de klant extra's meeboeken? | Ja, sinds 31-12-2026: wispy of spikes, en oude set verwijderen. De rest via de opmerking |
 | Waar krijgt Emily een melding als er iets misgaat? | E-mail |
 | Naast iDEAL ook kaart en Apple Pay? | Ja, voor internationale studenten |
-| **Hosting:** Hostinger was gekozen voor een statische site, maar de server draait daar niet zomaar | Hele site op Cloudflare, domein blijft bij Hostinger. Beslissen vóór livegang |
+| **Hosting** | Hele site op Cloudflare, domein blijft bij Hostinger. Besloten op 1-1-2027, zie [launch.md](launch.md) |
 
 ## Wat Emily regelt
 - [ ] Setmore Pro (proefperiode of per maand)

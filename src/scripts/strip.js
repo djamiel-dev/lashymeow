@@ -30,8 +30,10 @@
   let now = +strook.dataset.start, pos = HOME + now, goal = null; // pos: card in the middle; goal: card an arrow is on its way to
   let first, pitch, width; // scroll position with card 0 in the middle, from one card to the next, and the width of a card
   const measure = () => {
-    width = cards[0].offsetWidth; pitch = cards[1].offsetLeft - cards[0].offsetLeft;
-    first = cards[0].offsetLeft + width / 2 - strook.clientWidth / 2;
+    // Not offsetWidth: that rounds, and the card is a fraction of the screen, so the error would add up over all copies
+    const a = cards[0].getBoundingClientRect(), z = cards[cards.length - 1].getBoundingClientRect();
+    width = a.width; pitch = (z.left - a.left) / (cards.length - 1);
+    first = a.left - strook.getBoundingClientRect().left + strook.scrollLeft + width / 2 - strook.clientWidth / 2;
   };
   const left = i => first + i * pitch;
   // Every card gets its distance from the middle, in card widths; home.css turns that into tilt, size, shadow and light
@@ -46,8 +48,10 @@
       c.style.zIndex = 10 - Math.round(a * 3);
     });
     pos = Math.max(0, Math.min(cards.length - 1, Math.round(at)));
-    if (pos % N !== now) { now = pos % N; tel.textContent = names[now]; }
+    if (pos % N !== now) { now = pos % N; if (!turns) tel.textContent = names[now]; }
   };
+
+  let turns = calm.matches ? 0 : N + 1; // above 0: the strip moves on by itself, see the end
 
   // Glide to a card on a soft spring. A new goal on the way keeps the speed, so quick taps flow into one movement
   let ride = 0, x = 0, speed = 0, last = 0; // x in px, speed in px per second
@@ -93,16 +97,19 @@
     tilt();
   };
   const step = (n, smooth) => go((goal ?? pos) + n, smooth);
+  // The cards grow with the screen. A browser may scroll before it reports the new size: then fit first, or the strip ends up at another card
+  const fit = () => { const i = goal ?? pos; cut(); measure(); stop(); tilt(); go(i, false); };
+  const look = () => { if (Math.abs(cards[0].getBoundingClientRect().width - width) > .1) fit(); else tilt(); };
 
   // At rest, and not under a finger or the mouse: recentre
   let rest, touch = false, drag = null, moved = false;
-  const settle = () => { clearTimeout(rest); rest = setTimeout(() => { if (touch || drag || ride) return; tilt(); recentre(); }, 140); };
-  strook.addEventListener('scroll', () => { if (!ride) requestAnimationFrame(tilt); settle(); }, { passive: true });
+  const settle = () => { clearTimeout(rest); rest = setTimeout(() => { if (touch || drag || ride) return; look(); recentre(); }, 140); };
+  strook.addEventListener('scroll', () => { if (!ride) requestAnimationFrame(look); settle(); }, { passive: true });
   strook.addEventListener('touchstart', () => { touch = true; stop(); }, { passive: true });
   for (const t of ['touchend', 'touchcancel']) strook.addEventListener(t, e => { touch = e.touches.length > 0; settle(); }, { passive: true });
   strook.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
   strook.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
-  addEventListener('resize', () => { const i = goal ?? pos; measure(); stop(); tilt(); go(i, false); });
+  addEventListener('resize', fit);
   // Touch scrolls natively; a mouse can drag the strip too, and a flick carries on to the next cards
   strook.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -131,4 +138,25 @@
   strook.strip = { get now() { return now; }, get pos() { return pos; }, go: near, step };
   measure();
   go(pos, false);
+
+  // Shows that there is more to the side: a card moves on by itself every few seconds, one round long.
+  // The first time someone works the strip it is theirs, and this stops for good. Touching it to scroll the page only holds it
+  const hero = strook.parentElement;
+  let seen = false, over = false, from = 0;
+  const mine = () => { turns = 0; };
+  new IntersectionObserver(([e]) => { seen = e.intersectionRatio > .6; }, { threshold: [.6, .7] }).observe(strook);
+  strook.addEventListener('touchstart', () => { from = strook.scrollLeft; }, { passive: true });
+  strook.addEventListener('scroll', () => { if (moved || touch && Math.abs(strook.scrollLeft - from) > 6) mine(); }, { passive: true });
+  strook.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) mine(); }, { passive: true });
+  for (const t of ['click', 'keydown']) hero.addEventListener(t, mine, true);
+  hero.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) mine(); });
+  hero.addEventListener('pointerover', e => { over = e.pointerType === 'mouse' && !!e.target.closest('.strook,.pijlen'); });
+  hero.addEventListener('pointerleave', () => { over = false; });
+  const wait = () => setTimeout(() => {
+    if (!turns || calm.matches) return;
+    // Not while it is out of sight, under the menu, or under a finger or the mouse
+    if (seen && !over && !touch && !drag && !ride && !document.hidden && !strook.closest('[inert]')) { if (--turns) step(1); }
+    wait();
+  }, 3500);
+  wait();
 }

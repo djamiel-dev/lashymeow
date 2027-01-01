@@ -9,7 +9,7 @@
     "newText": "Your first set, or a completely fresh start.",
     "refill": "Refill",
     "refillText": "Up to 3 weeks after your last appointment with me.",
-    "consultText": "Not sure yet? We choose together and I do your set right away."
+    "consultText": "Not sure yet? We look at what you want together and I do your set right away."
   },
   "list": {
     "new": "Choose your set. Then you'll see the available times.",
@@ -18,19 +18,20 @@
   },
   "last": {
     "label": "When was your last appointment with me?",
-    "both": "Choose your set. Come by {half} at the latest and it's week 2. After that it's week 3, up to and including {until}.",
-    "only": "Choose your set. You're in week 3 now: you can still get a refill up to and including {until}.",
-    "late": "Your last appointment was too long ago for a refill. You can get one up to 3 weeks after it. Choose a new set.",
+    "ask": "First fill in when your last appointment was.",
+    "both": "You pay the week 2 price. If you come after {half}, it's the week 3 price.",
+    "only": "You pay the week 3 price. You can still get a refill up to and including {until}.",
+    "late": "Your last appointment was too long ago for a refill. Choose a new set.",
     "future": "Choose a date that has already passed.",
     "new": "Choose a new set",
-    "time": "Your last appointment was on {last}. You can get a refill up to and including {until}. The price depends on the day you choose."
+    "time": "You can get a refill up to and including {until}. The price depends on the day you choose."
   },
   "week2": "Refill, week 2",
   "week3": "Refill, week 3",
   "consult": "Consultation",
-  "from": "from €{price}",
-  "consultText": "We choose together and I do your set right away. You only pay for the set. When you book, you pay a €{deposit} deposit, which comes off the price.",
+  "consultText": "We look at what you want together and I do your set right away. You only pay for the set. When you book, you pay a deposit, which comes off the total price.",
   "back": "Back",
+  "restart": "Start over",
   "step": "Step {n} of 4",
   "when": "{day} at {time}",
   "noscript": "Booking only works with JavaScript turned on. Otherwise, send me a message on WhatsApp.",
@@ -40,8 +41,8 @@
   },
   "rules": { "title": "House rules", "close": "Close" },
   "deposit": {
-    "title": "€{deposit} deposit",
-    "text": "The deposit comes off the price. It is non-refundable, even if you cancel on time."
+    "title": "Deposit",
+    "text": "The deposit comes off the total price. It is non-refundable, even if you cancel on time."
   },
   "time": {
     "title": "Choose a time",
@@ -85,7 +86,7 @@
     "price": "Price",
     "now": "Deposit now",
     "later": "After the treatment",
-    "consult": "We set the price of your set during the consultation. The €{deposit} comes off the price.",
+    "consult": "We set the price of your set during the consultation. The deposit comes off the total price.",
     "button": "Pay €{deposit}",
     "busy": "Starting your payment…",
     "loading": "Loading payment options…",
@@ -108,12 +109,12 @@
     "address": "I'll send you the exact address on WhatsApp within 24 hours.",
     "addressTo": "I'll send the exact address on WhatsApp to {phone} within 24 hours. Is that number wrong? Send me a message.",
     "list": [
-      "Come without eye make-up, mascara or contact lenses, and don't drink caffeine before you come.",
+      "Come without eye make-up or mascara, and don't drink caffeine before you come. Make sure you're not wearing contact lenses during the appointment.",
       "Come alone. I work from home."
     ],
-    "rest": "Right after the treatment you pay the remaining €{rest}, in cash or by payment request.",
+    "rest": "After the treatment you pay the rest of the amount, in cash or by payment request.",
     "paid": "Deposit paid",
-    "change": "You can reschedule up to 24 hours before at no extra cost. Just send me a WhatsApp. If you cancel, you don't get the €{deposit} back.",
+    "change": "You can reschedule up to 24 hours before at no extra cost. Just send me a WhatsApp. If you cancel, you don't get your deposit back.",
     "rules": "Everything about your appointment"
   },
   "expired": {

@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Mooie ogen.\nNog mooiere wimpers.",
-    "sub": "10 minuten lopen vanaf Tilburg Centraal Station.",
+    "sub": "Vind de set die bij je past.",
     "strip": "Alle sets, van natuurlijk naar vol. Pijltjestoetsen om te bladeren.",
     "carousel": "carrousel",
     "card": "{name}, nieuwe set €{price}, prijs en uitleg",
@@ -15,12 +15,10 @@
   },
   "sheet": {
     "close": "Sluiten",
-    "count": "{n} van {total}, van natuurlijk naar vol",
-    "note": "Bijvullen kan tot en met 3 weken na je vorige afspraak. Bij het boeken betaal je €{deposit} aan.",
-    "book": "Boek {name}",
-    "previous": "‹ Vorige set",
-    "all": "Alle prijzen",
-    "next": "Volgende ›"
+    "refill": "Bijvullen",
+    "week2": "week 2",
+    "week3": "week 3",
+    "book": "Boek {name}"
   },
   "steps": {
     "script": "zo gepiept",
@@ -33,7 +31,7 @@
   },
   "consult": {
     "title": "Weet je\nhet nog\nniet?",
-    "text": "Dat hoeft ook niet. We kiezen samen wat bij jou past en ik zet je set meteen. Je betaalt alleen de set, vanaf €{price}.",
+    "text": "Dat hoeft ook niet. We kijken samen naar wat je wilt en ik zet je set meteen. Je betaalt alleen de set.",
     "book": "Boek een consult"
   },
   "emily": {
@@ -69,7 +67,7 @@
   "rules": {
     "title": "Voor je komt",
     "list": [
-      { "title": "Zonder oogmake-up", "text": "Ook geen mascara of clusterlijm." },
+      { "title": "Zonder oogmake-up", "text": "Kom zonder oogmake-up of mascara, en drink geen cafeïne voor je komt. Zorg dat je geen contactlenzen in hebt tijdens de afspraak." },
       { "title": "Kom alleen", "text": "Ik werk vanuit huis, dus ik ontvang alleen jou." },
       { "title": "Bijvullen binnen 3 weken", "text": "Daarna wordt het een nieuwe set." }
     ],

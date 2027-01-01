@@ -101,7 +101,7 @@ const sum = (item: HTMLElement, extras: string[]) => {
   const price = Number(item.dataset.price) + total('price');
   return {
     name: [item.dataset.name!, ...added.map(e => e.name!.toLowerCase())].join(' + '), price,
-    label: price ? `€${price}` : item.dataset.label!,
+    label: price ? `€${price}` : '',
     length: JSON.parse(item.dataset.lengths!)[total('minutes')] as string,
   };
 };
@@ -118,7 +118,7 @@ const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string
   const { name, price, label, length } = item ? sum(item, route().extras) : { name: '', price: 0, label: '', length: '' }, deposit = Number(root.dataset.deposit);
   const main = item?.dataset.key;
   if (item) offer($('#add'), item, route().extras);
-  const values: Record<string, string> = { name, price: label, facts: main?.endsWith('-refill') ? '' : `${label}, ${length}`, ...lastDays(), rest: String(price - deposit), when: start ? moment(start) : '', phone: sentTo?.phone ?? '', ...extra };
+  const values: Record<string, string> = { name, price: label, facts: main?.endsWith('-refill') ? '' : [label, length].filter(Boolean).join(', '), ...lastDays(), rest: String(price - deposit), when: start ? moment(start) : '', phone: sentTo?.phone ?? '', ...extra };
   for (const e of $$('[data-f]', root)) if (e.dataset.f! in values) e.textContent = values[e.dataset.f!]!;
   const what = [name, values.when].filter(Boolean).join(', ');
   for (const a of $$('[data-wa]', root) as HTMLAnchorElement[]) {
@@ -143,15 +143,17 @@ const says = (last = memo.last): Says | undefined => {
 };
 const canRefill = () => ['both', 'only'].includes(says() ?? '');
 const lastDays = (): Record<string, string> => memo.last && canRefill()
-  ? { last: dayName(memo.last), half: dayName(plusDays(memo.last, refillDays.week2)), until: dayName(plusDays(memo.last, refillDays.week3)) } : {};
+  ? { half: dayName(plusDays(memo.last, refillDays.week2)), until: dayName(plusDays(memo.last, refillDays.week3)) } : {};
 const lastField = $<HTMLInputElement>('#last');
 const drawRefill = () => {
   const now = says(), { today } = bookable(Date.now());
   lastField.max = today;
   if (!lastField.value && memo.last) lastField.value = memo.last;
   for (const e of $$('[data-last]', root)) e.hidden = e.dataset.last !== now;
-  for (const e of $$('[data-week=week2]', root)) e.hidden = now !== 'both';
-  $('#refills').hidden = !canRefill();
+  for (const e of $$('[data-week=week2]', root)) e.hidden = now === 'only';
+  for (const e of $$('[data-week=week3]', root)) e.hidden = now === 'both';
+  $('#refills').classList.toggle('een', canRefill());
+  $('#refills').hidden = now === 'late' || now === 'future';
   for (const [f, text] of Object.entries(lastDays())) for (const e of $$(`[data-f="${f}"]`, root)) e.textContent = text;
 };
 lastField.addEventListener('input', () => { remember({ last: lastField.value || undefined }); drawRefill(); });
@@ -407,8 +409,10 @@ document.addEventListener('click', e => {
   const at = (s: string) => (e.target as HTMLElement).closest<HTMLElement>(s);
   const link = at('[data-key],[data-go]') as HTMLAnchorElement | null;
   if (at('[data-rules]')) { rules.classList.remove('uit'); rules.classList.add('in'); rules.showModal(); rules.focus(); rules.scrollTop = 0; }
+  else if (link?.closest('#refills') && !canRefill()) { e.preventDefault(); $('[data-last=ask]').hidden = false; lastField.focus(); }
   else if (link) { e.preventDefault(); listY = isList(shown) ? scrollY : 0; go(link.hash); }
   else if (at('[data-up]')) { e.preventDefault(); up(); }
+  else if (at('[data-start]')) { e.preventDefault(); listY = 0; backwards = true; go(''); }
   else if (at('[data-again]')) { e.preventDefault(); const { key } = route(); go(key ? timesAt(key) : ''); }
   else if (at('[data-retry]')) render();
   else if (at('[data-day]')) { 

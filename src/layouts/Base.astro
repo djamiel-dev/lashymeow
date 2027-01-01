@@ -6,6 +6,7 @@ import '../styles/base.css';
 import '../styles/frame.css';
 import '../styles/motion.css';
 import arrive from '../scripts/arrive.js?raw';
+import dock from '../scripts/dock.js?raw';
 import place from '../scripts/place.js?raw';
 import BookButton from '../components/BookButton.astro';
 import Footer from '../components/Footer.astro';
@@ -62,16 +63,19 @@ const abs = (path: string) => new URL(path, Astro.site).href;
     <script is:inline set:html={arrive}></script>
   </head>
   <body data-page={page}>
+    {/* First, so it is there at the first paint: a page chosen in the menu starts under the menu */}
+    <Menu lang={lang} page={page} />
     <div class="site" id="top">
       <Header lang={lang} page={page} />
       <main><slot /></main>
       <Footer lang={lang} />
-      {page !== 'booking' && <BookButton lang={lang} />}
+      {/* On the home it starts at the cards, see home/Strip.astro */}
+      {page !== 'booking' && page !== 'home' && <BookButton lang={lang} />}
     </div>
     <slot name="overlay" />
-    <Menu lang={lang} page={page} />
     <div class="toast" id="toast" role="status"></div>
     <script is:inline set:html={place}></script>
+    {page !== 'booking' && <script is:inline set:html={dock}></script>}
     <script>
       import '../scripts/frame.js';
       import '../scripts/glass.js';

@@ -1,0 +1,7 @@
+---
+// A place in the page for the pink button. It is an ordinary link, or with act a button for the page's own script (data-act); as soon as the floating glass button gets here, that comes to lie on it
+// and takes over its words (scripts/dock.js). The link itself stays there for taps, the keyboard and screen readers.
+interface Props { href?: string; act?: string }
+const { href, act } = Astro.props;
+---
+<div class="ligplaats">{href ? <a class="roze" href={href}><slot /></a> : <button type="button" class="roze" data-act={act}><slot /></button>}</div>

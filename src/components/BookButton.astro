@@ -1,13 +1,18 @@
 ---
-// The floating glass booking button. Always the same: it opens the first step of our booking page.
+// The glass booking button: it opens the first step of our booking page. It floats at the bottom of every page.
+// Where the page has a booking button of its own (Berth.astro) it comes to lie on that one, and on the home it starts split in
+// three at the cards (slot). See scripts/dock.js.
 import { common } from '../i18n';
 import type { Lang } from '../lib/routes';
 import { bookPage } from '../lib/services';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const split = Astro.slots.has('default');
 ---
-<a class="boek" id="boek" href={bookPage(lang)}>
+<div class:list={['boek', { gedeeld: split }]} id="boek" style={split ? '--deel:1' : undefined}>
   <canvas id="glas" aria-hidden="true"></canvas>
-  <span class="boek-in">{common[lang].book}</span>
-</a>
+  <a class="boek-in" href={bookPage(lang)} inert={split} aria-label={common[lang].book}><span>{common[lang].book}</span></a>
+  <span class="boek-in boek-naam" aria-hidden="true"></span>
+  <slot />
+</div>

@@ -2,11 +2,14 @@
 // Hero: the strip of cards. The HTML holds each set once; scripts/strip.js makes the strip endless and tilts the cards.
 import stripScript from '../../scripts/strip.js?raw';
 import type { Home } from '../../i18n';
-import { sets } from '../../lib/services';
+import { bookPage, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
+import type { Lang } from '../../lib/routes';
+import BookButton from '../BookButton.astro';
 import SetPhoto from '../SetPhoto.astro';
 
-interface Props { t: Home }
+interface Props { lang: Lang; t: Home }
+const { lang } = Astro.props;
 const t = Astro.props.t.hero;
 const FIRST = 'wet';                           // the set in the middle when the page opens
 const start = sets.findIndex(s => s.id === FIRST);
@@ -18,14 +21,19 @@ const start = sets.findIndex(s => s.id === FIRST);
     {sets.map((s, i) => (
       <button class="kaart" data-act="kaart" data-name={s.name} aria-label={fill(t.card, { name: s.name, price: s.new.price })}>
         <span class="k">
-          <span class="gl"><SetPhoto id={s.id} box={[272, 244]} loading="eager" priority="low" /></span>
-          <span class="ft"><SetPhoto id={s.id} box={[272, 244]} loading="eager" priority={i === start ? 'high' : 'low'} /></span>
+          <span class="gl"><SetPhoto id={s.id} box={[352, 316]} loading="eager" priority="low" /></span>
+          <span class="ft"><SetPhoto id={s.id} box={[352, 316]} loading="eager" priority={i === start ? 'high' : 'low'} /></span>
           <span class="notch" aria-hidden="true">{s.name}</span>
         </span>
       </button>
     ))}
   </div>
-  <div class="pijlen"><button data-act="vorige" aria-label={t.previous}>‹</button><button class="meer" data-act="meer">{t.more}</button><button data-act="volgende" aria-label={t.next}>›</button></div>
+  {/* The place of the booking button while you are at the cards; scripts/dock.js lets it go and brings it back */}
+  <div class="ligplaats">
+    <BookButton lang={lang}>
+      <div class="pijlen"><button data-act="vorige" aria-label={t.previous}><span>‹</span></button><button class="meer" data-act="meer"><span>{t.more}</span></button><a class="boek-set" href={bookPage(lang)} inert></a><button data-act="volgende" aria-label={t.next}><span>›</span></button></div>
+    </BookButton>
+  </div>
   <p class="stil" id="tel" aria-live="polite"></p>
 </section>
 {/* Inline and not bundled on purpose: it runs before the first paint, so the strip never jumps into place */}

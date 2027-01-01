@@ -3,10 +3,10 @@
 import '../../styles/prices.css';
 import business from '../../data/business.json';
 import { about, duration, type Prices } from '../../i18n';
-import type { Lang } from '../../lib/routes';
-import { bookPage, extra, extras, fromNew, fromRefill, sets } from '../../lib/services';
+import { url, type Lang } from '../../lib/routes';
+import { bookPage, extra, extras, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
-import PageLink from '../PageLink.astro';
+import Berth from '../Berth.astro';
 import PriceRows from '../PriceRows.astro';
 import SetPhoto from '../SetPhoto.astro';
 
@@ -34,7 +34,7 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
       <div class="uitleg">
         <p set:html={rich(about(lang, s.id))} />
         <PriceRows lang={lang} set={s} />
-        <a class="roze" href={bookPage(lang, s.id)}>{fill(t.book, { name: s.name })}</a>
+        <Berth href={bookPage(lang, s.id)}>{fill(t.book, { name: s.name })}</Berth>
       </div>
     </details>
   ))}
@@ -42,8 +42,8 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
 
 <section class="bijvul">
   <h2>{t.refill.title}</h2>
-  <p>{fill(t.refill.text, { price: fromRefill })}</p>
-  <a class="knop" data-boek href={bookPage(lang, 'refill')}>{t.refill.book}</a>
+  <p>{t.refill.text}</p>
+  <Berth href={bookPage(lang, 'refill')}>{t.refill.book}</Berth>
 </section>
 
 <section class="extra">
@@ -54,9 +54,9 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
       return (
         <li>
           <h3>{x.name}</h3>
-          <b>{e.price ? `€${e.price}` : fill(t.extras.from, { price: fromNew })}</b>
+          {e.price > 0 && <b>€{e.price}</b>}
           <p>{x.text} <span>{ADDED.includes(id) ? fill(t.extras.added, { duration: time }) : time}</span></p>
-          {x.book && <a class="lnk" href={bookPage(lang, id)}>{x.book}</a>}
+          {x.book && <Berth href={bookPage(lang, id)}>{x.book}</Berth>}
         </li>
       );
     })}
@@ -64,12 +64,10 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
 </section>
 
 <section class="nu">
-  <p class="scr">{t.pay.script}</p>
-  <h2 set:html={rich(t.pay.title)} />
-  <p class="bedrag">€{business.deposit}</p>
-  <p>{t.pay.text}</p>
+  <h2>{t.pay.title}</h2>
+  <p>{fill(t.pay.text, { deposit: business.deposit })}</p>
   <p>{t.pay.rest}</p>
-  <PageLink lang={lang} to="info" class="lnk">{t.pay.all}</PageLink>
+  <Berth href={url(lang, 'info')}>{t.pay.all}</Berth>
 </section>
 
 <script>

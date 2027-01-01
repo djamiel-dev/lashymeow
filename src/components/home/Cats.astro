@@ -6,6 +6,7 @@ import tabby from '../../assets/cats/tabby.webp';
 import { allergyLink, type Home } from '../../i18n';
 import type { Lang } from '../../lib/routes';
 import { fill, rich } from '../../lib/text';
+import Berth from '../Berth.astro';
 
 interface Props { lang: Lang; t: Home }
 const t = Astro.props.t.cats;
@@ -23,5 +24,5 @@ const t = Astro.props.t.cats;
       <i style="left:25.5%;top:21.5%" /><i style="left:52.5%;top:21.5%" />
     </div>
   </div>
-  <button class="knop" data-act="kat"><span class="hier">{t.send}</span><span class="elders" hidden>{t.call}</span></button>
+  <Berth act="kat"><span class="hier">{t.send}</span><span class="elders" hidden>{t.call}</span></Berth>
 </div>

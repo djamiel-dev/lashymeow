@@ -12,42 +12,48 @@
       "title": "House rules",
       "intro": "When you book, you agree to these rules.",
       "items": [
-        { "id": "deposit", "title": "Deposit", "short": "€{deposit}, comes off the price", "text": [
+        { "id": "deposit", "title": "Deposit", "short": "Comes off the total price", "text": [
           "When you book, you pay a €{deposit} deposit with iDEAL or a card. Your appointment is only confirmed after that.",
-          "The deposit comes off the price. It is non-refundable, even if you cancel on time.",
-          "Planning your next appointment with me right after your treatment? Then you pay the €{deposit} on the spot, in cash or by payment request."
+          "The deposit comes off the total price. It is non-refundable, even if you cancel on time.",
+          "Planning your next appointment with me right after your treatment? Then you pay the deposit on the spot, in cash or by payment request."
         ] },
         { "id": "cancelling", "title": "Rescheduling or cancelling", "short": "Reschedule up to 24 hours before", "text": [
           "You can reschedule up to 24 hours before your appointment at no extra cost. Just send me a WhatsApp.",
-          "If you reschedule later than that, you lose your deposit and pay a new €{deposit} deposit.",
-          "If you cancel, you don't get the deposit back."
+          "You can reschedule up to 2 times with the same deposit. Your new appointment has to be set within 2 months, or you lose your deposit.",
+          "If you reschedule less than 24 hours before, you lose your deposit and pay a new one.",
+          "If you cancel, you don't get your deposit back."
         ] },
-        { "id": "late", "title": "Running late", "short": "From 10 minutes it costs €10", "text": [
+        { "id": "late", "title": "Running late", "short": "Always let me know", "text": [
           "Running late? Always let me know.",
-          "If you're 10 minutes late, €10 is added. At 15 minutes your appointment can't go ahead."
+          "If you're 10 minutes late, €10 is added. If you're more than 15 minutes late, your appointment is cancelled."
         ] },
-        { "id": "no-show", "title": "Not showing up", "short": "You pay for the whole treatment", "text": [
+        { "id": "no-show", "title": "No-show", "short": "You pay for the whole treatment", "text": [
           "If you don't show up, you pay the full price of the treatment. Only then can you make a new appointment."
         ] },
         { "id": "eye-make-up", "title": "Come without eye make-up", "short": "No mascara or cluster lash glue either", "text": [
-          "If you come with eye make-up, mascara or cluster lash glue, I may charge extra for cleaning or cancel your appointment."
+          "Come without eye make-up or mascara, and don't drink caffeine before you come. Make sure you're not wearing contact lenses during the appointment.",
+          "If you do come with eye make-up, mascara or cluster lash glue, I may charge extra for cleaning or cancel your appointment."
         ] },
         { "id": "alone", "title": "Come alone", "short": "I work from home", "text": [
           "You can't bring anyone. I work from home, so to keep it safe and calm I only welcome you."
         ] },
         { "id": "refill", "link": "prices", "title": "Refill", "short": "Up to 3 weeks after your last appointment", "text": [
-          "I count from your last appointment to your new one. Up to {week2} days it's week 2, up to {week3} days it's week 3. After that it's a new set.",
-          "If there is mascara or cluster lash glue left in your extensions, a refill isn't always possible. Then it's a new set too."
+          "If you come within 2 weeks of your last appointment, you pay the week 2 price. Within 3 weeks it's the week 3 price. After that it's a new set.",
+          "Is there make-up, mascara or cluster lash glue left in your extensions? Then I may have to remove your set and do a new one."
         ] },
-        { "id": "other-stylist", "title": "Set from another stylist", "short": "I don't refill those", "text": [
+        { "id": "other-stylist", "link": "prices", "title": "Set from another stylist", "short": "I don't refill those", "text": [
           "I only refill sets I did myself.",
-          "[[I can remove a set from another stylist and do a new one right away, for €{removal} extra.]]"
+          "[[I can remove a set from another stylist and do a new one right away, at an extra cost.]]"
         ] },
         { "id": "paying", "title": "Paying", "short": "After the treatment", "text": [
-          "You pay the rest right after the treatment, in cash or by payment request."
+          "After the treatment you pay the rest of the amount, in cash or by payment request."
         ] },
-        { "id": "guarantee", "title": "Guarantee", "short": "3 days", "text": [
-          "Is something not right? Send me a message within 3 days after the treatment. Then I can adjust or remove your set for free.",
+        { "id": "outside-hours", "link": "contact", "title": "Outside my opening hours", "short": "On request, with a squeeze-in fee", "text": [
+          "Would you like an appointment outside my opening hours? Send me a message. If it's possible, a squeeze-in fee of €15 is added."
+        ] },
+        { "id": "guarantee", "title": "Guarantee", "short": "3 days, if your extensions come off", "text": [
+          "The guarantee is for extensions that come off too soon. Send me a message within 3 days after the treatment and I'll fix your set for free.",
+          "Is there something you don't like, such as the length or style? Tell me during the appointment, so I can still change it. After that I can only remove your set for free.",
           "I don't give refunds, because this is a treatment.",
           "The guarantee only applies if you came without eye make-up and followed the aftercare. Damage you caused yourself and allergic reactions are not covered."
         ] }
@@ -60,12 +66,10 @@
       "items": [
         { "id": "booking", "title": "How to book", "short": "Online, on this site", "text": [
           "Tap “Book an appointment” and choose what you would like. Then you choose a day and time.",
-          "Not sure which set you want? Then choose a consultation. We choose together and I do your set right away. You pay the €{deposit} deposit for this too."
+          "Not sure which set you want? Then choose a consultation. We look at what you want together and I do your set right away. You pay a deposit for this too."
         ] },
-        { "id": "preparation", "title": "Preparation", "short": "No make-up, contact lenses or caffeine", "text": [], "list": [
-          "Take off your eye make-up and mascara",
-          "Don't wear contact lenses",
-          "Don't drink caffeine before you come"
+        { "id": "preparation", "title": "Preparation", "short": "No make-up, contact lenses or caffeine", "text": [
+          "Come without eye make-up or mascara, and don't drink caffeine before you come. Make sure you're not wearing contact lenses during the appointment."
         ] },
         { "id": "location", "title": "Location and parking", "short": "Tilburg, a 10-minute walk from the station", "text": [
           "I work from home in Tilburg, about a 10-minute walk from Central Station.",
@@ -105,11 +109,8 @@
           "You don't have to know this yourself. I look at what your own lashes can handle.",
           "Looking for something specific? Send me a message before you book."
         ] },
-        { "id": "sensitive-eyes", "title": "Can I come with sensitive eyes?", "short": "", "text": [
-          "You can do a patch test first: {patchMinutes} minutes, €{patchPrice}. Then you know if you react to the products."
-        ] },
-        { "id": "cats", "title": "Can I come with a cat allergy?", "short": "", "text": [
-          "I have 2 cats. They can go to another room, but they do live here. {allergy}"
+        { "id": "sensitive-eyes", "link": "prices", "title": "Can I come with sensitive eyes?", "short": "", "text": [
+          "You can do a patch test first. Then you know if you react to the products."
         ] }
       ]
     }

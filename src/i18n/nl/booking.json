@@ -4,12 +4,12 @@
     "description": "Kies je set of bijvulling en boek meteen een vrije tijd bij lashymeow in Tilburg."
   },
   "kind": {
-    "title": "Wat wil je laten doen?",
+    "title": "Wat wil je laten zetten?",
     "new": "Nieuwe set",
     "newText": "Je eerste set, of helemaal opnieuw.",
     "refill": "Bijvullen",
     "refillText": "Tot en met 3 weken na je vorige afspraak bij mij.",
-    "consultText": "Weet je het nog niet? We kiezen samen en ik zet je set meteen."
+    "consultText": "Weet je het nog niet? We kijken samen naar wat je wilt en ik zet je set meteen."
   },
   "list": {
     "new": "Kies je set. Daarna zie je de vrije tijden.",
@@ -18,19 +18,20 @@
   },
   "last": {
     "label": "Wanneer was je vorige afspraak bij mij?",
-    "both": "Kies je set. Kom je uiterlijk {half}, dan is het week 2. Daarna is het week 3, tot en met {until}.",
-    "only": "Kies je set. Je zit nu in week 3: bijvullen kan nog tot en met {until}.",
-    "late": "Je vorige afspraak is te lang geleden om bij te vullen. Dat kan tot en met 3 weken. Kies een nieuwe set.",
+    "ask": "Vul eerst in wanneer je vorige afspraak was.",
+    "both": "Je betaalt de prijs van week 2. Kom je na {half}, dan is het die van week 3.",
+    "only": "Je betaalt de prijs van week 3. Bijvullen kan nog tot en met {until}.",
+    "late": "Je vorige afspraak is te lang geleden om bij te vullen. Kies een nieuwe set.",
     "future": "Kies een datum die al geweest is.",
     "new": "Kies een nieuwe set",
-    "time": "Je vorige afspraak was {last}. Bijvullen kan tot en met {until}. De prijs hangt af van de dag die je kiest."
+    "time": "Bijvullen kan tot en met {until}. De prijs hangt af van de dag die je kiest."
   },
   "week2": "Bijvullen, week 2",
   "week3": "Bijvullen, week 3",
   "consult": "Consult",
-  "from": "vanaf €{price}",
-  "consultText": "We kiezen samen en ik zet je set meteen. Je betaalt alleen de set. Bij het boeken betaal je €{deposit} aan, en die gaat van de prijs af.",
+  "consultText": "We kijken samen naar wat je wilt en ik zet je set meteen. Je betaalt alleen de set. Bij het boeken betaal je een aanbetaling, die van de totaalprijs af gaat.",
   "back": "Terug",
+  "restart": "Opnieuw",
   "step": "Stap {n} van 4",
   "when": "{day} om {time}",
   "noscript": "Boeken werkt alleen als JavaScript aan staat. Stuur me anders een bericht op WhatsApp.",
@@ -40,8 +41,8 @@
   },
   "rules": { "title": "Huisregels", "close": "Sluiten" },
   "deposit": {
-    "title": "€{deposit} aanbetaling",
-    "text": "De aanbetaling gaat van de prijs af. Hij is niet restitueerbaar, ook niet als je op tijd annuleert."
+    "title": "Aanbetaling",
+    "text": "De aanbetaling gaat van de totaalprijs af. Hij is niet restitueerbaar, ook niet als je op tijd annuleert."
   },
   "time": {
     "title": "Kies een tijd",
@@ -85,7 +86,7 @@
     "price": "Prijs",
     "now": "Nu aanbetalen",
     "later": "Na de behandeling",
-    "consult": "Tijdens het consult bepalen we de prijs van je set. De €{deposit} gaat van de prijs af.",
+    "consult": "Tijdens het consult bepalen we de prijs van je set. De aanbetaling gaat van de totaalprijs af.",
     "button": "Betaal €{deposit}",
     "busy": "Betaling starten…",
     "loading": "Betaalmogelijkheden laden…",
@@ -108,12 +109,12 @@
     "address": "Ik stuur je binnen 24 uur het exacte adres via WhatsApp.",
     "addressTo": "Ik stuur je binnen 24 uur het exacte adres via WhatsApp naar {phone}. Klopt dat nummer niet? Stuur me dan een bericht.",
     "list": [
-      "Kom zonder oogmake-up, mascara of contactlenzen, en drink geen cafeïne voor je komt.",
+      "Kom zonder oogmake-up of mascara, en drink geen cafeïne voor je komt. Zorg dat je geen contactlenzen in hebt tijdens de afspraak.",
       "Kom alleen. Ik werk vanuit huis."
     ],
-    "rest": "Meteen na de behandeling betaal je nog €{rest}, contant of via een betaalverzoek.",
+    "rest": "Na de behandeling betaal je de rest van het bedrag, contant of via een betaalverzoek.",
     "paid": "Aanbetaald",
-    "change": "Verzetten kan tot 24 uur van tevoren zonder extra kosten. Stuur me daarvoor een WhatsApp. Annuleer je, dan krijg je de €{deposit} niet terug.",
+    "change": "Verzetten kan tot 24 uur van tevoren zonder extra kosten. Stuur me daarvoor een WhatsApp. Annuleer je, dan krijg je je aanbetaling niet terug.",
     "rules": "Alles voor je afspraak"
   },
   "expired": {

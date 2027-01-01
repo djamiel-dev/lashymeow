@@ -3,7 +3,8 @@
 @layer base,frame,page;
 @layer base{
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
+/* The exception: a page chosen in the menu starts under the menu, see motion.css */
+[hidden]:not(.lid-op .menu){display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--cocoa);font:400 16px/1.5 var(--font-text);overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0;font-weight:400}ul,ol{list-style:none}

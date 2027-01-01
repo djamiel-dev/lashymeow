@@ -2,9 +2,8 @@
 // All rules, one line per topic with the full text behind a tap. On the info page, and in the sheet on the booking page.
 import '../../styles/info.css';
 import business from '../../data/business.json';
-import { allergyLink, type Info } from '../../i18n';
+import type { Info } from '../../i18n';
 import type { Lang } from '../../lib/routes';
-import { extra } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import PageLink from '../PageLink.astro';
 
@@ -18,9 +17,7 @@ const { lang, t, sheet = false } = Astro.props;
 type Item = { id: string; title: string; short: string; text: string[]; list?: string[]; link?: string };
 const all: { id: string; title: string; intro: string; items: Item[] }[] = t.groups;
 const groups = sheet ? all.slice(0, 1) : all;
-const { week2, week3 } = business.booking.refillDays;
-const patch = extra('patch-test');
-const html = (text: string) => fill(rich(text), { deposit: business.deposit, removal: extra('remove-new').price, week2, week3, patchPrice: patch.price, patchMinutes: patch.minutes, allergy: allergyLink(lang) });
+const html = (text: string) => fill(rich(text), { deposit: business.deposit });
 ---
 {groups.map(g => (
   <section class="groep" id={sheet ? undefined : g.id}>

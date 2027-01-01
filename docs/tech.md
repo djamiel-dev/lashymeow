@@ -2,18 +2,18 @@
 
 De site is een **statische site**: bij elke wijziging worden kant-en-klare pagina's gebouwd, en de hosting geeft alleen bestanden door.
 Geen inlog op de site zelf, geen cookies en geen verzoeken naar andere diensten, behalve Stripe bij de betaalstap en het tellen van bezoekers als dat aan staat.
-**Voor het boeken** hoort er een kleine server bij op `/api/`. Die draait op Cloudflare en niet op Hostinger, zie [booking-plan.md](booking-plan.md).
+**Voor het boeken** hoort er een kleine server bij op `/api/`. Die draait ook op Cloudflare, zie [booking-plan.md](booking-plan.md).
 
 ## Keuzes
 | Onderdeel | Keuze | Waarom | Kosten |
 |---|---|---|---|
 | Framework | **Astro 7** | Snel op de telefoon, alle tekst in de HTML, draait op elke hosting | €0 |
-| Testadres | **Cloudflare Workers** (alleen bestanden, geen servercode) | 3.000 bouwminuten per maand gratis en werkt met een privé-repo. Vercel gratis is alleen voor niet-commercieel gebruik en blokkeert bij een privé-repo wijzigingen van anderen dan de eigenaar. Netlify gratis is na ongeveer 20 keer live zetten per maand op | €0 |
-| Definitief adres | **Hostinger** (van Emily), lashymeow.com | Daar staat haar domein al. Statische bestanden werken er op elk pakket met hPanel | Wat ze al betaalt |
+| Hosting, test en echt | **Cloudflare Workers** (bestanden en boekserver) | 3.000 bouwminuten per maand gratis en werkt met een privé-repo. Vercel gratis is alleen voor niet-commercieel gebruik en blokkeert bij een privé-repo wijzigingen van anderen dan de eigenaar. Netlify gratis is na ongeveer 20 keer live zetten per maand op | €0 |
+| Domein | **lashymeow.com**, geregistreerd bij Hostinger (van Emily) | Is al van haar. Wijst straks naar Cloudflare, zie [launch.md](launch.md) | De jaarlijkse verlenging |
 | Prijzen aanpassen | **Pages CMS** (app.pagescms.org), gratis versie | Emily logt in met haar e-mail, zonder GitHub-account, en vult een formulier in | €0 |
 
 Prijzen en limieten zijn op 23-12-2026 opgezocht via zoekresultaten, vooral uit de documentatie van de aanbieders zelf. Niet officieel bevestigd: dat Cloudflare gratis
-zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres is dat geen probleem.
+zakelijk gebruik toestaat (geen verbod gevonden). **Nakijken vóór livegang**, want de echte site komt er ook.
 
 ## Waar staat wat
 | Map of bestand | Inhoud |
@@ -53,11 +53,26 @@ menu, home en taalwissel gaan dan vanzelf werken.
 De regels staan in `CLAUDE.md`. Alles is CSS en gewone JavaScript, zonder pakketten.
 | Bestand | Wat |
 |---|---|
-| `src/styles/motion.css` | Tikken, openen en sluiten, paginaovergangen, de kat in het logo, het aaien |
+| `src/styles/motion.css` | Tikken, openen en sluiten, het menu, paginaovergangen, de kat in het logo, het aaien |
 | `src/scripts/arrive.js` | In de head: hoe een pagina binnenkomt (vanuit het menu, andere taal, verder of terug) |
 | `src/scripts/place.js` | Aan het eind van de pagina: na een taalwissel terug naar dezelfde plek. `frame.js` onthoudt die. Werkt omdat beide talen dezelfde blokken in dezelfde volgorde hebben |
-| `src/scripts/sheet.js` | Het venster met prijs en uitleg: de foto uit de kaart, en het vegen |
+| `src/scripts/sheet.js` | Het venster met prijs en uitleg: de foto uit de kaart, de sets naast elkaar, en het vegen. De roze knop hoort er niet bij: `dock.js` legt hem in `.sh-plek` (`boek.dock.sheet(set)`) en brengt hem terug |
 | `src/scripts/cats.js`, `leave.js` | De katten op elke pagina, en zacht sluiten |
+
+**Het menu is één vlak** (`Menu.astro`, `frame.js`, `arrive.js`). Het valt van boven over de pagina en gaat met het kruisje weer omhoog. Kies je een pagina, dan begint de nieuwe pagina onder hetzelfde vlak
+(class `lid-op` op `<html>`) en zakt het daar verder naar beneden, het scherm uit. Het is geen view transition. Daarom staat het menu vooraan in de `<body>`. De roze knop gaat mee: `dock.js` zet hem in `.menu-plek`, boven het vlak, en brengt hem bij het sluiten terug naar zijn plek. Pas als hij daar is, gaat hij weer de pagina in. `frame.js` stuurt dat aan met `boek.dock.menu(open)`. `.menu-plek` is zo breed als het woord erin en ligt met `calc()` net onder de lijst; de knop houdt zijn volle breedte en wordt smaller getekend (`--smal`). Achter het licht krijgt het glas de vorm van het woord: `glass.js` maakt daar één keer een plaatje van (afstand tot de rand en helling) uit het woord en lettertype van `.menu-plek>b`. Zonder WebGL blijft het de pil met tekst. Op de boekpagina zweeft geen knop: daar hoort hij bij het vlak zelf en sluit hij het menu.
+
+**Naar de boekpagina** (`frame.js`, `arrive.js`, `motion.css`). Een tik op een roze knop naar de boekpagina legt een roze vlak (`.vloed`, een popover, dus ook boven een open venster) op de knop, dat met `clip-path` groeit in `--vloed`. Daarna gaat de browser door, en begint de boekpagina onder hetzelfde roze (class `roze-op`), dat op de manier van het menu wegvalt. Gemeten: 60fps. Vanaf het moment dat je vinger de knop raakt, haalt `<link rel="prefetch">` de pagina alvast op (niet in elke browser). Bij "minder beweging" of zonder popover is het een gewone link.
+
+De kaarten in de hero schuiven één ronde vanzelf door; dat staat onderaan `strip.js`, met de tijd per kaart (3500 ms).
+
+**De boekknop verhuist** (`dock.js`, `glass.js`, `frame.css`). Er is op elke pagina één knop, `#boek`. Hij zweeft onderaan tot er een boekknop in de pagina langskomt, gaat daarop liggen en scrolt mee. Op de home begint hij in drieën onder de kaarten.
+- **Nieuwe boekknop in een pagina:** gebruik `<Berth href={...}>tekst</Berth>`, of `<Berth act="...">` voor een knop met een eigen actie (de katten). Meer is niet nodig. Dat is een gewone link; het glas komt er vanzelf op liggen. De link zelf blijft werken voor tikken, toetsenbord en voorleessoftware.
+- `dock.js` verplaatst het element zelf en laat het van de oude naar de nieuwe plek glijden (`--reis`). `--deel` is 1 in drieën en 0 heel, `--naam` is 1 als hij de tekst van een andere knop toont. Woorden en glas volgen die getallen.
+- Wisselt de tekst, dan veegt er een lichtband over het glas (`--glans`), met de oude woorden ervoor en de nieuwe erachter. Het licht zit in `glass.js`, het masker op de woorden in `frame.css`; beide hellen even schuin.
+- Wanneer hij loslaat staat bovenin `dock.js` (`CARDS` en `OTHERS`, nu halverwege het scherm). In een rij die openklapt komt hij pas als die rij open is, dan ook als de knop hoger staat.
+- Is het glas weer weg, dan blijft er niets staan. Alleen een knop die nog op het glas wacht, omdat dat op een andere knop ligt, heeft een dunne omranding (`--rand`).
+- Een smallere plek, zoals het kattenvak, mag ook: het glas wordt daar vanzelf smaller (`--smal`).
 
 De drie scrollmomenten staan onderaan `home.css`. **Let op:** schrijf daar `animation-name`, `animation-duration` enzovoort los uit. Met de korte `animation` ernaast maakt de build er een regel van die geen browser begrijpt.
 In `sessionStorage` staan alleen `komst`, `plek`, `katten` en `wakker`, geen gegevens van klanten.
@@ -143,11 +158,10 @@ Haalt Emily de hashtag of de post weg, dan verdwijnt de foto van de site (in de 
 4. Vraag met die verlengde sleutel `me/accounts` op. De `access_token` van de pagina is de sleutel die we nodig hebben.
 5. Zet hem in GitHub bij **Settings > Secrets and variables > Actions** als `INSTAGRAM_TOKEN`, en start de workflow **Instagram** een keer met de hand. Lokaal: in `.env`. Nooit in de repo of in een chat.
 
-**Bij Hostinger (stap 8):** een commit van deze workflow start geen andere GitHub-workflow. Laat het plaatsen dus ook starten na de workflow **Instagram** (`workflow_run`).
+**Op Cloudflare** is niets extra's nodig: elke wijziging op `main` wordt vanzelf geplaatst, ook die van deze workflow.
 
-## Live op Hostinger (stap 8, nog niet ingericht)
-GitHub Actions bouwt de site met `SITE_LIVE=true` en zet de inhoud van `dist/` op Hostinger. Zo maakt het niet uit welk pakket Emily heeft. Nog te regelen: toegang tot
-Hostinger, WordPress eraf, een `.htaccess` voor de 404-pagina, caching en doorsturen van oude adressen (`/policy/`, `/faq/`, `/booking/`).
+## Live op Cloudflare (stap 8, nog niet ingericht)
+De hele site komt op Cloudflare, het domein blijft bij Hostinger (besloten op 1-1-2027). Plan en checklist: [launch.md](launch.md).
 
 ## Gecontroleerd op 23-12-2026
 - Prototype en site naast elkaar op 375, 320 en 430px, plus uitlegvenster, menu en katten: alle secties op dezelfde plek en even hoog. Nergens wijkt meer dan

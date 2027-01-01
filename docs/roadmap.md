@@ -143,7 +143,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
 
 ## Stap 6: Techniek & home bouwen ⏳ (23-12-2026)
 **Doel:** de home draait als echte site op een testadres. Startprompt: [`prompts/06-techniek-en-home.md`](prompts/06-techniek-en-home.md). Uitleg: [`tech.md`](tech.md).
-- [x] Keuzes: Astro, Cloudflare als testadres (later Hostinger), Pages CMS voor de prijzen → `decisions.md`
+- [x] Keuzes: Astro, Cloudflare als testadres (sinds 1-1-2027 ook voor de echte site), Pages CMS voor de prijzen → `decisions.md`
 - [x] Project met `/nl/` en `/en/`, één databestand voor prijzen, teksten per taal, gedeelde basis
 - [x] Home overgezet en met screenshots vergeleken met het prototype
 - [x] Prijsformulier voor Emily (`.pages.yml`), gecontroleerd met de code van Pages CMS
@@ -160,7 +160,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Info: volledige policy in volgorde van de afspraak, plus vijf vragen
   - [x] Gecontroleerd op 375 en 320px in Chromium; alle interne links en Setmore-id's aanwezig, één bijvul-link op Setmore getest
   - [x] Emily heeft de site bekeken; feedback verwerkt op 28-12-2026, inclusief een contactpagina → `decisions.md`
-  - [ ] **Emily:** vervalt de €5 toeslag voor Tikkie? Klopt "mega classics (2D)" en "designsets" in haar introductie? Nog niet op gereageerd: de korte teksten bij de extra's
+  - [ ] **Emily:** klopt "mega classics (2D)" en "designsets" in haar introductie? Nog niet op gereageerd: de korte teksten bij de extra's
 - **7b Engels** ✅ gebouwd op 28-12-2026 (startprompt: [`prompts/10-engels.md`](prompts/10-engels.md)).
   - [x] Alle zes pagina's in het Engels, met eigen deelafbeeldingen (`public/og/en-*.jpg`)
   - [x] Gecontroleerd in Chromium op 375 en 320px: niets valt buiten beeld, geen Nederlands meer (ook niet voor schermlezers), prijzen en boeklinks gelijk aan het Nederlands
@@ -203,14 +203,25 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] UX-review met acht bezoekers, en de zeven dringendste punten opgelost (31-12-2026): [`ux-review.md`](ux-review.md). 57 tests, en doorlopen in Chromium en WebKit op 390, 375 en 320px in NL en EN, met testbetalingen, niet op een echte telefoon
   - [x] Knop "Boek een afspraak", en eerst kiezen wat je wilt, dan de tijd (01-01-2027). 57 tests, en doorlopen met testbetaling in Chromium en WebKit op 390, 375 en 320px in NL en EN, niet op een echte telefoon
   - [x] Tweede feedback van Emily (01-01-2027): pagina Bijvullen weg, Info opgedeeld, datum van de vorige afspraak bij bijvullen, geen dubbele boekknop, iconen op Contact, geen roze randen, teksten gelijkgetrokken. 79 tests, en doorlopen in Chromium en WebKit op 390 en 320px in NL en EN, niet op een echte telefoon
+  - [x] Grotere kaart in de hero (01-01-2027). Getest in Chromium en WebKit op 390 en 320px in NL en EN, niet op een echte telefoon
+  - [x] Nieuwe subtekst in de hero: "Vind de set die bij je past." (01-01-2027)
+  - [x] Menu als één vlak met het slapende katje, dat verder naar beneden zakt als je een pagina kiest (01-01-2027). Bekeken in Chromium en WebKit op 390 en 320px, niet op een echte telefoon
+  - [x] Kaarten in de hero schuiven vanzelf door (01-01-2027). Getest in Chromium en WebKit, niet op een echte telefoon
+  - [x] Derde feedback van Emily (01-01-2027): nieuwe huisregels, minder bedragen, bijvullen boeken eenvoudiger, vak "Aanbetaling", kattenvraag weg. Doorlopen in Chromium en WebKit op 390 en 320px in NL en EN, niet op een echte telefoon
   - [ ] **Emily:** de overige vragen in `ux-review.md`, en alle teksten nalezen
   - [ ] **Gebruiker:** de beweging bekijken op een echte iPhone en Android, ook in de browser van Instagram
+  - [x] 1-1-2027: één boekknop die van plek en vorm verandert (`dock.js`): in de hero, bij het consult, bijvullen, elke set op Prijzen, de katten, de huisregels en het consult bij de extra's. Getest in Chromium en WebKit op 390 en 320px, niet op een echte telefoon
+  - [x] 1-1-2027: menu zonder Boeken en zonder katje, met NL/EN en de roze boekknop die meekomt. Getest in Chromium en WebKit op 390 en 320px, niet op een echte telefoon
+  - [x] 1-1-2027: venster met prijs en uitleg vernieuwd: vaste glazen lijst, sets naast elkaar, roze knop komt mee. Getest in Chromium en WebKit op 320, 390 en 430px, niet op een echte telefoon
+  - [x] 1-1-2027: roze knop als laatste woord in de menulijst, in glazen letters, ook op de boekpagina (terug naar waar je was); Terug blijft in beeld bij het boeken, met "Opnieuw" erbij. Niet getest op een echte telefoon
+  - [x] 1-1-2027: boekknop groeit uit tot roze scherm dat op de boekpagina wegschuift; "Boeken" in het menu 5% groter. Niet getest op een echte telefoon
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
 
 ## Stap 8: Testen & live ⬜
 **Pas beginnen als de gebruiker zegt dat we live gaan.** Tot die tijd: stap 7e.
 
+Plan en checklist: [`launch.md`](launch.md). Deel A (domein naar Cloudflare) en B (e-mail en de melding aan Emily) mogen al eerder.
 Startprompt: [`prompts/11-testen-en-live.md`](prompts/11-testen-en-live.md).
 - [ ] **Openingstijden:** veranderen waarschijnlijk nog. Vraag de nieuwe tijden voor livegang en pas ze aan in `src/data/business.json`, `business-info.md`, Setmore en het Google Bedrijfsprofiel.
 - Testen op echte telefoons (iPhone + Android), **vooral in de Instagram in-app browser** (taaldetectie,
@@ -242,7 +253,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [ ] Nieuwe openingstijden doorgeven (veranderen waarschijnlijk), voor livegang
 - [x] KvK-inschrijving: 42269115, staat op de site (29-12-2026)
 - [ ] Google Bedrijfsprofiel **bestaat al** (zie `business-info.md`): checken of zij er beheerder van is, categorie specifieker maken, reviews laten vragen (Setmore Pro kan dat). Website-knop later naar de nieuwe site
-- [ ] Hostinger: toegang tot het account (voor DNS) en wanneer verlopen domein en hostingpakket? Nodig in stap 6/8
+- [ ] Hostinger: toegang tot het account (voor de nameservers) en wanneer verlopen domein en hostingpakket? Nodig voor deel A van [`launch.md`](launch.md)
 
 ## Open beslissingen en wanneer we ze nemen
 | Beslissing | Stap | Opmerking |
@@ -252,7 +263,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 | Exacte kleuren, fonts, logo-gebruik | 5 | Richting besloten: moodboard 6, Paytone One |
 | Logo-beeldmerk (idee: kat met wimpers op de letters) | 5 | Besloten: de m is de poes, staat op de site |
 | Boeken per dienst: deeplink-formaat Setmore | 6/8 | Gevonden en getest zonder Pro, zie `setmore.md`. Nog kiezen: wat als een link ooit niet meer werkt |
-| Overzetten naar Hostinger: welk pakket heeft Emily, en toegang tot het account | 8 | Hosting is besloten; werkwijze staat in `tech.md`. Geplande rebuilds (feed, prijzen) kunnen via GitHub Actions |
+| E-mailadres op lashymeow.com, en in welk Cloudflare-account het domein komt | 8 | Hosting is besloten: Cloudflare (1-1-2027). Voorstellen in `launch.md` |
 | Hoe ziet de site eruit op een computer? Nu een kolom van 430px in het midden | 7/8 | Ontworpen voor de telefoon; niet apart ontworpen voor brede schermen |
 | Oude URL's van de WordPress-site (`/policy/`, `/faq/`, `/booking/`) doorsturen naar de nieuwe pagina's | 8 | Google toont nu nog oude info (o.a. €15-aanbetaling); doorsturen en Search Console laten herindexeren |
 

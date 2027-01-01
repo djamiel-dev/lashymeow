@@ -1,7 +1,8 @@
 /* The booking page. Shared parts are in base.css and frame.css. */
 @layer base,frame,page;
 @layer page{
-.boeking{min-height:100svh}
+.boeking{min-height:100svh;--boven:56px}
+.proef~.boeking{--boven:101px}   /* under the test bar */
 .boeking [tabindex="-1"]{outline:0}
 
 /* the first choice: three big buttons */
@@ -21,6 +22,9 @@
 .duim i{display:grid;place-items:center;height:100%;background:var(--powder);font:400 32px/1 var(--font-head)}
 .keuzes .duur{grid-area:2/2;align-self:start;font-size:14px;color:var(--taupe)}
 .keuzes .duur>span{display:block;color:var(--cocoa)}
+.keuzes .duur i{font-style:normal}
+/* refills: two prices under the name until the date is known, then one on the right */
+#refills:not(.een) .euro,#refills.een .duur i{display:none}
 .keuzes .euro{grid-area:1/3/span 2;font-weight:700;font-size:18px}
 .keuzes li>a::after{grid-area:1/4/span 2;margin-right:6px}
 .keuzes li>a::after,.soorten a::after{content:"";width:9px;height:9px;border:solid var(--cocoa);border-width:2.5px 2.5px 0 0;rotate:45deg}
@@ -42,10 +46,13 @@
 .stap>h1,.stap>h2{font-size:clamp(30px,10cqw,40px);line-height:.95;text-transform:uppercase}
 .stap .roze{width:100%;margin-top:0}
 .stap .roze:disabled{opacity:.6}
-.weg{display:flex;justify-content:space-between;align-items:center;color:var(--taupe);font-size:14px}
-.weg span{margin-left:auto}
-.weg{min-height:44px}
-.weg .lnk{color:var(--cocoa);font-size:16px}
+/* the way back stays in sight while you scroll: back on the left, where you are, start over on the right */
+.weg{position:sticky;top:var(--boven);z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:56px;margin:-14px calc(-1*var(--pad)) 0;padding:0 var(--pad);background:var(--cream);border-bottom:1px solid #3d2b2522;color:var(--taupe);font-size:14px}
+.weg span{grid-column:2}
+.weg .lnk{justify-self:end;color:var(--cocoa);font-size:16px}
+.terugknop{justify-self:start;display:flex;align-items:center;gap:10px;min-height:44px;color:var(--cocoa);font-weight:700;font-size:16px;text-decoration:none}
+.terugknop i{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--cocoa);border-radius:50%}
+.terugknop i::before{content:"";width:9px;height:9px;border:solid var(--cocoa);border-width:2.5px 2.5px 0 0;rotate:-135deg;translate:2px 0}
 .wat b,.wat span{display:block}
 .wat b{font-size:18px}
 .wat b::first-letter{text-transform:uppercase}
@@ -85,7 +92,7 @@
 .veld>label{font-weight:700}
 .veld>label span{font-weight:400;color:var(--taupe)}
 .veld input:not([type=checkbox]),.veld textarea{width:100%;min-height:50px;padding:12px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);background:#fff;color:inherit;font:inherit}   /* 16px or more: iPhones zoom in on smaller fields */
-.veld input,.veld textarea{scroll-margin:150px 0 40px}   /* clear of the header when an error moves you there */
+.veld input,.veld textarea{scroll-margin:190px 0 40px}   /* clear of the header when an error moves you there */
 .veld input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
 .veld input::-webkit-date-and-time-value{text-align:left}
 .veld textarea{resize:vertical}
@@ -112,7 +119,7 @@
 .katten-weg .bezoek{display:none}
 
 /* 4: paying, and what comes after */
-#pay-box{scroll-margin-top:120px}   /* clear of the header and the test bar */
+#pay-box{scroll-margin-top:170px}   /* clear of the header, the test bar and the way back */
 .boeking .prijs{margin:0;border-bottom:1px solid var(--cocoa)}
 .boeking .prijs .nu{font-size:18px}
 .boeking .prijs .nu dt{font-weight:700}

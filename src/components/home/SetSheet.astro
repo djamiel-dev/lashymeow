@@ -1,12 +1,11 @@
 ---
-// Sheet with explanation and prices per set. All sets are in the HTML; scripts/home.js shows one of them.
-import business from '../../data/business.json';
-import { about, sets as setTexts, type Home } from '../../i18n';
+// Sheet with the explanation and prices per set: a pane of the same glass as the cards, with a window in it. Handle, close button and
+// rim stay where they are; only the sets move in the window. All sets are in the HTML; scripts/sheet.js puts them next to each other.
+// The pink button comes along from the cards (scripts/dock.js) and books the set on show.
+import { about, duration, sets as setTexts, type Home } from '../../i18n';
 import type { Lang } from '../../lib/routes';
 import { bookPage, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
-import PageLink from '../PageLink.astro';
-import PriceRows from '../PriceRows.astro';
 import SetPhoto from '../SetPhoto.astro';
 
 interface Props { lang: Lang; t: Home }
@@ -14,21 +13,27 @@ const { lang } = Astro.props;
 const t = Astro.props.t.sheet;
 const text = setTexts[lang]!;
 ---
-<dialog class="sheet" id="sheet" tabindex="-1">
-  <button class="dicht" data-act="dicht" aria-label={t.close}><i></i><i></i></button>
-  <p class="stil" id="sh-tel" aria-live="polite"></p>
-  {sets.map((s, i) => (
-    <article data-name={s.name} hidden>
-      <div class="sh-foto"><i class="greep"></i><SetPhoto id={s.id} box={[430, 230]} fluid alt={fill(text.photo, { name: s.name })} /></div>
-      <div class="sh-in">
-        <p class="nr">{fill(t.count, { n: i + 1, total: sets.length })}</p>
-        <h2 id={`set-${s.id}`}>{s.name}</h2>
-        <p set:html={rich(about(lang, s.id))} />
-        <PriceRows lang={lang} set={s} />
-        <p class="klein">{fill(t.note, { deposit: business.deposit })}</p>
-        <a class="roze" href={bookPage(lang, s.id)}>{fill(t.book, { name: s.name })}</a>
+<dialog class="sheet blad" id="sheet" tabindex="-1">
+  <div class="sh-rand">
+    <div class="sh-gl" aria-hidden="true"><img alt="" /><img alt="" /></div>
+    <i class="greep"></i>
+    <div class="sh-raam">
+      <div class="sh-rol">
+        {sets.map(s => (
+          <article data-name={s.name} data-book={fill(t.book, { name: s.name })} data-href={bookPage(lang, s.id)} hidden>
+            <div class="sh-foto"><SetPhoto id={s.id} box={[412, 300]} fluid alt={fill(text.photo, { name: s.name })} /></div>
+            <div class="sh-in">
+              <h2 id={`set-${s.id}`}>{s.name}</h2><b class="sh-prijs">€{s.new.price}</b>
+              <p class="sh-duur">{duration(lang, s.new.minutes)}</p>
+              <p class="sh-over" set:html={rich(about(lang, s.id))} />
+              <p class="sh-bij"><span>{t.refill}</span><span>{t.week2} <b>€{s.week2.price}</b></span><span>{t.week3} <b>€{s.week3.price}</b></span></p>
+            </div>
+          </article>
+        ))}
       </div>
-    </article>
-  ))}
-  <div class="sh-nav"><button data-act="shvorige">{t.previous}</button><PageLink lang={lang} to="prices" class="alles">{t.all}</PageLink><button data-act="shvolgende">{t.next}</button></div>
+    </div>
+    <button class="dicht" data-act="dicht" aria-label={t.close}><i></i><i></i></button>
+  </div>
+  <div class="sh-plek"></div>
+  <p class="stil" id="sh-tel" aria-live="polite"></p>
 </dialog>

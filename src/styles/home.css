@@ -2,16 +2,18 @@
 @layer base,frame,page;
 @layer page{
 /* hero: card strip */
-/* Fills the first screen, so the next section only shows after scrolling. The room left over goes between the parts; the bottom keeps clear of the booking button */
-.hero{display:flex;flex-direction:column;min-height:min(calc(100svh - 56px),900px);padding:24px 0 104px;text-align:center}
+/* Fills the first screen, so the next section only shows after scrolling. The room left over goes between the parts */
+.hero{display:flex;flex-direction:column;min-height:min(calc(100svh - 56px),900px);padding:24px 0 28px;text-align:center}
 .hero h1{font-size:clamp(20px,7.1cqw,38px);line-height:1.04;text-transform:uppercase;padding:0 var(--pad)}
 .sub{color:var(--taupe);max-width:40ch;margin:14px auto 0;padding:0 var(--pad)}
-.strook{cursor:grab;user-select:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:none;padding:44px calc(50% - 145px) 56px;outline-offset:-6px}
-/* Spare room: a quarter above the title, a quarter above the cards, a quarter above and below the buttons. That puts the cards in the middle of the screen */
-.hero h1,.strook{margin-top:auto}.pijlen{margin-block:auto}
-@media(max-height:700px){.hero{padding-top:20px}.strook{padding-top:30px;padding-bottom:40px}}
+/* --kb: width of a card. It leaves 30px on both sides, so the next cards only just show. Low screens keep a smaller card, so the button under them still fits */
+.strook{--kb:clamp(290px,min(100cqw - 60px,100svh - 325px),370px);cursor:grab;user-select:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:none;padding:44px calc(50% - var(--kb)/2) 56px;outline-offset:-6px}
+/* Spare room: a quarter above the title, a quarter above the cards, a quarter above and below the button. That puts the cards in the middle of the screen */
+.hero h1,.strook{margin-top:auto}
+.hero .ligplaats{margin:auto 10px}
+@media(max-height:760px){.hero{padding-top:20px}.strook{padding-top:16px;padding-bottom:52px;margin-bottom:-18px}}
 .strook::-webkit-scrollbar{display:none}
-.kaart{flex:0 0 290px;height:262px;margin:0 -30px;scroll-snap-align:center;position:relative}
+.kaart{flex:0 0 var(--kb);height:calc(var(--kb)*262/290);margin:0 calc(var(--kb)*-30/290);scroll-snap-align:center;position:relative}
 /* strip.js gives every card --d (distance from the middle, in card widths, negative on the left) and --a (the same without the sign). All movement follows from those two */
 /* Soft glass: the photo sits in a frosted pane with a rim of light and a sheen; no coloured line */
 .k{position:absolute;inset:0;display:block;padding:9px;border-radius:26px;background:var(--cream);box-shadow:0 18px 28px -14px #3d2b2559,0 6px 12px -6px #3d2b2540;
@@ -20,9 +22,10 @@
 .k::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 26px 38px -16px #3d2b2573;opacity:calc(1 - var(--a,0)*1.26)}
 /* The glass itself: a blurred copy of the card's own photo under a cream haze. No backdrop-filter: browsers skip it on these cards, and the next card would show through sharply */
 .gl{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-.gl img{filter:blur(14px) saturate(1.5);scale:1.15}
+/* Blurred at an eighth of the size and then enlarged: that looks the same, and the strip moves a lot lighter */
+.gl img{position:absolute;left:43.75%;top:43.75%;width:12.5%;height:12.5%;filter:blur(1.75px) saturate(1.5);scale:9.2}
 .gl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#faf4edc7;box-shadow:inset 0 0 0 1px #fff,inset 0 2px 1px #fff,inset 0 -10px 18px -10px #ffffffcc}
-/* Photo window is about as tall as the photos (the flattest, Custom lash set, is 272 × 244), so a photo fills it with hardly any cropping */
+/* Photo window is about as tall as the photos (the flattest, Custom lash set, is 272 × 244, the same shape), so a photo fills it with hardly any cropping */
 .ft{position:absolute;inset:9px;border-radius:18px;overflow:hidden;background:var(--sand);box-shadow:0 0 0 1px #3d2b2514}
 /* strip.js cuts the notch out of every photo, so rim and notch are one piece of glass */
 .ft{clip-path:var(--vorm)}
@@ -35,9 +38,6 @@
   background:linear-gradient(160deg,#ffffff8c 0%,#ffffff26 16%,#fff0 32%)}
 /* Notch, on every card, so the name travels along with its photo: just the name; the glass of the card shows through the cut-out in the photo */
 .notch{position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);padding:3px 16px 9px;color:var(--cocoa);font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap}
-.pijlen{display:flex;justify-content:center;align-items:center;gap:12px}
-.pijlen button{width:46px;height:46px;border:1.5px solid var(--cocoa);border-radius:50%;font-size:24px;line-height:1;color:var(--cocoa);padding-bottom:3px}
-.pijlen .meer{width:auto;padding:0 22px;border-radius:var(--rond);font-size:16px;font-weight:700}
 
 /* sections */
 .nacht{position:relative;background:var(--cocoa);color:var(--cream);padding:var(--lucht) var(--pad)}
@@ -50,7 +50,7 @@
 .nacht h3{color:var(--cream);margin-bottom:4px}.nacht li:last-child,.regels li:last-child{padding-bottom:0}
 
 /* consult: photos scattered over the full width, the question on a card of pink glass on top */
-.twijfel{padding:var(--lucht) var(--pad);background:var(--sand);overflow:clip}
+.twijfel{padding:var(--lucht) var(--pad);background:var(--sand);overflow-x:clip}
 .tafel{position:relative;display:grid;place-content:center;margin:0 calc(var(--pad)*-1) calc(var(--kop) + 4cqw);aspect-ratio:1/.84}
 .tafel img{position:absolute;height:auto;aspect-ratio:1/1.08;border:4px solid var(--cream);border-radius:7px;box-shadow:0 5px 14px #3d2b2538}
 .tafel h2{position:relative;rotate:-3deg;padding:30px 24px 28px;font-size:clamp(32px,11.4cqw,50px)}
@@ -59,7 +59,7 @@
   background:linear-gradient(155deg,#fff0f09c,#f5c3ca80 45%,#f0b0ba94);-webkit-backdrop-filter:blur(5px) saturate(1.5);backdrop-filter:blur(5px) saturate(1.5);
   box-shadow:inset 0 0 0 1px #ffffff99,inset 0 1.5px 1px #fff,inset 0 -12px 20px -12px #fffa,0 16px 32px -6px #3d2b2552}
 .twijfel p{text-align:center;font-size:18px;line-height:1.45;text-wrap:balance}
-.twijfel .roze{background:var(--cocoa);margin-top:var(--kop)}
+.twijfel .ligplaats{margin-top:var(--kop)}
 .hoi{padding:var(--lucht) var(--pad);overflow-x:clip}
 .hoi>p{margin:20px 0 0;font-size:18px;line-height:1.45}
 /* recent results: a dark band through Emily's introduction, photos running off the edge */
@@ -75,8 +75,9 @@
 .rol-nav{display:flex;align-items:center;gap:12px;margin-top:20px;padding:0 var(--pad)}.rol-nav .lnk{margin-right:auto}
 .rol-nav button{width:46px;height:46px;border:1.5px solid var(--cream);border-radius:50%;font-size:24px;line-height:1;padding-bottom:3px}
 .rol-nav button[aria-disabled=true]{opacity:.35}
-.kat{background:var(--sand);border-radius:10px;padding:26px 20px 20px;overflow:hidden}
-.katten{display:flex;justify-content:center;align-items:flex-end;margin:20px 0}
+.kat{background:var(--sand);border-radius:10px;padding:26px 20px 20px}
+/* they walk off behind the edge of the box */
+.katten{display:flex;justify-content:center;align-items:flex-end;margin:20px -20px;padding:0 20px;overflow-x:clip}
 .katten div{position:relative;width:47%;transition:translate .9s ease-out}
 .katten div+div{width:30.3%}
 .katten.stil-weg,.katten.stil-weg *{transition:none!important;animation:none!important}
@@ -91,6 +92,7 @@
 .katten.weg div+div i{animation-delay:.15s}.katten.weg div+div i:last-child{animation-delay:.45s}
 @keyframes snik{50%{transform:translateY(2.5px)}}
 @keyframes traan{0%{opacity:0;transform:rotate(45deg) scale(.3)}25%{opacity:1;transform:translateY(3px) rotate(45deg)}80%{opacity:1}100%{opacity:0;transform:translateY(68px) rotate(45deg)}}
+.kat .ligplaats{margin:0}
 .allergie{font-size:15px;color:var(--taupe);margin-top:4px}
 /* reviews: two cards that lie loosely over each other, signed by hand */
 .reviews{margin-top:var(--blok)}
@@ -115,15 +117,39 @@ cite b{font:500 30px/1 var(--font-script)}
 .waar .gluur.zie .aai{translate:0 0}
 .tel{margin-top:14px;text-align:center;color:var(--taupe)}
 
-/* sheet with details of one set */
-.sh-foto{position:relative;height:230px}
-.greep{position:absolute;z-index:1;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#fffc;box-shadow:0 1px 4px #3d2b2566}
-.sh-in{padding:18px var(--pad) 0}
-.nr{font-size:14px;color:var(--taupe)}
-.sh-in h2{margin:4px 0 8px}
-.sh-nav{display:flex;justify-content:space-between;padding:10px var(--pad) 22px}
-.sh-nav>*{min-height:44px;font-weight:600;padding:0 4px}
-.sh-nav .alles{display:flex;align-items:center;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px}
+/* sheet with details of one set: a pane of the same glass as the cards, with the sets in a window. The dialog itself is only the room
+   for it, so the pink button can stay in its spot while the pane moves. */
+.blad{height:100dvh;max-height:none;margin:0 auto;border-radius:0;background:none;overflow:hidden;container-type:inline-size}
+.blad[open]{display:flex;flex-direction:column;justify-content:flex-end}
+.blad::backdrop{animation:vt-op var(--venster) both}.blad.weg::backdrop{animation:vt-weg var(--venster) both}
+@keyframes vt-weg{to{opacity:0}}
+.sh-rand{position:relative;display:flex;flex-direction:column;max-height:calc(100% - 36px);padding:22px 9px calc(90px + env(safe-area-inset-bottom));border-radius:27px 27px 0 0;background:var(--cream)}
+.sh-gl{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+/* Blurred at a tenth of the size and then enlarged: that looks the same and is far less work */
+.sh-gl img{position:absolute;left:0;top:0;width:10%;height:10%;transform-origin:0 0;transform:translate(-10cqw,-60px) scale(12);filter:blur(2px) saturate(1.5);opacity:0;will-change:opacity;transition:opacity var(--venster)}
+.sh-gl img.aan{opacity:1}.sh-gl img:not([src]){display:none}
+.sh-gl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#faf4edc7;box-shadow:inset 0 0 0 1px #fff,inset 0 2px 1px #fff}
+.greep{position:absolute;top:9px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#3d2b2559}
+.sh-raam{position:relative;display:grid;grid-template-rows:minmax(0,1fr);min-height:0;border-radius:18px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 1px #3d2b2514}
+.sh-rol{display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
+.sh-rol article{grid-area:1/1;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--cream)}
+.sh-rol article::-webkit-scrollbar{display:none}
+.sh-rand .dicht{top:30px;right:17px}
+/* As high as there is room for, so everything fits without scrolling on a phone */
+.sh-foto{height:clamp(150px,100dvh - 372px,78cqw)}
+.sh-vlucht{position:absolute;z-index:1;object-fit:cover;pointer-events:none}
+.sh-in{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;padding:18px 16px 14px}
+.sh-in h2{font-size:clamp(22px,7.2cqw,31px);white-space:nowrap}
+.sh-prijs{font:400 clamp(22px,7.2cqw,31px)/.95 var(--font-head)}
+.sh-in p{grid-column:1/-1}
+.sh-duur{font-size:14px;color:var(--taupe);margin-top:4px}
+/* Always two lines, so every set is equally high */
+.sh-over{margin-top:10px;min-height:3em;text-wrap:pretty}
+.sh-bij{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--cocoa);font-size:15px}
+.sh-bij span:first-child{font-weight:600}
+/* the same spot as on the page and in the menu */
+.sh-plek{position:absolute;z-index:2;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));height:68px;pointer-events:none}
+.sh-plek .boek{position:absolute;inset:0;margin:0;pointer-events:auto}
 
 /* The three moments that follow the scroll, no more. Each ends in the plain picture, which is also what other browsers show */
 .knipoog .wakker-oog{opacity:0}

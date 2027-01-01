@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Beautiful eyes.\nEven prettier lashes.",
-    "sub": "A 10-minute walk from Tilburg Central Station.",
+    "sub": "Find the set that suits you.",
     "strip": "All sets, from natural to full. Use the arrow keys to browse.",
     "carousel": "carousel",
     "card": "{name}, new set €{price}, price and details",
@@ -15,12 +15,10 @@
   },
   "sheet": {
     "close": "Close",
-    "count": "{n} of {total}, from natural to full",
-    "note": "You can get a refill up to 3 weeks after your last appointment. When you book, you pay a €{deposit} deposit.",
-    "book": "Book {name}",
-    "previous": "‹ Previous set",
-    "all": "All prices",
-    "next": "Next ›"
+    "refill": "Refill",
+    "week2": "week 2",
+    "week3": "week 3",
+    "book": "Book {name}"
   },
   "steps": {
     "script": "it's that easy",
@@ -33,7 +31,7 @@
   },
   "consult": {
     "title": "Not\nsure\nyet?",
-    "text": "You don't have to be. We choose together what suits you, and I do your set right away. You only pay for the set, from €{price}.",
+    "text": "You don't have to be. We look at what you want together and I do your set right away. You only pay for the set.",
     "book": "Book a consultation"
   },
   "emily": {
@@ -69,7 +67,7 @@
   "rules": {
     "title": "Before you come",
     "list": [
-      { "title": "No eye make-up", "text": "No mascara or cluster lash glue either." },
+      { "title": "No eye make-up", "text": "Come without eye make-up or mascara, and don't drink caffeine before you come. Make sure you're not wearing contact lenses during the appointment." },
       { "title": "Come alone", "text": "I work from home, so it's just you and me." },
       { "title": "Refill within 3 weeks", "text": "After that it's a new set." }
     ],

@@ -13,7 +13,7 @@ De set wordt in dezelfde afspraak gezet; ook hiervoor geldt de aanbetaling van â
 > De aanbetaling loopt via het boekscherm op onze eigen site, met Stripe (29-12-2026). Eigenaar controleert later.
 - Bij het boeken betaal je direct online een **aanbetaling van â‚¬20**, met iDEAL of een kaart; pas dan is je afspraak bevestigd.
 - De aanbetaling wordt **verrekend** met het totaalbedrag en is **niet restitueerbaar**.
-- Het restbedrag betaal je **direct na de behandeling**. **Contant of via een betaalverzoek** (Emily, 28-12-2026). Nog bevestigen: vervalt de â‚¬5 toeslag voor Tikkie?
+- Het restbedrag betaal je **direct na de behandeling**. **Contant of via een betaalverzoek** (Emily, 28-12-2026). Geen â‚¬5 toeslag voor een betaalverzoek (gebruiker, 1-1-2027).
 
 ## Voorbereiding afspraak
 - Je mag **niemand meenemen** naar je afspraak. Reden (Emily, 20-12-2026): ze werkt vanuit huis; veiligheid en rust.
@@ -22,7 +22,7 @@ De set wordt in dezelfde afspraak gezet; ook hiervoor geldt de aanbetaling van â
 
 ## Te laat komen
 - Laat het altijd weten als je later bent.
-- **10 min te laat: â‚¬10** extra. **15 min te laat: afspraak geannuleerd.**
+- **10 min te laat: â‚¬10** extra. **Meer dan 15 min te laat: afspraak geannuleerd** (Emily, 1-1-2027).
 
 ## Locatie
 > Bijgewerkt (12-12-2026). Wordt zo op de site gebruikt; eigenaar controleert later.
@@ -34,9 +34,12 @@ De set wordt in dezelfde afspraak gezet; ook hiervoor geldt de aanbetaling van â
 ## Annuleren / verplaatsen
 - Tot **24 uur van tevoren** verplaatsen of annuleren zonder extra kosten. Bij annuleren krijg je de aanbetaling **niet** terug (bevestigd door Emily, 20-12-2026).
 - Binnen 24 uur verplaatsen: de aanbetaling **vervalt** en er is een nieuwe aanbetaling nodig.
+- Met dezelfde aanbetaling **maximaal 2x verzetten**. De nieuwe afspraak moet **binnen 2 maanden** staan, anders vervalt de aanbetaling (Emily, 1-1-2027).
+- **Buiten openingstijden:** in overleg, toeslag van **â‚¬15** (Emily, 1-1-2027).
 - **No-show:** het volledige bedrag van de gemiste behandeling moet betaald worden voordat je een nieuwe afspraak kunt maken.
 
 ## Garantie
+- De garantie is voor **extensions die te snel loslaten**. Iets niet mooi, zoals lengte of stijl? Dat moet je tijdens de afspraak zeggen; daarna alleen nog gratis verwijderen (Emily, 1-1-2027).
 - **3 dagen garantie** op je wimperbehandeling. Problemen? Stuur binnen 3 dagen na de behandeling een bericht, dan zoeken we samen een oplossing.
 - **Geen geld terug**, omdat het om een behandeling gaat. Wel gratis aanpassen of verwijderen (Emily, 28-12-2026).
 - Geldt alleen als je zonder oogmake-up kwam en de aftercare goed hebt opgevolgd.
@@ -45,7 +48,7 @@ De set wordt in dezelfde afspraak gezet; ook hiervoor geldt de aanbetaling van â
 ## Bijvullen
 - Alleen sets die Emily zelf heeft gezet, niet die van andere stylisten (20-12-2026).
 - Maximaal **3 weken** na je vorige afspraak. Langer geleden? Dan wordt het gerekend als **nieuwe set**.
-- Met clusterlijm- of mascararesten in je extensions kan bijvullen onmogelijk zijn en is een nieuwe set nodig.
+- Met clusterlijm- of mascararesten in je extensions kan het zijn dat de set verwijderd moet worden en er een nieuwe set nodig is.
 
 ## Let op
 Door een afspraak te maken ga je automatisch akkoord met deze voorwaarden.

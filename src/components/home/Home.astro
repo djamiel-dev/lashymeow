@@ -5,9 +5,9 @@ import '../../styles/home.css';
 import tabby from '../../assets/cats/tabby.webp';
 import business from '../../data/business.json';
 import type { Home } from '../../i18n';
-import type { Lang } from '../../lib/routes';
+import { url, type Lang } from '../../lib/routes';
 import { rich } from '../../lib/text';
-import PageLink from '../PageLink.astro';
+import Berth from '../Berth.astro';
 import Place from '../Place.astro';
 import Cats from './Cats.astro';
 import Consult from './Consult.astro';
@@ -17,7 +17,7 @@ import Strip from './Strip.astro';
 interface Props { lang: Lang; t: Home }
 const { lang, t } = Astro.props;
 ---
-<Strip t={t} />
+<Strip lang={lang} t={t} />
 
 <section class="nacht">
   <svg class="knipoog" viewBox="0 0 120 56" aria-hidden="true"><path d="M8 30Q30 10 52 30Q30 48 8 30Z"/><circle cx="30" cy="30" r="6.5" class="pupil"/><path d="M16 22l-4-6M24 18l-2-7M33 17l1-7M42 20l3-6"/><g class="dicht-oog"><path d="M68 28q22 16 44 0"/><path d="M72 33l-4 5M81 37l-2 6M90 38v6M99 37l2 6M108 33l4 5"/></g><g class="wakker-oog"><path d="M68 30Q90 10 112 30Q90 48 68 30Z"/><circle cx="90" cy="30" r="6.5" class="pupil"/><path d="M76 22l-4-6M84 18l-2-7M93 17l1-7M102 20l3-6"/></g></svg>
@@ -45,7 +45,7 @@ const { lang, t } = Astro.props;
 <section class="regels">
   <h2>{t.rules.title}</h2>
   <ul>{t.rules.list.map(r => <li><h3>{r.title}</h3>{r.text}</li>)}</ul>
-  <PageLink lang={lang} to="info" class="lnk">{t.rules.all}</PageLink>
+  <Berth href={url(lang, 'info')}>{t.rules.all}</Berth>
 </section>
 
 <section class="waar">

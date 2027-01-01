@@ -9,7 +9,7 @@
   --page:#e6d8c8;       /* next to the site on wide screens */
   --taupe:#7a6259;      /* quiet text */
   --powder:#f6d9d9;     /* powder pink: accents on cocoa */
-  --pink:#b44a60;       /* only booking buttons */
+  --pink:#b44a60;       /* only the one pink button */
   --focus:var(--cocoa);  /* ring around what the keyboard is at; powder pink on cocoa, see base.css */
   --traan:#86bfdc;      /* only the cats' tears */
   --cocoa-line:#6e5a51; /* lines on cocoa */
@@ -23,6 +23,11 @@
   --tik:120ms;                         /* answer to a tap */
   --wissel:240ms;                      /* one thing makes way for another */
   --venster:320ms;                     /* something large opens */
+  --reis:560ms;                        /* the booking button travels to another place and changes shape */
+  --glans:640ms;                       /* light sweeps across the booking button and changes its words */
+  --vloed:400ms;                       /* the booking button grows over the whole screen */
+  --lid:520ms;                         /* the menu falls or lifts, over the whole screen */
+  --lidslag:cubic-bezier(.45,.05,.15,1); /* slow start, soft landing */
   --zacht:cubic-bezier(.2,.8,.2,1);    /* quick start, soft landing */
 
   --hoek:6px;                          /* corners of boxes and fields */

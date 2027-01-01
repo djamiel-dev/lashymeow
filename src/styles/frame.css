@@ -11,20 +11,48 @@
 .logo-neus{fill:var(--logo-face)}
 .taal{justify-self:end;display:flex;gap:2px;font-weight:700;font-size:15px}
 .taal>*{min-width:40px;min-height:44px;display:grid;place-items:center}
-.taal [aria-current]{text-decoration:underline;text-decoration-color:var(--cocoa);text-decoration-thickness:3px;text-underline-offset:6px}
+.taal [aria-current]{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:3px;text-underline-offset:6px}
 .taal a{color:var(--taupe);text-decoration:none}
 
-/* menu: big words, only pages */
-.menu{position:fixed;inset:0;z-index:50;background:var(--cocoa);color:var(--cream);display:flex;flex-direction:column;padding:72px 22px 26px;max-width:430px;margin:0 auto;animation:op .25s ease-out;container-type:inline-size;overflow-y:auto}
+/* menu: big words, only pages, on one plain panel. It reaches a bit below the screen, for when the bar of the browser slides away */
+.menu{position:fixed;inset:0;z-index:50;max-width:430px;margin:0 auto;container-type:inline-size;pointer-events:none}
+.menu.zichtbaar{pointer-events:auto}
+/* the page behind it stays where it is */
+html:has(.menu.zichtbaar){overflow:hidden;scrollbar-gutter:stable}
+.lid{position:absolute;inset:0 0 -90px;background:var(--cocoa);color:var(--cream)}
+.lid-in{height:calc(100% - 90px);display:flex;flex-direction:column;padding:72px 22px calc(26px + env(safe-area-inset-bottom));overflow-y:auto}
 .dicht{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--cream);display:grid;align-content:center;padding:0 12px}
 .dicht i{transform:rotate(45deg);margin-bottom:-2.5px}.dicht i+i{transform:rotate(-45deg)}
-.menu .dicht{left:10px;right:auto;background:none;color:var(--cream)}
-.menu nav{display:grid;gap:8px}
+/* exactly on top of the burger: the same two lines */
+.menu .dicht{z-index:3;top:6px;left:10px;right:auto;gap:7px;padding:0 9px;background:none;color:var(--cocoa)}
+.menu .dicht i{transform:none;margin:0}
+/* and NL / EN exactly on top of those in the header */
+.menu .taal{position:absolute;z-index:3;top:5.5px;right:10px;color:var(--cocoa)}
+.menu .taal a{color:inherit;opacity:.7}
+.menu nav{display:grid;gap:8px;margin-bottom:calc(max(56px,var(--woord)*1.05) + 20px)}
 .menu nav>*{display:flex;align-items:baseline;text-align:left;text-decoration:none;min-height:56px}
-.menu b{font-size:clamp(40px,13cqw,56px);line-height:1.05}
+.menu{--woord:clamp(40px,13cqw,56px)}
+.menu b{font-size:var(--woord);line-height:1.05}
 .menu [aria-current] b{color:var(--powder)}
-.rij{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:20px;border-top:1px solid var(--cocoa-line)}
+.rij{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:20px;border-top:1px solid var(--cocoa-line)}
 .rij span{flex-basis:100%;color:var(--cocoa-soft)}
+
+/* The booking button is the last word of the list, and the letters are of glass (glass.js). Its place lies on top of the panel, right under
+   the other words, so it can come from the page; frame.js moves it along when the list scrolls.
+   Pink looks a little smaller than cream, so this word is 5% bigger. As in the box of the cats the element keeps its full width, and is drawn and cut smaller */
+.menu-plek{position:absolute;z-index:2;left:6px;top:calc(72px + var(--woorden)*(max(56px,var(--woord)*1.05) + 8px) + var(--woord)*.525 - 35px);height:68px;border-radius:var(--rond)}
+.menu-plek>b{font-size:calc(var(--woord)*1.05);display:grid;place-items:center;height:100%;padding:0 16px;color:#e06a88;visibility:hidden}
+.menu-plek .boek{position:absolute;inset:0 auto 0 50%;width:calc(100cqw - 20px);margin:0 0 0 calc(10px - 50cqw);pointer-events:auto}
+.menu-plek .boek.in-lijst{inset:0;width:auto;margin:0}
+.in-lijst .boek-in{width:100%;padding:0}
+.in-lijst .boek-in,.boek.groot .boek-naam,.boek.was-groot a.boek-in{font:400 calc(var(--woord,48px)*1.05)/1.05 var(--font-head);font-feature-settings:"liga" 0,"locl" 0}
+/* With the glass the letters are drawn there; the text itself is for who listens, and for browsers that cannot draw it */
+.glas.in-lijst .boek-in,.glas.groot .boek-naam,.glas.was-groot a.boek-in{color:transparent;text-shadow:none}
+.boek.letters,.glas.in-lijst{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.boek.smal.letters{clip-path:inset(0 var(--smal))}
+.menu-plek:has(a:focus-visible){outline:3px solid var(--powder);outline-offset:3px}
+/* A page chosen in the menu: this stands in until the button itself is there */
+.lid-op .menu-plek:not(:has(.boek))>b{visibility:visible}
 
 /* footer; the bottom keeps clear of the booking button */
 .voet{background:var(--cocoa);color:var(--cream);padding:64px var(--pad) 124px;display:grid;gap:12px}
@@ -34,17 +62,50 @@
 
 /* booking button: a rounded piece of deep pink glass that floats above the page, with white text and no shadow.
    scripts/glass.js draws the glass on the canvas, with light that drifts very slowly; until then the plain tint shows. */
-.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:68px;margin:-80px 10px 12px;border-radius:var(--rond);color:#fff;text-decoration:none;
-  background:#b23c54e3;-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.boek{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:block;height:68px;margin:-80px 10px 12px;border-radius:var(--rond);color:#fff;
+  background:#b23c54e3;-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);-webkit-tap-highlight-color:transparent}
 .boek.glas{background:none}
 .boek canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.boek-in{position:relative;z-index:1;height:100%;display:flex;justify-content:center;align-items:center;padding:0 28px;white-space:nowrap;font-weight:700;font-size:19px;text-shadow:0 1px 2px #5e182a99}
-.boek:active{transform:scale(.97)}
-/* another booking button is in view */
-.boek{transition:transform .2s,translate var(--wissel) var(--zacht),opacity var(--wissel),visibility var(--wissel)}
-.boek.wijkt{translate:0 90px;opacity:0;visibility:hidden}
-@container(max-width:350px){.boek-in{padding:0 24px;font-size:17px}}
-@media(hover:hover){.boek:hover:not(:active){transform:translateY(-2px)}}
+.boek-in{position:relative;z-index:1;height:100%;display:flex;justify-content:center;align-items:center;padding:0 28px;border-radius:inherit;text-decoration:none;white-space:nowrap;font-weight:700;font-size:19px;text-shadow:0 1px 2px #5e182a99}
+.boek:not(.gedeeld):active{transform:scale(.97)}
+/* At the cards on the home it is split in three. --deel: 0 is whole, 1 is split; scripts/dock.js moves it, and the words follow */
+.boek .pijlen{position:absolute;z-index:2;inset:0;display:grid;grid-template-columns:68px 1fr 68px;gap:8px;opacity:calc(var(--deel,0)*2 - 1)}
+.pijlen button{border-radius:var(--rond);font-size:28px;line-height:1;text-shadow:0 1px 2px #5e182a99}
+.pijlen .meer{font-size:18px;font-weight:700;white-space:nowrap}
+/* In the sheet the middle piece books the set on show: a link whose own words are unseen, .boek-naam shows them */
+.pijlen .boek-set{overflow:hidden;color:transparent;text-decoration:none;grid-area:1/2;border-radius:var(--rond)}
+.pijlen .meer{grid-area:1/2;opacity:min(1,calc((1 - var(--naam,0))*999))}
+.in-blad .boek-in{font-size:18px}
+.pijlen span{display:block;translate:calc((1 - var(--deel,0))*var(--naar,0px)) 0}
+.pijlen button:first-child{--naar:40px}.pijlen button:last-child{--naar:-40px}
+.pijlen button:not(.meer) span{padding-bottom:5px}
+a.boek-in{opacity:calc(max(0,1 - var(--deel,0)*2)*min(1,(1 - var(--naam,0))*999)*(1 - var(--dof,0)))}
+.boek [inert]{pointer-events:none}
+.boek.gedeeld{background:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.boek.gedeeld:not(.glas) .pijlen button{background:#b23c54e3}
+/* On a booking button in the page (Berth.astro) it takes over the words; --naam goes from 0 to 1.
+   Meanwhile a band of light sweeps across (glass.js), and --licht is where it is: behind it the new words, in front of it the old ones.
+   That button itself is only seen while it waits for the glass one, which is still at another button, and then as a quiet outline: one pink button at a time */
+.boek-naam{position:absolute;inset:0;opacity:calc(var(--naam,0)*999);pointer-events:none}
+.glans .boek-naam{mask-image:linear-gradient(110deg,#000 calc(50% + var(--licht) - 12px),#0000 calc(50% + var(--licht) + 12px))}
+.glans :is(a.boek-in,.meer){mask-image:linear-gradient(110deg,#0000 calc(50% + var(--licht) - 12px),#000 calc(50% + var(--licht) + 12px))}
+/* From one name to the next: the old one is in front of the light, also while the button is split in three */
+.boek.wissel a.boek-in{opacity:calc(min(1,(1 - var(--naam,0))*999)*(1 - var(--dof,0)))}.wissel .meer{opacity:0}
+.ligplaats{position:relative;height:68px;margin:20px calc(10px - var(--pad)) 0}
+.ligplaats .boek{margin:0}
+.ligplaats>.roze{position:absolute;z-index:21;inset:0;width:100%;height:100%;display:grid;place-items:center;margin:0;padding:0;background:none;color:var(--rand,var(--cocoa));font-size:19px;transition:scale var(--tik) ease-out,color var(--tik)}
+.ligplaats>.roze::before{content:"";position:absolute;inset:7px 8px;border:1.5px solid var(--rand,var(--cocoa));border-radius:inherit;transition:opacity var(--tik)}
+/* The glass keeps its full width, also in a narrower place: there it is drawn and cut smaller (--smal, per side, from dock.js) */
+.ligplaats>.roze~.boek{position:absolute;inset:0 auto 0 50%;width:calc(100cqw - 20px);margin-left:calc(10px - 50cqw);pointer-events:none}
+.boek.smal{clip-path:inset(0 var(--smal) round var(--rond))}
+.ligplaats.leeg>.roze{color:transparent}.ligplaats.leeg>.roze::before{opacity:0}
+/* Nothing to see, so nothing to tap; with the keyboard you can still get there, and then it shows */
+.ligplaats.leeg:not(:has(.boek))>.roze{pointer-events:none}
+.ligplaats.leeg:not(:has(.boek))>.roze:focus-visible{color:var(--rand,var(--cocoa))}
+.ligplaats>.roze:active~.boek{transform:scale(.97)}
+.boek{transition:transform .2s}
+@container(max-width:350px){.boek-in,.ligplaats>.roze{padding:0 24px;font-size:17px}.pijlen .meer{font-size:15px}.in-blad .boek-in{font-size:14px;padding:0}}
+@media(hover:hover){.boek:not(.gedeeld):hover:not(:active){transform:translateY(-2px)}}
 
 /* sheet from the bottom */
 .sheet{width:100%;max-width:430px;max-height:90dvh;margin:auto auto 0;padding:0;border:0;border-radius:16px 16px 0 0;background:var(--cream);color:var(--cocoa);overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y}

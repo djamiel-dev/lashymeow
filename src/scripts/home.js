@@ -6,17 +6,12 @@ const $ = id => document.getElementById(id);
 const strip = $('strook').strip, sheet = $('sheet');
 const sets = [...sheet.querySelectorAll('article')];
 
-const show = () => {
-  sets.forEach((s, i) => { s.hidden = i !== strip.now; });
-  sheet.setAttribute('aria-labelledby', sets[strip.now].querySelector('h2').id);
-};
-const move = n => { strip.step(n, false); show(); $('sh-tel').textContent = sets[strip.now].dataset.name; };
-const { open: openSheet, shut, turn: turnSheet } = setUp({
-  sheet, step: move,
+const { open, shut, turn: turnSheet } = setUp({
+  sheet, start: () => strip.now, follow: i => strip.go(i, false),
+  turned: i => { $('sh-tel').textContent = sets[i].dataset.name; },
   card: () => $('strook').querySelector(`[data-i="${strip.pos}"] .ft`),
   closed: () => strip.go(strip.pos, false),
 });
-const open = () => { show(); openSheet(); };
 
 const room = $('kat').querySelector('.katten');
 const showCats = away => {
@@ -87,10 +82,10 @@ if (roll) {
 }
 
 const ACT = {
-  vorige: () => strip.step(-1), volgende: () => strip.step(1),
+  // The same two arrows are at the cards and in the sheet
+  vorige: () => sheet.open ? turnSheet(-1) : strip.step(-1), volgende: () => sheet.open ? turnSheet(1) : strip.step(1),
   kaart: b => { const i = +b.dataset.i; if (i === strip.pos) open(); else strip.go(i); },
   meer: open, dicht: shut,
-  shvorige: () => turnSheet(-1), shvolgende: () => turnSheet(1),
   rolvorige: () => turn(-1), rolvolgende: () => turn(1),
   kat: sendCats,
 };

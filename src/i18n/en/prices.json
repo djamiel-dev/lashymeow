@@ -8,15 +8,14 @@
   "book": "Book {name}",
   "refill": {
     "title": "Refill",
-    "text": "From €{price}, up to 3 weeks after your last appointment. Tap your set above for the price.",
+    "text": "You can get a refill up to 3 weeks after your last appointment. Tap your set above for the price.",
     "book": "Book a refill"
   },
   "extras": {
     "title": "Extras",
-    "from": "from €{price}",
     "added": "{duration} extra",
     "list": {
-      "consult": { "name": "Consultation", "text": "Not sure yet? We choose together and I do your set right away. You only pay for the set.", "book": "Book a consultation" },
+      "consult": { "name": "Consultation", "text": "Not sure yet? We look at what you want together and I do your set right away. You only pay for the set.", "book": "Book a consultation" },
       "wispy": { "name": "Wispy or spikes", "text": "Accents in your set." },
       "brown": { "name": "Brown lashes", "text": "For light volume, wet set and one by one." },
       "colour": { "name": "Coloured lashes", "text": "Red, green, blue, pink, orange, yellow, purple or white." },
@@ -26,10 +25,9 @@
     }
   },
   "pay": {
-    "title": "What you\npay now",
-    "script": "when you book",
-    "text": "This deposit comes off the price. It is non-refundable, even if you cancel on time.",
-    "rest": "You pay the rest right after the treatment, in cash or by payment request.",
+    "title": "Deposit",
+    "text": "When you book, you pay a deposit of €{deposit}. It comes off the total price, but is non-refundable, even if you cancel on time.",
+    "rest": "After the treatment you pay the rest of the amount, in cash or by payment request.",
     "all": "All house rules and aftercare"
   }
 }

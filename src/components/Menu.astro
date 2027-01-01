@@ -1,26 +1,44 @@
 ---
-// Full-screen menu: big words, only the pages, one line of contact.
+// Full-screen menu: big words, only the pages, one line of contact. The pink booking button comes along and becomes the last word of
+// the list (scripts/dock.js). On the booking page it is simply part of the panel, and takes you back to where you were.
+// One plain panel that falls over the page. The movement is in styles/motion.css.
 import business from '../data/business.json';
 import { common } from '../i18n';
 import { PAGES, url, type Lang, type Page } from '../lib/routes';
 import { fill } from '../lib/text';
+import LangSwitch from './LangSwitch.astro';
 import Social from './Social.astro';
 
 interface Props { lang: Lang; page: Page }
 const { lang, page } = Astro.props;
 const t = common[lang];
+const pages = (Object.keys(PAGES) as Page[]).filter(p => p !== 'privacy' && p !== 'booking');
 ---
-<div class="menu" id="menu" tabindex="-1" hidden>
+<div class="menu" id="menu" tabindex="-1" style={`--woorden:${pages.length}`} hidden>
   <button class="dicht licht" data-act="sluit" aria-label={t.menu.close}><i></i><i></i></button>
-  <nav aria-label={t.menu.label}>
-    {(Object.keys(PAGES) as Page[]).filter(p => p !== 'privacy').map(p => {
-      const name = t.pages[p];
-      // On the booking page the address holds your choices, so there it only closes the menu
-      if (p === page && p === 'booking') return <button data-act="sluit" aria-current="page"><b>{name}</b></button>;
-      if (p === page) return <a href="#top" data-act="sluit" aria-current="page"><b>{name}</b></a>;
-      if (PAGES[p].ready) return <a href={url(lang, p)}><b>{name}</b></a>;
-      return <button data-later={fill(t.later, { page: name })}><b>{name}</b></button>;
-    })}
-  </nav>
-  <p class="rij"><Social /><span>{business.phone}</span></p>
+  <LangSwitch lang={lang} page={page} />
+  <div class="lid">
+    <div class="lid-in">
+      <nav aria-label={t.menu.label}>
+        {pages.map(p => {
+          const name = t.pages[p];
+          if (p === page) return <a href="#top" data-act="sluit" aria-current="page"><b>{name}</b></a>;
+          if (PAGES[p].ready) return <a href={url(lang, p)}><b>{name}</b></a>;
+          return <button data-later={fill(t.later, { page: name })}><b>{name}</b></button>;
+        })}
+      </nav>
+      <p class="rij"><Social /><span>{business.phone}</span></p>
+    </div>
+    {page === 'booking' && (
+      <div class="menu-plek">
+        <b aria-hidden="true">{t.pages.booking}</b>
+        <div class="boek in-lijst" id="boek">
+          <canvas id="glas" aria-hidden="true"></canvas>
+          <button type="button" class="boek-in" data-act="sluit" aria-current="page">{t.pages.booking}</button>
+        </div>
+      </div>
+    )}
+  </div>
+  {/* Its word gives the place its width, and stands in for the button until that is there */}
+  {page !== 'booking' && <div class="menu-plek"><b aria-hidden="true">{t.pages.booking}</b></div>}
 </div>

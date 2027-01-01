@@ -86,7 +86,7 @@ Link: https://share.google/yfVc8NEYTpO7Atbb9 (Google-kennispaneel "lashymeow")
 ### Bestaande website lashymeow.com
 > **Oude site, voor nu negeren** (besloten 12-12-2026). Niet gebruiken als bron voor policy of boeken; alleen ter info. Het domein lashymeow.com gebruiken we wel voor de nieuwe site.
 
-- **WordPress 7 + Elementor op Hostinger** (hPanel), domein **lashymeow.com** bestaat dus al.
+- **WordPress 7 + Elementor op Hostinger** (hPanel), domein **lashymeow.com** bestaat dus al. Op 1-1-2027 stond er alleen nog een lege parkeerpagina, zie [launch.md](launch.md).
 - Donker ontwerp (zwart/taupe, boogvorm met foto), **alleen Engels**, hamburgermenu.
 - Pagina's: Home ("About Lashymeow", light volume als signature style, 5.0 uit 5 reviews), `/policy/`,
   `/faq/`, `/booking/` (boekformulier via **Amelia**, een WordPress-boekingsplugin, níet Setmore),

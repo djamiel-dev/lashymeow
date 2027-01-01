@@ -61,7 +61,7 @@ Gekozen: optie 1, via een Facebookpagina. Foto's bij het bouwen mee opslaan zoda
 
 ## Techniek (besloten 23-12-2026, zie [tech.md](tech.md))
 - **Astro**: statische site met `/nl/` en `/en/`.
-- **Hosting**: testadres op Cloudflare, definitief op Hostinger van Emily, met het domein lashymeow.com.
+- **Hosting**: alles op Cloudflare, met het domein lashymeow.com dat bij Hostinger geregistreerd blijft (1-1-2027), zie [launch.md](launch.md).
 - **Prijzen**: Emily past ze aan in Pages CMS; ze staan in één bestand in de repo.
 - **Kaart** (besloten): eigen tekening van de omgeving + link "Route naar het station".
 - **Vindbaarheid** *(voorstel)*: Google Bedrijfsprofiel, Reserve with Google, lokale SEO met structured data (BeautySalon).

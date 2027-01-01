@@ -1,0 +1,12 @@
+---
+// NL / EN, in the header and at the same spot in the menu.
+import { LANGS, url, type Lang, type Page } from '../lib/routes';
+
+interface Props { lang: Lang; page: Page }
+const { lang, page } = Astro.props;
+---
+<div class="taal">
+  {LANGS.map(l => l === lang
+    ? <span aria-current="true">{l.toUpperCase()}</span>
+    : <a href={url(l, page)} lang={l} hreflang={l} data-lang={l}>{l.toUpperCase()}</a>)}
+</div>

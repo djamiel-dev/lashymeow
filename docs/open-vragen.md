@@ -9,7 +9,7 @@ Beslissingen gaan daarna naar [decisions.md](decisions.md). Verder werken: start
 - [ ] In welke taal was die mail? De site is NL en EN.
 - [ ] Stond Emily's adres erin? De site belooft dat zij het adres zelf via WhatsApp stuurt.
 - [ ] Kwam er een annuleringsmail na het opruimen?
-- [ ] **Waarmee mailen we Emily** als iemand betaald heeft maar de afspraak niet in haar agenda komt? Moet er vóór livegang zijn. Nu staat het alleen in de log. Voorstel: een paar gratis maildiensten vergelijken, dan kiezen.
+- [ ] **Melding aan Emily** als iemand betaald heeft maar de afspraak niet in haar agenda komt: akkoord met gratis mailen via Cloudflare naar haar Gmail? Zie deel B van [launch.md](launch.md). Moet er vóór livegang zijn.
 - [ ] Mag er nog een test in de echte agenda met een **vaste klant die opnieuw boekt**? Dat was Emily's belangrijkste klacht en is alleen met een nagespeelde Setmore getest.
 
 **Emily, over haar agenda**
@@ -21,7 +21,8 @@ Beslissingen gaan daarna naar [decisions.md](decisions.md). Verder werken: start
 
 **Emily, over de regels**
 - [x] Tot welke dag is het week 2, en vanaf wanneer week 3? Tot en met dag 14 week 2, tot en met dag 21 week 3 (gebruiker, 1-1-2027). De site controleert het.
-- [ ] Gaat de €20 mee als iemand op tijd verzet?
+- [x] Gaat de €20 mee als iemand op tijd verzet? Ja, maximaal 2 keer, en de nieuwe afspraak moet binnen 2 maanden staan (Emily, 1-1-2027).
+- [ ] "Binnen 2 maanden een nieuwe afspraak": moet die dan gepland zijn, of ook echt plaatsvinden? En telt het vanaf het verzetten of vanaf de oude datum? Op de site staat "moet binnen 2 maanden staan".
 - [ ] Komt een consult altijd uit op de prijs van een gewone set (€45 tot €60)?
 
 ## Te doen in Setmore, Stripe en Cloudflare
@@ -32,6 +33,14 @@ Beslissingen gaan daarna naar [decisions.md](decisions.md). Verder werken: start
 - [ ] **Emily:** nieuwe Setmore-sleutel aanvragen bij api@setmore.com, vóór livegang. De huidige stond in een chat.
 - [ ] **Gebruiker:** oude testsleutels van Stripe vervangen (stonden ook in een chat): de nieuwe beperkte sleutel in `.dev.vars` zetten, daarna de oude in Stripe verwijderen.
 - [ ] **Gebruiker:** testadres aanmelden bij Stripe voor Apple Pay, daarna testen op een echte iPhone.
+
+## Domein en e-mail (zie [launch.md](launch.md))
+- [ ] **Emily, eerst:** staat de automatische verlenging van lashymeow.com aan? Het domein loopt af op 16-5-2027.
+- [ ] **Emily:** op lashymeow.com staat nu een lege parkeerpagina in plaats van haar WordPress-site. Heeft ze die zelf weggehaald, of is het hostingpakket verlopen?
+- [ ] **Gebruiker en Emily:** tot wanneer zijn domein en hosting bij Hostinger betaald, en wordt het domein los verlengd? Hosting is volgens de gebruiker voor een paar jaar vooruit betaald.
+- [ ] **Emily:** wil ze een adres op haar eigen domein, zoals `hallo@lashymeow.com`?
+- [ ] **Gebruiker:** blijft alles in jouw Cloudflare-account, met Emily als lid?
+- [ ] **Gebruiker:** akkoord met twee projecten bij Cloudflare, een voor test en een voor echt?
 
 ## Teksten nakijken
 **Emily**
