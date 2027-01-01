@@ -3,7 +3,7 @@ import { env, exports } from 'cloudflare:workers';
 import { reset, runInDurableObject } from 'cloudflare:test';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { Booking } from '../src/lib/booking/contract';
-import { phoneFault, plusDays } from '../src/lib/booking/rules';
+import { inTilburg, phoneFault, plusDays, refillWeek } from '../src/lib/booking/rules';
 import { theDesk } from './place';
 import { pretendStripe } from './pretend-stripe';
 
@@ -63,6 +63,23 @@ test('extras make the appointment longer, may go on after closing time, but neve
   expect(await hold(await request({ key: 'mega+wispy+remove-new', start: `${day}T19:30` }))).toMatchObject({ status: 'held', key: 'mega+wispy+remove-new' });
   const [row] = await runInDurableObject(desk(), (_, { storage }) => storage.sql.exec('SELECT * FROM bookings').toArray());
   expect(row).toMatchObject({ minutes: 170, amount: 2000 });
+});
+
+test('a refill is only possible in the right week after the last appointment', async () => {
+  for (const [n, week] of [[0, undefined], [1, 'week2'], [14, 'week2'], [15, 'week3'], [21, 'week3'], [22, undefined]] as const) expect(refillWeek('2027-03-20', plusDays('2027-03-20', n)), `${n} days`).toBe(week);
+  const today = inTilburg(Date.now()).slice(0, 10), [day, [time]] = Object.entries(await ask<Record<string, string[]>>('times', { key: 'wet-week3' }))[0]! as [string, [string]];
+  const r = { ...NOBODY, start: `${day}T${time}`, lang: 'nl' };
+  const ahead = Math.round((Date.parse(day) - Date.parse(today)) / 86_400_000);
+  const ok = (last: string | undefined, key: string) => send('hold', { request: { ...r, key, last } }).then(a => a.status);
+  expect(ahead).toBeLessThanOrEqual(14);
+  expect(await ok(plusDays(day, -22), 'wet-week3')).toBe(400);
+  expect(await ok(plusDays(day, -15), 'wet-week2')).toBe(400);
+  expect(await ok(plusDays(day, -14), 'wet-week3')).toBe(400);
+  expect(await ok(plusDays(today, 1), 'wet-week2')).toBe(400);
+  for (const last of [undefined, '', '2027-02-31', 'gisteren']) expect(await ok(last, 'wet-week3')).toBe(400);
+  expect(await ok(plusDays(day, -21), 'wet-week3+wispy')).toBe(200);
+  const [row] = await runInDurableObject(desk(), (_, { storage }) => storage.sql.exec('SELECT * FROM bookings').toArray());
+  expect(JSON.parse(row!.customer as string).last).toBe(plusDays(day, -21));
 });
 
 test('what does not fit is refused', async () => {

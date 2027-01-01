@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Beautiful eyes.\nEven prettier lashes.",
-    "sub": "A 10-minute walk from Tilburg Central.",
+    "sub": "A 10-minute walk from Tilburg Central Station.",
     "strip": "All sets, from natural to full. Use the arrow keys to browse.",
     "carousel": "carousel",
     "card": "{name}, new set €{price}, price and details",
@@ -16,7 +16,7 @@
   "sheet": {
     "close": "Close",
     "count": "{n} of {total}, from natural to full",
-    "note": "You can get a refill up to 3 weeks after your last appointment. You pay a €{deposit} deposit when you book.",
+    "note": "You can get a refill up to 3 weeks after your last appointment. When you book, you pay a €{deposit} deposit.",
     "book": "Book {name}",
     "previous": "‹ Previous set",
     "all": "All prices",
@@ -27,19 +27,19 @@
     "title": "Booked in\na blink",
     "list": [
       { "title": "Pick your set and a time", "text": "Online, in my calendar." },
-      { "title": "You get the address", "text": "Once your appointment is confirmed, I send you the address within 24 hours." },
-      { "title": "Time for your appointment", "text": "Together we create a lash set that suits you." }
+      { "title": "You get the address", "text": "Once your appointment is confirmed, I send you the exact address within 24 hours." },
+      { "title": "Time for your appointment", "text": "I take my time and do the lashes that suit you." }
     ]
   },
   "consult": {
     "title": "Not\nsure\nyet?",
-    "text": "You don't need to know which style you want beforehand. Together we choose what suits you best, and I do your set right away. You only pay for the set, from €{price}.",
+    "text": "You don't have to be. We choose together what suits you, and I do your set right away. You only pay for the set, from €{price}.",
     "book": "Book a consultation"
   },
   "emily": {
     "title": "About\nlashymeow",
     "text": [
-      "My name is Emily and I'm a passionate lash stylist in Tilburg. With 2 years of experience in lash extensions, I love helping my clients get lashes that match their style.",
+      "I'm Emily, a lash stylist in Tilburg. I've been doing lash extensions for 2 years and I love it. I always look at what matches your style.",
       "You can come to me for one by one, mega classics (2D), light volume, volume and various design sets."
     ]
   },
@@ -71,13 +71,13 @@
     "list": [
       { "title": "No eye make-up", "text": "No mascara or cluster lash glue either." },
       { "title": "Come alone", "text": "I work from home, so it's just you and me." },
-      { "title": "Refill within 3 weeks", "text": "After that, I charge for a new set." }
+      { "title": "Refill within 3 weeks", "text": "After that it's a new set." }
     ],
-    "all": "All rules and aftercare"
+    "all": "All house rules and aftercare"
   },
   "where": {
     "title": "Where and when",
-    "text": "Tilburg, about a 10-minute walk from Central Station. You get the exact address once your appointment is confirmed.",
+    "text": "I work from home in Tilburg, about a 10-minute walk from Central Station. You get the exact address once your appointment is confirmed.",
     "whatsapp": "Send a WhatsApp"
   }
 }

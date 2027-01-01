@@ -191,7 +191,7 @@ export const setmoreCalendar = (env: Cloudflare.Env): Calendar => {
       return data.id;
     },
 
-    async confirm({ id, key, start, minutes, customer, lang, paid }, block) {
+    async confirm({ id, key, start, minutes, customer, lang, last, paid }, block) {
       const line = begin(), entries = await line.entries(...window());
       if (!entries.some(e => CURRENT(e) && e.type === 'APPOINTMENT' && e.source === source(id))) {
         const { account } = await line.menu(), { service, extras, cost } = treatment(key), from = moment(start);
@@ -207,6 +207,7 @@ export const setmoreCalendar = (env: Cloudflare.Env): Calendar => {
           notes: [
             `€${paid / 100} aanbetaald via de website.`,
             ...(extras.length ? [`Extra: ${extras.map(e => e.name).join(', ')}.`] : []),
+            ...(last ? [`Vorige afspraak volgens de klant: ${last.split('-').reverse().join('-')}.`] : []),
             ...(customer.note ? [`Opmerking: ${customer.note}`] : []),
             ...(lang === 'en' ? ['Boekte in het Engels.'] : []),
             ...(next?.length ? [`Let op: deze klant heeft ook een afspraak op ${next.join(' en ')}.`] : []),

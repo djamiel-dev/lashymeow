@@ -8,12 +8,9 @@
 .sets h2{font:700 18px/1.25 var(--font-text);text-transform:none}
 .sets small{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--taupe)}
 .sets summary b{font:400 24px/1 var(--font-head)}
-.sets .open[open] .duim{display:none}
-.sets .open[open] summary{grid-template-columns:1fr auto auto}
-.uitleg{padding-bottom:36px}
-.groot{aspect-ratio:394/270;border-radius:10px;overflow:hidden;margin-bottom:16px;background:var(--sand)}
+.uitleg{padding:6px 0 36px}
 
-/* refills have their own page */
+/* refills: the prices are with each set */
 .bijvul{background:var(--sand);padding:var(--lucht) var(--pad)}
 .bijvul>p{margin:20px 0 28px;font-size:18px;line-height:1.45}
 

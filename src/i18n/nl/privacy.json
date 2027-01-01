@@ -16,7 +16,7 @@
       "Het bedrijf waar de site staat, verwerkt je IP-adres om de site te kunnen tonen en te beveiligen."
     ] },
     { "title": "Als je boekt", "text": [
-      "Je boekt op deze site. Ik vraag je naam, telefoonnummer en e-mailadres, en je kunt een opmerking toevoegen. Ik gebruik ze om je afspraak te maken, je te bereiken en je het adres te sturen. Dat is nodig voor onze afspraak.",
+      "Je boekt op deze site. Ik vraag je naam, telefoonnummer en e-mailadres, en je kunt een opmerking toevoegen. Kom je bijvullen, dan vraag ik ook wanneer je vorige afspraak was. Ik gebruik ze om je afspraak te maken, je te bereiken en je het adres te sturen. Dat is nodig voor onze afspraak.",
       "Wat je invult, blijft in dit tabblad op je telefoon of computer staan tot je afspraak bevestigd is of je het tabblad sluit. Zo hoef je het niet opnieuw te typen.",
       "Zet je een tijd vast, dan staan je gegevens ook op een server van Cloudflare, opgeslagen in de Europese Unie. Ze worden daar gewist zodra je afspraak bevestigd is of je tijd verloopt. Na het wissen zijn ze nog hoogstens 30 dagen te herstellen. Je behandeling, de tijd en het nummer van je betaling blijven iets langer staan, zonder je naam: tot ongeveer twee dagen na je afspraak.",
       "[[Is je afspraak bevestigd, dan staan je gegevens in mijn agenda. Die is van Setmore, een bedrijf dat gegevens buiten Europa kan verwerken.]]"
@@ -43,5 +43,5 @@
       "Komen we er samen niet uit, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."
     ] }
   ],
-  "date": "Laatst aangepast op 29 december 2026."
+  "date": "Laatst aangepast op 1 januari 2027."
 }

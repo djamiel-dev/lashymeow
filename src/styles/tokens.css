@@ -10,6 +10,7 @@
   --taupe:#7a6259;      /* quiet text */
   --powder:#f6d9d9;     /* powder pink: accents on cocoa */
   --pink:#b44a60;       /* only booking buttons */
+  --focus:var(--cocoa);  /* ring around what the keyboard is at; powder pink on cocoa, see base.css */
   --traan:#86bfdc;      /* only the cats' tears */
   --cocoa-line:#6e5a51; /* lines on cocoa */
   --cocoa-soft:#cdbcb0; /* quiet text on cocoa */

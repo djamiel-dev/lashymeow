@@ -16,7 +16,7 @@
       "The company that hosts the site processes your IP address to show the site and keep it secure."
     ] },
     { "title": "When you book", "text": [
-      "You book on this site. I ask for your name, phone number and email address, and you can add a note. I use them to make your appointment, reach you and send you the address. This is needed for our appointment.",
+      "You book on this site. I ask for your name, phone number and email address, and you can add a note. If you come for a refill, I also ask when your last appointment was. I use them to make your appointment, reach you and send you the address. This is needed for our appointment.",
       "What you fill in stays in this tab on your phone or computer until your appointment is confirmed or you close the tab. That way you don't have to type it again.",
       "When you hold a time, your details are also on a Cloudflare server, stored in the European Union. They are deleted there as soon as your appointment is confirmed or your time expires. After that they can still be recovered for up to 30 days. Your treatment, the time and the number of your payment stay a little longer, without your name: until about two days after your appointment.",
       "[[Once your appointment is confirmed, your details are in my calendar. It is from Setmore, a company that may process data outside Europe.]]"
@@ -43,5 +43,5 @@
       "If we can't work it out together, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
     ] }
   ],
-  "date": "Last updated on 29 December 2026."
+  "date": "Last updated on 1 January 2027."
 }

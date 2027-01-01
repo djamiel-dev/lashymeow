@@ -1,104 +1,115 @@
 {
   "meta": {
-    "title": "Voorbereiding, aftercare en policy | lashymeow",
-    "description": "Wat je moet weten voor en na je afspraak: aanbetaling, voorbereiding, te laat komen, annuleren, bijvullen en aftercare."
+    "title": "Huisregels, voorbereiding en aftercare | lashymeow",
+    "description": "De huisregels van lashymeow in Tilburg, en wat handig is om te weten voor en na je afspraak: voorbereiding, locatie en aftercare."
   },
-  "title": "Goed om\nte weten",
-  "intro": "Alle regels, in de volgorde waarin je ze nodig hebt.",
-  "links": { "refill": "Bekijk wat bijvullen kost", "contact": "Stuur me een bericht" },
+  "title": "Regels\nen info",
+  "intro": "Eerst de huisregels, daarna wat handig is om te weten.",
+  "links": { "prices": "Bekijk alle prijzen", "contact": "Stuur me een bericht" },
   "groups": [
     {
-      "title": "Je boekt",
+      "id": "huisregels",
+      "title": "Huisregels",
+      "intro": "Als je boekt, ga je akkoord met deze regels.",
       "items": [
-        { "id": "boeken", "title": "Hoe je boekt", "short": "Online, op deze site", "text": [
-          "Tik op “Boek een afspraak” en kies wat je wilt laten doen. Daarna kies je een dag en tijd.",
-          "Weet je nog niet welke set je wilt? Kies dan een consult. Tijdens de afspraak bespreken we je wensen, bepalen we de prijs en zet ik de set meteen. Ook hiervoor betaal je €{deposit} aan."
+        { "id": "aanbetaling", "title": "Aanbetaling", "short": "€{deposit}, gaat van de prijs af", "text": [
+          "Bij het boeken betaal je €{deposit} aan, met iDEAL of een kaart. Pas daarna is je afspraak bevestigd.",
+          "De aanbetaling gaat van de prijs af. Hij is niet restitueerbaar, ook niet als je op tijd annuleert.",
+          "Plan je na je behandeling meteen een volgende afspraak met mij? Dan betaal je de €{deposit} ter plekke, contant of via een betaalverzoek."
         ] },
-        { "id": "aanbetaling", "title": "Aanbetaling", "short": "€{deposit} online, gaat van de totaalprijs af", "text": [
-          "Bij het boeken betaal je direct online €{deposit} aan, met iDEAL of een kaart. Pas daarna is je afspraak bevestigd.",
-          "De aanbetaling gaat van de totaalprijs af en is niet restitueerbaar."
+        { "id": "annuleren", "title": "Verzetten of annuleren", "short": "Verzetten kan tot 24 uur van tevoren", "text": [
+          "Tot 24 uur van tevoren kun je je afspraak verzetten zonder extra kosten. Stuur me daarvoor een WhatsApp.",
+          "Verzet je later dan dat, dan vervalt je aanbetaling en betaal je opnieuw €{deposit} aan.",
+          "Annuleer je, dan krijg je de aanbetaling niet terug."
         ] },
-        { "id": "annuleren", "title": "Verzetten of annuleren", "short": "Verzetten tot 24 uur van tevoren. Annuleer je, dan ben je de €{deposit} kwijt", "text": [
-          "Tot 24 uur van tevoren kun je verzetten zonder extra kosten. Annuleren kan dan ook, maar de aanbetaling van €{deposit} krijg je niet terug.",
-          "Verzet je binnen 24 uur, dan vervalt je aanbetaling en is er een nieuwe aanbetaling nodig."
+        { "id": "te-laat", "title": "Te laat", "short": "Vanaf 10 minuten kost het €10", "text": [
+          "Kom je later? Laat het me altijd weten.",
+          "Ben je 10 minuten te laat, dan komt er €10 bij. Bij 15 minuten gaat je afspraak niet door."
         ] },
-        { "id": "no-show", "title": "No-show", "short": "Je betaalt het volledige bedrag", "text": [
-          "Je betaalt eerst het volledige bedrag van de gemiste behandeling. Daarna kun je weer een nieuwe afspraak maken."
+        { "id": "no-show", "title": "Niet komen opdagen", "short": "Je betaalt de hele behandeling", "text": [
+          "Kom je niet opdagen, dan betaal je de volledige prijs van de behandeling. Pas daarna kun je weer een afspraak maken."
         ] },
-        { "id": "voorwaarden", "title": "Voorwaarden", "short": "Boeken is akkoord", "text": [
-          "Door een afspraak te maken ga je automatisch akkoord met deze voorwaarden."
+        { "id": "oogmake-up", "title": "Kom zonder oogmake-up", "short": "Ook geen mascara of clusterlijm", "text": [
+          "Kom je met oogmake-up, mascara of clusterlijm, dan kan ik extra kosten rekenen voor het schoonmaken of je afspraak annuleren."
+        ] },
+        { "id": "alleen", "title": "Kom alleen", "short": "Ik werk vanuit huis", "text": [
+          "Je kunt niemand meenemen. Ik werk vanuit huis, dus voor de veiligheid en de rust ontvang ik alleen jou."
+        ] },
+        { "id": "bijvullen", "link": "prices", "title": "Bijvullen", "short": "Tot en met 3 weken na je vorige afspraak", "text": [
+          "Ik tel van je vorige afspraak tot je nieuwe afspraak. Tot en met {week2} dagen is het week 2, tot en met {week3} dagen week 3. Daarna wordt het een nieuwe set.",
+          "Zitten er resten mascara of clusterlijm in je extensions, dan kan bijvullen soms niet. Ook dan wordt het een nieuwe set."
+        ] },
+        { "id": "andere-stylist", "title": "Set van een andere stylist", "short": "Die vul ik niet bij", "text": [
+          "Ik vul alleen sets bij die ik zelf heb gezet.",
+          "[[Ik kan de set van een andere stylist wel verwijderen en meteen een nieuwe zetten, voor €{removal} extra.]]"
+        ] },
+        { "id": "betalen", "title": "Betalen", "short": "Na de behandeling", "text": [
+          "De rest betaal je meteen na de behandeling, contant of via een betaalverzoek."
+        ] },
+        { "id": "garantie", "title": "Garantie", "short": "3 dagen", "text": [
+          "Is er iets niet goed? Stuur me binnen 3 dagen na de behandeling een bericht. Dan kan ik je set gratis aanpassen of verwijderen.",
+          "Ik geef geen geld terug, omdat het om een behandeling gaat.",
+          "De garantie geldt alleen als je zonder oogmake-up kwam en de aftercare hebt gevolgd. Schade die je zelf hebt gemaakt en allergische reacties vallen er niet onder."
         ] }
       ]
     },
     {
-      "title": "Voor je komt",
+      "id": "voor-je-afspraak",
+      "title": "Voor je\nafspraak",
+      "intro": "",
       "items": [
-        { "id": "voorbereiding", "title": "Voorbereiding", "short": "Zonder oogmake-up, cafeïne of lenzen", "text": [
-          "Kom zonder oogmake-up, mascara of clusterlijm. Anders kunnen er extra reinigingskosten bij komen of kan de afspraak geannuleerd worden.",
-          "Je mag niemand meenemen naar je afspraak. Ik werk vanuit huis, dus voor de veiligheid en de rust ontvang ik alleen jou.",
-          "Drink geen cafeïne voor je komt, en draag geen contactlenzen."
+        { "id": "boeken", "title": "Zo boek je", "short": "Online, op deze site", "text": [
+          "Tik op “Boek een afspraak” en kies wat je wilt. Daarna kies je een dag en tijd.",
+          "Weet je nog niet welke set je wilt? Kies dan een consult. We kiezen samen en ik zet je set meteen. Ook dan betaal je €{deposit} aan."
         ] },
-        { "id": "locatie", "title": "Locatie en parkeren", "short": "Tilburg, 10 minuten lopen vanaf Centraal", "text": [
+        { "id": "voorbereiding", "title": "Voorbereiding", "short": "Zonder make-up, lenzen of cafeïne", "text": [], "list": [
+          "Haal je oogmake-up en mascara eraf",
+          "Draag geen contactlenzen",
+          "Drink geen cafeïne voor je komt"
+        ] },
+        { "id": "locatie", "title": "Locatie en parkeren", "short": "Tilburg, 10 minuten lopen vanaf het station", "text": [
           "Ik werk vanuit huis in Tilburg, ongeveer 10 minuten lopen vanaf Centraal Station.",
-          "Is je afspraak bevestigd, dan neem ik binnen 24 uur contact met je op en stuur ik je het exacte adres.",
+          "Is je afspraak bevestigd, dan stuur ik je binnen 24 uur het exacte adres via WhatsApp.",
           "Parkeren in de straat is betaald."
         ] }
       ]
     },
     {
-      "title": "Op de dag zelf",
-      "items": [
-        { "id": "te-laat", "title": "Te laat", "short": "Vanaf 10 minuten kost het €10", "text": [
-          "Laat het altijd weten als je later komt.",
-          "Ben je 10 minuten te laat, dan komt er €10 bij. Bij 15 minuten wordt de afspraak geannuleerd."
-        ] },
-        { "id": "betalen", "title": "Betalen", "short": "Na afloop, contant of via betaalverzoek", "text": [
-          "Het resterende bedrag betaal je direct na de behandeling. Dat kan contant of via een betaalverzoek."
-        ] }
-      ]
-    },
-    {
-      "title": "Weer thuis",
+      "id": "na-je-afspraak",
+      "title": "Na je\nafspraak",
+      "intro": "",
       "items": [
         { "id": "aftercare", "title": "Aftercare", "short": "Wassen, borstelen, geen olie", "text": [], "list": [
           "Was je wimpers minstens één keer per dag",
           "Borstel je wimpers",
           "Slaap op je rug",
-          "Gebruik geen olieproducten rond je ogen",
+          "Gebruik geen producten met olie rond je ogen",
           "Trek niet aan je wimpers",
           "Gebruik geen mascara of clusterwimpers"
-        ] },
-        { "id": "garantie", "title": "Garantie", "short": "3 dagen", "text": [
-          "Je hebt 3 dagen garantie. Is er iets niet goed, stuur dan binnen 3 dagen na de behandeling een bericht. Dan zoeken we samen een oplossing.",
-          "Ik geef geen geld terug, omdat het om een behandeling gaat. Wel kan ik je set gratis aanpassen of verwijderen.",
-          "De garantie geldt alleen als je zonder oogmake-up kwam en de aftercare goed hebt gevolgd. Schade die je zelf hebt gemaakt en allergische reacties vallen er niet onder."
-        ] },
-        { "id": "bijvullen", "link": "refill", "title": "Bijvullen", "short": "Tot 3 weken na je vorige afspraak", "text": [
-          "Bijvullen kan tot maximaal 3 weken na je vorige afspraak. Is het langer geleden, dan reken ik een nieuwe set.",
-          "Ik vul alleen sets bij die ik zelf heb gezet.",
-          "Zitten er resten clusterlijm of mascara in je extensions, dan kan bijvullen onmogelijk zijn en is een nieuwe set nodig."
         ] }
       ]
     },
     {
-      "title": "Vaak gevraagd",
+      "id": "vragen",
+      "title": "Vaak\ngevraagd",
+      "intro": "",
       "items": [
-        { "id": "pijn", "title": "Doet het pijn?", "short": "", "text": ["Nee. Een extension wordt op je eigen wimper geplakt, en dat doet geen pijn."] },
+        { "id": "pijn", "title": "Doet het pijn?", "short": "", "text": ["Nee. Ik plak elke extension op je eigen wimper, en dat doet geen pijn."] },
         { "id": "eigen-wimpers", "title": "Is het slecht voor mijn eigen wimpers?", "short": "", "text": [
-          "Niet als ze goed gezet worden. Ik zet elke extension los van de wimpers ernaast, en kies een gewicht en lengte die jouw wimper aankan."
+          "Niet als ze goed gezet zijn. Ik zet elke extension los van de wimpers ernaast, en kies een gewicht en lengte die jouw wimpers aankunnen."
         ] },
         { "id": "certificaten", "title": "Ben je gecertificeerd?", "short": "", "text": ["Ja, ik heb 3 verschillende certificaten."] },
         { "id": "krullen", "link": "contact", "title": "Welke krullen en lengtes heb je?", "short": "", "text": [
           "Ik heb deze krullen, met de dikte erachter:\nB: 0,05 en 0,07 mm\nCC: 0,05, 0,07 en 0,15 mm\nLB: 0,07 mm\nLC: 0,07 mm",
           "{{Lengtes in mm}}",
           "Je hoeft het niet zelf te weten. Ik kijk wat je eigen wimpers aankunnen.",
-          "Zoek je iets specifieks? Stuur me dan een bericht voor je boekt."
+          "Zoek je iets specifieks? Stuur me een bericht voor je boekt."
         ] },
-        { "id": "gevoelige-ogen", "title": "Ik heb gevoelige ogen", "short": "", "text": [
-          "Dan kun je eerst een patch test doen: {patchMinutes} minuten, €{patchPrice}. Zo weet je of je op de producten reageert."
+        { "id": "gevoelige-ogen", "title": "Kan het met gevoelige ogen?", "short": "", "text": [
+          "Je kunt eerst een patch test doen: {patchMinutes} minuten, €{patchPrice}. Dan weet je of je op de producten reageert."
         ] },
-        { "id": "katten", "title": "Ik ben allergisch voor katten", "short": "", "text": [
-          "Ik heb er twee. Ze kunnen in een andere kamer, maar ze wonen hier wel. {allergy}"
+        { "id": "katten", "title": "Kan het met een kattenallergie?", "short": "", "text": [
+          "Ik heb 2 katten. Ze kunnen in een andere kamer, maar ze wonen hier wel. {allergy}"
         ] }
       ]
     }

@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 const run = promisify(execFile), chrome = process.argv[2];
-const shots = ['nl', 'en'].flatMap(lang => ['home', 'prices', 'refill', 'info', 'contact'].map(p => [lang, p]));
+const shots = ['nl', 'en'].flatMap(lang => ['home', 'prices', 'info', 'contact'].map(p => [lang, p]));
 await Promise.all(shots.map(async ([lang, p]) => {
   const dir = await mkdtemp(join(tmpdir(), 'og-')), png = join(dir, 'shot.png');
   await run(chrome, ['--headless=new', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,800', '--virtual-time-budget=3000', `--user-data-dir=${join(dir, 'profile')}`, `--screenshot=${png}`, `${pathToFileURL('tools/og.html')}?lang=${lang}&p=${p}`], { timeout: 40000 });

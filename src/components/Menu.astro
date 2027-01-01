@@ -10,7 +10,7 @@ interface Props { lang: Lang; page: Page }
 const { lang, page } = Astro.props;
 const t = common[lang];
 ---
-<div class="menu" id="menu" hidden>
+<div class="menu" id="menu" tabindex="-1" hidden>
   <button class="dicht licht" data-act="sluit" aria-label={t.menu.close}><i></i><i></i></button>
   <nav aria-label={t.menu.label}>
     {(Object.keys(PAGES) as Page[]).filter(p => p !== 'privacy').map(p => {

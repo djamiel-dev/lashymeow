@@ -9,19 +9,27 @@
     "newText": "Your first set, or a completely fresh start.",
     "refill": "Refill",
     "refillText": "Up to 3 weeks after your last appointment with me.",
-    "consultText": "Not sure which set you want? We choose together and I do it right away."
+    "consultText": "Not sure yet? We choose together and I do your set right away."
   },
   "list": {
     "new": "Choose your set. Then you'll see the available times.",
     "week2": "Week 2",
     "week3": "Week 3"
   },
+  "last": {
+    "label": "When was your last appointment with me?",
+    "both": "Choose your set. Come by {half} at the latest and it's week 2. After that it's week 3, up to and including {until}.",
+    "only": "Choose your set. You're in week 3 now: you can still get a refill up to and including {until}.",
+    "late": "Your last appointment was too long ago for a refill. You can get one up to 3 weeks after it. Choose a new set.",
+    "future": "Choose a date that has already passed.",
+    "new": "Choose a new set",
+    "time": "Your last appointment was on {last}. You can get a refill up to and including {until}. The price depends on the day you choose."
+  },
   "week2": "Refill, week 2",
   "week3": "Refill, week 3",
   "consult": "Consultation",
   "from": "from €{price}",
-  "consultText": "We choose together and I do your set right away. You only pay the price of that set. When you book, you pay a €{deposit} deposit, which comes off that price.",
-  "count": "Week 2 or week 3? Count from your last appointment to the day of your new one, not to today. If that's more than 3 weeks, choose a new set.",
+  "consultText": "We choose together and I do your set right away. You only pay for the set. When you book, you pay a €{deposit} deposit, which comes off the price.",
   "back": "Back",
   "step": "Step {n} of 4",
   "when": "{day} at {time}",
@@ -30,10 +38,10 @@
     "title": "Add an extra?",
     "list": { "wispy": "Wispy or spikes", "remove-new": "Remove your old set" }
   },
-  "rules": { "title": "All the rules", "close": "Close" },
+  "rules": { "title": "House rules", "close": "Close" },
   "deposit": {
     "title": "€{deposit} deposit",
-    "text": "It comes off the price and is non-refundable, even if you cancel on time."
+    "text": "The deposit comes off the price. It is non-refundable, even if you cancel on time."
   },
   "time": {
     "title": "Choose a time",
@@ -55,8 +63,8 @@
     "note": "Note",
     "optional": "optional",
     "noteWhy": "For example an extra you'd like, an allergy or sensitive eyes.",
-    "agree": "I have read the rules and agree to them.",
-    "rules": "Read all the rules",
+    "agree": "I have read the house rules and agree to them.",
+    "rules": "Read the house rules",
     "next": "Continue to payment",
     "busy": "Holding your time…",
     "errors": {
@@ -77,7 +85,7 @@
     "price": "Price",
     "now": "Deposit now",
     "later": "After the treatment",
-    "consult": "We set the price of your set during the consultation. The €{deposit} comes off that price.",
+    "consult": "We set the price of your set during the consultation. The €{deposit} comes off the price.",
     "button": "Pay €{deposit}",
     "busy": "Starting your payment…",
     "loading": "Loading payment options…",
@@ -103,9 +111,9 @@
       "Come without eye make-up, mascara or contact lenses, and don't drink caffeine before you come.",
       "Come alone. I work from home."
     ],
-    "rest": "After the treatment you pay the remaining €{rest}, in cash or by payment request.",
+    "rest": "Right after the treatment you pay the remaining €{rest}, in cash or by payment request.",
     "paid": "Deposit paid",
-    "change": "You can reschedule up to 24 hours before at no extra cost, with a message on WhatsApp. If you cancel, you don't get the €{deposit} back.",
+    "change": "You can reschedule up to 24 hours before at no extra cost. Just send me a WhatsApp. If you cancel, you don't get the €{deposit} back.",
     "rules": "Everything about your appointment"
   },
   "expired": {
@@ -116,6 +124,7 @@
   "none": {
     "title": "No available times",
     "text": "I have no space for this in the next {weeks} weeks. Send me a message and I'll see what I can do.",
+    "refill": "I have no space left for a refill up to and including {until}. After that it's a new set. Send me a message and I'll see what I can do.",
     "button": "Choose another treatment"
   },
   "down": {

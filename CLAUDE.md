@@ -9,7 +9,7 @@ De site is gebouwd, maar gaat nog **niet live**. De gebruiker verbetert hem eers
 Begin tot die tijd niet aan stap 8 (testen en live) en stel dat niet voor als volgende stap. Zie stap 7e in de roadmap.
 
 **Het testadres** loopt sinds 1-1-2027 gelijk met `main`, op verzoek van de gebruiker. Pushen zet alles daar meteen op: vraag het eerst.
-Een tijd vastzetten lukte daar op 1-1-2027 nog niet, waarschijnlijk omdat de sleutels van Stripe bij Cloudflare ontbreken: zie "Stripe op het testadres" in [docs/tech.md](docs/tech.md).
+De testsleutels van Stripe staan daar sinds 1-1-2027: een hele boeking met testbetaling werkt. Zie "Stripe op het testadres" in [docs/tech.md](docs/tech.md).
 De agenda is daar nagemaakt. Zet er nooit `CALENDAR=setmore` aan. Alle open vragen staan in [docs/open-vragen.md](docs/open-vragen.md).
 
 ## Werkwijze

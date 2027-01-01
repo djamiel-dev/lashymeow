@@ -20,7 +20,7 @@ Zes subagents hebben de site doorlopen als acht verzonnen bezoekers, op een kopi
 
 ## Eerst doen: hier gaat het echt mis
 **Opgelost op 31-12-2026**, in NL en EN. De tabel beschrijft hoe het was. Nog open:
-- **Punt 2:** de uitleg staat er, maar de site controleert de week nog niet. Dat kan pas als Emily zegt waar week 2 ophoudt.
+- **Punt 2** is op 01-01-2027 helemaal opgelost: de klant vult de datum van haar vorige afspraak in, en de site rekent de week uit.
 - **Punt 6:** "Terug" op de pagina klopt. De terugknop van de telefoon zelf opent na een mislukte betaling nog wel de oude betaalpagina.
 - **Punt 11 en 12** zijn op 01-01-2027 ook opgelost: eerst nieuwe set, bijvullen of consult, dan de set, dan pas de tijd.
 - **Punt 1:** een buitenlands nummer dat met 0 begint en toevallig 10 cijfers heeft, lijkt Nederlands en gaat door. Daarom toont de bevestiging het nummer.

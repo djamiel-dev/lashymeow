@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const t = Astro.props.t.sheet;
 const text = setTexts[lang]!;
 ---
-<dialog class="sheet" id="sheet">
+<dialog class="sheet" id="sheet" tabindex="-1">
   <button class="dicht" data-act="dicht" aria-label={t.close}><i></i><i></i></button>
   <p class="stil" id="sh-tel" aria-live="polite"></p>
   {sets.map((s, i) => (

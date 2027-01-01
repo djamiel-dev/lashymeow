@@ -4,7 +4,7 @@
     "close": "Menu sluiten",
     "label": "Pagina's"
   },
-  "pages": { "home": "Home", "prices": "Prijzen", "refill": "Bijvullen", "info": "Info", "contact": "Contact", "booking": "Boeken", "privacy": "Privacy" },
+  "pages": { "home": "Home", "prices": "Prijzen", "info": "Info", "contact": "Contact", "booking": "Boeken", "privacy": "Privacy" },
   "later": "{page} volgt in de volgende stap.",
   "book": "Boek een afspraak",
   "service": "Wimperextensions",
@@ -12,15 +12,14 @@
     "line": "Wimperextensions in Tilburg",
     "kvk": "KvK {kvk}"
   },
-  "allergy": { "link": "App me even voor je boekt", "message": "Hoi Emily, ik ben allergisch voor katten. Kan ik toch bij je terecht?" },
+  "allergy": { "link": "Stuur me een bericht voor je boekt", "message": "Hoi Emily, ik ben allergisch voor katten. Kan ik toch bij je terecht?" },
   "duration": {
     "0": "{h} uur",
     "15": "{h} uur en een kwartier",
     "30": "{h},5 uur",
     "45": "{h} uur en drie kwartier",
     "other": "{h} uur en {m} minuten",
-    "short": "{m} minuten",
-    "compact": "{h}u{m}"
+    "short": "{m} minuten"
   },
   "place": { "map": "Kaart van Tilburg rond het Centraal Station", "station": "Centraal Station", "centre": "Centrum", "route": "Route naar het station" },
   "days": {

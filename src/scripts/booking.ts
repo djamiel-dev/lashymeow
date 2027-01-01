@@ -3,6 +3,7 @@
 // The address holds where you are, so the back button, a reload and the language switch all keep working:
 //   (nothing)                      choose: a new set, a refill or a consultation
 //   #new, #refill                  choose the set
+//   #wet-refill                    choose a time for a refill; the day decides whether it becomes wet-week2 or wet-week3
 //   #wet                           choose a time for that treatment. Buttons elsewhere on the site link straight to this
 //   #wet+wispy                     a treatment with extras, everywhere a treatment can be
 //   #wet/2027-01-05T10:00          your details
@@ -10,7 +11,7 @@
 //   ?booking=<id>                  back from the bank; becomes the address above
 import { payment, server } from '../lib/booking';
 import type { Booking, Customer } from '../lib/booking/contract';
-import { checks, phoneFault } from '../lib/booking/rules';
+import { bookable, checks, phoneFault, plusDays, refillDays, refillWeek, weekOf } from '../lib/booking/rules';
 import { leave } from './leave.js';
 
 type Step = 'kind' | 'new' | 'refill' | 'time' | 'details' | 'pay' | 'wait' | 'slow' | 'done' | 'expired' | 'none' | 'down';
@@ -26,6 +27,7 @@ interface Memo {
   mine?: string;    // the booking that holds a time for me
   visit?: string;   // the newest history entry of a booking, see skipStale()
   done?: string;    // address of a confirmed booking
+  last?: string;    // refill: the day of the last appointment
   pages?: number;   // how long the history was when paying started
 }
 const recall = (): Memo => { try { return JSON.parse(sessionStorage.getItem('booking') ?? '{}'); } catch { return {}; } };
@@ -41,7 +43,7 @@ const moment = (start: string) => root.dataset.when!.replace('{day}', dayName(st
 const START = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 /** The extras that go with a treatment, always in the same order */
 const fits = (item: HTMLElement) => item.dataset.extras!.split(' ').filter(Boolean);
-const isRefill = (item?: HTMLElement) => /-week\d$/.test(item?.dataset.key ?? '');
+const isRefill = (item?: HTMLElement) => /-(week\d|refill)$/.test(item?.dataset.key ?? '');
 const withExtras = (item: HTMLElement, extras: string[]) => [item.dataset.key!, ...extras].join('+');
 const route = () => {
   let parts: string[] = [];
@@ -52,6 +54,8 @@ const route = () => {
   const start = item && START.test(parts[1] ?? '') ? parts[1] : undefined;
   return { item, extras, key: item && withExtras(item, extras), list, start, id: item && start && parts[2] || undefined };
 };
+/** Where you choose a time for this: for a refill both weeks together */
+const timesAt = (key: string) => `#${key.replace(/-week\d/, '-refill')}`;
 const address = (b: Booking) => `#${b.key}/${b.start}/${b.id}`;
 
 /** Each step is a step for the back button. `from` tells whether "Back" in the page can simply do the same as that button. */
@@ -62,7 +66,7 @@ const go = (hash: string, replace = false) => {
 };
 const up = () => {
   const { item, key, start, id } = route(), from = history.state?.from, main = item?.dataset.key;
-  const parent = id ? `#${key}/${start}` : start ? `#${key}` : !main || main === 'consult' ? '' : isRefill(item) ? '#refill' : '#new';
+  const parent = id ? `#${key}/${start}` : start ? timesAt(key!) : !main || main === 'consult' ? '' : isRefill(item) ? '#refill' : '#new';
   if (from === parent) history.back(); else { backwards = true; go(parent, true); }
 };
 
@@ -112,8 +116,9 @@ const ticked = (box: HTMLElement) => ($$('[data-extra]', box) as HTMLInputElemen
 
 const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string> = {}) => {
   const { name, price, label, length } = item ? sum(item, route().extras) : { name: '', price: 0, label: '', length: '' }, deposit = Number(root.dataset.deposit);
+  const main = item?.dataset.key;
   if (item) offer($('#add'), item, route().extras);
-  const values: Record<string, string> = { name, price: label, facts: `${label}, ${length}`, rest: String(price - deposit), when: start ? moment(start) : '', phone: sentTo?.phone ?? '', ...extra };
+  const values: Record<string, string> = { name, price: label, facts: main?.endsWith('-refill') ? '' : `${label}, ${length}`, ...lastDays(), rest: String(price - deposit), when: start ? moment(start) : '', phone: sentTo?.phone ?? '', ...extra };
   for (const e of $$('[data-f]', root)) if (e.dataset.f! in values) e.textContent = values[e.dataset.f!]!;
   const what = [name, values.when].filter(Boolean).join(', ');
   for (const a of $$('[data-wa]', root) as HTMLAnchorElement[]) {
@@ -123,9 +128,33 @@ const fillIn = (item?: HTMLElement, start?: string, extra: Record<string, string
   }
   const { id } = route(), paying = !!id || new URLSearchParams(location.search).has('booking');
   const known = !!sentTo && sentTo.id === id;
-  const shows: Record<string, boolean> = { set: price > 0, consult: !!item && price === 0, refill: isRefill(item), sent: known, unsent: !known, extras: !!item && fits(item).length > 0, paying, booking: !paying };
+  const shows: Record<string, boolean> = { set: price > 0, consult: !!item && price === 0, refill: isRefill(item), other: !isRefill(item), sent: known, unsent: !known, extras: !!item && fits(item).length > 0, paying, booking: !paying };
   for (const e of $$('[data-if]', root)) e.hidden = !shows[e.dataset.if!];
 };
+
+// ---- A refill: the day of the last appointment decides what is possible
+type Says = 'both' | 'only' | 'late' | 'future';
+const says = (last = memo.last): Says | undefined => {
+  if (!last || last < '2000') return undefined;      // nothing yet, or still typing the year
+  const { today, first } = bookable(Date.now());
+  const soonest = first.slice(0, 10);
+  if (last > today) return 'future';
+  return { week2: 'both' as const, week3: 'only' as const, none: 'late' as const }[refillWeek(last, soonest) ?? 'none'];
+};
+const canRefill = () => ['both', 'only'].includes(says() ?? '');
+const lastDays = (): Record<string, string> => memo.last && canRefill()
+  ? { last: dayName(memo.last), half: dayName(plusDays(memo.last, refillDays.week2)), until: dayName(plusDays(memo.last, refillDays.week3)) } : {};
+const lastField = $<HTMLInputElement>('#last');
+const drawRefill = () => {
+  const now = says(), { today } = bookable(Date.now());
+  lastField.max = today;
+  if (!lastField.value && memo.last) lastField.value = memo.last;
+  for (const e of $$('[data-last]', root)) e.hidden = e.dataset.last !== now;
+  for (const e of $$('[data-week=week2]', root)) e.hidden = now !== 'both';
+  $('#refills').hidden = !canRefill();
+  for (const [f, text] of Object.entries(lastDays())) for (const e of $$(`[data-f="${f}"]`, root)) e.textContent = text;
+};
+lastField.addEventListener('input', () => { remember({ last: lastField.value || undefined }); drawRefill(); });
 
 const isList = (step?: Step) => step === 'new' || step === 'refill';
 let backwards = false;               // the next step comes in from the left
@@ -151,7 +180,7 @@ const render = async () => {
   clearTimeout(timer);
   rendered = location.href;
   if (rules.open) rules.close();
-  const { item, key, list, start, id } = route(), returning = new URLSearchParams(location.search).get('booking');
+  const { item, extras, key, list, start, id } = route(), returning = new URLSearchParams(location.search).get('booking');
   // Switching language keeps the choice
   for (const a of $$('.taal [data-lang]') as HTMLAnchorElement[]) a.hash = item || list ? location.hash : '';
   if (id && !returning && skipStale()) return;
@@ -168,9 +197,15 @@ const render = async () => {
     return render();
   }
   if (id) return showBooking(id, still);
-  if (!key) return show(list ?? 'kind');
-  if (!start) return showTimes(key, still);
+  if (!item || !key) { if (list === 'refill') drawRefill(); return show(list ?? 'kind'); }
+  if (!start) {
+    if (weekOf(key)) return go(timesAt(key), true);
+    if (isRefill(item) && !canRefill()) return go('#refill', true);
+    return showTimes(item, extras, still);
+  }
   if (memo.done?.startsWith(`#${key}/${start}/`)) return go(memo.done, true);
+  // A refill only goes on in the week that belongs to that day
+  if (isRefill(item) && (!canRefill() || refillWeek(memo.last!, start.slice(0, 10)) !== weekOf(key))) return go('#refill', true);
   showDetails();
 };
 
@@ -178,13 +213,27 @@ const render = async () => {
 let days: Record<string, string[]> = {}, day = '', month = '';
 const plusMonths = (m: string, n: number) => new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)) - 1 + n)).toISOString().slice(0, 7);
 
-const showTimes = async (key: string, still: () => boolean) => {
+/** The treatment as it is booked on this day: a refill gets its week */
+const keyOn = (date: string) => {
+  const { key = '' } = route();
+  return key.includes('-refill') ? key.replace('-refill', `-${refillWeek(memo.last!, date)}`) : key;
+};
+const findTimes = async (item: HTMLElement, extras: string[]) => {
+  const key = withExtras(item, extras);
+  if (!isRefill(item)) return server.times(key, memo.mine);
+  // Each week has its own duration, so its own times. Every day shows those of its own week
+  const weeks = says() === 'both' ? ['week2', 'week3'] as const : ['week3'] as const;
+  const found = await Promise.all(weeks.map(w => server.times(key.replace('-refill', `-${w}`), memo.mine)));
+  return Object.fromEntries(found.flatMap((list, i) => Object.entries(list).filter(([date]) => refillWeek(memo.last!, date) === weeks[i])));
+};
+
+const showTimes = async (item: HTMLElement, extras: string[], still: () => boolean) => {
   const agenda = $('#agenda'), loading = $('#times-loading');
   // Another extra: the calendar stays where it is while the times are checked again
   if (shown === 'time' && !agenda.hidden) agenda.inert = true; else { agenda.hidden = true; loading.hidden = false; }
   $('#taken').hidden = !taken; taken = false;
   show('time');
-  try { days = await server.times(key, memo.mine); } catch { if (still()) show('down'); return; }
+  try { days = await findTimes(item, extras); } catch { if (still()) show('down'); return; }
   if (!still()) return;
   const all = Object.keys(days).sort();
   if (!all.length) return show('none');
@@ -217,7 +266,9 @@ const drawMonth = () => {
 };
 const drawDay = () => {
   for (const b of $$('[data-day]')) b.setAttribute('aria-pressed', String(b.dataset.day === day));
-  const times = days[day] ?? [], key = route().key;
+  const times = days[day] ?? [], key = times.length ? keyOn(day) : '', { item } = route();
+  // The price of a refill follows the day
+  if (isRefill(item) && times.length) fillIn($$('[data-key]').find(e => e.dataset.key === key.split('+')[0]));
   $('.dag').textContent = times.length ? dayName(day) : '';
   $('#empty').hidden = times.length > 0;
   $('.tijden').replaceChildren(...times.map(time => {
@@ -266,10 +317,10 @@ form.addEventListener('submit', async e => {
   $('#hold-down').hidden = true;
   busy(button, true);
   try {
-    const booking = await server.hold({ ...customer(), key, start, lang: document.documentElement.lang }, memo.mine);
+    const booking = await server.hold({ ...customer(), key, start, lang: document.documentElement.lang, ...(weekOf(key) && { last: memo.last }) }, memo.mine);
     if (booking) remember({ mine: booking.id });
     if (now !== turn) return;           // went back in the meantime
-    if (booking) { known = booking; go(address(booking)); } else { taken = true; if (history.state?.from === `#${key}`) up(); else go(`#${key}`, true); }
+    if (booking) { known = booking; go(address(booking)); } else { taken = true; if (history.state?.from === timesAt(key)) up(); else go(timesAt(key), true); }
   } catch {
     if (now === turn) $('#hold-down').hidden = false;
   } finally {
@@ -297,7 +348,7 @@ const showBooking = async (id: string, still: () => boolean) => {
     if (booking.status === 'held') return showPay(booking, still);
     if (booking.status === 'confirmed') {
       if (memo.mine === id && memo.customer?.phone) sentTo = { id, phone: memo.customer.phone };
-      remember({ mine: undefined, customer: undefined, done: address(booking) });
+      remember({ mine: undefined, customer: undefined, last: undefined, done: address(booking) });
       form.reset();
       fillIn(route().item, booking.start);
       return show('done');
@@ -355,10 +406,10 @@ document.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   const at = (s: string) => (e.target as HTMLElement).closest<HTMLElement>(s);
   const link = at('[data-key],[data-go]') as HTMLAnchorElement | null;
-  if (at('[data-rules]')) { rules.classList.remove('uit'); rules.classList.add('in'); rules.showModal(); rules.scrollTop = 0; }
+  if (at('[data-rules]')) { rules.classList.remove('uit'); rules.classList.add('in'); rules.showModal(); rules.focus(); rules.scrollTop = 0; }
   else if (link) { e.preventDefault(); listY = isList(shown) ? scrollY : 0; go(link.hash); }
   else if (at('[data-up]')) { e.preventDefault(); up(); }
-  else if (at('[data-again]')) { e.preventDefault(); const { key } = route(); go(key ? `#${key}` : ''); }
+  else if (at('[data-again]')) { e.preventDefault(); const { key } = route(); go(key ? timesAt(key) : ''); }
   else if (at('[data-retry]')) render();
   else if (at('[data-day]')) { 
     day = at('[data-day]')!.dataset.day!; drawDay();

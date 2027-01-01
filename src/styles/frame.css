@@ -40,6 +40,9 @@
 .boek canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .boek-in{position:relative;z-index:1;height:100%;display:flex;justify-content:center;align-items:center;padding:0 28px;white-space:nowrap;font-weight:700;font-size:19px;text-shadow:0 1px 2px #5e182a99}
 .boek:active{transform:scale(.97)}
+/* another booking button is in view */
+.boek{transition:transform .2s,translate var(--wissel) var(--zacht),opacity var(--wissel),visibility var(--wissel)}
+.boek.wijkt{translate:0 90px;opacity:0;visibility:hidden}
 @container(max-width:350px){.boek-in{padding:0 24px;font-size:17px}}
 @media(hover:hover){.boek:hover:not(:active){transform:translateY(-2px)}}
 

@@ -30,7 +30,7 @@ export const setUp = ({ sheet, card, step, closed }) => {
   const photo = () => sheet.querySelector('article:not([hidden]) .sh-foto');
 
   const open = () => {
-    const change = () => { sheet.classList.remove('uit'); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
+    const change = () => { sheet.classList.remove('uit'); if (!sheet.open) { sheet.showModal(); sheet.focus(); } sheet.scrollTop = 0; };
     if (sheet.open) return change();
     sheet.classList.toggle('in', !can());
     if (can()) fly(change, card, photo); else change();

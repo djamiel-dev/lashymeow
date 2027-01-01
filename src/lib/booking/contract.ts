@@ -15,7 +15,11 @@ export type Start = string;
 export interface Customer { name: string; phone: string; email: string; note: string }
 
 /** Price, duration and deposit are not in here: the server takes those from its own data, never from the browser. */
-export interface Request extends Customer { key: Key; start: Start; lang: string }
+export interface Request extends Customer {
+  key: Key; start: Start; lang: string;
+  /** Only for a refill: the day of the last appointment, "2026-12-20". It decides which week can be booked. */
+  last?: string;
+}
 
 export interface Booking {
   /** Impossible to guess, because it is in the address of the page */

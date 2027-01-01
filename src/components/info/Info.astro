@@ -11,6 +11,7 @@ const { lang, t } = Astro.props;
 <header class="begin">
   <h1 set:html={rich(t.title)} />
   <p>{t.intro}</p>
+  <nav class="delen">{t.groups.map(g => <a href={`#${g.id}`}>{g.title.replace('\n', ' ')}</a>)}</nav>
 </header>
 
 <Rules lang={lang} t={t} />

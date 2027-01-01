@@ -20,16 +20,17 @@ Beslissingen gaan daarna naar [decisions.md](decisions.md). Verder werken: start
 - [ ] Wil ze herinneringen, en staan die aan in Setmore? Niet getest, dus de site belooft ze niet.
 
 **Emily, over de regels**
-- [ ] Tot welke dag is het week 2, en vanaf wanneer week 3? De site legt het uit, maar controleert het nog niet.
+- [x] Tot welke dag is het week 2, en vanaf wanneer week 3? Tot en met dag 14 week 2, tot en met dag 21 week 3 (gebruiker, 1-1-2027). De site controleert het.
 - [ ] Gaat de €20 mee als iemand op tijd verzet?
 - [ ] Komt een consult altijd uit op de prijs van een gewone set (€45 tot €60)?
 
 ## Te doen in Setmore, Stripe en Cloudflare
-- [ ] **Gebruiker, eerst:** de drie sleutels van Stripe en de webhook instellen voor het testadres, stappen in [tech.md](tech.md) bij "Stripe op het testadres". Tot dan kan daar niemand een tijd vastzetten.
+- [x] **Gebruiker:** de drie sleutels van Stripe en de webhook instellen voor het testadres (1-1-2027). Vastzetten en het betaalvak werken.
+- [x] **Gebruiker:** één testbetaling op het testadres, en in Stripe kijken of de webhook aankomt (1-1-2027, gelukt).
 - [ ] **Emily:** straatnaam van haar openbare Setmore-pagina halen (huisadres).
 - [ ] **Emily:** bestaande dubbele klanten samenvoegen. Pas dan herkent onze server vaste klanten goed.
 - [ ] **Emily:** nieuwe Setmore-sleutel aanvragen bij api@setmore.com, vóór livegang. De huidige stond in een chat.
-- [ ] **Gebruiker:** testsleutels van Stripe vervangen (stonden ook in een chat).
+- [ ] **Gebruiker:** oude testsleutels van Stripe vervangen (stonden ook in een chat): de nieuwe beperkte sleutel in `.dev.vars` zetten, daarna de oude in Stripe verwijderen.
 - [ ] **Gebruiker:** testadres aanmelden bij Stripe voor Apple Pay, daarna testen op een echte iPhone.
 
 ## Teksten nakijken
@@ -37,7 +38,7 @@ Beslissingen gaan daarna naar [decisions.md](decisions.md). Verder werken: start
 - [ ] KvK-nummer en e-mailadres goed, en leest ze die mail?
 - [ ] Hoe lang bewaart ze afspraken en berichten?
 - [ ] Kloppen de zinnen met een stippellijn op de site? Foto's in de privacyverklaring, set van een andere stylist, en de omschrijvingen van Butterfly, Light volume en Volume.
-- [ ] Home nalezen, en de policyteksten Aanbetaling en Locatie.
+- [ ] Alle teksten nalezen (herschreven op 1-1-2027), vooral de home, "Over lashymeow" en de huisregels. Wat klopte er eerst niet?
 
 **Deskundige**
 - [ ] Mag de onzichtbare robotcontrole van Stripe zonder toestemming?

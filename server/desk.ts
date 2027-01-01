@@ -102,10 +102,10 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
 
   // ---- Keeping a time
 
-  protected keep({ key, start, lang, name, phone, email, note }: Request, mine: string | undefined, keepFor: number): Promise<Booking | null> {
+  protected keep({ key, start, lang, name, phone, email, note, last }: Request, mine: string | undefined, keepFor: number): Promise<Booking | null> {
     const length = lengthOf(key);
     if (!length) throw new Error('Unknown treatment');
-    const slot = { start, minutes: length.minutes }, customer = JSON.stringify({ name, phone, email, note, lang });
+    const slot = { start, minutes: length.minutes }, customer = JSON.stringify({ name, phone, email, note, lang, last });
     return this.#alone(async () => {
       // Without `mine`, the same customer asking for the same time again never got our first answer
       let earlier = this.#held(mine) ?? this.#rows(`WHERE status = 'held' AND key = ? AND start = ?`, key, start).find(b => {
@@ -192,8 +192,8 @@ export abstract class Desk extends DurableObject<Cloudflare.Env> {
     try {
       if (b.status === 'held') await this.#letGo(b);
       else if (b.status === 'paid') {
-        const { lang, ...customer } = JSON.parse(b.customer!) as Customer & { lang: string };
-        await outside('Making the appointment', () => this.calendar.confirm({ id, key: b.key, start: b.start, minutes: b.minutes, customer, lang, paid: b.amount }, b.block));
+        const { lang, last, ...customer } = JSON.parse(b.customer!) as Customer & { lang: string; last?: string };
+        await outside('Making the appointment', () => this.calendar.confirm({ id, key: b.key, start: b.start, minutes: b.minutes, customer, lang, ...(last && { last }), paid: b.amount }, b.block));
         this.#save(b, { status: 'confirmed', customer: null, blocked: 0, due: Date.parse(`${b.start}Z`) + 2 * DAY });
       } else if (b.blocked) {
         await outside('Releasing the time', () => this.calendar.release(id, b.block));

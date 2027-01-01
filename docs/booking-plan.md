@@ -5,7 +5,7 @@ Ons eigen stukje server verbindt de twee. Reden: Setmore noemt geen iDEAL bij zi
 Het eigen boekscherm staat al op `main` en dus op het testadres, met de testbalk in beeld. De vorige boekpagina (Setmore in een iframe) staat in de geschiedenis: commit `ff2240f`.
 
 **Stand:** stap A, B, C en D zijn klaar (29-12-2026). Betalen gaat met de echte Stripe in testmodus, de agenda is nog nagemaakt. Zolang dat zo is, weigert een build voor de echte site.
-Alles staat op het testadres, met een nagemaakte agenda. **Een tijd vastzetten lukt daar nog niet** (gemeten op 1-1-2027), waarschijnlijk door ontbrekende sleutels, zie [tech.md](tech.md). Open vragen: [open-vragen.md](open-vragen.md).
+Alles staat op het testadres, met een nagemaakte agenda. Een tijd vastzetten en het betaalvak werken daar sinds 1-1-2027; een hele testbetaling met iDEAL is gelukt en de webhook kwam aan (200). Open vragen: [open-vragen.md](open-vragen.md).
 
 ## Wie doet wat
 | Onderdeel | Wie |
@@ -19,7 +19,7 @@ Alles staat op het testadres, met een nagemaakte agenda. **Een tijd vastzetten l
 Stripe hoeft dus **niet** in Setmore gekoppeld te worden.
 
 ## De stappen van een boeking
-1. Klant kiest nieuwe set, bijvullen of consult, en daarna de set (sinds 01-01-2027). Wie elders op de site al op een set, bijvulprijs of consult tikte, slaat dit over.
+1. Klant kiest nieuwe set, bijvullen of consult, en daarna de set (sinds 01-01-2027). Wie elders op de site al op een set, bijvulprijs of consult tikte, slaat dit over. Bij bijvullen vult ze eerst de datum van haar vorige afspraak in; die staat in `last` en bepaalt de week (`refillWeek()` in `rules.ts`, grenzen in `business.json`).
 2. Klant kiest een tijd. De server vraagt de vrije tijden voor die behandeling op bij Setmore. Daarna vult de klant naam, telefoon en e-mail in en gaat akkoord met de policy.
 3. De server controleert of de tijd nog vrij is, zet een tijdelijk blok in Setmore en maakt de betaling aan bij Stripe.
    Duur en bedrag komen altijd uit onze eigen data, nooit uit de browser.

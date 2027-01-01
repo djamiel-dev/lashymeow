@@ -1,7 +1,7 @@
 // The booking server: checks what comes in from the browser and passes it on to the desk. Everything else is the static site.
 // Nothing is logged about who is booking.
 import type { Request as Booked } from '../src/lib/booking/contract';
-import { checks, lengthOf, maxLength, TEST } from '../src/lib/booking/rules';
+import { checks, inTilburg, lengthOf, maxLength, refillWeek, TEST, weekOf } from '../src/lib/booking/rules';
 import { TROUBLE } from '../src/lib/booking/trouble';
 import { LANGS } from '../src/lib/routes';
 import { theDesk } from './place';
@@ -39,10 +39,13 @@ const text = (value: unknown, name: keyof typeof maxLength) => {
 };
 /** Only what we know is passed on, so a price or duration from a browser never gets anywhere */
 const request = (value: unknown): Booked => {
-  const r = fields(value), lang = LANGS.find(l => l === r.lang);
+  const r = fields(value), key = treatment(r.key), start = moment(r.start), lang = LANGS.find(l => l === r.lang);
   if (!lang) throw new Wrong();
+  // A refill has to be in the right week after the last appointment
+  const week = weekOf(key), last = week ? moment(`${r.last}T00:00`).slice(0, 10) : undefined;
+  if (last && (last > inTilburg(Date.now()).slice(0, 10) || refillWeek(last, start.slice(0, 10)) !== week)) throw new Wrong();
   return {
-    key: treatment(r.key), start: moment(r.start), lang,
+    key, start, lang, ...(last && { last }),
     name: text(r.name, 'name'), phone: text(r.phone, 'phone'), email: text(r.email, 'email'), note: text(r.note, 'note'),
   };
 };

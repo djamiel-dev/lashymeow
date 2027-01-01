@@ -6,7 +6,6 @@ export type Lang = (typeof LANGS)[number];
 export const PAGES = {
   home: { nl: '', en: '', ready: true },
   prices: { nl: 'prijzen', en: 'prices', ready: true },
-  refill: { nl: 'bijvullen', en: 'refill', ready: true },
   booking: { nl: 'boeken', en: 'book', ready: true },
   info: { nl: 'info', en: 'info', ready: true },
   contact: { nl: 'contact', en: 'contact', ready: true },

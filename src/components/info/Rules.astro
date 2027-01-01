@@ -11,18 +11,21 @@ import PageLink from '../PageLink.astro';
 interface Props {
   lang: Lang;
   t: Info;
-  /** In a sheet: no addresses per topic, and no links that take you away from what you were doing */
+  /** In a sheet: only the house rules (the first group), no addresses per topic, and no links that take you away from what you were doing */
   sheet?: boolean;
 }
 const { lang, t, sheet = false } = Astro.props;
 type Item = { id: string; title: string; short: string; text: string[]; list?: string[]; link?: string };
-const groups: { title: string; items: Item[] }[] = t.groups;
+const all: { id: string; title: string; intro: string; items: Item[] }[] = t.groups;
+const groups = sheet ? all.slice(0, 1) : all;
+const { week2, week3 } = business.booking.refillDays;
 const patch = extra('patch-test');
-const html = (text: string) => fill(rich(text), { deposit: business.deposit, patchPrice: patch.price, patchMinutes: patch.minutes, allergy: allergyLink(lang) });
+const html = (text: string) => fill(rich(text), { deposit: business.deposit, removal: extra('remove-new').price, week2, week3, patchPrice: patch.price, patchMinutes: patch.minutes, allergy: allergyLink(lang) });
 ---
 {groups.map(g => (
-  <section class="groep">
-    <h2>{g.title}</h2>
+  <section class="groep" id={sheet ? undefined : g.id}>
+    {!sheet && <h2 set:html={rich(g.title)} />}
+    {g.intro && <p class="vooraf">{g.intro}</p>}
     {g.items.map(x => (
       <details class="open" id={sheet ? undefined : x.id}>
         <summary><h3>{x.title}{x.short && <small set:html={html(x.short)} />}</h3></summary>

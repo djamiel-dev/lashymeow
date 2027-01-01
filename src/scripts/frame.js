@@ -7,7 +7,7 @@ const site = document.querySelector('.site'), menu = document.getElementById('me
 const openMenu = () => {
   menu.classList.remove('uit'); menu.hidden = false; site.inert = true;
   burger.setAttribute('aria-expanded', 'true');
-  menu.querySelector('.dicht').focus();
+  menu.focus();
 };
 const closeMenu = () => {
   if (menu.hidden || menu.classList.contains('uit')) return;
@@ -68,4 +68,16 @@ addEventListener('pageshow', e => {
   burger.setAttribute('aria-expanded', 'false');
   for (const b of menu.querySelectorAll('b')) b.style.viewTransitionName = '';
 });
+
+// The floating booking button makes way for another booking button in view
+const float = document.getElementById('boek'), others = document.querySelectorAll('main :is(.roze,[data-boek])');
+if (float && others.length) {
+  const seen = new Set();
+  const watch = new IntersectionObserver(list => {
+    for (const { target, isIntersecting } of list) seen[isIntersecting ? 'add' : 'delete'](target);
+    float.classList.toggle('wijkt', seen.size > 0);
+  }, { rootMargin: '-56px 0px 0px' });     // under the header it is out of sight
+  others.forEach(b => watch.observe(b));
+}
+
 cats.away = cats.away;   // puts the class on the page

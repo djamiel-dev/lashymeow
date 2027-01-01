@@ -20,15 +20,10 @@
 .duim{grid-area:1/1/span 2;height:64px;border-radius:var(--hoek);overflow:hidden;background:var(--sand)}
 .duim i{display:grid;place-items:center;height:100%;background:var(--powder);font:400 32px/1 var(--font-head)}
 .keuzes .duur{grid-area:2/2;align-self:start;font-size:14px;color:var(--taupe)}
+.keuzes .duur>span{display:block;color:var(--cocoa)}
 .keuzes .euro{grid-area:1/3/span 2;font-weight:700;font-size:18px}
 .keuzes li>a::after{grid-area:1/4/span 2;margin-right:6px}
 .keuzes li>a::after,.soorten a::after{content:"";width:9px;height:9px;border:solid var(--cocoa);border-width:2.5px 2.5px 0 0;rotate:45deg}
-/* a refill: one button per week */
-.vul{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px 14px;padding:14px 0}
-.vul .duim{height:80px}
-.vul>b{font-size:18px;line-height:1.2}
-.vul>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vul a{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px;min-height:44px;padding:4px 8px;border:1.5px solid var(--cocoa);border-radius:var(--rond);line-height:1.2;text-decoration:none}
 
 /* extras: above the times */
 .extras{margin:0;padding:0;border:0}
@@ -37,7 +32,7 @@
 .extras label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid var(--cocoa);border-radius:var(--rond);line-height:1.2;cursor:pointer;transition:scale var(--tik) ease-out;-webkit-tap-highlight-color:transparent}
 .extras label:active{scale:.97}
 .extras label:has(:checked){background:var(--cocoa);color:var(--cream)}
-.extras label:has(:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+.extras label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
 .extras input{position:absolute;opacity:0;pointer-events:none}
 .agenda[inert]{opacity:.45}
 
@@ -91,7 +86,11 @@
 .veld>label span{font-weight:400;color:var(--taupe)}
 .veld input:not([type=checkbox]),.veld textarea{width:100%;min-height:50px;padding:12px;border:1.5px solid var(--cocoa);border-radius:var(--hoek);background:#fff;color:inherit;font:inherit}   /* 16px or more: iPhones zoom in on smaller fields */
 .veld input,.veld textarea{scroll-margin:150px 0 40px}   /* clear of the header when an error moves you there */
+.veld input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+.veld input::-webkit-date-and-time-value{text-align:left}
 .veld textarea{resize:vertical}
+/* a field you are typing in: just a thicker line, and only an error is pink */
+.veld :is(input:not([type=checkbox]),textarea):focus-visible{outline:1.5px solid var(--cocoa);outline-offset:0}
 .veld [aria-invalid]{outline:2px solid var(--pink)}
 .fout{font-weight:700;color:#9c3249}
 .akkoord label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400}

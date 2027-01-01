@@ -1,22 +1,22 @@
 {
   "meta": {
     "title": "Prijzen wimperextensions Tilburg | lashymeow",
-    "description": "Alle stijlen met foto, prijs en duur: van {first} (€{firstPrice}) tot {last} (€{lastPrice}). Bijvullen vanaf €{refill}."
+    "description": "Alle sets met prijs en duur: van {first} (€{firstPrice}) tot {last} (€{lastPrice}). Bijvullen vanaf €{refill}."
   },
   "title": "Prijzen",
-  "intro": "De sets staan op volgorde van hoe vol ze zijn. Tik op een set voor foto en uitleg.",
+  "intro": "Van natuurlijk naar vol. Tik op een set voor uitleg en de prijs van bijvullen.",
   "book": "Boek {name}",
   "refill": {
     "title": "Bijvullen",
-    "text": "Vanaf €{price}, tot 3 weken na je vorige afspraak.",
-    "link": "Bekijk prijzen en tijden"
+    "text": "Vanaf €{price}, tot en met 3 weken na je vorige afspraak. Tik hierboven op je set voor de prijs.",
+    "book": "Boek bijvullen"
   },
   "extras": {
     "title": "Extra's",
     "from": "vanaf €{price}",
     "added": "{duration} extra",
     "list": {
-      "consult": { "name": "Consult", "text": "Weet je het nog niet? We kiezen samen en ik zet je set meteen. Je betaalt dan de prijs van die set.", "book": "Boek een consult" },
+      "consult": { "name": "Consult", "text": "Weet je het nog niet? We kiezen samen en ik zet je set meteen. Je betaalt alleen de set.", "book": "Boek een consult" },
       "wispy": { "name": "Wispy of spikes", "text": "Accenten in je set." },
       "brown": { "name": "Bruine wimpers", "text": "Bij light volume, wet set en one by one." },
       "colour": { "name": "Gekleurde wimpers", "text": "Rood, groen, blauw, roze, oranje, geel, paars of wit." },
@@ -28,8 +28,8 @@
   "pay": {
     "title": "Wat je\nnu betaalt",
     "script": "bij het boeken",
-    "text": "Die aanbetaling gaat van de totaalprijs af. Hij is niet restitueerbaar, ook niet als je annuleert.",
-    "rest": "Het resterende bedrag betaal je direct na de behandeling. Dat kan contant of via een betaalverzoek.",
-    "all": "Alle regels en aftercare"
+    "text": "Deze aanbetaling gaat van de prijs af. Hij is niet restitueerbaar, ook niet als je op tijd annuleert.",
+    "rest": "De rest betaal je meteen na de behandeling, contant of via een betaalverzoek.",
+    "all": "Alle huisregels en aftercare"
   }
 }

@@ -75,7 +75,6 @@
 .rol-nav{display:flex;align-items:center;gap:12px;margin-top:20px;padding:0 var(--pad)}.rol-nav .lnk{margin-right:auto}
 .rol-nav button{width:46px;height:46px;border:1.5px solid var(--cream);border-radius:50%;font-size:24px;line-height:1;padding-bottom:3px}
 .rol-nav button[aria-disabled=true]{opacity:.35}
-.werk :focus-visible{outline-color:var(--powder)}
 .kat{background:var(--sand);border-radius:10px;padding:26px 20px 20px;overflow:hidden}
 .katten{display:flex;justify-content:center;align-items:flex-end;margin:20px 0}
 .katten div{position:relative;width:47%;transition:translate .9s ease-out}

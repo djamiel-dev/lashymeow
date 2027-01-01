@@ -202,7 +202,8 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Feedback van Emily (31-12-2026): WhatsApp bij het telefoonnummer, regels als venster over het boekscherm, privacylink daar weg, Boeken in het menu, extra's en foto's bij de behandelingen, tekstblok op de home weg. 56 tests, en doorlopen in Chromium en WebKit op 390 en 320px in NL en EN, niet op een echte telefoon
   - [x] UX-review met acht bezoekers, en de zeven dringendste punten opgelost (31-12-2026): [`ux-review.md`](ux-review.md). 57 tests, en doorlopen in Chromium en WebKit op 390, 375 en 320px in NL en EN, met testbetalingen, niet op een echte telefoon
   - [x] Knop "Boek een afspraak", en eerst kiezen wat je wilt, dan de tijd (01-01-2027). 57 tests, en doorlopen met testbetaling in Chromium en WebKit op 390, 375 en 320px in NL en EN, niet op een echte telefoon
-  - [ ] **Emily:** de zes vragen in `ux-review.md`, vooral waar week 2 ophoudt en week 3 begint
+  - [x] Tweede feedback van Emily (01-01-2027): pagina Bijvullen weg, Info opgedeeld, datum van de vorige afspraak bij bijvullen, geen dubbele boekknop, iconen op Contact, geen roze randen, teksten gelijkgetrokken. 79 tests, en doorlopen in Chromium en WebKit op 390 en 320px in NL en EN, niet op een echte telefoon
+  - [ ] **Emily:** de overige vragen in `ux-review.md`, en alle teksten nalezen
   - [ ] **Gebruiker:** de beweging bekijken op een echte iPhone en Android, ook in de browser van Instagram
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
@@ -234,7 +235,7 @@ Dingen met doorlooptijd die niet op een chat hoeven te wachten. De gebruiker reg
 - [x] Krullen doorgeven (ontvangen op 29-12-2026, staan op Info)
 - [ ] Lengtes in mm doorgeven, en omschrijvingen van Volume en Butterfly set controleren — nodig in stap 4
 - [ ] Bijvullen week 1 (Anime lashes) ook van Setmore halen; op de site staat het niet meer
-- [ ] Bijvullen-pagina: klopt "verwijderen + nieuwe set" voor een set van een andere stylist? (gemarkeerd op de site)
+- [ ] Info, huisregels: klopt "verwijderen + nieuwe set" voor een set van een andere stylist? (gemarkeerd op de site)
 - [ ] Naam van de set in het bijschrift van elke Instagram-post (scheelt "welke set is dit?")
 - [ ] **Eerst doen:** straatnaam van de openbare Setmore-pagina halen (het is haar huisadres)
 - [ ] Setmore Pro activeren, API-toegang aanvragen en een Stripe-account maken (niet in Setmore koppelen) — nodig in 7f, Emily is bezig (29-12-2026)

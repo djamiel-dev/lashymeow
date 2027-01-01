@@ -4,7 +4,7 @@
     "close": "Close menu",
     "label": "Pages"
   },
-  "pages": { "home": "Home", "prices": "Prices", "refill": "Refill", "info": "Info", "contact": "Contact", "booking": "Book", "privacy": "Privacy" },
+  "pages": { "home": "Home", "prices": "Prices", "info": "Info", "contact": "Contact", "booking": "Book", "privacy": "Privacy" },
   "later": "{page} will follow in the next step.",
   "book": "Book an appointment",
   "service": "Lash extensions",
@@ -19,8 +19,7 @@
     "30": "{h} hr 30 min",
     "45": "{h} hr 45 min",
     "other": "{h} hr {m} min",
-    "short": "{m} min",
-    "compact": "{h}h{m}"
+    "short": "{m} min"
   },
   "place": { "map": "Map of Tilburg around Central Station", "station": "Central Station", "centre": "City centre", "route": "Directions to the station" },
   "days": {

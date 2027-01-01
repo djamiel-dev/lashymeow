@@ -8,7 +8,7 @@ import type { Customer, Key, Start } from './contract';
  *  Which calendar is used is something else: CALENDAR, see docs/tech.md. */
 export const TEST = true;
 
-export const { deposit, booking: { noticeHours, weeksAhead, holdMinutes } } = business;
+export const { deposit, booking: { noticeHours, weeksAhead, holdMinutes, refillDays } } = business;
 export const MINUTE = 60_000, DAY = 1440 * MINUTE;
 
 type Week = 'new' | 'week2' | 'week3';
@@ -50,6 +50,14 @@ export const bookable = (now: number) => {
   const today = inTilburg(now).slice(0, 10);
   return { today, first: inTilburg(now + noticeHours * 60 * MINUTE), lastDay: plusDays(today, weeksAhead * 7) };
 };
+
+/** Which refill it is, counted from the last appointment to the day of the new one. undefined: too long ago, or not after it. */
+export const refillWeek = (last: string, day: string): 'week2' | 'week3' | undefined => {
+  const days = Math.round((Date.parse(`${day}T00:00Z`) - Date.parse(`${last}T00:00Z`)) / DAY);
+  return days < 1 ? undefined : days <= refillDays.week2 ? 'week2' : days <= refillDays.week3 ? 'week3' : undefined;
+};
+/** The week in a key: "wet-week2+wispy" is "week2". undefined: not a refill */
+export const weekOf = (key: Key) => /-(week2|week3)$/.exec(key.split('+')[0]!)?.[1];
 
 export interface Slot { start: Start; minutes: number }
 export const overlap = (a: Slot, b: Slot) => {

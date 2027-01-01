@@ -9,7 +9,9 @@ body{margin:0;background:var(--page);color:var(--cocoa);font:400 16px/1.5 var(--
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0;font-weight:400}ul,ol{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:is(.menu,.voet,.nacht,.werk,.nu){--focus:var(--powder)}
+.menu:focus,.sheet:focus{outline:0}
 img{display:block;width:100%;height:100%;object-fit:cover}
 /* mark: text the owner still has to check. gap: something she still has to supply */
 mark{background:none;color:inherit;text-decoration:underline dashed var(--taupe);text-underline-offset:4px}

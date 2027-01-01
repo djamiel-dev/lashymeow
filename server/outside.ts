@@ -5,7 +5,7 @@
 import type { Customer, Key, Start } from '../src/lib/booking/contract';
 import type { Length, Slot } from '../src/lib/booking/rules';
 
-export interface Appointment extends Slot { id: string; key: Key; customer: Customer; lang: string; /** in euro cents */ paid: number }
+export interface Appointment extends Slot { id: string; key: Key; customer: Customer; lang: string; /** refill: the day of the last appointment, as the customer said */ last?: string; /** in euro cents */ paid: number }
 
 export interface Calendar {
   /**

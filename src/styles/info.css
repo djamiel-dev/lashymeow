@@ -3,7 +3,13 @@
 @layer page{
 .groep{padding:var(--lucht) var(--pad)}
 .groep:nth-of-type(odd){background:var(--sand)}
+.groep{scroll-margin-top:56px}
 .groep h2{margin-bottom:var(--kop)}
+.groep h2+.vooraf{margin-top:-18px}
+.vooraf{margin-bottom:20px;font-size:18px;line-height:1.45}
+/* straight to a part */
+.delen{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.delen a{display:grid;place-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--cocoa);border-radius:var(--rond);font-weight:700;text-decoration:none}
 .groep summary{grid-template-columns:1fr auto;min-height:64px;padding:14px 0}
 .groep small{display:block;margin-top:2px;font-size:16px;font-weight:400;color:var(--taupe)}
 .tekst{display:grid;gap:12px;padding:0 24px 26px 0}

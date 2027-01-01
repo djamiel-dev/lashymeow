@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Mooie ogen.\nNog mooiere wimpers.",
-    "sub": "10 minuten lopen vanaf Tilburg Centraal.",
+    "sub": "10 minuten lopen vanaf Tilburg Centraal Station.",
     "strip": "Alle sets, van natuurlijk naar vol. Pijltjestoetsen om te bladeren.",
     "carousel": "carrousel",
     "card": "{name}, nieuwe set €{price}, prijs en uitleg",
@@ -16,7 +16,7 @@
   "sheet": {
     "close": "Sluiten",
     "count": "{n} van {total}, van natuurlijk naar vol",
-    "note": "Bijvullen kan tot 3 weken na je vorige afspraak. Je betaalt €{deposit} aan bij het boeken.",
+    "note": "Bijvullen kan tot en met 3 weken na je vorige afspraak. Bij het boeken betaal je €{deposit} aan.",
     "book": "Boek {name}",
     "previous": "‹ Vorige set",
     "all": "Alle prijzen",
@@ -27,20 +27,20 @@
     "title": "Boeken in\neen knipoog",
     "list": [
       { "title": "Kies je set en een tijd", "text": "Online, in mijn agenda." },
-      { "title": "Je krijgt het adres", "text": "Is je afspraak bevestigd, dan stuur ik je binnen 24 uur het adres." },
-      { "title": "Tijd voor jouw afspraak", "text": "Samen creëren we een wimperset die bij jou past." }
+      { "title": "Je krijgt het adres", "text": "Is je afspraak bevestigd, dan stuur ik je binnen 24 uur het exacte adres." },
+      { "title": "Tijd voor jouw afspraak", "text": "Ik neem de tijd en zet de wimpers die bij jou passen." }
     ]
   },
   "consult": {
     "title": "Weet je\nhet nog\nniet?",
-    "text": "Je hoeft van tevoren nog niet te weten welke stijl je wilt. We kiezen samen wat het beste bij jou past en ik zet je set meteen. Je betaalt alleen de set, vanaf €{price}.",
+    "text": "Dat hoeft ook niet. We kiezen samen wat bij jou past en ik zet je set meteen. Je betaalt alleen de set, vanaf €{price}.",
     "book": "Boek een consult"
   },
   "emily": {
     "title": "Over\nlashymeow",
     "text": [
-      "Mijn naam is Emily en ik ben een gepassioneerde wimperstyliste in Tilburg. Met inmiddels 2 jaar ervaring in het zetten van wimperextensions help ik mijn klanten graag aan wimpers die bij hun stijl passen.",
-      "Je kunt bij mij terecht voor one by one, mega classics (2D), light volume, volume en verschillende designsets."
+      "Ik ben Emily, wimperstylist in Tilburg. Ik zet al 2 jaar met veel plezier wimperextensions, en kijk altijd wat bij jouw stijl past.",
+      "Je kunt bij me terecht voor one by one, mega classics (2D), light volume, volume en verschillende designsets."
     ]
   },
   "results": {
@@ -71,13 +71,13 @@
     "list": [
       { "title": "Zonder oogmake-up", "text": "Ook geen mascara of clusterlijm." },
       { "title": "Kom alleen", "text": "Ik werk vanuit huis, dus ik ontvang alleen jou." },
-      { "title": "Bijvullen binnen 3 weken", "text": "Daarna reken ik een nieuwe set." }
+      { "title": "Bijvullen binnen 3 weken", "text": "Daarna wordt het een nieuwe set." }
     ],
-    "all": "Alle regels en aftercare"
+    "all": "Alle huisregels en aftercare"
   },
   "where": {
     "title": "Waar en wanneer",
-    "text": "Tilburg, zo'n 10 minuten lopen vanaf Centraal Station. Het precieze adres krijg je als je afspraak bevestigd is.",
+    "text": "Ik werk vanuit huis in Tilburg, ongeveer 10 minuten lopen vanaf Centraal Station. Het exacte adres krijg je als je afspraak bevestigd is.",
     "whatsapp": "Stuur een WhatsApp"
   }
 }

@@ -20,11 +20,11 @@ zakelijk gebruik toestaat (geen verbod gevonden). Voor een tijdelijk testadres i
 |---|---|
 | `src/data/services.json` | **Het enige bestand met prijzen, duur en Setmore-id's.** Titels en "vanaf €45" worden hieruit berekend |
 | `src/data/business.json` | Telefoon, e-mail, KvK-nummer, socials, Setmore-adres, openingstijden, aanbetaling (`deposit`), regels voor boeken (`booking`: hoe kort van tevoren, hoe ver vooruit, hoe lang een tijd vaststaat) |
-| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `refill`, `contact`, `privacy`, `info` (policy en vragen), `sets` (uitleg per set) |
+| `src/i18n/nl/`, `src/i18n/en/` | Alle teksten per taal: `common` (menu, knoppen, dagen), `home`, `prices`, `contact`, `privacy`, `info` (policy en vragen), `sets` (uitleg per set) |
 | `src/assets/sets/<id>.jpg` | Eén foto per set. Kleinere versies worden bij het bouwen gemaakt. Originelen: `docs/fotos/emily/` |
 | `src/data/results.json`, `src/assets/results/` | De slider "Recente resultaten". Wordt gevuld door `tools/instagram.mjs`, niet met de hand aanpassen |
 | `src/styles/tokens.css` | Kleuren en afstanden (`--lucht`, `--blok`, `--kop`). Letters staan in `astro.config.mjs` |
-| `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `refill.css`, `info.css`, `contact.css` per pagina. `place.css` hoort bij `Place.astro` (kaart en openingstijden, op home en contact) |
+| `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `info.css`, `contact.css` per pagina. `place.css` hoort bij `Place.astro` (kaart en openingstijden, op home en contact) |
 | `src/layouts/Base.astro` | Het geraamte van elke pagina |
 | `src/lib/routes.ts` | Pagina's en adressen. `ready: false` = staat in het menu, maar geeft alleen een korte melding |
 | `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten), `open.js` (rijen op Prijzen en Info), `pick.js` (boekknop volgt de gekozen set), `booking.ts` (boekpagina) |
@@ -41,7 +41,7 @@ Alle pagina's bestaan in beide talen. Een nieuwe pagina zonder Engelse tekst (`n
 **Linken naar één onderwerp:** elke rij heeft een eigen adres en klapt dan vanzelf open, bijvoorbeeld `/nl/info/#aftercare`, `/nl/info/#te-laat` of `/nl/prijzen/#wet`.
 In het Engels heten de onderwerpen anders, bijvoorbeeld `/en/info/#late` (de `id` in `src/i18n/en/info.json`).
 
-**Boekpagina:** `/nl/boeken/` toont de agenda met tijden waarop elke behandeling past, en met een keuze in het adres de tijden voor die behandeling: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-week2` (bijvullen) of `/nl/boeken/#consult`. Met een extra erbij: `/nl/boeken/#wet+wispy`.
+**Boekpagina:** `/nl/boeken/` toont de agenda met tijden waarop elke behandeling past, en met een keuze in het adres de tijden voor die behandeling: `/nl/boeken/#wet` (nieuwe set), `/nl/boeken/#wet-refill` (bijvullen; zonder datum van de vorige afspraak vraagt de site die eerst) of `/nl/boeken/#consult`. Met een extra erbij: `/nl/boeken/#wet+wispy`.
 Handig om te delen op Instagram. De lijst met behandelingen volgt uit `services.json`, de stappen erna komen uit `src/scripts/booking.ts`.
 **De agenda is nog nagemaakt en betalen gaat in de testmodus van Stripe**, zie [booking-plan.md](booking-plan.md). Link in code altijd met `bookPage()` uit `src/lib/services.ts`.
 
@@ -110,7 +110,7 @@ staan niet in de sitemap. Deelafbeeldingen: pas `tools/og.html` aan en draai `no
 
 **Niet in Google:** elke build heeft `noindex`, behalve als `SITE_LIVE=true` is ingesteld op de plek waar gebouwd wordt. Zet die variabele nooit op het testadres.
 
-**Stripe op het testadres** (nog te doen; tot dan kan op het testadres niemand een tijd vastzetten):
+**Stripe op het testadres** (stap 1 en 2 gedaan op 1-1-2027, stap 3 nog niet):
 1. Stripe, in de testomgeving: **Workbench > Webhooks > Create an event destination**, adres `https://lashymeow.djamielsaou.workers.dev/api/stripe/` (met de `/` aan het eind). Formaat **Snapshot** (niet Thin, daar werkt onze server niet mee), versie `2026-12-16.endive`. Kies `payment_intent.succeeded`, `payment_intent.processing`, `payment_intent.payment_failed` en `payment_intent.canceled`.
 2. Cloudflare: bij het project **Settings > Variables and Secrets**, zet de drie namen hierboven erin als *Secret*. De `whsec_` is die van stap 1.
    De drie moeten bij hetzelfde Stripe-account en dezelfde testomgeving horen.

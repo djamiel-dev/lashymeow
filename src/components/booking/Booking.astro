@@ -35,14 +35,15 @@ const lengths = (minutes: number, extras: string[]) => {
 const consultText = fill(t.consultText, { deposit });
 const steps = { choose: 1, time: 2, details: 3, pay: 4 };
 /** What the script needs to know about something that can be booked */
-const item = (key: string, name: string, { price, minutes }: { price: number; minutes: number }, extras: string[] = []) => ({
-  href: bookPage(lang, key), 'data-key': key, 'data-name': name, 'data-price': price, 'data-extras': extras.join(' '), 'data-lengths': lengths(minutes, extras),
+const data = (key: string, name: string, { price, minutes }: { price: number; minutes: number }, extras: string[] = []) => ({
+  'data-key': key, 'data-name': name, 'data-price': price, 'data-extras': extras.join(' '), 'data-lengths': lengths(minutes, extras),
 });
+const item = (...about: Parameters<typeof data>) => ({ href: bookPage(lang, about[0]), ...data(...about) });
 const WEEKS = ['week2', 'week3'] as const;
 
 /** Text with parts the script fills in: {when} becomes an empty <span data-f="when"> */
 const live = (text: string) => fill(rich(text), {
-  deposit, hours, weeks, ...Object.fromEntries(['when', 'time', 'rest', 'phone'].map(f => [f, `<span data-f="${f}"${f === 'phone' ? ' class="nr"' : ''}></span>`])),
+  deposit, hours, weeks, ...Object.fromEntries(['when', 'time', 'rest', 'phone', 'last', 'half', 'until'].map(f => [f, `<span data-f="${f}"${f === 'phone' ? ' class="nr"' : ''}></span>`])),
 });
 const fields = [
   { name: 'name', type: 'text' as const, auto: 'name', label: t.details.name, box: '', error: t.details.errors.name },
@@ -80,13 +81,26 @@ const fields = [
   <section class="stap" data-step="refill" hidden>
     <p class="weg"><a class="lnk" href={bookPage(lang)} data-up>{t.back}</a><span>{fill(t.step, { n: steps.choose })}</span></p>
     <h2 tabindex="-1">{t.kind.refill}</h2>
-    <p>{t.count}</p>
-    <ul class="keuzes">
+    <div class="veld">
+      <label for="last">{t.last.label}</label>
+      <input type="date" id="last" aria-describedby="last-says">
+    </div>
+    <div id="last-says" role="status">
+      <p data-last="both" hidden set:html={live(t.last.both)} />
+      <p data-last="only" hidden set:html={live(t.last.only)} />
+      <p class="melding" data-last="late" hidden>{t.last.late}</p>
+      <p class="melding" data-last="future" hidden>{t.last.future}</p>
+    </div>
+    <a class="knop" data-last="late" href={bookPage(lang, 'new')} data-go hidden>{t.last.new}</a>
+    <ul class="keuzes" id="refills" hidden>
       {sets.map(s => (
-        <li class="vul">
-          <span class="duim"><SetPhoto id={s.id} box={[76, 64]} /></span>
-          <b>{s.name}</b>
-          <div>{WEEKS.map(w => <a {...item(`${s.id}-${w}`, `${s.name}, ${t[w].toLowerCase()}`, s[w], addOns(w))} aria-label={`${s.name}, ${t[w].toLowerCase()}, €${s[w].price}, ${duration(lang, s[w].minutes)}`}><span>{t.list[w]}</span><b>€{s[w].price}</b></a>)}</div>
+        <li>
+          {/* The week follows from the day you choose later on */}
+          <a {...item(`${s.id}-refill`, `${s.name}, ${t.kind.refill.toLowerCase()}`, s.week2, addOns('week2'))}>
+            <span class="duim"><SetPhoto id={s.id} box={[76, 64]} /></span>
+            <b>{s.name}</b><span class="duur">{WEEKS.map(w => <span data-week={w}>{t.list[w]} €{s[w].price}</span>)}</span>
+          </a>
+          {WEEKS.map(w => <span hidden {...data(`${s.id}-${w}`, `${s.name}, ${t[w].toLowerCase()}`, s[w], addOns(w))} />)}
         </li>
       ))}
     </ul>
@@ -96,7 +110,7 @@ const fields = [
     <p class="weg"><a class="lnk" href={bookPage(lang)} data-up>{t.back}</a><span>{fill(t.step, { n: steps.time })}</span></p>
     <h2 tabindex="-1">{t.time.title}</h2>
     <p class="wat"><b data-f="name"></b><span data-f="facts"></span></p>
-    <p data-if="refill" hidden>{t.count}</p>
+    <p data-if="refill" hidden set:html={live(t.last.time)} />
     <p data-if="consult" hidden>{consultText}</p>
     <div data-if="extras" id="add" hidden><Extras t={t} /></div>
     <p class="melding" id="taken" role="alert" hidden>{t.time.taken}</p>
@@ -212,7 +226,8 @@ const fields = [
   <section class="stap" data-step="none" hidden>
     <h2 tabindex="-1">{t.none.title}</h2>
     <p class="wat"><b data-f="name"></b></p>
-    <p>{fill(t.none.text, { weeks })}</p>
+    <p data-if="other">{fill(t.none.text, { weeks })}</p>
+    <p data-if="refill" set:html={live(t.none.refill)} />
     <a class="knop" data-wa={t.whatsapp.none} href={business.whatsapp} target="_blank" rel="noopener">{t.whatsapp.button}</a>
     <a class="lnk" href={bookPage(lang)} data-go>{t.none.button}</a>
   </section>

@@ -7,7 +7,6 @@ import nlCommon from './nl/common.json';
 import nlHome from './nl/home.json';
 import nlSets from './nl/sets.json';
 import nlPrices from './nl/prices.json';
-import nlRefill from './nl/refill.json';
 import nlPrivacy from './nl/privacy.json';
 import nlInfo from './nl/info.json';
 import nlContact from './nl/contact.json';
@@ -17,7 +16,6 @@ import enCommon from './en/common.json';
 import enHome from './en/home.json';
 import enSets from './en/sets.json';
 import enPrices from './en/prices.json';
-import enRefill from './en/refill.json';
 import enPrivacy from './en/privacy.json';
 import enInfo from './en/info.json';
 import enContact from './en/contact.json';
@@ -28,7 +26,6 @@ export type Common = typeof nlCommon;
 export type Home = typeof nlHome;
 export type Sets = typeof nlSets;
 export type Prices = typeof nlPrices;
-export type Refill = typeof nlRefill;
 export type Privacy = typeof nlPrivacy;
 export type Info = typeof nlInfo;
 export type Contact = typeof nlContact;
@@ -38,7 +35,6 @@ export const common: Record<Lang, Common> = { nl: nlCommon, en: enCommon };
 export const home: Record<Lang, Home | null> = { nl: nlHome, en: enHome };
 export const sets: Record<Lang, Sets | null> = { nl: nlSets, en: enSets };
 export const prices: Record<Lang, Prices | null> = { nl: nlPrices, en: enPrices };
-export const refill: Record<Lang, Refill | null> = { nl: nlRefill, en: enRefill };
 export const privacy: Record<Lang, Privacy | null> = { nl: nlPrivacy, en: enPrivacy };
 export const info: Record<Lang, Info | null> = { nl: nlInfo, en: enInfo };
 export const contact: Record<Lang, Contact | null> = { nl: nlContact, en: enContact };
@@ -66,10 +62,6 @@ export const duration = (lang: Lang, total: number) => {
   return fill(t[String(m) as keyof typeof t] ?? t.other, { h, m });
 };
 
-/** 105 → "1u45", for tables */
-export const compact = (lang: Lang, total: number) =>
-  fill(common[lang].duration.compact, { h: Math.floor(total / 60), m: total % 60 ? String(total % 60).padStart(2, '0') : '' });
-
 /** Has this page real text in this language? */
-const texts: Record<Page, Record<Lang, object | null>> = { home, prices, refill, info, contact, booking, privacy };
+const texts: Record<Page, Record<Lang, object | null>> = { home, prices, info, contact, booking, privacy };
 export const written = (page: Page, lang: Lang) => texts[page][lang] !== null;

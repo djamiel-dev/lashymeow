@@ -6,7 +6,7 @@
   "instagram": "https://www.instagram.com/lashymeow/",
   "tiktok": "https://www.tiktok.com/@lashym3ow",
   "deposit": 20,
-  "booking": { "noticeHours": 24, "weeksAhead": 8, "holdMinutes": 15 },
+  "booking": { "noticeHours": 24, "weeksAhead": 8, "holdMinutes": 15, "refillDays": { "week2": 14, "week3": 21 } },
   "setmore": {
     "page": "https://lashymeow.setmore.com/",
     "staff": "b77843e3-bcdb-4662-857b-d654c7c3c63d"

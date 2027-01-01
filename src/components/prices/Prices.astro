@@ -2,7 +2,7 @@
 // The prices page: all sets, extras and the deposit. Numbers come from src/data.
 import '../../styles/prices.css';
 import business from '../../data/business.json';
-import { about, duration, sets as setTexts, type Prices } from '../../i18n';
+import { about, duration, type Prices } from '../../i18n';
 import type { Lang } from '../../lib/routes';
 import { bookPage, extra, extras, fromNew, fromRefill, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
@@ -12,7 +12,6 @@ import SetPhoto from '../SetPhoto.astro';
 
 interface Props { lang: Lang; t: Prices }
 const { lang, t } = Astro.props;
-const photoAlt = setTexts[lang]!.photo;
 
 type ExtraText = { name: string; text: string; book?: string };
 const texts: Record<string, ExtraText> = t.extras.list;
@@ -33,7 +32,6 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
         <b>€{s.new.price}</b>
       </summary>
       <div class="uitleg">
-        <div class="groot"><SetPhoto id={s.id} box={[394, 270]} fluid alt={fill(photoAlt, { name: s.name })} /></div>
         <p set:html={rich(about(lang, s.id))} />
         <PriceRows lang={lang} set={s} />
         <a class="roze" href={bookPage(lang, s.id)}>{fill(t.book, { name: s.name })}</a>
@@ -45,7 +43,7 @@ const ADDED = ['wispy', 'brown', 'colour', 'remove-new'];   // these come on top
 <section class="bijvul">
   <h2>{t.refill.title}</h2>
   <p>{fill(t.refill.text, { price: fromRefill })}</p>
-  <PageLink lang={lang} to="refill" class="knop">{t.refill.link}</PageLink>
+  <a class="knop" data-boek href={bookPage(lang, 'refill')}>{t.refill.book}</a>
 </section>
 
 <section class="extra">
