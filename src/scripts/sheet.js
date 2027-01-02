@@ -24,10 +24,10 @@ export const setUp = ({ sheet, card, start, follow, turned, closed }) => {
       p.style.translate = d ? `calc(${d * 100}% + ${d * GAP}px) 0` : '';
     });
   };
-  // The rim is a blurred copy of the photo, as on the cards, and changes along with it
+  // The rim is the same blurred photo as on the cards (lib/haze.ts), and changes along with the set
   const tint = () => {
-    const img = photo().querySelector('img'), [a, b] = glass[0].classList.contains('aan') ? glass : [glass[1], glass[0]];
-    b.src = img.currentSrc || img.src;
+    const [a, b] = glass[0].classList.contains('aan') ? glass : [glass[1], glass[0]];
+    b.src = page().dataset.haze;
     b.classList.add('aan'); a.classList.remove('aan');
   };
   const show = () => { lay(); tint(); sheet.setAttribute('aria-labelledby', page().querySelector('h2').id); };

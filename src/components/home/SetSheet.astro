@@ -4,6 +4,7 @@
 // The pink button comes along from the cards (scripts/dock.js) and books the set on show.
 import { about, duration, sets as setTexts, type Home } from '../../i18n';
 import type { Lang } from '../../lib/routes';
+import { haze } from '../../lib/haze';
 import { bookPage, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import SetPhoto from '../SetPhoto.astro';
@@ -12,6 +13,7 @@ interface Props { lang: Lang; t: Home }
 const { lang } = Astro.props;
 const t = Astro.props.t.sheet;
 const text = setTexts[lang]!;
+const hazes = await Promise.all(sets.map(s => haze(s.id)));
 ---
 <dialog class="sheet blad" id="sheet" tabindex="-1">
   <div class="sh-rand">
@@ -19,8 +21,8 @@ const text = setTexts[lang]!;
     <i class="greep"></i>
     <div class="sh-raam">
       <div class="sh-rol">
-        {sets.map(s => (
-          <article data-name={s.name} data-book={fill(t.book, { name: s.name })} data-href={bookPage(lang, s.id)} hidden>
+        {sets.map((s, i) => (
+          <article data-name={s.name} data-book={fill(t.book, { name: s.name })} data-href={bookPage(lang, s.id)} data-haze={hazes[i]} hidden>
             <div class="sh-foto"><SetPhoto id={s.id} box={[412, 300]} fluid alt={fill(text.photo, { name: s.name })} /></div>
             <div class="sh-in">
               <h2 id={`set-${s.id}`}>{s.name}</h2><b class="sh-prijs">€{s.new.price}</b>

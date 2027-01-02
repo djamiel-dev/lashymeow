@@ -22,8 +22,8 @@
 .k::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 26px 38px -16px #3d2b2573;opacity:calc(1 - var(--a,0)*1.26)}
 /* The glass itself: a blurred copy of the card's own photo under a cream haze. No backdrop-filter: browsers skip it on these cards, and the next card would show through sharply */
 .gl{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-/* Blurred at an eighth of the size and then enlarged: that looks the same, and the strip moves a lot lighter */
-.gl img{position:absolute;left:43.75%;top:43.75%;width:12.5%;height:12.5%;filter:blur(1.75px) saturate(1.5);scale:9.2}
+/* The picture is already blurred (lib/haze.ts). Never a filter here: it made iPhones run out of memory and close the page */
+.gl img{position:absolute;left:-7.5%;top:-7.5%;width:115%;height:115%}
 .gl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#faf4edc7;box-shadow:inset 0 0 0 1px #fff,inset 0 2px 1px #fff,inset 0 -10px 18px -10px #ffffffcc}
 /* Photo window is about as tall as the photos (the flattest, Custom lash set, is 272 × 244, the same shape), so a photo fills it with hardly any cropping */
 .ft{position:absolute;inset:9px;border-radius:18px;overflow:hidden;background:var(--sand);box-shadow:0 0 0 1px #3d2b2514}
@@ -125,8 +125,8 @@ cite b{font:500 30px/1 var(--font-script)}
 @keyframes vt-weg{to{opacity:0}}
 .sh-rand{position:relative;display:flex;flex-direction:column;max-height:calc(100% - 36px);padding:22px 9px calc(90px + env(safe-area-inset-bottom));border-radius:27px 27px 0 0;background:var(--cream)}
 .sh-gl{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-/* Blurred at a tenth of the size and then enlarged: that looks the same and is far less work */
-.sh-gl img{position:absolute;left:0;top:0;width:10%;height:10%;transform-origin:0 0;transform:translate(-10cqw,-60px) scale(12);filter:blur(2px) saturate(1.5);opacity:0;will-change:opacity;transition:opacity var(--venster)}
+/* Already blurred, as on the cards */
+.sh-gl img{position:absolute;left:-10cqw;top:-60px;width:120%;height:120%;opacity:0;transition:opacity var(--venster)}
 .sh-gl img.aan{opacity:1}.sh-gl img:not([src]){display:none}
 .sh-gl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#faf4edc7;box-shadow:inset 0 0 0 1px #fff,inset 0 2px 1px #fff}
 .greep{position:absolute;top:9px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#3d2b2559}

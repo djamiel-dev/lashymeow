@@ -40,6 +40,7 @@ De agenda is daar nagemaakt. Zet er nooit `CALENDAR=setmore` aan. Alle open vrag
 - Hooguit drie scrollmomenten op de home (die zijn er nu: knipoog, consultfoto's, reviews), geen op de andere pagina's.
 - Eerst CSS en browsertechniek. Geen GSAP, Lenis of `ClientRouter` zonder overleg.
 - Animeer `transform`, `translate`, `rotate`, `scale` en `opacity`. Iets anders alleen als het gemeten 60fps haalt.
+- Geen `filter: blur()` op iets dat beweegt of in de kaarten van de hero: daardoor liep het geheugen op iPhones vol en sloot de pagina. Maak de waas bij het bouwen (`src/lib/haze.ts`).
 - Duur en curve uit `tokens.css` (`--tik`, `--wissel`, `--venster`, `--zacht`, voor de boekknop die verhuist `--reis` en `--glans`, voor de boekknop die het scherm vult `--vloed`, en voor het menu `--lid` en `--lidslag`). Een veer alleen voor wat je kunt vastpakken.
 - Alles is te onderbreken en volgt de vinger. Verticaal scrollen wint van een veeg, en elke veeg heeft ook een knop. Tikvlakken minstens 44px.
 - Bij "minder beweging" werkt alles, zonder verplaatsing. Zonder ondersteuning zie je direct het eindbeeld.

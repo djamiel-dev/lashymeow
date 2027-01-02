@@ -210,6 +210,8 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] Derde feedback van Emily (01-01-2027): nieuwe huisregels, minder bedragen, bijvullen boeken eenvoudiger, vak "Aanbetaling", kattenvraag weg. Doorlopen in Chromium en WebKit op 390 en 320px in NL en EN, niet op een echte telefoon
   - [ ] **Emily:** de overige vragen in `ux-review.md`, en alle teksten nalezen
   - [ ] **Gebruiker:** de beweging bekijken op een echte iPhone en Android, ook in de browser van Instagram
+  - [x] 2-1-2027: telefoons sloten de home na een paar seconden ("Kan deze pagina niet openen"). Waarschijnlijke oorzaak: de live vervaagde foto achter de glasrand van de kaarten. In WebKit liep het geheugen daarmee op tot 2,9 GB, nu blijft het rond 1,3 GB. De waas wordt nu bij het bouwen gemaakt (`src/lib/haze.ts`)
+  - [ ] **Gebruiker:** op een echte iPhone controleren dat de pagina niet meer sluit
   - [x] 1-1-2027: één boekknop die van plek en vorm verandert (`dock.js`): in de hero, bij het consult, bijvullen, elke set op Prijzen, de katten, de huisregels en het consult bij de extra's. Getest in Chromium en WebKit op 390 en 320px, niet op een echte telefoon
   - [x] 1-1-2027: menu zonder Boeken en zonder katje, met NL/EN en de roze boekknop die meekomt. Getest in Chromium en WebKit op 390 en 320px, niet op een echte telefoon
   - [x] 1-1-2027: venster met prijs en uitleg vernieuwd: vaste glazen lijst, sets naast elkaar, roze knop komt mee. Getest in Chromium en WebKit op 320, 390 en 430px, niet op een echte telefoon

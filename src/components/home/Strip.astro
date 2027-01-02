@@ -2,6 +2,7 @@
 // Hero: the strip of cards. The HTML holds each set once; scripts/strip.js makes the strip endless and tilts the cards.
 import stripScript from '../../scripts/strip.js?raw';
 import type { Home } from '../../i18n';
+import { haze } from '../../lib/haze';
 import { bookPage, sets } from '../../lib/services';
 import { fill, rich } from '../../lib/text';
 import type { Lang } from '../../lib/routes';
@@ -13,6 +14,7 @@ const { lang } = Astro.props;
 const t = Astro.props.t.hero;
 const FIRST = 'wet';                           // the set in the middle when the page opens
 const start = sets.findIndex(s => s.id === FIRST);
+const hazes = await Promise.all(sets.map(s => haze(s.id)));
 ---
 <section class="hero">
   <h1 set:html={rich(t.title)} />
@@ -21,7 +23,7 @@ const start = sets.findIndex(s => s.id === FIRST);
     {sets.map((s, i) => (
       <button class="kaart" data-act="kaart" data-name={s.name} aria-label={fill(t.card, { name: s.name, price: s.new.price })}>
         <span class="k">
-          <span class="gl"><SetPhoto id={s.id} box={[352, 316]} loading="eager" priority="low" /></span>
+          <span class="gl"><img src={hazes[i]} alt="" draggable="false" /></span>
           <span class="ft"><SetPhoto id={s.id} box={[352, 316]} loading="eager" priority={i === start ? 'high' : 'low'} /></span>
           <span class="notch" aria-hidden="true">{s.name}</span>
         </span>

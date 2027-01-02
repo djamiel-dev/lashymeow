@@ -27,6 +27,7 @@ zakelijk gebruik toestaat (geen verbod gevonden). **Nakijken vóór livegang**, 
 | `src/styles/` | `base.css`, `frame.css` (gedeeld: header, menu, footer, boekknop, uitlegvenster, prijsregels, rijen die openklappen), en `home.css`, `prices.css`, `info.css`, `contact.css` per pagina. `place.css` hoort bij `Place.astro` (kaart en openingstijden, op home en contact) |
 | `src/layouts/Base.astro` | Het geraamte van elke pagina |
 | `src/lib/routes.ts` | Pagina's en adressen. `ready: false` = staat in het menu, maar geeft alleen een korte melding |
+| `src/lib/haze.ts` | De waas achter de glasrand van de kaarten en het venster, bij het bouwen gemaakt uit de foto van de set |
 | `src/scripts/` | `strip.js` (kaartenstrook), `glass.js` (glazen boekknop), `frame.js` (menu, taal, meldingen), `home.js` (uitleg per set, katten), `open.js` (rijen op Prijzen en Info), `pick.js` (boekknop volgt de gekozen set), `booking.ts` (boekpagina) |
 | `.pages.yml` | Het prijsformulier voor Emily |
 | `server/` | De boekserver met zijn tests, zie [booking-plan.md](booking-plan.md) |
