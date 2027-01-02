@@ -215,6 +215,7 @@ wireframes met echte tekst zijn veel beter te beoordelen dan met lorem ipsum.
   - [x] 1-1-2027: venster met prijs en uitleg vernieuwd: vaste glazen lijst, sets naast elkaar, roze knop komt mee. Getest in Chromium en WebKit op 320, 390 en 430px, niet op een echte telefoon
   - [x] 1-1-2027: roze knop als laatste woord in de menulijst, in glazen letters, ook op de boekpagina (terug naar waar je was); Terug blijft in beeld bij het boeken, met "Opnieuw" erbij. Niet getest op een echte telefoon
   - [x] 1-1-2027: boekknop groeit uit tot roze scherm dat op de boekpagina wegschuift; "Boeken" in het menu 5% groter. Niet getest op een echte telefoon
+  - [x] 2-1-2027: animaties van de boekknop, het venster en het roze scherm werkten niet op het testadres (tijden werden na het bouwen 1000 keer te kort gelezen). Hersteld, en alle browsertests gedraaid op de gebouwde versie
 - **Oplevering per chat:** werkende pagina's op het testadres; roadmap bijgewerkt.
 - **Van de eigenaar:** ontbrekende foto's, Instagram-koppeling autoriseren, EN-teksten globaal checken.
 

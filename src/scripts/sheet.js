@@ -1,6 +1,7 @@
 // The sheet with details of a set: the photo grows out of its card, and lands on it again when you close.
 // Swipe down to close, sideways for the next set: the sets lie next to each other and follow your finger. Vertical scrolling always wins.
 // The pink button is not part of the pane: it stays where it is while the pane comes and goes behind it (scripts/dock.js).
+import { ms } from './time.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), css = getComputedStyle(document.documentElement);
 const GAP = 12;                                // between two sets, the same as in home.css
 
@@ -11,7 +12,7 @@ export const setUp = ({ sheet, card, start, follow, turned, closed }) => {
   const now = () => at;
   const pane = sheet.querySelector('.sh-rand'), roll = sheet.querySelector('.sh-rol'), pages = [...roll.children];
   const glass = [...sheet.querySelectorAll('.sh-gl img')], dock = document.getElementById('boek').dock;
-  const time = () => ({ duration: parseFloat(css.getPropertyValue('--venster')), easing: css.getPropertyValue('--zacht') || 'ease-out' });
+  const time = () => ({ duration: ms(css.getPropertyValue('--venster')), easing: css.getPropertyValue('--zacht') || 'ease-out' });
   const page = () => pages[now()], photo = () => page().querySelector('.sh-foto');
 
   // The set on show in the middle, the others beside it on the shortest side, so there is no first or last one

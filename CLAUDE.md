@@ -45,6 +45,7 @@ De agenda is daar nagemaakt. Zet er nooit `CALENDAR=setmore` aan. Alle open vrag
 - Bij "minder beweging" werkt alles, zonder verplaatsing. Zonder ondersteuning zie je direct het eindbeeld.
 - Niets beweegt eindeloos, behalve het licht in de boekknop. Beweging vertraagt het boeken nooit.
 - Controleer op 390 en 320px, in NL en EN, in Chromium en WebKit. Uitleg: "Beweging" in [docs/tech.md](docs/tech.md).
+- Test beweging voor elke push ook op de gebouwde versie (`npm run preview`), niet alleen met `npm run dev`: bouwen verkort `560ms` tot `.56s`. Lees tijden uit `tokens.css` in scripts altijd met `ms()` uit `src/scripts/time.js`.
 
 ## Bronnen
 - Goedgekeurd ontwerp van de home (prototype, nu nagebouwd in `src/`): [docs/wireframes/](docs/wireframes/), originele foto's in `docs/fotos/emily/`

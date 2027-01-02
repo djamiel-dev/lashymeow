@@ -1,5 +1,6 @@
 // Shared by every page: the menu, the language choice and short messages.
 import { cats } from './cats.js';
+import { ms } from './time.js';
 
 const site = document.querySelector('.site'), menu = document.getElementById('menu'), burger = document.querySelector('.burger');
 
@@ -86,11 +87,11 @@ document.addEventListener('click', e => {
   flood.showPopover();
   const to = flood.getBoundingClientRect(), from = link.getBoundingClientRect();
   const start = [from.top - to.top, to.right - from.right, to.bottom - from.bottom, from.left - to.left].map(n => `${Math.max(0, n)}px`).join(' ');
-  flood.animate({ opacity: [0, 1] }, { duration: parseFloat(css.getPropertyValue('--tik')), easing: 'ease-out' });
+  flood.animate({ opacity: [0, 1] }, { duration: ms(css.getPropertyValue('--tik')), easing: 'ease-out' });
   // It stays as round as the button: the corners only disappear past the edge of the screen
   const r = from.height / 2;
   flood.animate({ clipPath: [`inset(${start} round ${r}px)`, `inset(${-r}px ${-r}px ${-r}px ${-r}px round ${r}px)`] },
-    { duration: parseFloat(css.getPropertyValue('--vloed')), easing: css.getPropertyValue('--lidslag').trim() || 'ease-in-out' }).finished.then(() => {
+    { duration: ms(css.getPropertyValue('--vloed')), easing: css.getPropertyValue('--lidslag').trim() || 'ease-in-out' }).finished.then(() => {
     try { sessionStorage.setItem('komst', 'roze'); } catch {}
     location.href = link.href;
   }, () => {});

@@ -16,7 +16,7 @@
   const soft = (from, to, x) => { x = Math.min(1, Math.max(0, (x - from) / (to - from))); return x * x * (3 - 2 * x); };
   // Where it lets go: how high the place is on the screen, 0 is the top. Coming back takes a little more, so it never flickers
   const CARDS = .66, OTHERS = .5, MORE = .05;
-  const HEIGHT = boek.offsetHeight, own = link.textContent, time = k => parseFloat(css.getPropertyValue(k));
+  const HEIGHT = boek.offsetHeight, own = link.textContent, ms = v => parseFloat(v) * (/\dms\s*$/.test(v) ? 1 : 1000), time = k => ms(css.getPropertyValue(k));   // see time.js
 
   const places = [...document.querySelectorAll('.ligplaats')].map(el => {
     const own = el.querySelector('.roze'), row = el.closest('details');
@@ -155,7 +155,7 @@
     p.row.querySelector('summary').addEventListener('click', () => { if (p.row.open) { p.ready = false; if (at === p) look(true); } });
     p.row.addEventListener('toggle', () => {
       if (!p.row.open) p.ready = false;
-      else if (!p.ready) { setTimeout(() => opened(p), calm.matches ? 0 : parseFloat(css.getPropertyValue('--venster'))); return; }
+      else if (!p.ready) { setTimeout(() => opened(p), calm.matches ? 0 : time('--venster')); return; }
       look(true);
     });
   }
