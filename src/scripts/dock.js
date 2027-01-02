@@ -110,7 +110,7 @@
       const s = s0 + (s1 - s0) * (s1 ? soft(.3, 1, p) : soft(0, .75, p));
       const q = sweep ? Math.min(1, Math.max(0, (performance.now() - start - wait) / sweep)) : 1;
       // The place in the menu is too narrow for the old words, so they fade while it shrinks
-      if (big) boek.style.setProperty('--dof', soft(0, .4, p).toFixed(3));
+      if (to === MENU) boek.style.setProperty('--dof', soft(0, .4, p).toFixed(3));
       shape(s, n0 + (n1 - n0) * q, i0 + (i1 - i0) * soft(0, 1, p));
       if (lifted) {
         const t = now.effect.getComputedTiming().progress ?? 1;

@@ -101,7 +101,7 @@ a.boek-in{opacity:calc(max(0,1 - var(--deel,0)*2)*min(1,(1 - var(--naam,0))*999)
 .ligplaats.leeg>.roze{color:transparent}.ligplaats.leeg>.roze::before{opacity:0}
 /* Nothing to see, so nothing to tap; with the keyboard you can still get there, and then it shows */
 .ligplaats.leeg:not(:has(.boek))>.roze{pointer-events:none}
-.ligplaats.leeg:not(:has(.boek))>.roze:focus-visible{color:var(--rand,var(--cocoa))}
+html:not(.tik) .ligplaats.leeg:not(:has(.boek))>.roze:focus-visible{color:var(--rand,var(--cocoa))}
 .ligplaats>.roze:active~.boek{transform:scale(.97)}
 .boek{transition:transform .2s}
 @container(max-width:350px){.boek-in,.ligplaats>.roze{padding:0 24px;font-size:17px}.pijlen .meer{font-size:15px}.in-blad .boek-in{font-size:14px;padding:0}}

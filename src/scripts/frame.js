@@ -41,6 +41,11 @@ if (root.classList.contains('lid-op')) Promise.all([settled(lid), dock?.landed])
   if (up && root.classList.contains('lid-op')) { root.classList.remove('lid-op'); }
 });
 
+// The ring around what has the focus is for the keyboard. Browsers also show it after a tap, for example when a sheet closes and the
+// focus goes back to the cards. So after a tap or click it is off (base.css), until a key is used to move around
+addEventListener('pointerdown', () => root.classList.add('tik'), { capture: true, passive: true });
+addEventListener('keydown', e => { if (/^(Tab|Enter|Escape| |Arrow.*)$/.test(e.key)) root.classList.remove('tik'); }, true);
+
 let timer;
 const toast = text => {
   const e = document.getElementById('toast');
